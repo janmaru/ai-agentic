@@ -1,0 +1,105 @@
+# Stato del deck
+
+Da aggiornare a fine di ogni sessione di lavoro. Narrazione e criteri: `docs/NARRAZIONE.md`.
+
+**Ultimo aggiornamento:** 2026-12-02, deck reso bilingue (infrastruttura, vedi «Bilingue»); l'ultimo lavoro sul contenuto è del 2026-11-30 sera, commit `24fc6fa` (160 slide): sezione 2 «Governance» ampliata con le slide sulla documentazione, la sincronizzazione, rules e skill, `.claude` reale (`#/30`-`#/65`), poi `75984bb` (intervalli di sezione allineati e test) e `0fc062a` (evidenziazione su DevOps, etichetta legAIcy).
+
+## Bilingue (italiano e inglese)
+
+Sorgenti: `slides/slides.md` (italiano) e `slides-en/slides.md` (inglese), stesse slide nelle stesse posizioni (gli indici `#/N` sotto valgono per entrambe), stessi flag; immagini, stile e script sono solo in `slides/`. Selettore IT | EN in alto a destra (`slides/lang.js`, testi di `pagenum.js` per lingua). In sviluppo: italiano su :8000, inglese su :8001 (`scripts/serve_lang.py`, copia in `.tmp-slides-en`); nella build `site/` e `site/en/`. Test: `tests/test_bilingual.py` (struttura), più i test su intervalli, flag e build estesi alle due lingue.
+
+L'inglese è una traduzione dell'assistente, non ancora rivista con l'autore. Gli estratti di file reali restano in italiano; i prompt delle finestre live sono tradotti, i dati delle demo no.
+
+Traduzione: tutto il deck (intro, sezioni 1-4 e «Thank you»), tradotto il 2026-12-02 con uno strumento esterno al repo che estrae le stringhe, le traduce e le rimette al loro posto controllando che i tag HTML restino uguali; il markup di SVG e HTML è quindi identico. Scelte da riguardare con l'autore:
+- restano in italiano gli estratti di file reali: il `CLAUDE.md` di Index (`#/60`-`#/61`), la skill `azdo` (`#/69`), gli estratti di `azdo.py` e i codici di uscita (`#/70`-`#/73`), e il letterale di esenzione `Docs: non necessario — <motivo>` (`#/52`), letto da `docs-check.py`;
+- nell'esempio dei metadata (`#/46`) le chiavi del frontmatter sono tradotte (`source`, `date`, `author`, `type`, `entities`, `status`), come le etichette del disegno;
+- restano come sono i nomi di file, cartelle e identificatori di codice (`docs/analisi-tecnica/`, `coda-comandi.md`, `CalcolaGiacenza`, `.claude/rules/architettura.md`), i token italiani nell'esempio «Prompt IT» (`#/125`) e «Rossi» nel prompt della demo 2;
+- «US» resta «US» (user story) nelle sigle e nelle etichette, «user story» nei testi;
+- esempi adattati all'inglese: «Il gatto dorme sul …» → «The cat sleeps on the …» (couch, bed, roof), «Prima del rilascio esegui i …» → «Before the release, run the …» (tests), la parola di esempio «smartworkando» → «smartworkable» (13 lettere, tre pezzi), i decimali della rete (`#/23`) con il punto;
+- i prompt delle finestre live (`#/4`, `#/62`, `#/76`-`#/78`, `#/86`, `#/96`, `#/97`, `#/99`) sono in inglese: la demo 7 chiede di rispondere in inglese; i dati delle demo 2 e 3 restano in italiano.
+Rivista da `slide-reviewer` solo su un campione (indici 1, 2, 10, 23, 46, 52, 53, 66, 67, 87, 108, 111, 117, 125, 126, 128), non sull'intero deck; non rivista con l'autore. Difetto già presente e identico nelle due lingue: in `#/67` il riquadro «Related Work» esce dal bordo inferiore (da riverificare con Opera: gli screenshot di Edge possono differire).
+
+## Mappa delle slide (indici URL, `#/N`, la copertina è 0)
+
+| # | Slide |
+|---|-------|
+| 1 | Di che cosa parleremo (navigator) |
+| 2 | Chi sono (titolo; passaporto aperto come sfondo, `img/passaporto.jpg`; foto `img/mauro.jpg` nel riquadro, inclinato, con timbro rotondo «</>» all'angolo; «Mauro Ghiani», «Sr. Software Dev», «Blexin» sulle tre righe) |
+| 3 | Copertina «1. Che cos'è un agente?» |
+| 4 | L'agente come black box (prompt → Agente (Claude Code) → `<code>`; sotto l'Agente tre segmenti con un punto, Interfaccia, Contratto, Funzionalità) |
+| 5 | Affidabilità («crea sito ecommerce come amazon» → Agente (Claude Code) → mini mockup SVG di un sito ecommerce; al clic una X arancione lo barra, fragment) |
+| 6 | Controllo && Governance («diventano condizioni necessarie per usare l'AI.») |
+| 7 | (senza titolo) riquadri con immagine, tag e descrizione: Affidabilità (ponte), distanziato | Controllo (lente) ⇒ Governance (fiume con chiusa), entrambi con bordo arancione spesso (`built thick`) e freccia arancione spessa alta quanto il riquadro di Controllo; immagini `img/affidabilita.jpg`, `controllo.jpg`, `governance.jpg` |
+| 8 | Il controllo stesso può essere inaffidabile (testo a sinistra: «Dobbiamo chiederci chi verifica il verificatore», regressione infinita; a destra immagine `img/tartarughe.jpg`, turtles all the way down) |
+| 9 | La governance («Non rende un sistema affidabile ma rende governabile il rischio derivante dalla inaffidabilità del modello.») |
+| 10 | E quindi? («Per realizzare la governance dobbiamo capire lo stato interno della black box, va aperta.»; sotto l'immagine `img/slitta.jpg`: cani da slitta con una slitta che porta un cubo chiuso da cinghie) |
+| 11 | Deterministico e stocastico (interno nascosto, due caselle colorate) |
+| 12 | Sistemi deterministici |
+| 13 | Casuale (dado e carte; etichetta «Casuale, probabilistico, stocastico» in basso a sinistra) |
+| 14 | Probabilistico (istogramma 1/6 per faccia del dado) |
+| 15 | Stocastico (ventaglio di traiettorie nel tempo) |
+| 16 | Stocastico (moneta con profilo, griglia di 90 lanci, 39% empirica) |
+| 17 | Sistemi stocastici (ML, deep learning, LLM: testi e testo atteso → rete neurale → modello) |
+| 18 | Imparare è un ciclo (grafo di strati, errore rispetto al token atteso, pesi corretti) |
+| 19 | Il token successivo (uso del modello: probabilità e token estratto) |
+| 20 | Una rete e i suoi pesi (SVG: ingressi, nodi nascosti, uscite, pesi sulle frecce) |
+| 21 | Discesa del gradiente (SVG: curva dell'errore, pallina a passi; `peso = peso - passo * pendenza`) |
+| 22 | Che cos'è Claude Code? (schema completo) |
+| 23 | La definizione (tag LLM arancione, Strumenti blu, Ciclo a due colori; osservabilità parziale) |
+| 24 | Il genio della lampada (Jailing blu, Harness arancione) |
+| 25 | Il genio della gabbia |
+| 29 | Copertina «2. Governance» |
+| 30-33 | DoC («Document as Code»); «Creare la documentazione dal codice» (albero .NET con `README.md` e `docs/` mancanti); Git flow (develop evidenziato, diagramma SVG `gf-*`); branch `semantic-migration` da develop |
+| 34-36 | Copertina Skill (titolo metà arancione, metà blu); voce di vocabolario «skill»; Che cos'è una skill |
+| 37-40 | Skill global (percorsi per OS); «Global is evil» (oni, `img/oni.jpg`); «Soluzione nella repository» (develop, `semantic-migration`, `agent-migration`, `reconcile` in grigio-blu); la skill `doc-scanner` (SKILL.md) |
+| 41-43 | Documentazione tecnica e funzionale (+ glossario, tre schede); «Il risultato: README e docs/»; «AI aware project» (albero .NET con `docs/` completo) |
+| 44-46 | Embeddings (disegno chunk → embedding, `emb-*`; «Claude non li utilizza»); PageIndex (albero d'inverno, `img/albero.jpg`); Metadata Augmentation (flusso: raccolta, metadata, integrazione, QA, indici + esempio di frontmatter, `md-*`) |
+| 47-49 | Sorgenti di verità (codice, `img/sorgente-codice.jpg`); Sorgenti di verità (docs, `img/sorgente-docs.jpg`, «sincronizzare»); Sincronizzazione (`img/convergenze.jpg`) |
+| 50-52 | «Sincretismo» (documento sopra, codice sotto: si tiene allineato / non si duplica); «Codice e documento nello stesso commit» (commit ✓ e ✗); «Chi controlla» (quattro punti → `docs-check.py` → passa / bloccato, esenzione `Docs: non necessario`) |
+| 53-54 | «Skill e rules» (limite contro capacità); «Rules» (albero di `.claude/rules/` con i 9 file scelti dall'autore e il modo in cui si caricano) |
+| 55-58 | «Merge su develop e rebase dei branch aperti»; «Migrazione completata» (solo titolo); «Come si lavora a regime?» (solo titolo); «agent-migration» (rebase da develop) |
+| 59-63 | «Contesto = CLAUDE.md»; due slide con il vero `CLAUDE.md` di Rytmo.Index; «Tieni la configurazione essenziale»; «Una cartella .claude reale» (Index, con `settings.local.json` barrato) |
+| 64-65 | «Sharing is caring» (team di dev, `img/team.jpg`); «E la gestione della vita del software?» (solo titolo) |
+| 66-75 | Il prompt e la skill azdo: board Azure DevOps, user story, flusso azdo, … «Python: un errore che istruisce», «Feedback continuo» |
+| 76-99 | Il resto della sezione 2: prompt tips, sotto-agenti, permessi e hook, demo dal vivo (`#/95` copertina, `#/96`-`#/99`) |
+| 100 | «Commenti senza numeri di US» (in fondo alla sezione 2) |
+| 149-150 | Anatomia di un agente, Il ciclo: pensa, agisce, osserva (spostate qui dalla sezione 1) |
+| 101 / 121 / 159 | Copertina sezione 3, copertina sezione 4, «Grazie» |
+| 88 | Jailing e harness |
+
+Dopo il 28/11 gli indici sono cambiati molto: per un indice preciso conta sempre lo screenshot. Per un indice preciso: `scripts/snap.sh N` e guardare lo screenshot (indice = separatori `---` con riga vuota sopra e sotto che precedono la slide).
+
+## Come è fatto il numero di pagina
+
+Etichetta in alto a sinistra con sezione e pagina (`slides/pagenum.js`, plugin `PageNum` in `mkslides.yml`): «1 · Che cos'è un agente? · pag. 16»; copertina e navigator sono «intro-0» e «intro-1». Il numero è l'indice dell'URL (copertina 0). Il vecchio contatore in basso a destra è spento.
+
+Gli intervalli di pagine sotto le voci del navigator e delle cinque copertine di sezione sono scritti a mano: sezione 1: 5-28, 2: 29-100, 3: 101-120, 4: 121-158. Si aggiornano a ogni commit (regola in `.claude/rules/slides.md`). Vanno aggiornati se cambia il numero delle slide.
+
+## Rivisto e da rivedere
+
+- Rivisto con l'autore: dalla copertina fino alla `#/65` (sezione documentazione, RAG, rules, CLAUDE.md e `.claude`).
+- Da rivedere insieme: dalla `#/66` (board Azure DevOps) in poi.
+
+## Aperti
+
+- Su questa macchina Windows non c'è `make` e la `.venv` ha `Scripts` invece di `bin`: i target del Makefile si lanciano a mano (`.venv\Scripts\python.exe -m pytest -q tests`, `.venv\Scripts\python.exe scripts\serve_lang.py en 8001`, `.venv\Scripts\python.exe -m mkslides serve slides`). `scripts/snap.sh` usa Opera da snap: con `OPERA=` si può puntare a Edge o Chrome.
+- `#/56` «Migrazione completata», `#/57` «Come si lavora a regime?» e `#/65` «E la gestione della vita del software?»: solo il titolo, il contenuto lo scrive l'autore.
+- Titolo in inglese in `#/46` «Metadata Augmentation: Enriching Context».
+- `#/60`-`#/61`: il `CLAUDE.md` di Index è a carattere piccolo (classe `md-long`); `#/63` usa il rosso `--mark` per `settings.local.json` barrato (fuori dall'uso previsto del colore).
+- Nell'immagine `team.jpg` un portatile ha un simbolo che somiglia al logo Apple.
+- Il revisore del 30/11 ha segnalato: `#/41` e `#/45` oltre le ~40 parole, `#/49` immagine con pannello blu-ardesia fuori palette e testo inglese illeggibile (generato da Gemini).
+- Immagini di Gemini con scritte inventate (`sorgente-codice`, `sorgente-docs`, `convergenze`): da ritagliare o rigenerare se disturbano.
+- Il nome della skill globale `doc-scanner` e del branch `reconcile` sono scelti da me, non dall'autore.
+
+- Le slide 13 e 14 (rete con pesi, discesa del gradiente) sono nuove e non ancora riviste con l'autore; i pesi sulla rete sono esempi inventati.
+- «(o al massimo 3 tentativi)» nella slide dell'errore che istruisce: `azdo.py` non ha retry.
+- Nota «la decide chi pianifica» sulla Priority.
+- Controlli di `pr-ready` fuori dal flusso azdo.
+- Anatomia di un agente vs overview; sezione 2 lunga; sezione 4 mista; sforature in Tokenizer e MCP.
+- Commenti in `slides/theme.css` con indici vecchi.
+- Il genio e la lampada: le due slide ripetono la stessa riga sotto lo schema.
+- «Prevedere il token successivo» nella sezione 2 e la nuova «Il token successivo» (`#/19`) dicono cose vicine: decidere se unirle.
+
+## Come riprendere
+
+`make serve` (slide su http://localhost:8000, inglese su :8001, demo live su :8765), poi `git log --oneline -5` e questo file. La skill `riprendi` fa i tre passi.

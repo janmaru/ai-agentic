@@ -1,0 +1,9 @@
+.venv/
+.env
+site/
+__pycache__/
+demo/workspace/report.md
+.pytest_cache/
+.claude/review/
+.tmp-slides/
+.tmp-slides-*/

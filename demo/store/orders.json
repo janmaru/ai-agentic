@@ -1,0 +1,5 @@
+{
+  "A-1001": {"cliente": "Rossi", "stato": "spedito", "corriere": "DHL", "consegna_prevista": "2026-11-28"},
+  "A-1002": {"cliente": "Rossi", "stato": "in preparazione", "corriere": null, "consegna_prevista": "2026-12-02"},
+  "A-1003": {"cliente": "Bianchi", "stato": "consegnato", "corriere": "UPS", "consegna_prevista": "2026-11-20"}
+}

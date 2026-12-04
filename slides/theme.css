@@ -1,0 +1,557 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@500;600;700&display=swap");
+/* Overrides on top of the reveal.js "black" theme. */
+/* Palette del deck: sfondo bianco, famiglia del blu.
+   Testo blu scuro; grigi e superfici sono grigio-blu della stessa famiglia; arancio come accento.
+   Usare solo queste variabili.
+   accent pieno = scelta giusta / focus · muted tratteggiato = scartato / fuori
+   accent-2 = elementi tecnici (codice inline, numeri, strumenti) */
+:root {
+  --bg: #FFFFFF;          /* sfondo bianco */
+  --text: #1E3A8A;        /* testo principale: blu scuro (contrasto 10.4) */
+  --accent: #C2410C;      /* titoli, enfasi, elemento giusto: arancio, complementare al blu (5.2) */
+  --accent-soft: rgba(194, 65, 12, 0.10); /* riempimento degli elementi accent */
+  --accent-2: #2563EB;    /* blu medio, stessa tinta del testo: codice inline, numeri (5.2) */
+  --accent-2-soft: rgba(37, 99, 235, 0.10);
+  --muted: #475569;       /* grigio-blu: testo secondario, elemento scartato (7.6) */
+  --surface: #EEF3FA;     /* grigio-blu chiaro: codice e prompt */
+  --node: #F5F8FD;        /* grigio-blu chiarissimo: riquadri dei diagrammi */
+  --ok: #098658;         /* verde: solo per un esito positivo (passa), come i numeri del codice */
+  --ok-soft: rgba(9, 134, 88, 0.10);
+  --mark: #DC2626;        /* rosso: solo per cerchiare un dettaglio da mostrare (rettangolo di evidenziazione), mai come significato */
+
+  --r-background-color: var(--bg);
+  --r-main-color: var(--text);
+  --r-main-font: "Manrope", system-ui, sans-serif;
+  --r-heading-font: "Outfit", system-ui, sans-serif;
+  --r-heading-color: var(--text);
+  --r-heading-text-transform: none;
+  --r-heading-font-weight: 700;
+  --r-main-font-size: 38px;
+  --r-main-font-weight: 500;
+  --r-link-color: var(--accent);
+}
+
+.reveal h1, .reveal h2 { letter-spacing: -0.02em; }
+.reveal h2 { color: var(--accent); }
+.reveal { font-weight: 500; }
+.reveal .muted { color: var(--muted); font-size: 0.8em; }
+.reveal pre { width: 100%; font-size: 0.6em; box-shadow: none; }
+.reveal pre code { max-height: 560px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; } /* a capo invece di tagliare a destra */
+.reveal .mermaid { background: transparent; display: flex; justify-content: center; }
+.reveal .mermaid svg { width: 100%; max-width: 1000px !important; max-height: 520px; height: auto; }
+.reveal table { font-size: 0.9em; }
+.reveal .cols { display: flex; gap: 1.5em; text-align: left; font-size: 0.85em; }
+.reveal .cols > div { flex: 1; }
+.reveal .tag {
+  display: inline-block; padding: 0.1em 0.6em; border-radius: 999px;
+  border: 2px solid var(--accent); color: var(--accent); font-size: 0.7em;
+}
+.reveal .cols pre { font-size: 0.8em; }
+.reveal .prompt {
+  text-align: left; font-size: 0.8em; padding: 0.6em 1em;
+  background: var(--surface); border-radius: 8px; font-family: ui-monospace, monospace;
+}
+.reveal .ctx { display: flex; flex-direction: column; align-items: center; gap: 0.3em; margin: 0.4em 0; }
+.reveal .ctx-window {
+  display: flex; flex-direction: column; gap: 0.25em; padding: 0.3em; width: 11em; border: 3px solid var(--accent); border-radius: 12px;
+}
+.reveal .ctx-window > div {
+  padding: 0.25em 0.8em; border-radius: 8px; background: var(--accent-soft); font-size: 0.7em;
+}
+.reveal .ctx-window > div.fade { opacity: 0.75; border: 1px dashed var(--muted); }
+.reveal .ctx-outside {
+  display: flex; align-items: center; justify-content: center; width: 11em; padding: 0.1em 0; border: 2px dashed var(--muted);
+  border-radius: 12px; color: var(--muted); opacity: 0.6; font-size: 0.8em;
+}
+.reveal .tok { display: flex; flex-direction: column; gap: 0.7em; margin: 0.8em auto; width: 92%; }
+.reveal .tok-row { display: grid; grid-template-columns: 6.5em 1fr 11.5em; align-items: center; gap: 0.8em; text-align: left; }
+.reveal .tok-label { font-weight: 700; font-size: 0.8em; }
+.reveal .tok-chips { display: flex; flex-wrap: wrap; gap: 0.25em; }
+.reveal .tok-chips span {
+  padding: 0.15em 0.5em; border-radius: 8px; font-family: ui-monospace, monospace; font-size: 0.8em;
+  background: var(--accent-soft); border: 2px solid var(--accent);
+}
+.reveal .tok-chips.small { flex-wrap: nowrap; gap: 0.15em; }
+.reveal .tok-chips span.hl { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.reveal .tok-chips.center { justify-content: center; }
+.reveal .tok-chips.center:has(.hl) span:not(.hl) { opacity: 0.45; }
+.reveal .tok-chips.small span { padding: 0.1em 0.22em; font-size: 0.7em; }
+.reveal .tok-row.bad .tok-chips span { background: transparent; border: 2px dashed var(--muted); color: var(--muted); }
+.reveal .tok-note { font-size: 0.75em; }
+.reveal .tok-row.bad .tok-note { color: var(--muted); }
+.reveal .tok-row.good .tok-note { color: var(--accent); font-weight: 700; }
+.reveal pre code { background: var(--surface); color: var(--text); }
+.reveal :not(pre) > code { color: var(--accent-2); }
+/* Pipeline e card.solo condividono la larghezza, così restano allineate. */
+.reveal .pipe { display: flex; align-items: center; justify-content: space-between; gap: 0.3em; max-width: 960px; margin: 0.9em auto 0.6em; }
+.reveal .pipe-step { padding: 0.4em 0.8em; border-radius: 10px; background: var(--node); border: 2px solid var(--muted); font-size: 0.85em; }
+.reveal .pipe-step.focus { border-color: var(--accent); }
+.reveal .pipe-step { white-space: nowrap; }
+.reveal .pipe-step .tok-chips { margin-top: 0.3em; justify-content: center; flex-wrap: nowrap; }
+.reveal .pipe-step .tok-chips span { font-size: 0.85em; }
+.reveal .pipe-arrow { color: var(--muted); font-size: 1.2em; }
+.reveal .card { flex: 1; padding: 0.5em 0.8em; border-radius: 12px; background: var(--surface); }
+.reveal .card-title { color: var(--accent); font-weight: 700; font-size: 0.8em; margin-bottom: 0.3em; }
+.reveal .tok-pair { display: flex; align-items: center; gap: 0.5em; margin: 0.25em 0; }
+.reveal .tok-pair .tok-chips span { font-size: 0.65em; white-space: pre; }
+.reveal .tok-pair b { color: var(--accent-2); font-size: 0.8em; }
+.reveal .tok-who { width: 5.2em; font-size: 0.6em; color: var(--muted); }
+.reveal .card.solo { flex: none; display: block; max-width: 960px; box-sizing: border-box; margin: 0.4em auto 0.6em !important; padding: 0.6em 1.2em; text-align: left; }
+.reveal .card.solo .card-title { font-size: 0.9em; }
+.reveal .card.solo .tok-who { font-size: 0.75em; width: 6.5em; flex: none; white-space: nowrap; }
+.reveal .card.solo .tok-chips { flex-wrap: nowrap; }
+.reveal .card.solo .tok-pair .tok-chips span { font-size: 0.85em; }
+.reveal .card.solo .tok-pair b { font-size: 1em; }
+/* Testo sotto la card (slide #/6 e #/7): più piccolo */
+.reveal .below { font-size: 0.7em; }
+.reveal .card-title.sep { margin-top: 0.5em; padding-top: 0.4em; border-top: 1px solid var(--node); }
+/* Slide #/6: righe della card più compatte */
+.reveal .card.solo .tok-pair { margin: 0.12em 0; }
+.reveal .card.solo .card-title.sep { margin-top: 0.3em; padding-top: 0.3em; }
+/* highlight.js imposta lo scroll orizzontale: il codice lungo va a capo */
+.reveal pre code.hljs { white-space: pre-wrap !important; overflow-x: hidden !important; }
+/* Lisca di pesce (#/33): SVG con coda, spina, lische, cause e testa; colori dalla palette */
+.reveal .fishbone { width: 100%; max-width: 1100px; margin: 0.2em auto; display: block; font-family: var(--r-main-font); }
+.reveal .fishbone .spine { stroke: var(--text); stroke-width: 7; }
+.reveal .fishbone .arrowhead, .reveal .fishbone .tail { fill: var(--text); }
+.reveal .fishbone .bone { stroke: var(--text); stroke-width: 4; }
+.reveal .fishbone .cause rect { fill: var(--node); stroke: var(--muted); stroke-width: 2; }
+.reveal .fishbone .cause text { fill: var(--text); font-size: 26px; font-weight: 600; }
+.reveal .fishbone .head rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.reveal .fishbone .head text { fill: var(--accent); font-size: 30px; font-weight: 700; }
+/* Il ciclo (#/20): sequenza di messaggi in HTML, leggibile da lontano */
+.reveal .seq { display: flex; flex-direction: column; gap: 0.3em; width: 92%; margin: 0.4em auto; font-size: 0.7em; text-align: left; }
+.reveal .seq-row { display: grid; grid-template-columns: 8.5em 1.2em 8.5em 1fr; align-items: center; gap: 0.4em; }
+.reveal .seq .who { padding: 0.15em 0.5em; border-radius: 8px; background: var(--node); border: 2px solid var(--muted); text-align: center; white-space: nowrap; }
+.reveal .seq .who.ai { border-color: var(--accent); background: var(--accent-soft); }
+.reveal .seq .arr { color: var(--muted); text-align: center; }
+.reveal .seq-loop { border: 2px dashed var(--accent-2); border-radius: 12px; padding: 0.4em 0.6em; display: flex; flex-direction: column; gap: 0.3em; }
+.reveal .seq-label { color: var(--accent-2); font-weight: 700; font-size: 0.9em; }
+/* Finestra demo live (slides/live.js) */
+.reveal .live { text-align: left; border: 2px solid var(--muted); border-radius: 12px; overflow: hidden; background: var(--bg); font-size: 0.55em; margin: 0.3em 0; }
+.reveal .live-head { display: flex; gap: 0.8em; align-items: center; padding: 0.4em 0.8em; background: var(--surface); border-bottom: 1px solid var(--muted); }
+.reveal .live-dots { color: var(--accent); letter-spacing: 0.1em; }
+.reveal .live-cmd { color: var(--accent-2); font-size: 0.95em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reveal .live-prompt { width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--muted); padding: 0.6em 0.8em; font: inherit; font-size: 1.15em; color: var(--text); background: var(--node); resize: none; }
+.reveal .live-prompt::placeholder { color: var(--accent); opacity: 1; } /* suggerimento «Inserisci domanda successiva»: arancione, distinto dal testo */
+.reveal .live-actions { display: flex; gap: 0.8em; align-items: center; padding: 0.4em 0.8em; }
+.reveal .live-actions button { font: inherit; font-weight: 700; padding: 0.3em 1em; border-radius: 8px; cursor: pointer; border: 2px solid var(--accent); }
+.reveal .live-run { background: var(--accent); color: var(--bg); }
+.reveal .live-run:disabled { opacity: 0.5; cursor: wait; }
+.reveal .live-save { background: var(--accent-soft); color: var(--accent); }
+.reveal .live-reset { background: var(--bg); color: var(--muted); border-color: var(--muted) !important; }
+.reveal .live-user { color: var(--text); font-weight: 700; margin-top: 0.5em !important; }
+.reveal .live-status { color: var(--muted); }
+.reveal .live-out { height: 260px; overflow-y: auto; padding: 0.4em 0.8em; font-family: ui-monospace, monospace; line-height: 1.4; }
+.reveal .live-out > div { margin: 0.15em 0; }
+.reveal .live-think { color: var(--muted); font-style: italic; }
+.reveal .live-tool { color: var(--accent-2); font-weight: 700; }
+.reveal .live-result { color: var(--muted); }
+.reveal .live-error { color: var(--accent); font-weight: 700; }
+.reveal .live-answer { font-family: var(--r-main-font); color: var(--text); border-top: 2px solid var(--accent); padding-top: 0.4em; margin-top: 0.4em; }
+.reveal .live-answer h1, .reveal .live-answer h2, .reveal .live-answer h3 { font-size: 1.2em; margin: 0.3em 0; color: var(--accent); }
+.reveal .live-answer table { font-size: 1em; }
+/* Decorazioni delle slide (slides/decor.js): disegni in fil di ferro, tutti con la stessa
+   area (calcolata in decor.js), in alto a destra e in basso a sinistra (le frecce sono in basso a destra). */
+.reveal .backgrounds .decor { position: absolute; opacity: 0.35; pointer-events: none; mix-blend-mode: multiply; } /* multiply: il fondo quasi bianco delle immagini sparisce */
+.reveal .backgrounds .decor-top-right { top: 1.5vw; right: 1.5vw; }
+.reveal .backgrounds .decor-bottom-left { bottom: 1.5vw; left: 1.5vw; }
+
+/* Agenda: righe di passi centrate, senza allargarsi a tutta la larghezza */
+.reveal .pipe.center { justify-content: center; gap: 0.6em; margin: 0.6em auto; }
+
+/* Percorso a cinque tappe: agenda e divisori di sezione ("sei qui") */
+.reveal .path { display: flex; gap: 0.4em; max-width: 1000px; margin: 0.9em auto; }
+.reveal .path > div { flex: 1; text-align: center; padding: 0.5em 0.3em; border: 2px solid var(--muted); border-radius: 10px; background: var(--node); font-size: 0.6em; line-height: 1.25; color: var(--text); }
+.reveal .path > div > b { display: block; font-size: 2em; color: var(--accent-2); }
+.reveal .path > div.here { border-color: var(--accent); background: var(--accent-soft); }
+.reveal .path > div.here > b { color: var(--accent); }
+.reveal .path:has(.here) > div:not(.here) { opacity: 0.5; }
+
+/* Overview: schema grande, leggibile da lontano */
+.reveal .agent { display: flex; align-items: center; justify-content: center; gap: 0.3em; max-width: 1180px; margin: 0.8em auto; }
+.reveal .agent-io { flex: none; width: 4.6em; text-align: center; padding: 0.6em 0.3em; border: 3px solid var(--muted); border-radius: 14px; background: var(--node); font-size: 0.85em; line-height: 1.2; }
+.reveal .agent-io.wide { width: 8.5em; }
+.reveal .agent-io.out.mock { width: 11em; padding: 0.3em; } .reveal .agent-io.mock svg { display: block; width: 100%; height: auto; }
+.reveal .mk-win { fill: var(--bg); stroke: var(--muted); stroke-width: 2; } .reveal .mk-bar { fill: var(--surface); } .reveal .mk-dot { fill: var(--muted); }
+.reveal .mk-head { fill: var(--accent-2); } .reveal .mk-logo { fill: var(--bg); } .reveal .mk-search { fill: var(--bg); }
+.reveal .mk-banner { fill: var(--accent-soft); } .reveal .mk-card { fill: var(--bg); stroke: var(--muted); stroke-width: 1; }
+.reveal .mk-img { fill: var(--surface); } .reveal .mk-line { fill: var(--muted); } .reveal .mk-btn { fill: var(--accent); }
+.reveal .mk-x line { stroke: var(--accent); stroke-width: 9; stroke-linecap: round; }
+.reveal .agent-arrow { flex: none; font-size: 1.6em; color: var(--muted); }
+.reveal .agent-core { flex: 1; padding: 0.4em 0.5em 0.6em; border: 3px solid var(--muted); border-radius: 16px; background: var(--surface); }
+.reveal .agent-title { font-weight: 700; font-size: 0.7em; margin-bottom: 0.4em; background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.reveal .agent-inner { display: flex; align-items: center; justify-content: center; gap: 0.3em; }
+.reveal .agent-box { flex: 1; text-align: center; padding: 0.5em 0.3em; border: 2px solid var(--muted); border-radius: 12px; background: var(--bg); font-size: 0.85em; line-height: 1.2; }
+.reveal .agent-box.focus { border-color: var(--accent); background: var(--accent-soft); }
+.reveal .agent-loop { flex: none; font-size: 1.5em; color: var(--accent-2); }
+.reveal .agent-io.out { width: 6.4em; }
+.reveal .agent-core.black { position: relative; }
+.reveal .seg-row { position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: space-around; }
+.reveal .seg { position: relative; flex: 1; text-align: center; padding-top: 2.6em; font-size: 0.7em; font-weight: 700; color: var(--text); }
+.reveal .seg::before { content: ""; position: absolute; top: 0; left: 50%; height: 2em; border-left: 3px solid var(--text); transform: translateX(-50%); }
+.reveal .seg-dot { position: absolute; top: 2em; left: 50%; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--text); transform: translateX(-50%); }
+.reveal .cli-frame { max-width: 1180px; margin: 0.5em auto 0.4em; padding: 0.2em 0.5em 0.4em; border: 3px dashed var(--muted); border-radius: 18px; }
+.reveal .cli-title { text-align: left; color: var(--muted); font-weight: 700; font-size: 0.65em; }
+.reveal .cli-frame .agent { margin: 0.2em auto 0; }
+.reveal .agent-tools { display: flex; justify-content: center; gap: 0.6em; max-width: 1180px; margin: 0.4em auto; }
+.reveal .agent-tools > div { flex: 1; text-align: center; padding: 0.4em 0.3em; border: 2px solid var(--muted); border-radius: 12px; background: var(--node); font-size: 0.75em; line-height: 1.2; }
+.reveal .agent-tools > div.agent-arrow { flex: none; width: 2.6em; padding: 0; border: 0; background: none; }
+.reveal .agent-tools > div.agent-arrow svg { display: block; width: 100%; height: 100%; fill: var(--accent); }
+.reveal .agent-tools.pics { gap: 0.3em; }
+.reveal .agent-tools.pics > div.apart { margin-right: 1.6em; }
+.reveal .agent-tools.pics img { display: block; width: 100%; margin: 0 0 0.3em; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
+.reveal .agent-tools.pics > div.thick { border-width: 4px; }
+.reveal .agent-tools > div.built { border-color: var(--accent); background: var(--accent-soft); }
+.reveal .agent-box.llm { display: flex; flex-direction: column; gap: 0.1em; padding: 0.3em 0.4em; font-size: 0.7em; }
+.reveal .llm-title { color: var(--accent); font-weight: 700; }
+.reveal .llm-step { padding: 0.15em 0.3em; border: 1px solid var(--muted); border-radius: 8px; background: var(--bg); line-height: 1.15; }
+.reveal .llm-step .muted { font-size: 0.75em; }
+.reveal .llm-down { color: var(--muted); line-height: 0.9; }
+.reveal .llm-back { color: var(--accent-2); font-size: 0.8em; }
+.reveal .agent-box.llm { flex: 1.25; }
+.reveal .agent-box.tools { border-color: var(--accent-2); display: flex; flex-direction: column; gap: 0.25em; padding: 0.3em 0.4em; font-size: 0.7em; }
+.reveal .tools-title { font-size: 1.15em; color: var(--accent-2); font-weight: 700; }
+.reveal .tool-chip { padding: 0.2em 0.3em; border: 1px solid var(--muted); border-radius: 8px; background: var(--node); line-height: 1.15; }
+.reveal .tool-chip.built { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.reveal .tool-chip .muted { font-size: 0.8em; }
+
+/* Programmazione tradizionale e Machine Learning: dati in ingresso, computer, uscita */
+.reveal .ml { display: flex; align-items: center; justify-content: center; gap: 0.4em; max-width: 1000px; margin: 0.8em auto; }
+.reveal .ml-col { display: flex; flex-direction: column; gap: 0.3em; }
+.reveal .ml-box { padding: 0.45em 0.9em; border: 3px solid var(--muted); border-radius: 12px; background: var(--node); text-align: center; font-size: 0.9em; }
+.reveal .ml-sub { margin-top: 0.3em; padding: 0.1em 0.5em; border: 2px solid var(--muted); border-radius: 8px; background: var(--bg); font-size: 0.6em; }
+.reveal .ml-box.focus { border-width: 6px; border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.reveal .ml-box.focus.det { border-color: var(--accent-2); background: var(--accent-2-soft); color: var(--accent-2); } /* deterministico = blu */
+
+/* Stocastico e deterministico: stesso schema, interno nascosto, le due parti colorate */
+.reveal .cli-frame.two .agent-io, .reveal .cli-frame.two .agent-arrow { opacity: 0.35; }
+.reveal .agent-box.fill-a { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; font-size: 0.75em; padding: 1.2em 0.2em; }
+.reveal .agent-box.fill-b { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); font-weight: 700; font-size: 0.75em; padding: 1.2em 0.2em; }
+.reveal .ring-tag { align-self: center; padding: 0 0.7em; border-radius: 999px; font-size: 1.05em; font-weight: 700; color: var(--bg); }
+.reveal .ring-a .ring-tag { background: var(--accent); }
+.reveal .ring-b .ring-tag { background: var(--accent-2); }
+.reveal .cli-frame.two { font-size: 0.88em; }
+.reveal .pipe.small { gap: 0.2em; }
+.reveal .pipe.small .pipe-step { font-size: 0.68em; padding: 0.35em 0.5em; }
+.reveal .pipe.small .pipe-arrow { font-size: 0.9em; }
+
+
+/* La gabbia e il genio: un cerchio e una freccia per ciascun concetto (blu = deterministico, arancione = stocastico) */
+.reveal .genio-svg { display: block; width: 900px; max-width: 100%; margin: 0.2em auto; overflow: visible; }
+.reveal .gh-img { mix-blend-mode: multiply; filter: brightness(1.08) contrast(1.12); }
+.reveal .gh-ring-b, .reveal .gh-line-b { fill: none; stroke: var(--accent-2); stroke-width: 5; }
+.reveal .gh-ring-a, .reveal .gh-line-a { fill: none; stroke: var(--accent); stroke-width: 5; }
+.reveal .gh-fill-b { fill: var(--accent-2); }
+.reveal .gh-fill-a { fill: var(--accent); }
+.reveal .gh-t { font-weight: 700; font-size: 38px; }
+.reveal .gh-t-b { fill: var(--accent-2); }
+.reveal .gh-t-a { fill: var(--accent); }
+.reveal .gh-s { fill: var(--muted); font-size: 20px; }
+/* riquadri a intestazione: il nome dell'attore è la fascia in alto, tutti alti uguali */
+.reveal .pipe.narrow { align-items: stretch; }
+.reveal .pipe.narrow .pipe-arrow { align-self: center; }
+.reveal .pipe.narrow .pipe-step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 0.5em 0.4em; overflow: hidden; flex: 1 1 0; min-width: 0; }
+.reveal .pipe.narrow .pipe-step > br { display: none; }
+.reveal .pipe.narrow .actor { align-self: stretch; margin: 0 -0.5em 0.35em; padding: 0.25em 0.5em; font-weight: 800; font-size: 0.85em; color: var(--bg); background: var(--muted); }
+.reveal .pipe.narrow .pipe-step.focus .actor { background: var(--accent); }
+.reveal .pipe.narrow .pipe-step .tag { margin-top: auto; }
+.reveal .pipe.narrow .pipe-step .tag { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); font-weight: 700; } /* come ring-tag: deterministico blu, stocastico arancione */
+.reveal .pipe.narrow .pipe-step.focus .tag { background: var(--accent); border-color: var(--accent); }
+.reveal .pipe.narrow .pipe-step.det .actor { background: var(--accent-2); }
+.reveal .pipe.narrow .pipe-step .muted { margin-bottom: 0.4em; }
+.reveal .pipe.narrow .muted { font-weight: 500; opacity: 0.85; white-space: normal; }
+.reveal .pipe.narrow { gap: 0.15em; max-width: 100%; }
+.reveal .pipe.narrow .pipe-step { font-size: 0.7em; padding: 0 0.5em 0.4em; }
+.reveal .pipe.narrow .pipe-arrow { font-size: 1em; }
+
+/* La skill: blu = ciò che esegue o autorizza il codice (deterministico), arancione = testo che Claude interpreta (stocastico) */
+.reveal pre.skill { font-size: 0.62em; text-align: left; background: var(--surface); border-radius: 8px; padding: 0.6em 1em; margin: 0.4em auto; width: 100%; box-shadow: none; line-height: 1.3; }
+.reveal pre.skill code { white-space: pre-wrap; padding: 0; background: none; max-height: none; }
+.reveal pre.skill .b { color: var(--accent-2); font-weight: 700; }
+.reveal pre.skill .o { color: var(--accent); }
+.reveal pre.skill .h { color: var(--text); font-weight: 800; }
+.reveal pre.skill .d { color: var(--accent-2); }
+
+/* Evidenziazione del codice come negli IDE (palette VS Code chiaro): parole chiave blu, stringhe marroni, commenti verdi, funzioni ocra, numeri verde scuro */
+.reveal pre code.hljs .hljs-keyword, .reveal pre code.hljs .hljs-literal { color: #0000FF; font-weight: 400; }
+.reveal pre code.hljs .hljs-string { color: #A31515; }
+.reveal pre code.hljs .hljs-number { color: #098658; font-weight: 400; }
+.reveal pre code.hljs .hljs-title, .reveal pre code.hljs .hljs-title.function_, .reveal pre code.hljs .hljs-meta { color: #795E26; font-weight: 400; }
+.reveal pre code.hljs .hljs-built_in { color: #267F99; font-weight: 400; } /* tipi (str, string); le chiamate (print) le separa codecolors.js */
+.reveal pre code.hljs .hljs-attr { color: #0451A5; font-weight: 400; } /* chiavi JSON */
+.reveal pre code.hljs .hljs-comment { color: #008000; font-style: normal; }
+.reveal pre code.hljs .hljs-built_in.hljs-builtin-fn { color: #795E26; } /* funzioni predefinite: ocra come le altre funzioni */
+.reveal pre code.hljs .hljs-built_in.hljs-builtin-attr { color: inherit; } /* attributo (b.type): non è un tipo */
+
+/* tag nelle colonne: stocastico arancione, deterministico blu (come ring-tag e pipe) */
+.reveal .cols .tag.sto { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
+.reveal .cols .tag.det { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); font-weight: 700; }
+
+
+/* Mock di Azure DevOps (slide "Il prompt" e "La user story"): superfici e bordi derivati dalla palette */
+.reveal .azb { --line: color-mix(in srgb, var(--muted) 30%, transparent); max-width: 1040px; margin: 0 auto; border: 1px solid var(--muted); border-radius: 8px; background: var(--surface); overflow: hidden; font-size: 0.66em; text-align: left; }
+.reveal .azb-bar { padding: 0.45em 0.9em; background: var(--bg); border-bottom: 1px solid var(--line); color: var(--muted); }
+.reveal .azb-bar b { color: var(--text); }
+.reveal .azb-proj { float: right; }
+.reveal .azb-cols { display: flex; gap: 0.7em; padding: 0.8em; align-items: flex-start; }
+.reveal .azb-col { flex: 1 1 0; min-width: 0; }
+.reveal .azb-h { font-weight: 700; padding: 0 0.2em 0.45em; color: var(--muted); }
+.reveal .azb-h i { font-style: normal; font-weight: 500; opacity: 0.7; margin-left: 0.3em; }
+.reveal .azb-card { background: var(--bg); border: 1px solid var(--line); border-left: 5px solid var(--muted); border-radius: 4px; padding: 0.5em 0.6em; margin-bottom: 0.5em; font-weight: 600; line-height: 1.25; }
+.reveal .azb-card small { display: block; margin-top: 0.3em; font-size: 0.8em; font-weight: 500; color: var(--muted); }
+.reveal .azb-card.sel { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* Work item (slide "La user story"): Description in evidenza, Priority e storie correlate con il rettangolo di evidenziazione */
+.reveal .azb.azw { font-size: 0.56em; }
+.reveal .azw-head { padding: 0.6em 0.9em; background: var(--bg); border-bottom: 1px solid var(--line); }
+.reveal .azw-head b { display: block; font-size: 1.15em; }
+.reveal .azw-id { display: block; font-size: 0.8em; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.reveal .azw-body { display: flex; gap: 0.8em; padding: 0.8em; align-items: flex-start; }
+.reveal .azw-main { flex: 2 1 0; min-width: 0; }
+.reveal .azw-side { flex: 1.3 1 0; min-width: 0; }
+.reveal .azw-sec { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0.5em 0.7em; margin-bottom: 0.6em; line-height: 1.5; }
+.reveal .azw-sec.ac { border-left: 5px solid var(--accent); line-height: 1.35; }
+.reveal .azw-sec b, .reveal .azw-d b { color: var(--accent); font-weight: 800; }
+.reveal .azw-sec.ac b { color: var(--text); }
+.reveal .azw-label { font-size: 0.8em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.3em; }
+.reveal .azw-d { line-height: 1.3; padding: 0.1em 0; }
+.reveal .azw-d b { margin-right: 0.4em; }
+.reveal .azw-side > .azw-label, .reveal .azw-side > .azw-f { background: var(--bg); padding-left: 0.7em; padding-right: 0.7em; }
+.reveal .azw-side > .azw-label { margin: 0; padding-top: 0.5em; border-radius: 4px 4px 0 0; }
+.reveal .azw-f.last { border-radius: 0 0 4px 4px; }
+.reveal .azw-f { padding: 0.3em 0; border-top: 1px solid var(--line); font-weight: 600; }
+.reveal .azw-f span { display: block; font-size: 0.8em; font-weight: 500; color: var(--muted); }
+.reveal .azw-f.hl { outline: 3px solid var(--mark); outline-offset: -3px; border-radius: 3px; }
+.reveal .azw-rel { margin-top: 0.6em; padding: 0.4em 0.7em 0.5em; background: var(--bg); border: 3px solid var(--mark); border-radius: 4px; }
+.reveal .azw-r { padding: 0.12em 0; line-height: 1.25; }
+.reveal .azw-r b { color: var(--muted); margin-right: 0.4em; }
+.reveal .azw-r small { display: block; font-size: 0.85em; color: var(--muted); }
+
+/* Agente come black box: stesso riquadro dell'agente, interno chiuso */
+.reveal .agent-core.black { background: var(--text); border-color: var(--text); text-align: center; padding: 0.6em 0.5em 0.8em; }
+.reveal .agent-core.black .agent-title { background: none; -webkit-text-fill-color: var(--bg); color: var(--bg); }
+.reveal .black-q { color: var(--bg); font-size: 1.1em; line-height: 1.3; padding: 0.6em 0; }
+.reveal .black-sub { font-size: 0.6em; opacity: 0.8; }
+
+/* Voce di vocabolario (stile enciclopedia): serif, parola in grassetto, pronuncia, sensi numerati */
+.reveal .dict { max-width: 900px; margin: 0.6em auto; padding: 0.8em 1.4em 1em; text-align: left; font-family: Georgia, "Times New Roman", serif; background: var(--surface); border-top: 4px double var(--text); border-bottom: 1px solid var(--muted); }
+.reveal .dict-head { display: flex; align-items: baseline; gap: 0.6em; border-bottom: 1px solid var(--muted); padding-bottom: 0.2em; }
+.reveal .dict-word { font-size: 1.9em; font-weight: 700; color: var(--text); letter-spacing: 0; }
+.reveal .dict-word.duo { background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.reveal .dict code.dict-o { color: var(--accent); }
+.reveal .dict .dict-b { color: var(--accent-2); font-weight: 700; }
+.reveal .dict-pron { color: var(--muted); font-size: 0.9em; }
+.reveal .dict-pos { font-style: italic; color: var(--muted); font-size: 0.85em; }
+.reveal .dict-ety { font-size: 0.6em; color: var(--muted); margin: 0.3em 0 0.6em; }
+.reveal .dict-senses { margin: 0; padding-left: 1.4em; font-size: 0.75em; line-height: 1.35; display: block; }
+.reveal .dict-senses li { margin: 0 0 0.5em; }
+.reveal .dict-senses li::marker { font-weight: 700; color: var(--text); }
+.reveal .dict-field { font-family: var(--r-main-font, sans-serif); font-variant: small-caps; font-weight: 700; font-size: 0.8em; color: var(--muted); margin-right: 0.4em; letter-spacing: 0.04em; }
+/* Titolo a due colori: contiene sia il testo per il genio (arancione) sia il codice (blu) */
+.reveal h3 .cover-sub { color: var(--accent); } /* sottotitolo della copertina: arancione, il titolo resta blu */
+.reveal h1 .duo { background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.reveal .ml-out { align-items: center; gap: 0.1em; }
+.reveal .ml-out .agent-arrow.down { line-height: 1; font-size: 1.2em; }
+.reveal .ml-box .cross { color: var(--accent); font-weight: 700; margin-left: 0.3em; }
+/* Serie «Casuale, probabilistico, stocastico»: etichetta in basso a sinistra, nell'angolo della slide (le slide che la usano hanno la classe corner) */
+.reveal .slides section.corner { top: 0 !important; height: 100% !important; display: flex !important; flex-direction: column; justify-content: center; }
+.reveal .series { position: absolute; left: 1.5vw; bottom: 1.5vw; margin: 0; font-size: 0.75em; font-weight: 700; color: var(--muted); }
+.reveal img.dado-carta { display: block; width: 800px; margin: 0.4em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
+.reveal .txt-img { display: flex; align-items: center; gap: 1em; text-align: left; }
+.reveal .txt-img > div { flex: 1; }
+.reveal .txt-img img { flex: none; width: 520px; margin: 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
+.reveal img.prob-img { display: block; width: 700px; margin: 0.3em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
+/* Rete neurale con pesi e discesa del gradiente: training = parte stocastica (arancione), assi rigidi (blu) */
+.reveal .nn-svg, .reveal .gd-svg { display: block; width: 860px; max-width: 100%; margin: 0.2em auto; overflow: visible; }
+.reveal .nn-edge { stroke: var(--muted); stroke-width: 1.5; opacity: 0.55; }
+.reveal .nn-bg { fill: var(--bg); }
+.reveal .nn-node { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+.reveal .nn-w { fill: var(--accent); font-weight: 700; font-size: 24px; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
+.reveal .nn-tok { fill: var(--text); font-family: ui-monospace, monospace; font-size: 26px; }
+.reveal .gd-axis { stroke: var(--accent-2); stroke-width: 4; }
+.reveal .gd-lbl { fill: var(--accent-2); font-size: 26px; font-weight: 700; }
+.reveal .gd-min { fill: var(--accent); }
+.reveal .gd-curve { fill: none; stroke: var(--accent); stroke-width: 5; }
+.reveal .gd-dot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
+.reveal .gd-arrow { stroke: var(--accent); stroke-width: 4; }
+.reveal .gd-fill { fill: var(--accent); }
+.reveal .coin-row { display: flex; align-items: center; justify-content: center; gap: 1.2em; margin: 0.2em auto; }
+.reveal .coin-row figure { margin: 0; text-align: center; }
+.reveal .coin-row figcaption { font-size: 0.55em; line-height: 1.15; color: var(--muted); }
+.reveal .coin-row img { height: 240px; width: auto; margin: 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
+.reveal .coin-row figcaption b.emp { display: block; margin-top: 0.2em; font-size: 2.2em; line-height: 1; color: var(--text); }
+.reveal .path .rng { display: block; margin-top: 0.3em; font-size: 0.7em; font-weight: 400; color: var(--muted); }
+.reveal .pagenum { position: absolute; top: 1.2vw; left: 1.5vw; z-index: 30; font-size: clamp(12px, 1.2vw, 24px); font-weight: 700; color: var(--muted); pointer-events: none; }
+.reveal .slidetags { position: absolute; bottom: 1.2vw; left: 1.5vw; z-index: 30; font-size: clamp(12px, 1.2vw, 24px); font-weight: 700; color: var(--muted); pointer-events: none; }
+/* selettore di lingua IT | EN (slides/lang.js): la lingua attiva in accento, l'altra è un link */
+.reveal .langsel { position: absolute; top: 1.2vw; right: 1.5vw; z-index: 30; font-size: clamp(12px, 1.2vw, 24px); font-weight: 700; color: var(--muted); }
+.reveal .langsel a { color: var(--muted); text-decoration: none; cursor: pointer; }
+.reveal .langsel a:hover { color: var(--text); }
+.reveal .langsel a.cur { color: var(--accent); cursor: default; }
+/* colore di ogni flag, globale: si cambia qui (`t-NOME`); un flag non elencato prende --accent-2 */
+.reveal .slidetags .t-all { color: var(--text); font-weight: 700; }
+.reveal .slidetags .t-internal { color: var(--accent); font-weight: 700; }
+.reveal .cols .tag.both { background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); border-color: transparent; color: var(--bg); font-weight: 700; } /* usa sia il testo per il genio sia il codice */
+
+/* Chi sono: passaporto come sfondo (img/passaporto.jpg, 1200x900); foto e righe posizionate in % sul riquadro e sulle tre righe dell'immagine (righe a y 43%, 49.7%, 56.3%, x da 54.3% a 83.5%) */
+.reveal .passport { position: relative; width: 780px; margin: 0 auto; aspect-ratio: 4 / 3; }
+.reveal .passport img { position: absolute; margin: 0; border: 0; box-shadow: none; background: transparent; max-width: none; }
+.reveal .passport .pp-bg { inset: 0; width: 100%; height: 100%; }
+.reveal .passport .pp-photo { left: 20.6%; top: 29.4%; width: 19.6%; height: 32.6%; object-fit: cover; border-radius: 8px; transform: rotate(-3deg); }
+.reveal .passport .pp-stamp { position: absolute; left: 35.4%; top: 55.5%; width: 11%; transform: rotate(-14deg); fill: none; stroke: var(--accent); stroke-width: 3; opacity: 0.85; mix-blend-mode: multiply; }
+.reveal .passport .pp-stamp .pp-code { stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.reveal .passport .pp-line { position: absolute; left: 54.3%; width: 29.2%; text-align: left; font-size: 0.85em; line-height: 1; white-space: nowrap; color: var(--text); }
+.reveal .passport .pp-name { top: 34.2%; font-weight: 800; font-size: 0.95em; }
+.reveal .passport .pp-role { top: 42%; font-size: 0.75em; }
+.reveal .passport .pp-co { top: 48.6%; font-size: 0.75em; color: var(--accent); font-weight: 700; }
+.reveal img.sled-img { display: block; width: 1000px; height: 360px; object-fit: cover; object-position: 50% 46%; margin: 0.4em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
+
+/* Slide con un solo blocco di codice grande e centrato (Controllo && Governance) */
+.reveal .slides section.bigcode { top: 0 !important; height: 100% !important; display: flex !important; flex-direction: column; justify-content: center; align-items: center; }
+.reveal section.bigcode pre { width: auto; font-size: 1.15em; margin: 0.6em auto 0; }
+.reveal section.bigcode pre code { padding: 1em 1.6em; max-height: none; }
+/* Colori del blocco come nell'app desktop: parole chiave e simboli viola, true/false e frecce verde acqua, il resto quasi nero */
+.reveal section.bigcode pre code { color: #1b1e24; }
+.reveal section.bigcode pre code .kw { color: #8000c1; }
+.reveal section.bigcode pre code .lit { color: #007f7f; }
+/* Git flow: develop evidenziato (arancione, focus), gli altri branch blu */
+.reveal .gf-svg { display: block; width: 860px; max-width: 100%; margin: 0.2em auto; overflow: visible; }
+.reveal .gf-lane { stroke: var(--accent-2); stroke-width: 4; opacity: 0.5; }
+.reveal .gf-dev { stroke: var(--accent); stroke-width: 9; }
+.reveal .gf-link { fill: none; stroke: var(--accent-2); stroke-width: 4; opacity: 0.5; }
+.reveal .gf-link.new { stroke: var(--accent); stroke-width: 7; opacity: 1; }
+.reveal .gf-c { fill: var(--bg); stroke: var(--accent-2); stroke-width: 4; }
+.reveal .gf-cd { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 5; }
+.reveal .gf-name { fill: var(--accent-2); font-family: ui-monospace, monospace; font-size: 26px; font-weight: 700; }
+.reveal .gf-name.dev { fill: var(--accent); }
+.reveal pre.skill.os { font-size: 0.78em; width: fit-content; max-width: 100%; margin: 0.8em auto; padding: 0.9em 1.4em; }
+.reveal pre.skill.os code { white-space: pre; }
+/* reconcile: terzo colore della palette, grigio-blu (muted) */
+.reveal .gf-link.rec { stroke: var(--muted); stroke-width: 7; opacity: 1; }
+.reveal .gf-cd.rec { fill: var(--bg); stroke: var(--muted); }
+.reveal .gf-name.rec { fill: var(--muted); }
+/* Tre schede: documentazione tecnica, funzionale, glossario */
+.reveal .agent-tools.doc3 { gap: 0.9em; max-width: 1200px; margin-top: 0.6em; }
+.reveal .agent-tools.doc3 > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7em; padding: 0.9em 1em; text-align: left; font-size: 0.85em; line-height: 1.25; }
+.reveal .agent-tools.doc3 .tag { font-size: 0.8em; font-weight: 700; white-space: nowrap; }
+.reveal .agent-tools.doc3 .dc-t { font-size: 1.1em; font-weight: 600; }
+.reveal .agent-tools.doc3 .dc-ex { margin-top: auto; width: 100%; box-sizing: border-box; padding: 0.6em 0.8em; background: var(--surface); border-radius: 8px; font-size: 0.8em; }
+.reveal img.conv-img { display: block; height: 560px; width: auto; max-width: 100%; margin: 0.2em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
+.reveal .agent-tools.doc3.tight { margin: 0.3em auto; }
+.reveal .agent-tools.doc3.tight > div { padding: 0.6em 0.9em; gap: 0.45em; font-size: 0.78em; }
+/* Embeddings: un chunk, uno o più embedding */
+.reveal .emb-svg { width: 980px; }
+.reveal .emb-h { fill: var(--text); font-size: 30px; font-weight: 700; }
+.reveal .emb-lbl { fill: var(--text); font-size: 26px; }
+.reveal .emb-chunk { fill: var(--node); stroke: var(--muted); stroke-width: 3; }
+.reveal .emb-ln { stroke: var(--muted); stroke-width: 4; stroke-linecap: round; opacity: 0.6; }
+.reveal .emb-arr { stroke: var(--muted); stroke-width: 3; }
+.reveal .emb-ahp { fill: var(--muted); }
+.reveal .emb-div { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 8; opacity: 0.5; }
+.reveal .agent-tools.doc3.tight > div { padding: 0.4em 0.8em; gap: 0.3em; }
+.reveal .emb-svg { width: 880px; }
+.reveal pre.skill.tree { font-size: 0.5em; line-height: 1.2; margin: 0.2em auto; }
+/* Metadata augmentation: documenti, metadata, integrazione, QA, indici */
+.reveal .md-svg { width: 820px; max-width: 820px; }
+.reveal .md-h { fill: var(--muted); font-size: 24px; font-weight: 700; }
+.reveal .md-doc { fill: var(--node); stroke: var(--muted); stroke-width: 3; stroke-linejoin: round; }
+.reveal .md-doc.fold { fill: none; }
+.reveal .md-doc.hot { fill: var(--accent-soft); stroke: var(--accent); }
+.reveal .md-doc.idx { stroke: var(--accent-2); fill: var(--accent-2-soft); }
+.reveal .md-t { fill: var(--text); font-family: ui-monospace, monospace; font-size: 24px; font-weight: 700; }
+.reveal .md-pill { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.5; }
+.reveal .md-pillb { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2.5; }
+.reveal .md-pt { fill: var(--accent); font-size: 22px; font-weight: 700; }
+.reveal .md-pt.b { fill: var(--accent-2); }
+.reveal .md-fold { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; stroke-linejoin: round; }
+.reveal .md-qa { fill: var(--surface); stroke: var(--muted); stroke-width: 4; }
+.reveal .md-qat { fill: var(--muted); font-size: 34px; font-weight: 800; }
+.reveal .md-sm { fill: var(--muted); font-size: 22px; }
+.reveal .md-rule { stroke: var(--muted); stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
+/* Commit: codice + documento della stessa area (accettato) o solo codice (rifiutato) */
+.reveal .cm-svg { width: 940px; }
+.reveal .cm-area { fill: var(--muted); font-size: 26px; font-weight: 700; font-family: ui-monospace, monospace; }
+.reveal .cm-ok { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 5; }
+.reveal .cm-no { fill: none; stroke: var(--muted); stroke-width: 4; stroke-dasharray: 14 10; }
+.reveal .cm-h { font-size: 28px; font-weight: 800; }
+.reveal .cm-h.ok { fill: var(--accent); }
+.reveal .cm-h.no { fill: var(--muted); }
+.reveal .cm-f { font-family: ui-monospace, monospace; font-size: 25px; font-weight: 700; }
+.reveal .cm-f.b { fill: var(--accent-2); }
+.reveal .cm-f.o { fill: var(--accent); }
+.reveal .cm-f.miss { fill: var(--muted); font-style: italic; font-weight: 400; }
+/* Controllo documenti: quattro punti, uno script Python */
+.reveal .dk-svg { width: 960px; }
+.reveal .dk-node { fill: var(--node); stroke: var(--muted); stroke-width: 3; }
+.reveal .dk-t { fill: var(--text); font-size: 28px; font-weight: 800; }
+.reveal .dk-s { fill: var(--muted); font-size: 22px; }
+.reveal .dk-core { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 6; }
+.reveal .dk-py { fill: var(--accent-2); }
+.reveal .dk-pyt { fill: var(--bg); font-size: 22px; font-weight: 800; }
+.reveal .dk-c { fill: var(--accent-2); font-family: ui-monospace, monospace; font-size: 27px; font-weight: 800; }
+.reveal .dk-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 5; }
+.reveal .dk-no { fill: none; stroke: var(--muted); stroke-width: 4; stroke-dasharray: 14 10; }
+.reveal .dk-r { font-size: 34px; font-weight: 800; }
+.reveal .dk-r.ok { fill: var(--ok); }
+.reveal .dk-r.no { fill: var(--muted); }
+.reveal .dk-ex { fill: var(--accent); font-family: ui-monospace, monospace; font-size: 26px; }
+.reveal .cols .tag.ok { background: var(--ok); border-color: var(--ok); color: var(--bg); font-weight: 700; }
+/* Skill e rules: un limite contro una capacità */
+.reveal .sr-svg { width: 940px; }
+.reveal .sr-h { font-size: 44px; font-weight: 800; }
+.reveal .sr-h .o, .reveal .sr-h.o { fill: var(--accent); }
+.reveal .sr-h .b { fill: var(--accent-2); }
+.reveal .sr-c { fill: var(--node); stroke: var(--muted); stroke-width: 4; }
+.reveal .sr-ct { fill: var(--text); font-size: 20px; font-weight: 700; }
+.reveal .sr-wall { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 6; }
+.reveal .sr-hatch { stroke: var(--accent); stroke-width: 4; }
+.reveal .sr-dot { stroke: var(--muted); stroke-width: 4; stroke-dasharray: 3 10; stroke-linecap: round; }
+.reveal .sr-x { fill: var(--muted); font-size: 48px; font-weight: 800; }
+.reveal .sr-cap { fill: var(--text); font-size: 30px; font-weight: 700; }
+.reveal .sr-ex { fill: var(--muted); font-size: 21px; font-family: ui-monospace, monospace; }
+.reveal .sr-sk-o { fill: var(--accent-soft); }
+.reveal .sr-sk-b { fill: var(--accent-2-soft); }
+.reveal .sr-sk-l { fill: none; stroke: var(--text); stroke-width: 4; }
+.reveal .sr-skt { fill: var(--text); font-family: ui-monospace, monospace; font-size: 26px; font-weight: 800; }
+.reveal .sr-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 5; }
+.reveal .sr-okt { fill: var(--ok); font-size: 28px; font-weight: 800; }
+.reveal .cols pre.skill.tree { font-size: 0.5em; width: 100%; box-sizing: border-box; margin: 0.2em 0; line-height: 1.25; }
+.reveal .cols.rl > div:first-child { flex: 0.85; }
+.reveal .cols.rl > div:last-child { flex: 1.25; }
+/* Rebase: il branch aperto prima (fantasma) e dopo */
+.reveal .gf-link.gf-ghost { stroke-dasharray: 10 10; opacity: 0.45; }
+.reveal .gf-c.gf-ghostc { stroke-dasharray: 4 4; opacity: 0.55; }
+.reveal .gf-link.gf-bl { stroke: var(--accent-2); stroke-width: 6; opacity: 1; }
+.reveal .tag.blue { color: var(--accent-2); border-color: var(--accent-2); }
+/* Progetto legacy: cerchio intorno all'albero e scritta a destra */
+.reveal .lg { display: flex; align-items: center; justify-content: center; gap: 0; margin-top: 2.6em; padding-left: 5%; }
+.reveal .lg-wrap { position: relative; padding: 0.2em; }
+.reveal .lg-ring { position: absolute; left: -22%; right: -22%; top: -22%; bottom: -22%; width: 144%; height: 144%; overflow: visible; pointer-events: none; }
+.reveal .lg-ring ellipse { fill: none; stroke: var(--accent-2); stroke-width: 4; }
+.reveal pre.skill.lg-tree { width: fit-content; margin: 0; font-size: 0.5em; line-height: 1.2; }
+.reveal .lg-label { text-align: left; color: var(--accent-2); margin-left: 0.6em; }
+.reveal .lg-arrow { width: 90px; height: 20px; margin-left: 2.6em; flex: none; }
+.reveal .lg-arrow line { stroke: var(--accent-2); stroke-width: 4; }
+.reveal .lg-arrow path { fill: var(--accent-2); }
+.reveal .lg-label b { display: block; font-size: 1.1em; }
+.reveal .lg-label span { display: block; font-size: 0.8em; }
+/* Sopra il codice: il documento sta sopra, il codice sotto */
+.reveal .ly-svg { width: 940px; }
+.reveal .ly-doc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 5; }
+.reveal .ly-code { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 5; }
+.reveal .ly-t { font-size: 36px; font-weight: 800; }
+.reveal .ly-t.o { fill: var(--accent); }
+.reveal .ly-t.b { fill: var(--accent-2); }
+.reveal .ly-s { fill: var(--text); font-size: 24px; }
+.reveal .ly-a { fill: var(--muted); font-size: 24px; font-weight: 700; }
+.reveal .ly-br { fill: none; stroke: var(--muted); stroke-width: 4; stroke-linecap: round; }
+.reveal .ly-ar { fill: var(--muted); font-family: ui-monospace, monospace; font-size: 24px; font-weight: 700; }
+.reveal .md-long pre { font-size: 0.42em; }
+.reveal .md-long pre code { max-height: none; overflow: visible; }
+.reveal .cols.cl pre.skill.tree { font-size: 0.5em; line-height: 1.2; }
+.reveal pre.skill .cm { color: var(--muted); }
+.reveal .cols.cl > div:first-child { flex: 1.5; }
+.reveal pre.skill .gone { color: var(--mark); text-decoration: line-through; }
+.reveal pre.skill .cross { color: var(--mark); font-weight: 800; }
+.reveal .lg-label b i.ai { color: var(--accent); font-style: normal; }
