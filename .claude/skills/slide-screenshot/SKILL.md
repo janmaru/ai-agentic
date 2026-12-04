@@ -11,4 +11,4 @@ description: Fa lo screenshot di una slide del deck per controllarla a occhio. U
 
 Indice di una slide: conta i separatori `---` (riga vuota sopra e sotto) che la precedono in `slides/slides.md`; è lo stesso in `slides-en/slides.md`.
 
-Limite noto: Opera headless impagina la slide più piccola, in alto a sinistra dell'immagine. Valuta proporzioni, leggibilità e overflow dentro quell'area; il resto dell'immagine (solo sfondo) non è un errore.
+Lo script usa il browser predefinito di sistema (`x-www-browser`, basato su Chromium; `BROWSER_BIN` per sceglierne un altro). Limite noto: il browser headless impagina la slide più piccola, in alto a sinistra dell'immagine. Valuta proporzioni, leggibilità e overflow dentro quell'area; il resto dell'immagine (solo sfondo) non è un errore.

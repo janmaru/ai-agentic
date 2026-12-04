@@ -13,13 +13,16 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 out_dir="$root/.claude/review/shots"
 mkdir -p "$out_dir"
 curl -sf "http://localhost:$port/" >/dev/null || { echo "Server non attivo su :$port: lancia make serve" >&2; exit 1; }
-# Opera installato come snap può scrivere solo nella home: si passa da lì.
+# Browser predefinito di sistema (x-www-browser, deve essere basato su Chromium), o $BROWSER_BIN.
+browser="${BROWSER_BIN:-$(command -v x-www-browser || true)}"
+[ -n "$browser" ] || { echo "Nessun browser predefinito (x-www-browser): imposta BROWSER_BIN" >&2; exit 1; }
+# Un browser installato come snap può scrivere solo nella home: si passa da lì.
 tmp="$HOME/slide-shots"
 mkdir -p "$tmp"
-# Opera lanciato due volte di fila a volte produce un'immagine bianca (pochi KB): si riprova.
+# Il browser lanciato due volte di fila a volte produce un'immagine bianca (pochi KB): si riprova.
 for _ in 1 2 3; do
   rm -f "$tmp/review-$n$suffix.png"
-  timeout 60 "${OPERA:-/snap/bin/opera}" --headless=new --window-size=1280,720 --virtual-time-budget=10000 \
+  timeout 60 "$browser" --headless=new --window-size=1280,720 --virtual-time-budget=10000 \
     --screenshot="$tmp/review-$n$suffix.png" "http://localhost:$port/?v=$(date +%s)#/$n" >/dev/null 2>&1 || true
   [ "$(stat -c %s "$tmp/review-$n$suffix.png" 2>/dev/null || echo 0)" -gt 10000 ] && break
   sleep 2

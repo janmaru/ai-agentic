@@ -191,6 +191,24 @@
 .reveal .seg { position: relative; flex: 1; text-align: center; padding-top: 2.6em; font-size: 0.7em; font-weight: 700; color: var(--text); }
 .reveal .seg::before { content: ""; position: absolute; top: 0; left: 50%; height: 2em; border-left: 3px solid var(--text); transform: translateX(-50%); }
 .reveal .seg-dot { position: absolute; top: 2em; left: 50%; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--text); transform: translateX(-50%); }
+/* Prompt con tre cause dell'inaffidabilità (slide «Da dove nasce l'inaffidabilità», SVG `ur-*`) */
+.reveal svg.ur { display: block; width: 100%; max-width: 1150px; height: auto; margin: 0.3em auto 0; }
+.reveal .ur-box { fill: var(--node); stroke: var(--muted); stroke-width: 3; }
+.reveal .ur-txt { fill: var(--text); font-size: 34px; }
+.reveal .ur-amb { fill: none; stroke: var(--accent-2); stroke-width: 3; }
+.reveal .ur-gap { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.reveal .ur-q { fill: var(--muted); font-size: 30px; font-weight: 700; text-anchor: middle; }
+.reveal .ur-link { fill: none; stroke: var(--muted); stroke-width: 3; }
+.reveal #ur-arr path { fill: var(--muted); }
+.reveal .ur-card { fill: var(--node); stroke: var(--muted); stroke-width: 3; }
+.reveal .ur-card.stoch { fill: var(--accent-soft); stroke: var(--accent); }
+.reveal .ur-h { fill: var(--accent); font-size: 28px; font-weight: 700; text-anchor: middle; }
+.reveal .ur-chip { fill: var(--bg); stroke: var(--accent-2); stroke-width: 2; }
+.reveal .ur-chip.gap { stroke: var(--muted); stroke-dasharray: 6 4; }
+.reveal .ur-c { fill: var(--text); font-size: 18px; text-anchor: middle; }
+.reveal .ur-c.l { text-anchor: start; font-size: 20px; }
+.reveal .ur-bar { fill: var(--accent); }
+.reveal .ur-s { fill: var(--text); font-size: 25px; text-anchor: middle; }
 .reveal .cli-frame { max-width: 1180px; margin: 0.5em auto 0.4em; padding: 0.2em 0.5em 0.4em; border: 3px dashed var(--muted); border-radius: 18px; }
 .reveal .cli-title { text-align: left; color: var(--muted); font-weight: 700; font-size: 0.65em; }
 .reveal .cli-frame .agent { margin: 0.2em auto 0; }
@@ -402,9 +420,10 @@
 .reveal .passport .pp-stamp { position: absolute; left: 35.4%; top: 55.5%; width: 11%; transform: rotate(-14deg); fill: none; stroke: var(--accent); stroke-width: 3; opacity: 0.85; mix-blend-mode: multiply; }
 .reveal .passport .pp-stamp .pp-code { stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
 .reveal .passport .pp-line { position: absolute; left: 54.3%; width: 29.2%; text-align: left; font-size: 0.85em; line-height: 1; white-space: nowrap; color: var(--text); }
-.reveal .passport .pp-name { top: 34.2%; font-weight: 800; font-size: 0.95em; }
-.reveal .passport .pp-role { top: 42%; font-size: 0.75em; }
-.reveal .passport .pp-co { top: 48.6%; font-size: 0.75em; color: var(--accent); font-weight: 700; }
+.reveal .passport .pp-name { top: 36.5%; font-weight: 800; font-size: 0.46em; }
+.reveal .passport .pp-role { top: 43.1%; font-size: 0.46em; }
+.reveal .passport .pp-co { top: 49.2%; font-size: 0.46em; color: var(--accent); font-weight: 700; }
+.reveal .passport .pp-motto { top: 56%; font-size: 0.42em; line-height: 1.25; white-space: normal; font-style: italic; color: var(--muted); }
 .reveal img.sled-img { display: block; width: 1000px; height: 360px; object-fit: cover; object-position: 50% 46%; margin: 0.4em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 
 /* Slide con un solo blocco di codice grande e centrato (Controllo && Governance) */

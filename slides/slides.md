@@ -11,10 +11,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 ## Di che cosa parleremo
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">5-28</span></div>
-  <div><b>2</b>Governance<span class="rng">29-100</span></div>
-  <div><b>3</b>Le trappole<span class="rng">101-120</span></div>
-  <div><b>4</b>Come funziona<span class="rng">121-158</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
+  <div><b>2</b>Governance<span class="rng">30-101</span></div>
+  <div><b>3</b>Le trappole<span class="rng">102-121</span></div>
+  <div><b>4</b>Come funziona<span class="rng">122-159</span></div>
 </div>
 
 <!-- tags: all -->
@@ -28,7 +28,8 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
   <img class="pp-photo" src="img/mauro.jpg" alt="Mauro Ghiani">
   <svg class="pp-stamp" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="24"/><path class="pp-code" d="M41 42 L32 50 L41 58 M55 40 L45 60 M59 42 L68 50 L59 58"/></svg>
   <div class="pp-line pp-name">Mauro Ghiani</div>
-  <div class="pp-line pp-role">Sr. Software Dev</div>
+  <div class="pp-line pp-role">Senior Software Developer</div>
+  <div class="pp-line pp-motto">I used to write code.<br>Now I read context.</div>
   <div class="pp-line pp-co">Blexin</div>
 </div>
 
@@ -60,17 +61,17 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 # 1. Che cos'è un agente?
 
 <div class="path">
-  <div class="here"><b>1</b>Che cos'è<span class="rng">5-28</span></div>
-  <div><b>2</b>Governance<span class="rng">29-100</span></div>
-  <div><b>3</b>Le trappole<span class="rng">101-120</span></div>
-  <div><b>4</b>Come funziona<span class="rng">121-158</span></div>
+  <div class="here"><b>1</b>Che cos'è<span class="rng">5-29</span></div>
+  <div><b>2</b>Governance<span class="rng">30-101</span></div>
+  <div><b>3</b>Le trappole<span class="rng">102-121</span></div>
+  <div><b>4</b>Come funziona<span class="rng">122-159</span></div>
 </div>
 
 <!-- tags: all -->
 
 ---
 
-## L'agente come black box
+## Black box
 
 <div class="cli-frame">
   <div class="agent">
@@ -156,6 +157,48 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
   </div>
   </div>
 </div>
+
+<!-- tags: all, internal -->
+
+---
+
+## Da dove nasce l'inaffidabilità
+
+<svg class="ur" viewBox="0 0 1180 440" role="img" aria-label="Il prompt «crea sito ecommerce come amazon» con due caselle vuote: «come amazon» porta al linguaggio naturale ambiguo, le caselle vuote alle specifiche mancanti, il prompt intero al modello che sceglie per probabilità">
+  <defs><marker id="ur-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <rect class="ur-box" x="60" y="10" width="820" height="80" rx="14"/>
+  <text class="ur-txt" x="85" y="62">crea sito ecommerce</text>
+  <text class="ur-txt" x="440" y="62">come amazon</text>
+  <path class="ur-amb" d="M440 76 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/>
+  <rect class="ur-gap" x="680" y="30" width="80" height="44" rx="8"/><text class="ur-q" x="720" y="62">?</text>
+  <rect class="ur-gap" x="776" y="30" width="80" height="44" rx="8"/><text class="ur-q" x="816" y="62">?</text>
+  <path class="ur-link" d="M560 86 C560 150 200 130 200 186" marker-end="url(#ur-arr)"/>
+  <path class="ur-link" d="M768 76 C768 150 590 130 590 186" marker-end="url(#ur-arr)"/>
+  <path class="ur-link" d="M880 50 H980 V186" marker-end="url(#ur-arr)"/>
+  <rect class="ur-card" x="20" y="192" width="360" height="240" rx="14"/>
+  <text class="ur-h" x="200" y="236">Linguaggio naturale</text>
+  <rect class="ur-chip" x="36" y="258" width="100" height="36" rx="18"/><text class="ur-c" x="86" y="283">la grafica?</text>
+  <rect class="ur-chip" x="146" y="258" width="108" height="36" rx="18"/><text class="ur-c" x="200" y="283">il catalogo?</text>
+  <rect class="ur-chip" x="264" y="258" width="100" height="36" rx="18"/><text class="ur-c" x="314" y="283">i volumi?</text>
+  <text class="ur-s" x="200" y="356">ridondante e ambiguo:</text>
+  <text class="ur-s" x="200" y="390">la stessa frase, più letture</text>
+  <rect class="ur-card" x="410" y="192" width="360" height="240" rx="14"/>
+  <text class="ur-h" x="590" y="236">Specifiche</text>
+  <rect class="ur-chip gap" x="424" y="258" width="118" height="36" rx="8"/><text class="ur-c" x="483" y="283">pagamenti?</text>
+  <rect class="ur-chip gap" x="548" y="258" width="84" height="36" rx="8"/><text class="ur-c" x="590" y="283">lingue?</text>
+  <rect class="ur-chip gap" x="638" y="258" width="116" height="36" rx="8"/><text class="ur-c" x="696" y="283">utenti?</text>
+  <text class="ur-s" x="590" y="356">quello che non scrivi,</text>
+  <text class="ur-s" x="590" y="390">il modello lo indovina</text>
+  <rect class="ur-card stoch" x="800" y="192" width="360" height="240" rx="14"/>
+  <text class="ur-h" x="980" y="236">Modello</text>
+  <text class="ur-c l" x="830" y="272">sito A</text><rect class="ur-bar" x="900" y="256" width="138" height="20" rx="4"/><text class="ur-c l" x="1048" y="272">46%</text>
+  <text class="ur-c l" x="830" y="302">sito B</text><rect class="ur-bar" x="900" y="286" width="93" height="20" rx="4"/><text class="ur-c l" x="1003" y="302">31%</text>
+  <text class="ur-c l" x="830" y="332">sito C</text><rect class="ur-bar" x="900" y="316" width="69" height="20" rx="4"/><text class="ur-c l" x="979" y="332">23%</text>
+  <text class="ur-s" x="980" y="378">ragiona per probabilità:</text>
+  <text class="ur-s" x="980" y="412">stesso prompt, siti diversi</text>
+</svg>
+
+<p class="below muted">esempio indicativo</p>
 
 <!-- tags: all, internal -->
 
@@ -587,10 +630,10 @@ peso = peso - passo * pendenza
 # 2. Governance
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">5-28</span></div>
-  <div class="here"><b>2</b>Governance<span class="rng">29-100</span></div>
-  <div><b>3</b>Le trappole<span class="rng">101-120</span></div>
-  <div><b>4</b>Come funziona<span class="rng">121-158</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
+  <div class="here"><b>2</b>Governance<span class="rng">30-101</span></div>
+  <div><b>3</b>Le trappole<span class="rng">102-121</span></div>
+  <div><b>4</b>Come funziona<span class="rng">122-159</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1986,10 +2029,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### Anche l'agente usa euristiche
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">5-28</span></div>
-  <div><b>2</b>Governance<span class="rng">29-100</span></div>
-  <div class="here"><b>3</b>Le trappole<span class="rng">101-120</span></div>
-  <div><b>4</b>Come funziona<span class="rng">121-158</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
+  <div><b>2</b>Governance<span class="rng">30-101</span></div>
+  <div class="here"><b>3</b>Le trappole<span class="rng">102-121</span></div>
+  <div><b>4</b>Come funziona<span class="rng">122-159</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2303,10 +2346,10 @@ L'agente propone, la persona decide.
 <span class="muted">Il modello, il contesto, gli strumenti</span>
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">5-28</span></div>
-  <div><b>2</b>Governance<span class="rng">29-100</span></div>
-  <div><b>3</b>Le trappole<span class="rng">101-120</span></div>
-  <div class="here"><b>4</b>Come funziona<span class="rng">121-158</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
+  <div><b>2</b>Governance<span class="rng">30-101</span></div>
+  <div><b>3</b>Le trappole<span class="rng">102-121</span></div>
+  <div class="here"><b>4</b>Come funziona<span class="rng">122-159</span></div>
 </div>
 
 <!-- tags: all, internal -->
