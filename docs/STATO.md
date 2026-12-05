@@ -24,9 +24,9 @@ Rivista da `slide-reviewer` solo su un campione (indici 1, 2, 10, 23, 46, 52, 53
 | # | Slide |
 |---|-------|
 | 1 | Di che cosa parleremo (navigator) |
-| 2 | Chi sono (titolo; passaporto aperto come sfondo, `img/passaporto.jpg`; foto `img/mauro.jpg` nel riquadro, inclinato, con timbro rotondo «</>» all'angolo; «Mauro Ghiani», «Sr. Software Dev», «Blexin» sulle tre righe) |
+| 2 | Chi sono (titolo; passaporto aperto come sfondo, `img/passaporto.jpg`; foto `img/mauro.jpg` nel riquadro, inclinato, con timbro rotondo «</>» all'angolo; «Mauro Ghiani», «Senior Software Developer», «Blexin» sulle tre righe; sotto, in corsivo grigio, «I used to write code. / Now I read context.») |
 | 3 | Copertina «1. Che cos'è un agente?» |
-| 4 | L'agente come black box (prompt → Agente (Claude Code) → `<code>`; sotto l'Agente tre segmenti con un punto, Interfaccia, Contratto, Funzionalità) |
+| 4 | Black box (prompt → Agente (Claude Code) → `<code>`; sotto l'Agente tre segmenti con un punto, Interfaccia, Contratto, Funzionalità) |
 | 5 | Affidabilità («crea sito ecommerce come amazon» → Agente (Claude Code) → mini mockup SVG di un sito ecommerce; al clic una X arancione lo barra, fragment) |
 | 6 | Controllo && Governance («diventano condizioni necessarie per usare l'AI.») |
 | 7 | (senza titolo) riquadri con immagine, tag e descrizione: Affidabilità (ponte), distanziato | Controllo (lente) ⇒ Governance (fiume con chiusa), entrambi con bordo arancione spesso (`built thick`) e freccia arancione spessa alta quanto il riquadro di Controllo; immagini `img/affidabilita.jpg`, `controllo.jpg`, `governance.jpg` |
@@ -73,7 +73,7 @@ Dopo il 28/11 gli indici sono cambiati molto: per un indice preciso conta sempre
 
 Etichetta in alto a sinistra con sezione e pagina (`slides/pagenum.js`, plugin `PageNum` in `mkslides.yml`): «1 · Che cos'è un agente? · pag. 16»; copertina e navigator sono «intro-0» e «intro-1». Il numero è l'indice dell'URL (copertina 0). Il vecchio contatore in basso a destra è spento.
 
-Gli intervalli di pagine sotto le voci del navigator e delle cinque copertine di sezione sono scritti a mano: sezione 1: 5-28, 2: 29-100, 3: 101-120, 4: 121-158. Si aggiornano a ogni commit (regola in `.claude/rules/slides.md`). Vanno aggiornati se cambia il numero delle slide.
+Gli intervalli di pagine sotto le voci del navigator e delle cinque copertine di sezione sono scritti a mano: sezione 1: 5-29, 2: 30-101, 3: 102-121, 4: 122-159. Si aggiornano a ogni commit (regola in `.claude/rules/slides.md`). Vanno aggiornati se cambia il numero delle slide.
 
 ## Rivisto e da rivedere
 
@@ -91,6 +91,7 @@ Gli intervalli di pagine sotto le voci del navigator e delle cinque copertine di
 - Immagini di Gemini con scritte inventate (`sorgente-codice`, `sorgente-docs`, `convergenze`): da ritagliare o rigenerare se disturbano.
 - Il nome della skill globale `doc-scanner` e del branch `reconcile` sono scelti da me, non dall'autore.
 
+- `#/9` «Da dove nasce l'inaffidabilità» (SVG `ur-*`: il prompt «crea sito ecommerce come amazon» con due caselle «?»; «come amazon» → Linguaggio naturale, le caselle → Specifiche, il prompt intero → Modello in arancione con tre barre di probabilità; percentuali inventate) è nuova, dopo «Affidabilità»: da rivedere con l'autore.
 - Le slide 13 e 14 (rete con pesi, discesa del gradiente) sono nuove e non ancora riviste con l'autore; i pesi sulla rete sono esempi inventati.
 - «(o al massimo 3 tentativi)» nella slide dell'errore che istruisce: `azdo.py` non ha retry.
 - Nota «la decide chi pianifica» sulla Priority.
