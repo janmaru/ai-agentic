@@ -1,23 +1,10 @@
 # Agentic AI
 
-### <span class="cover-sub">Che cosa ho imparato</span>
+### <span class="cover-sub">Un anno di sviluppo senza scrivere codice</span>
 
 Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole ha e vederne uno dal vivo.
 
 <!-- tags: all, internal -->
-
----
-
-## Di che cosa parleremo
-
-<div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
-  <div><b>2</b>Governance<span class="rng">30-101</span></div>
-  <div><b>3</b>Le trappole<span class="rng">102-121</span></div>
-  <div><b>4</b>Come funziona<span class="rng">122-159</span></div>
-</div>
-
-<!-- tags: all -->
 
 ---
 
@@ -34,6 +21,19 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 </div>
 
 <!-- tags: all, internal -->
+
+---
+
+## Di che cosa parleremo
+
+<div class="path agenda">
+  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
+  <div><b>2</b>Come funziona<span class="rng">30-67</span></div>
+  <div><b>3</b>Governance<span class="rng">68-139</span></div>
+  <div><b>4</b>Le trappole<span class="rng">140-159</span></div>
+</div>
+
+<!-- tags: all -->
 
 ---
 
@@ -62,9 +62,9 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 <div class="path">
   <div class="here"><b>1</b>Che cos'è<span class="rng">5-29</span></div>
-  <div><b>2</b>Governance<span class="rng">30-101</span></div>
-  <div><b>3</b>Le trappole<span class="rng">102-121</span></div>
-  <div><b>4</b>Come funziona<span class="rng">122-159</span></div>
+  <div><b>2</b>Come funziona<span class="rng">30-67</span></div>
+  <div><b>3</b>Governance<span class="rng">68-139</span></div>
+  <div><b>4</b>Le trappole<span class="rng">140-159</span></div>
 </div>
 
 <!-- tags: all -->
@@ -627,13 +627,571 @@ peso = peso - passo * pendenza
 
 ---
 
-# 2. Governance
+# 2. Come funziona
+
+<span class="muted">Il modello, il contesto, gli strumenti</span>
 
 <div class="path">
   <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
-  <div class="here"><b>2</b>Governance<span class="rng">30-101</span></div>
-  <div><b>3</b>Le trappole<span class="rng">102-121</span></div>
-  <div><b>4</b>Come funziona<span class="rng">122-159</span></div>
+  <div class="here"><b>2</b>Come funziona<span class="rng">30-67</span></div>
+  <div><b>3</b>Governance<span class="rng">68-139</span></div>
+  <div><b>4</b>Le trappole<span class="rng">140-159</span></div>
+</div>
+
+<!-- tags: all, internal -->
+
+---
+
+## Che cos'è un LLM
+
+Un modello che prevede la parola successiva.
+
+Tutto qui.
+
+<!-- tags: all, internal -->
+
+---
+
+## Token: i pezzi del testo
+
+Il modello non vede parole ma token.
+
+`Il` · `gatto` · `dorm` · `e` · `sul` · `div` · `ano`
+
+In media un token è circa ¾ di parola.
+
+<!-- tags: all, internal -->
+
+---
+
+## Perché token e non parole?
+
+<span class="muted">Un problema classico di NLP (Natural Language Processing)</span>
+
+<div class="tok">
+  <div class="tok-row bad">
+    <div class="tok-label">Parole intere</div>
+    <div class="tok-chips"><span>smartworkando</span></div>
+    <div class="tok-note">✗ mai vista: sconosciuta</div>
+  </div>
+  <div class="tok-row bad">
+    <div class="tok-label">Caratteri</div>
+    <div class="tok-chips small"><span>s</span><span>m</span><span>a</span><span>r</span><span>t</span><span>w</span><span>o</span><span>r</span><span>k</span><span>a</span><span>n</span><span>d</span><span>o</span></div>
+    <div class="tok-note">✗ 13 pezzi senza significato</div>
+  </div>
+  <div class="tok-row good">
+    <div class="tok-label">Token</div>
+    <div class="tok-chips"><span>smart</span><span>work</span><span>ando</span></div>
+    <div class="tok-note">✓ 3 pezzi noti</div>
+  </div>
+</div>
+
+<span class="muted">Esempio indicativo. Tecnica più diffusa: BPE (Byte Pair Encoding).</span>
+
+<!-- tags: all, internal -->
+
+---
+
+## Tokenizer e training: un legame stretto
+
+<div class="pipe">
+  <div class="pipe-step">Tanti testi<br><span class="muted">di esempio</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step focus">Vocabolario fisso<div class="tok-chips"><span>the</span><span>ing</span><span>gatto</span><span>ando</span><span>…</span></div></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Training<br><span class="muted">del modello</span></div>
+</div>
+
+<div class="card solo">
+  <div class="card-title">Ogni modello ha il suo <span class="muted">· esempi indicativi</span></div>
+  <div class="tok-pair"><span class="tok-who">Modello A</span><div class="tok-chips"><span>get</span><span>User</span><span>ById</span></div><b>3</b></div>
+  <div class="tok-pair"><span class="tok-who">Modello B</span><div class="tok-chips"><span>get</span><span>Us</span><span>er</span><span>By</span><span>Id</span></div><b>5</b></div>
+  <div class="card-title sep">L'inglese costa meno</div>
+  <div class="tok-pair"><span class="tok-who">Prompt EN</span><div class="tok-chips"><span>Fix</span><span>the</span><span>login</span><span>bug</span></div><b>4</b></div>
+  <div class="tok-pair"><span class="tok-who">Prompt IT</span><div class="tok-chips"><span>Cor</span><span>reggi</span><span>il</span><span>bug</span><span>del</span><span>login</span></div><b>6</b></div>
+</div>
+
+<p class="below">Cambiare tokenizer = riaddestrare il modello.</p>
+
+<!-- tags: all, internal -->
+
+---
+
+## E il cinese? Niente spazi, niente lettere
+
+<div class="card solo">
+  <div class="card-title">Dove finisce una parola? <span class="muted">· esempi indicativi</span></div>
+  <div class="tok-pair"><span class="tok-who">Italiano</span><div class="tok-chips"><span>Il</span><span>gatto</span><span>dorme</span></div><b>3</b></div>
+  <div class="tok-pair"><span class="tok-who">Cinese</span><div class="tok-chips"><span>猫</span><span>在</span><span>睡觉</span></div><b>3</b></div>
+  <div class="card-title sep">Lo stesso prompt</div>
+  <div class="tok-pair"><span class="tok-who">Prompt EN</span><div class="tok-chips"><span>Fix</span><span>the</span><span>login</span><span>bug</span></div><b>4</b></div>
+  <div class="tok-pair"><span class="tok-who">Prompt ZH</span><div class="tok-chips"><span>修复</span><span>登录</span><span>错误</span></div><b>3</b></div>
+  <div class="card-title sep">Carattere raro: si scende ai byte</div>
+  <div class="tok-pair"><span class="tok-who">鱻</span><div class="tok-chips small"><span>E9</span><span>B1</span><span>BB</span></div><b>3</b></div>
+</div>
+
+<p class="below">Il training è identico: statistiche sui pezzi più frequenti. Cambia solo da dove si parte: byte, non lettere.</p>
+
+<!-- tags: all, internal -->
+
+---
+
+## Prevedere il token successivo
+
+*Il gatto dorme sul …*
+
+| | |
+|---|---|
+| divano | 41% |
+| letto | 23% |
+| tetto | 12% |
+| … | |
+
+<!-- tags: all, internal -->
+
+---
+
+## Generare = ripetere
+
+```mermaid
+flowchart LR
+    T[Testo] --> P[Prevedi un token] --> E{Il più probabile è «fine»?}
+    E -- no --> A[Aggiungilo al testo] --> T
+    E -- sì --> F[Fine]
+```
+
+fino alla fine della risposta
+
+<span class="muted">«Fine» è un token come gli altri: il modello l'ha imparato dai testi di esempio, che a un certo punto finiscono.</span>
+
+<!-- tags: all, internal -->
+
+---
+
+## Parametri
+
+Miliardi di numeri: i pesi.
+
+Come le sinapsi del cervello.
+
+<!-- tags: all, internal -->
+
+---
+
+## Le dimensioni
+
+Cervello: circa 10<sup>15</sup> connessioni.
+
+Grandi LLM: centinaia o migliaia di miliardi di parametri.
+
+<!-- tags: all, internal -->
+
+---
+
+## Come impara un LLM
+
+Legge trilioni di token: quasi tutto internet.
+
+Indovina la parola dopo, sbaglia, corregge i pesi.
+
+<!-- tags: all, internal -->
+
+---
+
+## Da modello ad assistente
+
+<div class="pipe">
+  <div class="pipe-step">Pre-training<br><span class="muted">leggere internet</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Fine-tuning<br><span class="muted">esempi di dialogo</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step focus">Feedback umano<br><span class="muted">risposte migliori</span></div>
+</div>
+
+<!-- tags: all, internal -->
+
+---
+
+## Temperatura
+
+*Dai un nome a una funzione che somma due numeri*
+
+<div class="card solo">
+  <div class="card-title">Tre esecuzioni, stesso prompt <span class="muted">· esempio indicativo</span></div>
+  <div class="tok-pair"><span class="tok-who">Bassa</span><div class="tok-chips"><span>sum</span><span>sum</span><span>sum</span></div></div>
+  <div class="tok-pair"><span class="tok-who">Alta</span><div class="tok-chips"><span>add</span><span>computeTotal</span><span>plusPair</span></div></div>
+</div>
+
+Bassa: sceglie sempre la parola più probabile.
+
+Alta: osa di più, più creativa e più errori.
+
+<p class="below">Un nome preso dalla fisica: freddo = ordinato e prevedibile, caldo = agitato e imprevedibile.<br>La sceglie chi chiama il modello (parametro API), non chi chatta. Nei modelli Claude attuali non è più regolabile.</p>
+
+<!-- tags: all, internal -->
+
+---
+
+## Temperatura ≠ effort
+
+<div class="card solo">
+  <div class="card-title">Temperatura: quanto osa <span class="muted">· esempio indicativo</span></div>
+  <div class="tok-pair"><span class="tok-who">Prompt</span><div class="tok-chips"><span>sum</span><span>add</span><span>plusPair</span></div></div>
+  <div class="card-title sep">Effort: quanto ragiona</div>
+  <div class="tok-pair"><span class="tok-who">Basso</span><div class="tok-chips"><span>risponde</span></div></div>
+  <div class="tok-pair"><span class="tok-who">Alto</span><div class="tok-chips"><span>ragiona</span><span>verifica</span><span>risponde</span></div></div>
+</div>
+
+<p class="below">Effort alto = più token e più tempo, non più fantasia. Su Claude l'effort si imposta (<code>output_config.effort</code>, da <code>low</code> a <code>max</code>). Per la maggior parte dei casi basta il default: su Opus 5.5 è <code>medium</code>. La temperatura no.</p>
+
+<!-- tags: all, internal -->
+
+---
+
+## Prima e dopo
+
+<div class="cols">
+<div><span class="tag">Prima</span><br>una parola alla volta,<br>in fila</div>
+<div><span class="tag">Transformer</span><br>tutte le parole insieme,<br>in parallelo</div>
+</div>
+
+<!-- tags: all, internal -->
+
+---
+
+## Embedding
+
+Ogni token diventa una lista di numeri.
+
+Parole simili → numeri vicini.
+
+<!-- tags: all, internal -->
+
+---
+
+## Attention
+
+Ogni parola guarda tutte le altre
+
+e decide quali sono importanti per lei.
+
+<!-- tags: all, internal -->
+
+---
+
+## Attention: un esempio
+
+<div class="tok-chips center"><span>Il</span><span class="hl">gatto</span><span>non</span><span>salta</span><span>perché</span><span>è</span><span class="hl">stanco</span></div>
+
+«stanco» si riferisce a «gatto».
+
+<!-- tags: all, internal -->
+
+---
+
+## Query, Key, Value
+
+<div class="pipe">
+  <div class="pipe-step">Query<br><span class="muted">cosa cerco?</span></div>
+  <div class="pipe-step">Key<br><span class="muted">cosa offro?</span></div>
+  <div class="pipe-step">Value<br><span class="muted">cosa passo?</span></div>
+</div>
+
+Come in biblioteca: domanda, etichetta, contenuto.
+
+<!-- tags: all, internal -->
+
+---
+
+## La matrice di attention
+
+Si ricalcola a ogni domanda.
+
+Dipende dal testo in ingresso.
+
+<!-- tags: all, internal -->
+
+---
+
+## Teste multiple
+
+Tante attention in parallelo.
+
+Ognuna si specializza: grammatica, posizione, riferimenti.
+
+<!-- tags: all, internal -->
+
+---
+
+## Strati
+
+Decine di strati uno sopra l'altro.
+
+Ogni strato raffina il significato.
+
+<!-- tags: all, internal -->
+
+---
+
+## Il transformer in una slide
+
+<div class="pipe center small">
+  <div class="pipe-step">Testo</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Token</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Embedding</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step focus">Attention<br><span class="muted">+ strati ×N</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Prossimo<br>token</div>
+</div>
+
+<!-- tags: all, internal -->
+
+---
+
+## Ragionare è scrivere nel contesto
+
+<div class="card solo">
+  <div class="card-title">Tutto passa dal contesto <span class="muted">· esempio indicativo</span></div>
+  <div class="tok-pair"><span class="tok-who">Domanda</span><div class="tok-chips"><span>perché fallisce il test?</span></div></div>
+  <div class="tok-pair"><span class="tok-who">Ragiona</span><div class="tok-chips"><span>restituisce null</span><span>quindi…</span></div></div>
+  <div class="tok-pair"><span class="tok-who">Risposta</span><div class="tok-chips"><span>manca un controllo</span></div></div>
+</div>
+
+Il ragionamento è testo come gli altri: ogni parola entra nel contesto e viene riletta per prevedere la successiva.
+
+<p class="below">Più il modello ragiona, più contesto occupa.</p>
+
+<!-- tags: all, internal -->
+
+---
+
+## Finestra di contesto
+
+La memoria di lavoro del modello.
+
+<div class="ctx">
+  <div class="ctx-outside">…</div>
+  <div class="ctx-window">
+    <div>istruzioni</div>
+    <div>documenti</div>
+    <div>conversazione</div>
+    <div>risposta</div>
+  </div>
+</div>
+
+Quello che non ci sta, il modello non lo vede.
+
+<!-- tags: all, internal -->
+
+---
+
+## Niente memoria tra conversazioni
+
+Ogni chat riparte da zero.
+
+Salvo strumenti che gli ridanno il contesto.
+
+<span class="muted">Esempio: Claude Code carica `CLAUDE.md` all'inizio di ogni sessione.</span>
+
+<!-- tags: all, internal -->
+
+---
+
+## Il contesto costa
+
+| | |
+|---|---|
+| 1.000 token | 1 milione di confronti |
+| 10.000 token | 100 milioni |
+| 100.000 token | 10 miliardi |
+
+Raddoppi il testo, quadruplichi il lavoro.
+
+<!-- tags: all, internal -->
+
+---
+
+## Esempio
+
+**"Quanti ordini aperti ci sono?"**
+
+Pensa: serve una query sul DB
+
+Agisce: `SELECT COUNT(*) …`
+
+Osserva: 42
+
+**"Ci sono 42 ordini aperti."**
+
+<!-- tags: all, internal -->
+
+---
+
+## Anatomia di un agente
+
+```mermaid
+flowchart LR
+    U([Obiettivo]) --> M[LLM]
+    M -- chiamata strumento --> T[Strumenti<br/>API · file · DB · ricerca]
+    T -- risultato --> M
+    M <--> C[Contesto<br/>finestra]
+    M <--> Mem[(Memoria<br/>esterna)]
+    M -- fatto --> A([Risposta / risultato])
+```
+
+<!-- tags: all, internal -->
+
+---
+
+## Il ciclo: pensa, agisce, osserva
+
+<div class="seq">
+  <div class="seq-row"><span class="who">Il nostro codice</span><span class="arr">→</span><span class="who ai">Claude</span><span class="msg">obiettivo + definizione strumenti</span></div>
+  <div class="seq-loop">
+    <div class="seq-label">ciclo, finché Claude chiede strumenti (<code>stop_reason: tool_use</code>)</div>
+    <div class="seq-row"><span class="who ai">Claude</span><span class="arr">→</span><span class="who">Il nostro codice</span><span class="msg"><code>tool_use</code> (nome, input)</span></div>
+    <div class="seq-row"><span class="who">Il nostro codice</span><span class="arr">→</span><span class="who">Strumento</span><span class="msg">esegue</span></div>
+    <div class="seq-row"><span class="who">Strumento</span><span class="arr">→</span><span class="who">Il nostro codice</span><span class="msg">risultato</span></div>
+    <div class="seq-row"><span class="who">Il nostro codice</span><span class="arr">→</span><span class="who ai">Claude</span><span class="msg"><code>tool_result</code></span></div>
+  </div>
+  <div class="seq-row"><span class="who ai">Claude</span><span class="arr">→</span><span class="who">Il nostro codice</span><span class="msg">risposta finale</span></div>
+</div>
+
+<!-- tags: all, internal -->
+
+---
+
+## L'LLM non esegue niente
+
+Scrive quale strumento usare.
+
+Il programma lo esegue e gli ridà il risultato.
+
+<!-- tags: all, internal -->
+
+---
+
+## Uno strumento è uno schema + una funzione
+
+```python
+@beta_tool
+def aggregate_csv(name: str, group_by: str, value_column: str) -> str:
+    """Somma una colonna numerica di un CSV, raggruppando per un'altra colonna.
+
+    Args:
+        name: nome del file CSV nella cartella di lavoro.
+        group_by: colonna per cui raggruppare, es. regione.
+        value_column: colonna numerica da sommare, es. ricavi_eur.
+    """
+    ...
+```
+
+Il modello vede solo **nome**, **descrizione** e **parametri**.<br>
+<span class="muted">Scrivere buone descrizioni degli strumenti è il nuovo prompt engineering.</span>
+
+<!-- tags: all, internal -->
+
+---
+
+## Pattern di progettazione
+
+<div class="cols">
+<div>
+
+**Workflow**
+- Catena di prompt
+- Instradamento (routing)
+- Parallelizzazione
+- Valutatore–ottimizzatore
+
+</div>
+<div>
+
+**Agenti**
+- ReAct: ragiona → agisce → osserva
+- Pianificazione + esecuzione
+- Orchestratore + sotto-agenti
+- Persona nel ciclo (human in the loop)
+
+</div>
+</div>
+
+<span class="muted">Si parte dalla soluzione più semplice: una chiamata → un workflow → un agente.</span>
+
+<!-- tags: all, internal -->
+
+---
+
+## Collegare gli strumenti: MCP
+
+```mermaid
+flowchart LR
+    A[Agente / app AI] -- MCP --> S1[Server GitHub]
+    A -- MCP --> S2[Server database]
+    A -- MCP --> S3[Server API interne]
+```
+
+**MCP**: un'integrazione, ogni client.
+
+<!-- tags: all, internal -->
+
+---
+
+## Workflow o agente?
+
+| | Workflow | Agente |
+|---|---|---|
+| Chi decide i passi? | Il nostro codice | Il modello |
+| Strumenti | Sequenza fissa | Scelti al momento |
+| Ciclo | Predefinito | Fino all'obiettivo |
+| Ideale per | Processi ripetibili | Compiti aperti |
+
+<!-- tags: all, internal -->
+
+---
+
+## Quando costruire un agente?
+
+- Il compito è **complesso** e difficile da specificare in anticipo?
+- Il risultato **vale** il costo e il tempo in più?
+- Il modello è **capace** di questo tipo di compito?
+- Gli **errori si possono intercettare** e correggere?
+
+<span class="muted">Se anche una sola risposta è "no": una singola chiamata o un workflow.</span>
+
+<!-- tags: all, internal -->
+
+---
+
+## Da dove iniziare
+
+1. Scegliere un compito ripetitivo e con più passaggi
+2. Esporre le API esistenti come strumenti (o server MCP)
+3. All'inizio, una persona approva ogni azione
+4. Misurare con un piccolo insieme di casi di prova, poi aumentare l'autonomia
+
+<!-- tags: all, internal -->
+
+---
+
+> "Tutti i modelli sono sbagliati, ma alcuni sono utili."
+
+<span class="muted">— George E. P. Box</span>
+
+<!-- tags: all, internal -->
+
+---
+
+# 3. Governance
+
+<div class="path">
+  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
+  <div><b>2</b>Come funziona<span class="rng">30-67</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">68-139</span></div>
+  <div><b>4</b>Le trappole<span class="rng">140-159</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2024,15 +2582,15 @@ public bool Apply(Document doc)</code></pre></div>
 
 ---
 
-# 3. Le trappole
+# 4. Le trappole
 
 ### Anche l'agente usa euristiche
 
 <div class="path">
   <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
-  <div><b>2</b>Governance<span class="rng">30-101</span></div>
-  <div class="here"><b>3</b>Le trappole<span class="rng">102-121</span></div>
-  <div><b>4</b>Come funziona<span class="rng">122-159</span></div>
+  <div><b>2</b>Come funziona<span class="rng">30-67</span></div>
+  <div><b>3</b>Governance<span class="rng">68-139</span></div>
+  <div class="here"><b>4</b>Le trappole<span class="rng">140-159</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2336,564 +2894,6 @@ Dati dei clienti senza verifica.
 ## La responsabilità resta nostra
 
 L'agente propone, la persona decide.
-
-<!-- tags: all, internal -->
-
----
-
-# 4. Come funziona
-
-<span class="muted">Il modello, il contesto, gli strumenti</span>
-
-<div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
-  <div><b>2</b>Governance<span class="rng">30-101</span></div>
-  <div><b>3</b>Le trappole<span class="rng">102-121</span></div>
-  <div class="here"><b>4</b>Come funziona<span class="rng">122-159</span></div>
-</div>
-
-<!-- tags: all, internal -->
-
----
-
-## Che cos'è un LLM
-
-Un modello che prevede la parola successiva.
-
-Tutto qui.
-
-<!-- tags: all, internal -->
-
----
-
-## Token: i pezzi del testo
-
-Il modello non vede parole ma token.
-
-`Il` · `gatto` · `dorm` · `e` · `sul` · `div` · `ano`
-
-In media un token è circa ¾ di parola.
-
-<!-- tags: all, internal -->
-
----
-
-## Perché token e non parole?
-
-<span class="muted">Un problema classico di NLP (Natural Language Processing)</span>
-
-<div class="tok">
-  <div class="tok-row bad">
-    <div class="tok-label">Parole intere</div>
-    <div class="tok-chips"><span>smartworkando</span></div>
-    <div class="tok-note">✗ mai vista: sconosciuta</div>
-  </div>
-  <div class="tok-row bad">
-    <div class="tok-label">Caratteri</div>
-    <div class="tok-chips small"><span>s</span><span>m</span><span>a</span><span>r</span><span>t</span><span>w</span><span>o</span><span>r</span><span>k</span><span>a</span><span>n</span><span>d</span><span>o</span></div>
-    <div class="tok-note">✗ 13 pezzi senza significato</div>
-  </div>
-  <div class="tok-row good">
-    <div class="tok-label">Token</div>
-    <div class="tok-chips"><span>smart</span><span>work</span><span>ando</span></div>
-    <div class="tok-note">✓ 3 pezzi noti</div>
-  </div>
-</div>
-
-<span class="muted">Esempio indicativo. Tecnica più diffusa: BPE (Byte Pair Encoding).</span>
-
-<!-- tags: all, internal -->
-
----
-
-## Tokenizer e training: un legame stretto
-
-<div class="pipe">
-  <div class="pipe-step">Tanti testi<br><span class="muted">di esempio</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step focus">Vocabolario fisso<div class="tok-chips"><span>the</span><span>ing</span><span>gatto</span><span>ando</span><span>…</span></div></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Training<br><span class="muted">del modello</span></div>
-</div>
-
-<div class="card solo">
-  <div class="card-title">Ogni modello ha il suo <span class="muted">· esempi indicativi</span></div>
-  <div class="tok-pair"><span class="tok-who">Modello A</span><div class="tok-chips"><span>get</span><span>User</span><span>ById</span></div><b>3</b></div>
-  <div class="tok-pair"><span class="tok-who">Modello B</span><div class="tok-chips"><span>get</span><span>Us</span><span>er</span><span>By</span><span>Id</span></div><b>5</b></div>
-  <div class="card-title sep">L'inglese costa meno</div>
-  <div class="tok-pair"><span class="tok-who">Prompt EN</span><div class="tok-chips"><span>Fix</span><span>the</span><span>login</span><span>bug</span></div><b>4</b></div>
-  <div class="tok-pair"><span class="tok-who">Prompt IT</span><div class="tok-chips"><span>Cor</span><span>reggi</span><span>il</span><span>bug</span><span>del</span><span>login</span></div><b>6</b></div>
-</div>
-
-<p class="below">Cambiare tokenizer = riaddestrare il modello.</p>
-
-<!-- tags: all, internal -->
-
----
-
-## E il cinese? Niente spazi, niente lettere
-
-<div class="card solo">
-  <div class="card-title">Dove finisce una parola? <span class="muted">· esempi indicativi</span></div>
-  <div class="tok-pair"><span class="tok-who">Italiano</span><div class="tok-chips"><span>Il</span><span>gatto</span><span>dorme</span></div><b>3</b></div>
-  <div class="tok-pair"><span class="tok-who">Cinese</span><div class="tok-chips"><span>猫</span><span>在</span><span>睡觉</span></div><b>3</b></div>
-  <div class="card-title sep">Lo stesso prompt</div>
-  <div class="tok-pair"><span class="tok-who">Prompt EN</span><div class="tok-chips"><span>Fix</span><span>the</span><span>login</span><span>bug</span></div><b>4</b></div>
-  <div class="tok-pair"><span class="tok-who">Prompt ZH</span><div class="tok-chips"><span>修复</span><span>登录</span><span>错误</span></div><b>3</b></div>
-  <div class="card-title sep">Carattere raro: si scende ai byte</div>
-  <div class="tok-pair"><span class="tok-who">鱻</span><div class="tok-chips small"><span>E9</span><span>B1</span><span>BB</span></div><b>3</b></div>
-</div>
-
-<p class="below">Il training è identico: statistiche sui pezzi più frequenti. Cambia solo da dove si parte: byte, non lettere.</p>
-
-<!-- tags: all, internal -->
-
----
-
-## Prevedere il token successivo
-
-*Il gatto dorme sul …*
-
-| | |
-|---|---|
-| divano | 41% |
-| letto | 23% |
-| tetto | 12% |
-| … | |
-
-<!-- tags: all, internal -->
-
----
-
-## Generare = ripetere
-
-```mermaid
-flowchart LR
-    T[Testo] --> P[Prevedi un token] --> E{Il più probabile è «fine»?}
-    E -- no --> A[Aggiungilo al testo] --> T
-    E -- sì --> F[Fine]
-```
-
-fino alla fine della risposta
-
-<span class="muted">«Fine» è un token come gli altri: il modello l'ha imparato dai testi di esempio, che a un certo punto finiscono.</span>
-
-<!-- tags: all, internal -->
-
----
-
-## Parametri
-
-Miliardi di numeri: i pesi.
-
-Come le sinapsi del cervello.
-
-<!-- tags: all, internal -->
-
----
-
-## Le dimensioni
-
-Cervello: circa 10<sup>15</sup> connessioni.
-
-Grandi LLM: centinaia o migliaia di miliardi di parametri.
-
-<!-- tags: all, internal -->
-
----
-
-## Come impara un LLM
-
-Legge trilioni di token: quasi tutto internet.
-
-Indovina la parola dopo, sbaglia, corregge i pesi.
-
-<!-- tags: all, internal -->
-
----
-
-## Da modello ad assistente
-
-<div class="pipe">
-  <div class="pipe-step">Pre-training<br><span class="muted">leggere internet</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Fine-tuning<br><span class="muted">esempi di dialogo</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step focus">Feedback umano<br><span class="muted">risposte migliori</span></div>
-</div>
-
-<!-- tags: all, internal -->
-
----
-
-## Temperatura
-
-*Dai un nome a una funzione che somma due numeri*
-
-<div class="card solo">
-  <div class="card-title">Tre esecuzioni, stesso prompt <span class="muted">· esempio indicativo</span></div>
-  <div class="tok-pair"><span class="tok-who">Bassa</span><div class="tok-chips"><span>sum</span><span>sum</span><span>sum</span></div></div>
-  <div class="tok-pair"><span class="tok-who">Alta</span><div class="tok-chips"><span>add</span><span>computeTotal</span><span>plusPair</span></div></div>
-</div>
-
-Bassa: sceglie sempre la parola più probabile.
-
-Alta: osa di più, più creativa e più errori.
-
-<p class="below">Un nome preso dalla fisica: freddo = ordinato e prevedibile, caldo = agitato e imprevedibile.<br>La sceglie chi chiama il modello (parametro API), non chi chatta. Nei modelli Claude attuali non è più regolabile.</p>
-
-<!-- tags: all, internal -->
-
----
-
-## Temperatura ≠ effort
-
-<div class="card solo">
-  <div class="card-title">Temperatura: quanto osa <span class="muted">· esempio indicativo</span></div>
-  <div class="tok-pair"><span class="tok-who">Prompt</span><div class="tok-chips"><span>sum</span><span>add</span><span>plusPair</span></div></div>
-  <div class="card-title sep">Effort: quanto ragiona</div>
-  <div class="tok-pair"><span class="tok-who">Basso</span><div class="tok-chips"><span>risponde</span></div></div>
-  <div class="tok-pair"><span class="tok-who">Alto</span><div class="tok-chips"><span>ragiona</span><span>verifica</span><span>risponde</span></div></div>
-</div>
-
-<p class="below">Effort alto = più token e più tempo, non più fantasia. Su Claude l'effort si imposta (<code>output_config.effort</code>, da <code>low</code> a <code>max</code>). Per la maggior parte dei casi basta il default: su Opus 5.5 è <code>medium</code>. La temperatura no.</p>
-
-<!-- tags: all, internal -->
-
----
-
-## Prima e dopo
-
-<div class="cols">
-<div><span class="tag">Prima</span><br>una parola alla volta,<br>in fila</div>
-<div><span class="tag">Transformer</span><br>tutte le parole insieme,<br>in parallelo</div>
-</div>
-
-<!-- tags: all, internal -->
-
----
-
-## Embedding
-
-Ogni token diventa una lista di numeri.
-
-Parole simili → numeri vicini.
-
-<!-- tags: all, internal -->
-
----
-
-## Attention
-
-Ogni parola guarda tutte le altre
-
-e decide quali sono importanti per lei.
-
-<!-- tags: all, internal -->
-
----
-
-## Attention: un esempio
-
-<div class="tok-chips center"><span>Il</span><span class="hl">gatto</span><span>non</span><span>salta</span><span>perché</span><span>è</span><span class="hl">stanco</span></div>
-
-«stanco» si riferisce a «gatto».
-
-<!-- tags: all, internal -->
-
----
-
-## Query, Key, Value
-
-<div class="pipe">
-  <div class="pipe-step">Query<br><span class="muted">cosa cerco?</span></div>
-  <div class="pipe-step">Key<br><span class="muted">cosa offro?</span></div>
-  <div class="pipe-step">Value<br><span class="muted">cosa passo?</span></div>
-</div>
-
-Come in biblioteca: domanda, etichetta, contenuto.
-
-<!-- tags: all, internal -->
-
----
-
-## La matrice di attention
-
-Si ricalcola a ogni domanda.
-
-Dipende dal testo in ingresso.
-
-<!-- tags: all, internal -->
-
----
-
-## Teste multiple
-
-Tante attention in parallelo.
-
-Ognuna si specializza: grammatica, posizione, riferimenti.
-
-<!-- tags: all, internal -->
-
----
-
-## Strati
-
-Decine di strati uno sopra l'altro.
-
-Ogni strato raffina il significato.
-
-<!-- tags: all, internal -->
-
----
-
-## Il transformer in una slide
-
-<div class="pipe center small">
-  <div class="pipe-step">Testo</div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Token</div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Embedding</div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step focus">Attention<br><span class="muted">+ strati ×N</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Prossimo<br>token</div>
-</div>
-
-<!-- tags: all, internal -->
-
----
-
-## Ragionare è scrivere nel contesto
-
-<div class="card solo">
-  <div class="card-title">Tutto passa dal contesto <span class="muted">· esempio indicativo</span></div>
-  <div class="tok-pair"><span class="tok-who">Domanda</span><div class="tok-chips"><span>perché fallisce il test?</span></div></div>
-  <div class="tok-pair"><span class="tok-who">Ragiona</span><div class="tok-chips"><span>restituisce null</span><span>quindi…</span></div></div>
-  <div class="tok-pair"><span class="tok-who">Risposta</span><div class="tok-chips"><span>manca un controllo</span></div></div>
-</div>
-
-Il ragionamento è testo come gli altri: ogni parola entra nel contesto e viene riletta per prevedere la successiva.
-
-<p class="below">Più il modello ragiona, più contesto occupa.</p>
-
-<!-- tags: all, internal -->
-
----
-
-## Finestra di contesto
-
-La memoria di lavoro del modello.
-
-<div class="ctx">
-  <div class="ctx-outside">…</div>
-  <div class="ctx-window">
-    <div>istruzioni</div>
-    <div>documenti</div>
-    <div>conversazione</div>
-    <div>risposta</div>
-  </div>
-</div>
-
-Quello che non ci sta, il modello non lo vede.
-
-<!-- tags: all, internal -->
-
----
-
-## Niente memoria tra conversazioni
-
-Ogni chat riparte da zero.
-
-Salvo strumenti che gli ridanno il contesto.
-
-<span class="muted">Esempio: Claude Code carica `CLAUDE.md` all'inizio di ogni sessione.</span>
-
-<!-- tags: all, internal -->
-
----
-
-## Il contesto costa
-
-| | |
-|---|---|
-| 1.000 token | 1 milione di confronti |
-| 10.000 token | 100 milioni |
-| 100.000 token | 10 miliardi |
-
-Raddoppi il testo, quadruplichi il lavoro.
-
-<!-- tags: all, internal -->
-
----
-
-## Esempio
-
-**"Quanti ordini aperti ci sono?"**
-
-Pensa: serve una query sul DB
-
-Agisce: `SELECT COUNT(*) …`
-
-Osserva: 42
-
-**"Ci sono 42 ordini aperti."**
-
-<!-- tags: all, internal -->
-
----
-
-## Anatomia di un agente
-
-```mermaid
-flowchart LR
-    U([Obiettivo]) --> M[LLM]
-    M -- chiamata strumento --> T[Strumenti<br/>API · file · DB · ricerca]
-    T -- risultato --> M
-    M <--> C[Contesto<br/>finestra]
-    M <--> Mem[(Memoria<br/>esterna)]
-    M -- fatto --> A([Risposta / risultato])
-```
-
-<!-- tags: all, internal -->
-
----
-
-## Il ciclo: pensa, agisce, osserva
-
-<div class="seq">
-  <div class="seq-row"><span class="who">Il nostro codice</span><span class="arr">→</span><span class="who ai">Claude</span><span class="msg">obiettivo + definizione strumenti</span></div>
-  <div class="seq-loop">
-    <div class="seq-label">ciclo, finché Claude chiede strumenti (<code>stop_reason: tool_use</code>)</div>
-    <div class="seq-row"><span class="who ai">Claude</span><span class="arr">→</span><span class="who">Il nostro codice</span><span class="msg"><code>tool_use</code> (nome, input)</span></div>
-    <div class="seq-row"><span class="who">Il nostro codice</span><span class="arr">→</span><span class="who">Strumento</span><span class="msg">esegue</span></div>
-    <div class="seq-row"><span class="who">Strumento</span><span class="arr">→</span><span class="who">Il nostro codice</span><span class="msg">risultato</span></div>
-    <div class="seq-row"><span class="who">Il nostro codice</span><span class="arr">→</span><span class="who ai">Claude</span><span class="msg"><code>tool_result</code></span></div>
-  </div>
-  <div class="seq-row"><span class="who ai">Claude</span><span class="arr">→</span><span class="who">Il nostro codice</span><span class="msg">risposta finale</span></div>
-</div>
-
-<!-- tags: all, internal -->
-
----
-
-## L'LLM non esegue niente
-
-Scrive quale strumento usare.
-
-Il programma lo esegue e gli ridà il risultato.
-
-<!-- tags: all, internal -->
-
----
-
-## Uno strumento è uno schema + una funzione
-
-```python
-@beta_tool
-def aggregate_csv(name: str, group_by: str, value_column: str) -> str:
-    """Somma una colonna numerica di un CSV, raggruppando per un'altra colonna.
-
-    Args:
-        name: nome del file CSV nella cartella di lavoro.
-        group_by: colonna per cui raggruppare, es. regione.
-        value_column: colonna numerica da sommare, es. ricavi_eur.
-    """
-    ...
-```
-
-Il modello vede solo **nome**, **descrizione** e **parametri**.<br>
-<span class="muted">Scrivere buone descrizioni degli strumenti è il nuovo prompt engineering.</span>
-
-<!-- tags: all, internal -->
-
----
-
-## Pattern di progettazione
-
-<div class="cols">
-<div>
-
-**Workflow**
-- Catena di prompt
-- Instradamento (routing)
-- Parallelizzazione
-- Valutatore–ottimizzatore
-
-</div>
-<div>
-
-**Agenti**
-- ReAct: ragiona → agisce → osserva
-- Pianificazione + esecuzione
-- Orchestratore + sotto-agenti
-- Persona nel ciclo (human in the loop)
-
-</div>
-</div>
-
-<span class="muted">Si parte dalla soluzione più semplice: una chiamata → un workflow → un agente.</span>
-
-<!-- tags: all, internal -->
-
----
-
-## Collegare gli strumenti: MCP
-
-```mermaid
-flowchart LR
-    A[Agente / app AI] -- MCP --> S1[Server GitHub]
-    A -- MCP --> S2[Server database]
-    A -- MCP --> S3[Server API interne]
-```
-
-**MCP**: un'integrazione, ogni client.
-
-<!-- tags: all, internal -->
-
----
-
-## Workflow o agente?
-
-| | Workflow | Agente |
-|---|---|---|
-| Chi decide i passi? | Il nostro codice | Il modello |
-| Strumenti | Sequenza fissa | Scelti al momento |
-| Ciclo | Predefinito | Fino all'obiettivo |
-| Ideale per | Processi ripetibili | Compiti aperti |
-
-<!-- tags: all, internal -->
-
----
-
-## Quando costruire un agente?
-
-- Il compito è **complesso** e difficile da specificare in anticipo?
-- Il risultato **vale** il costo e il tempo in più?
-- Il modello è **capace** di questo tipo di compito?
-- Gli **errori si possono intercettare** e correggere?
-
-<span class="muted">Se anche una sola risposta è "no": una singola chiamata o un workflow.</span>
-
-<!-- tags: all, internal -->
-
----
-
-## Da dove iniziare
-
-1. Scegliere un compito ripetitivo e con più passaggi
-2. Esporre le API esistenti come strumenti (o server MCP)
-3. All'inizio, una persona approva ogni azione
-4. Misurare con un piccolo insieme di casi di prova, poi aumentare l'autonomia
-
-<!-- tags: all, internal -->
-
----
-
-> "Tutti i modelli sono sbagliati, ma alcuni sono utili."
-
-<span class="muted">— George E. P. Box</span>
 
 <!-- tags: all, internal -->
 

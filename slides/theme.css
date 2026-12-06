@@ -400,6 +400,11 @@
 .reveal .coin-row img { height: 240px; width: auto; margin: 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 .reveal .coin-row figcaption b.emp { display: block; margin-top: 0.2em; font-size: 2.2em; line-height: 1; color: var(--text); }
 .reveal .path .rng { display: block; margin-top: 0.3em; font-size: 0.7em; font-weight: 400; color: var(--muted); }
+/* «Di che cosa parleremo»: lo stesso navigator in verticale, una sezione per riga (regge anche voci in più) */
+.reveal .path.agenda { flex-direction: column; max-width: 720px; gap: 0.35em; margin-top: 0.6em; }
+.reveal .path.agenda > div { display: flex; align-items: center; gap: 0.8em; text-align: left; padding: 0.4em 0.9em; font-size: 0.8em; }
+.reveal .path.agenda > div > b { font-size: 1.4em; width: 1.2em; text-align: center; }
+.reveal .path.agenda .rng { display: inline; margin: 0 0 0 auto; font-size: 0.75em; }
 .reveal .pagenum { position: absolute; top: 1.2vw; left: 1.5vw; z-index: 30; font-size: clamp(12px, 1.2vw, 24px); font-weight: 700; color: var(--muted); pointer-events: none; }
 .reveal .slidetags { position: absolute; bottom: 1.2vw; left: 1.5vw; z-index: 30; font-size: clamp(12px, 1.2vw, 24px); font-weight: 700; color: var(--muted); pointer-events: none; }
 /* selettore di lingua IT | EN (slides/lang.js): la lingua attiva in accento, l'altra è un link */

@@ -6,7 +6,7 @@ Contesto che non si ricava dal codice. Lo stato corrente (a che punto siamo, cos
 
 Il pubblico è fatto di **sviluppatori**: vogliono leggere codice vero e capire. Obiettivo (dalla copertina): capire cos'è un agente, come funziona dentro, quali trappole ha, vederne uno dal vivo.
 
-Cinque sezioni: 1 Che cos'è un agente, 2 Come funziona, 3 Le trappole, 4 Un agente dal vivo (Claude Code + demo), 5 Rischi e responsabilità. Si parte dall'agente (Claude, GPT), non dall'LLM.
+Quattro sezioni, in quest'ordine: 1 Che cos'è un agente, 2 Come funziona, 3 Governance, 4 Le trappole. Prima si spiega come funziona, poi come lo si governa: la governance non si capisce senza sapere come funziona un agente. Si parte dall'agente (Claude, GPT), non dall'LLM.
 
 ## Idea centrale: il genio e la gabbia
 

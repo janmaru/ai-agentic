@@ -4,6 +4,8 @@ Da aggiornare a fine di ogni sessione di lavoro. Narrazione e criteri: `docs/NAR
 
 **Ultimo aggiornamento:** 2026-12-02, deck reso bilingue (infrastruttura, vedi «Bilingue»); l'ultimo lavoro sul contenuto è del 2026-11-30 sera, commit `24fc6fa` (160 slide): sezione 2 «Governance» ampliata con le slide sulla documentazione, la sincronizzazione, rules e skill, `.claude` reale (`#/30`-`#/65`), poi `75984bb` (intervalli di sezione allineati e test) e `0fc062a` (evidenziazione su DevOps, etichetta legAIcy).
 
+**2026-12-06:** ordine delle sezioni cambiato in entrambe le lingue: 1 Che cos'è, 2 Come funziona (prima era la 4, spostata in blocco), 3 Governance (prima 2), 4 Le trappole (prima 3). Motivo: la governance non si spiega prima di aver spiegato come funziona un agente. Il contenuto della sezione 4 (comprese «Da dove iniziare» e la citazione finale, ora a fine «Come funziona») si rivede più avanti. Gli indici della mappa qui sotto sono quelli di prima dello spostamento: le slide di «Come funziona» ora sono a `#/30`-`#/67`, quelle di «Governance» a `#/68`-`#/139` (vecchio indice + 38), quelle delle Trappole a `#/140`-`#/159`. «Chi sono» spostata prima del navigator: ora `#/1` «Chi sono», `#/2` «Di che cosa parleremo», ora lista verticale (classe `path agenda` in `theme.css`: stesso navigator, una sezione per riga, numero a sinistra e intervallo a destra); le copertine di sezione tengono il navigator orizzontale. Copertina: sottotitolo «Un anno di sviluppo senza scrivere codice» / «One year of coding without writing code».
+
 ## Bilingue (italiano e inglese)
 
 Sorgenti: `slides/slides.md` (italiano) e `slides-en/slides.md` (inglese), stesse slide nelle stesse posizioni (gli indici `#/N` sotto valgono per entrambe), stessi flag; immagini, stile e script sono solo in `slides/`. Selettore IT | EN in alto a destra (`slides/lang.js`, testi di `pagenum.js` per lingua). In sviluppo: italiano su :8000, inglese su :8001 (`scripts/serve_lang.py`, copia in `.tmp-slides-en`); nella build `site/` e `site/en/`. Test: `tests/test_bilingual.py` (struttura), più i test su intervalli, flag e build estesi alle due lingue.
@@ -73,7 +75,7 @@ Dopo il 28/11 gli indici sono cambiati molto: per un indice preciso conta sempre
 
 Etichetta in alto a sinistra con sezione e pagina (`slides/pagenum.js`, plugin `PageNum` in `mkslides.yml`): «1 · Che cos'è un agente? · pag. 16»; copertina e navigator sono «intro-0» e «intro-1». Il numero è l'indice dell'URL (copertina 0). Il vecchio contatore in basso a destra è spento.
 
-Gli intervalli di pagine sotto le voci del navigator e delle cinque copertine di sezione sono scritti a mano: sezione 1: 5-29, 2: 30-101, 3: 102-121, 4: 122-159. Si aggiornano a ogni commit (regola in `.claude/rules/slides.md`). Vanno aggiornati se cambia il numero delle slide.
+Gli intervalli di pagine sotto le voci del navigator e delle cinque copertine di sezione sono scritti a mano: sezione 1 «Che cos'è»: 5-29, 2 «Come funziona»: 30-67, 3 «Governance»: 68-139, 4 «Le trappole»: 140-159. Si aggiornano a ogni commit (regola in `.claude/rules/slides.md`). Vanno aggiornati se cambia il numero delle slide.
 
 ## Rivisto e da rivedere
 
