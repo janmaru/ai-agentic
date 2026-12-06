@@ -233,10 +233,6 @@
 .reveal .agent-tools > div { flex: 1; text-align: center; padding: 0.4em 0.3em; border: 2px solid var(--muted); border-radius: 12px; background: var(--node); font-size: 0.75em; line-height: 1.2; }
 .reveal .agent-tools > div.agent-arrow { flex: none; width: 2.6em; padding: 0; border: 0; background: none; }
 .reveal .agent-tools > div.agent-arrow svg { display: block; width: 100%; height: 100%; fill: var(--accent); }
-.reveal .agent-tools.pics { gap: 0.3em; }
-.reveal .agent-tools.pics > div.apart { margin-right: 1.6em; }
-.reveal .agent-tools.pics img { display: block; width: 100%; margin: 0 0 0.3em; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
-.reveal .agent-tools.pics > div.thick { border-width: 4px; }
 .reveal .agent-tools > div.built { border-color: var(--accent); background: var(--accent-soft); }
 .reveal .agent-box.llm { display: flex; flex-direction: column; gap: 0.1em; padding: 0.3em 0.4em; font-size: 0.7em; }
 .reveal .llm-title { color: var(--accent); font-weight: 700; }
@@ -379,13 +375,57 @@
 .reveal .tg-hit.ok { fill: var(--accent); }
 .reveal .tg-label { fill: var(--text); font-size: 25px; text-anchor: middle; }
 .reveal .tg-label.ok { fill: var(--accent); font-weight: 700; }
-/* «Il sillogismo»: due premesse e la conclusione (∴) con un timbro postale arancione che compare al clic */
+/* Matrice del rischio (pag. 13): caselle dal grigio all'arancione secondo probabilità + impatto */
+.reveal .rm-q { font-size: 0.95em; color: var(--muted); margin: 0.1em 0 0.3em; }
+.reveal svg.rm { display: block; width: 100%; max-width: 1080px; height: auto; margin: -0.3em auto 0; }
+.reveal .rm-c { stroke: var(--bg); stroke-width: 4; }
+.reveal .rm-c.s0 { fill: color-mix(in srgb, var(--muted) 12%, var(--bg)); }
+.reveal .rm-c.s1 { fill: color-mix(in srgb, var(--muted) 24%, var(--bg)); }
+.reveal .rm-c.s2 { fill: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
+.reveal .rm-c.s3 { fill: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+.reveal .rm-c.s4 { fill: color-mix(in srgb, var(--accent) 75%, var(--bg)); }
+.reveal .rm-tick { fill: var(--muted); font-size: 22px; text-anchor: middle; }
+.reveal .rm-tick.end { text-anchor: end; }
+.reveal .rm-axis { fill: var(--text); font-size: 26px; font-weight: 700; text-anchor: middle; }
+.reveal .rm-risk { fill: var(--bg); stroke: var(--text); stroke-width: 5; }
+.reveal .rm-move { fill: none; stroke: var(--text); stroke-width: 4; stroke-dasharray: 10 8; }
+.reveal svg.rm marker path { fill: var(--text); }
+.reveal .rm-way { font-size: 32px; }
+.reveal .rm-w { font-weight: 700; fill: var(--accent); }
+.reveal .rm-way.sub { fill: var(--muted); font-size: 24px; }
+/* Governance (pag. 15): il NIST AI RMF; Map, Measure, Manage poggiano su Govern, trasversale; Measure (il controllo) in arancione come la matrice della 13 */
+.reveal svg.nist { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0.4em auto 0; }
+.reveal .nist-box { fill: color-mix(in srgb, var(--muted) 14%, var(--bg)); }
+.reveal .nist-box.ctl { fill: var(--accent); }
+.reveal .nist-gov { fill: color-mix(in srgb, var(--muted) 26%, var(--bg)); }
+.reveal .nist-name { fill: var(--text); font-size: 38px; font-weight: 700; text-anchor: middle; }
+.reveal .nist-sub { fill: var(--muted); font-size: 24px; text-anchor: middle; }
+.reveal .nist-name.ctl, .reveal .nist-sub.ctl { fill: var(--bg); }
+.reveal .nist-link { fill: none; stroke: var(--muted); stroke-width: 4; }
+.reveal svg.nist marker path { fill: var(--muted); }
+.reveal .nist-src { fill: var(--muted); font-size: 24px; text-anchor: middle; }
+/* Cartelli su un palo (pag. 16): sullo sfondo la strada bianca tra le colline (img/campagna.jpg, tenue); il palo alto
+   è piantato sul bordo destro della strada; sopra, quasi dritto, ciò che la governance non fa; sotto, storto, ciò che fa */
+.reveal .scene { position: relative; width: 740px; margin: 0.1em auto 0; }
+.reveal .scene img.land { display: block; width: 100%; margin: 0; border: 0; box-shadow: none; background: transparent; opacity: 0.45; mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, #000 80%, transparent); mask-composite: intersect; }
+.reveal .post { --pole: color-mix(in srgb, var(--muted) 70%, var(--bg)); position: absolute; left: 74%; top: 0.4em; bottom: 9%; width: 10em; margin-left: -5em; }
+.reveal .post::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 70px; height: 12px; margin-left: -35px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 35%, transparent); }
+.reveal .post::before { content: ""; position: absolute; left: 50%; top: -0.7em; bottom: 0; width: 22px; margin-left: -11px; border-radius: 11px 11px 2px 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--pole) 70%, var(--text)), color-mix(in srgb, var(--pole) 35%, var(--bg)) 38%, var(--pole) 62%, color-mix(in srgb, var(--pole) 60%, var(--text))); }
+.reveal .sign { position: relative; padding: 1.5em 0.8em; border-radius: 12px; font-size: 0.66em; line-height: 1.2; text-align: center; box-shadow: 0 6px 14px color-mix(in srgb, var(--text) 18%, transparent); }
+.reveal .sign::before, .reveal .sign::after { content: ""; position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: color-mix(in srgb, var(--pole) 60%, var(--text)); }
+.reveal .sign::before { top: 14px; }
+.reveal .sign::after { bottom: 14px; }
+.reveal .sign.no { color: var(--text); background: var(--bg); border: 7px solid var(--bg); outline: 5px solid var(--muted); outline-offset: -12px; transform: rotate(-2deg); }
+.reveal .sign.yes { z-index: 1; margin-top: 0.35em; color: var(--bg); background: var(--accent); border: 7px solid var(--accent); outline: 4px solid var(--bg); outline-offset: -12px; transform: rotate(-15deg); }
+/* «Il sillogismo» (pag. 8): due premesse e la conclusione (∴); il timbro postale arancione che la smentisce compare al clic sulla pag. 9, sopra l'immagine (myth-pic) */
 .reveal .myth { max-width: 900px; margin: 1em auto 0; text-align: left; }
 .reveal .myth-line { font-size: 0.95em; padding: 0.35em 0; border-bottom: 2px solid color-mix(in srgb, var(--muted) 30%, transparent); }
-.reveal .myth-end { position: relative; border-bottom: 0; padding-top: 0.6em; font-weight: 700; }
+.reveal .myth-end { border-bottom: 0; padding-top: 0.6em; font-weight: 700; }
 .reveal .myth-so { color: var(--accent); margin-right: 0.3em; }
-.reveal .myth { position: relative; }
-.reveal .myth-stamp { position: absolute; right: -0.6em; top: 6.2em; width: 330px; pointer-events: none; mix-blend-mode: multiply; }
+.reveal .myth-pic { position: relative; }
+.reveal .myth-stamp { position: absolute; right: 2%; bottom: 0.2em; width: 330px; pointer-events: none; mix-blend-mode: multiply; }
 .reveal .myth-stamp svg { display: block; width: 100%; height: auto; }
 .reveal .myth-stamp .st-line { fill: none; stroke: var(--accent); stroke-width: 7; }
 .reveal .myth-stamp .st-line.thin { stroke-width: 3; }
@@ -425,6 +465,7 @@
 .reveal .txt-img { display: flex; align-items: center; gap: 1em; text-align: left; }
 .reveal .txt-img > div { flex: 1; }
 .reveal .txt-img img { flex: none; width: 520px; margin: 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
+.reveal img.turtles { display: block; width: 620px; margin: 0.4em auto 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
 .reveal img.prob-img { display: block; width: 700px; margin: 0.3em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 /* Rete neurale con pesi e discesa del gradiente: training = parte stocastica (arancione), assi rigidi (blu) */
 .reveal .nn-svg, .reveal .gd-svg { display: block; width: 860px; max-width: 100%; margin: 0.2em auto; overflow: visible; }
@@ -478,14 +519,6 @@
 .reveal .passport .pp-motto { top: 56%; font-size: 0.42em; line-height: 1.25; white-space: normal; font-style: italic; color: var(--muted); }
 .reveal img.sled-img { display: block; width: 1000px; height: 360px; object-fit: cover; object-position: 50% 46%; margin: 0.4em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 
-/* Slide con un solo blocco di codice grande e centrato (Controllo && Governance) */
-.reveal .slides section.bigcode { top: 0 !important; height: 100% !important; display: flex !important; flex-direction: column; justify-content: center; align-items: center; }
-.reveal section.bigcode pre { width: auto; font-size: 1.15em; margin: 0.6em auto 0; }
-.reveal section.bigcode pre code { padding: 1em 1.6em; max-height: none; }
-/* Colori del blocco come nell'app desktop: parole chiave e simboli viola, true/false e frecce verde acqua, il resto quasi nero */
-.reveal section.bigcode pre code { color: #1b1e24; }
-.reveal section.bigcode pre code .kw { color: #8000c1; }
-.reveal section.bigcode pre code .lit { color: #007f7f; }
 /* Git flow: develop evidenziato (arancione, focus), gli altri branch blu */
 .reveal .gf-svg { display: block; width: 860px; max-width: 100%; margin: 0.2em auto; overflow: visible; }
 .reveal .gf-lane { stroke: var(--accent-2); stroke-width: 4; opacity: 0.5; }

@@ -102,23 +102,6 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
   <div class="myth-line">The agent is a black box: anyone can use it.</div>
   <div class="myth-line">A prompt can generate code.</div>
   <div class="myth-line myth-end"><span class="myth-so">∴</span> Anyone can be a software engineer.</div>
-  <div class="myth-stamp fragment custom" role="img" aria-label="Postmark: myth, logical fallacy">
-    <svg viewBox="0 0 340 200" aria-hidden="true">
-      <defs>
-        <filter id="st-ink"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
-        <path id="st-ring" d="M100,100 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"/>
-      </defs>
-      <g filter="url(#st-ink)">
-        <circle class="st-line" cx="100" cy="100" r="93"/>
-        <circle class="st-line thin" cx="100" cy="100" r="62"/>
-        <text class="st-arc"><textPath href="#st-ring">LOGICAL FALLACY ★ LOGICAL FALLACY ★ </textPath></text>
-        <text class="st-word" x="100" y="112">MYTH</text>
-        <path class="st-wave" d="M200,70 q17,-12 34,0 t34,0 t34,0 t34,0"/>
-        <path class="st-wave" d="M200,100 q17,-12 34,0 t34,0 t34,0 t34,0"/>
-        <path class="st-wave" d="M200,130 q17,-12 34,0 t34,0 t34,0 t34,0"/>
-      </g>
-    </svg>
-  </div>
 </div>
 
 <!-- tags: all, internal -->
@@ -127,7 +110,26 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 ## Everyone can code
 
-<img src="img/topo-cuoco.jpg" alt="A mouse in a chef's hat in front of a pot and a laptop, drawn in an orange and blue net" style="width:80%; aspect-ratio:4/3; object-fit:contain; mix-blend-mode:multiply; display:block; margin:0 auto; max-height:460px;">
+<div class="myth-pic">
+  <img src="img/topo-cuoco.jpg" alt="A mouse in a chef's hat in front of a pot and a laptop, drawn in an orange and blue net" style="width:80%; aspect-ratio:4/3; object-fit:contain; mix-blend-mode:multiply; display:block; margin:0 auto; max-height:460px;">
+  <div class="myth-stamp fragment custom" role="img" aria-label="Postmark: myth, debunked">
+    <svg viewBox="0 0 340 200" aria-hidden="true">
+      <defs>
+        <filter id="st-ink"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+        <path id="st-ring" d="M100,100 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"/>
+      </defs>
+      <g filter="url(#st-ink)">
+        <circle class="st-line" cx="100" cy="100" r="93"/>
+        <circle class="st-line thin" cx="100" cy="100" r="62"/>
+        <text class="st-arc"><textPath href="#st-ring">DEBUNKED ★ DEBUNKED ★ </textPath></text>
+        <text class="st-word" x="100" y="112">MYTH</text>
+        <path class="st-wave" d="M200,70 q17,-12 34,0 t34,0 t34,0 t34,0"/>
+        <path class="st-wave" d="M200,100 q17,-12 34,0 t34,0 t34,0 t34,0"/>
+        <path class="st-wave" d="M200,130 q17,-12 34,0 t34,0 t34,0 t34,0"/>
+      </g>
+    </svg>
+  </div>
+</div>
 
 > “Anyone can cook.”
 > <small>Ratatouille, 2007</small>
@@ -245,41 +247,27 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 ---
 
-## Control && Governance
+## Risk control
 
-<!-- .slide: class="bigcode" -->
+<p class="rm-q">If the system is unreliable, how do I deal with the risks?</p>
 
-<pre><code class="nohighlight" data-noescape><span class="kw">match</span> controllo <span class="kw">&amp;&amp;</span> governance <span class="kw">with</span>
-<span class="kw">|</span> <span class="lit">true</span> <span class="lit">-&gt;</span> usaAI <span class="kw">()</span>
-<span class="kw">|</span> <span class="lit">false</span> <span class="lit">-&gt;</span> <span class="kw">()</span></code></pre>
+<svg class="rm" viewBox="0 0 1080 432" role="img" aria-label="Three by three risk matrix, likelihood across and impact up, from grey to orange. The risk sits in the high and likely cell: preventing moves it to a lower likelihood, mitigating to a lower impact"><defs><marker id="rm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="rm-c s2" x="330" y="30" width="110" height="110"/><rect class="rm-c s3" x="440" y="30" width="110" height="110"/><rect class="rm-c s4" x="550" y="30" width="110" height="110"/><rect class="rm-c s1" x="330" y="140" width="110" height="110"/><rect class="rm-c s2" x="440" y="140" width="110" height="110"/><rect class="rm-c s3" x="550" y="140" width="110" height="110"/><rect class="rm-c s0" x="330" y="250" width="110" height="110"/><rect class="rm-c s1" x="440" y="250" width="110" height="110"/><rect class="rm-c s2" x="550" y="250" width="110" height="110"/><text class="rm-tick" x="385" y="390">low</text><text class="rm-tick end" x="316" y="313">low</text><text class="rm-tick" x="495" y="390">medium</text><text class="rm-tick end" x="316" y="203">medium</text><text class="rm-tick" x="605" y="390">high</text><text class="rm-tick end" x="316" y="93">high</text><text class="rm-axis" x="495" y="426">likelihood →</text><text class="rm-axis" transform="translate(210 195) rotate(-90)">impact →</text><path class="rm-move" d="M579 85 H405" marker-end="url(#rm-arr)"/><path class="rm-move" d="M605 111 V285" marker-end="url(#rm-arr)"/><circle class="rm-risk" cx="605" cy="85" r="18"/><text class="rm-way" x="710" y="100"><tspan class="rm-w">← prevent</tspan></text><text class="rm-way sub" x="710" y="134">less likely</text><text class="rm-way" x="710" y="240"><tspan class="rm-w">↓ mitigate</tspan></text><text class="rm-way sub" x="710" y="274">less damage</text></svg>
 
 <!-- tags: all, internal -->
 
 ---
 
-<div class="agent-tools pics">
-<div class="apart"><img src="img/affidabilita.jpg" alt="A stone arch bridge crossed by a regular line of figures"><span class="tag">Reliability</span><br>producing correct and consistent results</div>
-<div class="built thick"><img src="img/controllo.jpg" alt="A magnifying glass over a wooden puppet"><span class="tag">Control</span><br>verifying, intercepting and correcting unwanted results</div>
-<div class="agent-arrow"><svg viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 24,0 60,50 24,100 0,100 36,50"/></svg></div>
-<div class="built thick"><img src="img/governance.jpg" alt="A river channeled between stone banks, with a lock"><span class="tag">Governance</span><br>rules, responsibilities, processes and constraints on the use of the system</div>
-</div>
+## Who watches the watchmen?
+
+<img class="turtles" src="img/tartarughe.jpg" alt="The globe resting on the shell of a turtle, which stands on another turtle, and so on: a tower of turtles, smaller and fainter toward the bottom">
 
 <!-- tags: all, internal -->
 
 ---
 
-## Control itself can be unreliable
+## Governance\*
 
-<div class="txt-img">
-<div>
-
-We must ask ourselves **who verifies the verifier**.
-
-This generates a potentially infinite regress.
-
-</div>
-<img src="img/tartarughe.jpg" alt="A tower of turtles, one on the shell of another, smaller and fainter toward the bottom">
-</div>
+<svg class="nist" viewBox="0 0 1080 420" role="img" aria-label="The NIST AI Risk Management Framework: three functions in a row, Map (map the risks), Measure (control, in orange), Manage (prevent, mitigate), resting on a cross-cutting Govern band: policies, roles, responsibilities, processes"><defs><marker id="nist-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="nist-box" x="60" y="30" width="260" height="150" rx="16"/><text class="nist-name" x="190" y="100">Map</text><text class="nist-sub" x="190" y="140">map the risks</text><path class="nist-link" d="M334 105 H396" marker-end="url(#nist-arr)"/><rect class="nist-box ctl" x="410" y="30" width="260" height="150" rx="16"/><text class="nist-name ctl" x="540" y="100">Measure</text><text class="nist-sub ctl" x="540" y="140">control</text><path class="nist-link" d="M684 105 H746" marker-end="url(#nist-arr)"/><rect class="nist-box" x="760" y="30" width="260" height="150" rx="16"/><text class="nist-name" x="890" y="100">Manage</text><text class="nist-sub" x="890" y="140">prevent, mitigate</text><rect class="nist-gov" x="40" y="204" width="1000" height="130" rx="16"/><text class="nist-name" x="540" y="264">Govern</text><text class="nist-sub" x="540" y="304">policies · roles · responsibilities · processes</text><text class="nist-src" x="540" y="378">* NIST AI Risk Management Framework (AI RMF 1.0), January 2023</text></svg>
 
 <!-- tags: all, internal -->
 
@@ -287,7 +275,13 @@ This generates a potentially infinite regress.
 
 ## Governance
 
-> It does not make a system **reliable**, but it makes the **risk** arising from the model's unreliability governable.
+<div class="scene">
+<img class="land" src="img/campagna.jpg" alt="A white country road, with wheel ruts and grass along its edges, winding through Tuscan hills with cypress trees">
+<div class="post">
+  <div class="sign no">It does not make<br>a system <b>reliable</b>.</div>
+  <div class="sign yes">It makes the risk<br>of unreliability<br><b>governable</b>.</div>
+</div>
+</div>
 
 <!-- tags: all, internal -->
 
