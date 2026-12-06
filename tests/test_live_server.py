@@ -128,13 +128,12 @@ def test_demo_8_is_text_only_and_uses_the_slide_prompt(server):
     assert cmd[cmd.index("--tools") + 1] == ""                        # nessuno strumento
 
 
-def test_tokens_returns_example_pieces_ids_and_claude_count(server, monkeypatch):
-    monkeypatch.setattr(live_server.tokens, "claude_count", lambda text: 7)  # niente chiamata reale a Claude
+def test_tokens_returns_example_pieces_and_ids(server):
     with request(f"{server}/tokens?text=Sia%20la%20luce.") as res:
         body = json.loads(res.read())
     assert "".join(t["text"] for t in body["tokens"]) == "Sia la luce."
     assert all(isinstance(t["id"], int) for t in body["tokens"])
-    assert body["claude"] == 7
+    assert "claude" not in body  # nessuna chiamata alle API di Anthropic: le demo usano solo claude -p
     assert body["encoding"] == "o200k_base"
 
 

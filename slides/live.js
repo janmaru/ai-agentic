@@ -22,12 +22,16 @@ window.LiveDemo = {
       return node;
     };
 
+    // Lingua del deck: DECK_LANG (lang.js) o, se non è ancora impostata, il commento «lang: en» nella prima slide
+    const isEn = () => (window.DECK_LANG
+      || (/<!--\s*lang:\s*en\s*-->/.test(document.querySelector('.reveal .slides section')?.innerHTML || '') ? 'en' : 'it')) === 'en';
+    const tr = (it, en) => (isEn() ? en : it);  // testi della finestra nelle due lingue
+
     // data-tokens: sotto il prompt e sotto ogni risposta, nello stesso riquadro e separati da una
-    // linea, i token che il modello riceve o produce (pezzi e ID di un tokenizer di esempio, più il
-    // conteggio esatto di Claude). Server: /tokens.
+    // linea, i token che il modello riceve o produce (pezzi e ID di un tokenizer di esempio: quello di
+    // Claude non è pubblico). Server: /tokens.
     const MAX_CHIPS = 80;  // risposte lunghe: si mostrano i primi token e quanti ne restano
     const tokenPanel = () => {
-      const isEn = () => window.DECK_LANG === 'en';  // letta tardi: lang.js può inizializzarsi dopo
       const panel = el('div', 'live-tokens');
       const chips = el('div', 'tok-chips tok-ids');
       const note = el('div', 'live-tokens-note');
@@ -40,13 +44,9 @@ window.LiveDemo = {
         });
         if (data.tokens.length > MAX_CHIPS) shown.push(el('span', 'more', `+${data.tokens.length - MAX_CHIPS}`));
         chips.replaceChildren(...shown);
-        const en = isEn();
-        const claude = data.claude === null
-          ? (en ? 'Claude: count not available' : 'Claude: conteggio non disponibile')
-          : `Claude: ${data.claude} token`;
-        note.textContent = (en
-          ? `${data.tokens.length} tokens with an example tokenizer (${data.encoding}); Claude uses its own · `
-          : `${data.tokens.length} token con un tokenizer di esempio (${data.encoding}); Claude usa il suo · `) + claude;
+        note.textContent = isEn()
+          ? `${data.tokens.length} tokens with an example tokenizer (${data.encoding}); Claude uses its own`
+          : `${data.tokens.length} token con un tokenizer di esempio (${data.encoding}); Claude usa il suo`;
       };
       panel.show = (text) => {
         fetch(`${SERVER}/tokens?text=${encodeURIComponent(text)}`)
@@ -94,10 +94,10 @@ window.LiveDemo = {
         out.style.height = Math.max(120, base - (height - twoRows)) + 'px';
       };
       input.addEventListener('input', fit);
-      const run = el('button', 'live-run', '▶ Esegui');
-      const reset = el('button', 'live-reset', 'Nuova');
+      const run = el('button', 'live-run', tr('▶ Esegui', '▶ Run'));
+      const reset = el('button', 'live-reset', tr('Nuova', 'New'));
       reset.hidden = true;
-      const save = el('button', 'live-save', 'Salva report');
+      const save = el('button', 'live-save', tr('Salva report', 'Save report'));
       save.hidden = true;
       const status = el('span', 'live-status');
       const actions = el('div', 'live-actions');
@@ -137,7 +137,7 @@ window.LiveDemo = {
         out.textContent = '';
         input.value = prompt;
         fit();
-        run.textContent = '▶ Esegui';
+        run.textContent = tr('▶ Esegui', '▶ Run');
         reset.hidden = save.hidden = true;
         status.textContent = '';
       });
@@ -145,7 +145,7 @@ window.LiveDemo = {
       run.addEventListener('click', () => {
         const question = input.value.trim();
         if (inConversation && !question) {
-          status.textContent = 'Scrivi la domanda successiva nella casella, poi premi Continua.';
+          status.textContent = tr('Scrivi la domanda successiva nella casella, poi premi Continua.', 'Write the next question in the box, then press Continue.');
           input.focus();
           return;
         }
@@ -157,10 +157,10 @@ window.LiveDemo = {
         save.hidden = true;
         run.disabled = true;
         const started = Date.now();
-        status.textContent = 'Claude sta lavorando…';
+        status.textContent = tr('Claude sta lavorando…', 'Claude is working…');
         clearInterval(ticker);
         ticker = setInterval(() => {
-          status.textContent = `Claude sta lavorando… ${Math.round((Date.now() - started) / 1000)}s`;
+          status.textContent = `${tr('Claude sta lavorando…', 'Claude is working…')} ${Math.round((Date.now() - started) / 1000)}s`;
         }, 1000);
         let pending = [];  // il commento si mostra solo se segue uno strumento; l'ultimo testo è la risposta
         const url = `${SERVER}/run?demo=${demo}&continue=${inConversation ? 1 : 0}`
@@ -188,12 +188,12 @@ window.LiveDemo = {
             }
             out.append(answer);
             out.scrollTop = out.scrollHeight;
-            status.textContent = `turni: ${step.turns} · ${step.seconds}s · stop: ${step.stop}`;
+            status.textContent = `${tr('turni', 'turns')}: ${step.turns} · ${step.seconds}s · stop: ${step.stop}`;
             save.hidden = !step.can_save;
             inConversation = true;
-            run.textContent = '▶ Continua';
+            run.textContent = tr('▶ Continua', '▶ Continue');
             reset.hidden = false;
-            input.placeholder = 'Inserisci domanda successiva';
+            input.placeholder = tr('Inserisci domanda successiva', 'Enter the next question');
           } else if (step.kind === 'error') {
             clearInterval(ticker);
             line('live-error', step.text);
@@ -204,7 +204,7 @@ window.LiveDemo = {
         };
         source.onerror = () => {
           if (!source) return;
-          line('live-error', 'Server demo non raggiungibile: avvia `make serve`.');
+          line('live-error', tr('Server demo non raggiungibile: avvia `make serve`.', 'Demo server not reachable: start `make serve`.'));
           status.textContent = '';
           stop();
         };
@@ -215,10 +215,10 @@ window.LiveDemo = {
         try {
           const res = await fetch(`${SERVER}/save-report`, { method: 'POST' });
           const body = await res.json();
-          status.textContent = res.ok ? `Salvato ${body.saved}` : body.error;
+          status.textContent = res.ok ? `${tr('Salvato', 'Saved')} ${body.saved}` : body.error;
           save.hidden = res.ok;
         } catch {
-          status.textContent = 'Server demo non raggiungibile.';
+          status.textContent = tr('Server demo non raggiungibile.', 'Demo server not reachable.');
         } finally {
           save.disabled = false;
         }

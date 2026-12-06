@@ -149,14 +149,13 @@ class Handler(BaseHTTPRequestHandler):
             run_lock.release()
 
     def _tokens(self, url):
-        # Token del prompt per la finestra live: pezzi e ID del tokenizer di esempio, conteggio esatto di Claude.
+        # Token del prompt per la finestra live: pezzi e ID del tokenizer di esempio (nessuna chiamata API).
         if not self._origin_ok():
             return self._json(403, {"error": "origin not allowed"})
         text = parse_qs(url.query).get("text", [""])[0][:MAX_PROMPT]
         if not text:
-            return self._json(200, {"tokens": [], "claude": None, "encoding": tokens.ENCODING})
-        self._json(200, {"tokens": tokens.example_tokens(text), "claude": tokens.claude_count(text),
-                         "encoding": tokens.ENCODING})
+            return self._json(200, {"tokens": [], "encoding": tokens.ENCODING})
+        self._json(200, {"tokens": tokens.example_tokens(text), "encoding": tokens.ENCODING})
 
     def do_OPTIONS(self):
         if not self._origin_ok():
