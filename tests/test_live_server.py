@@ -126,3 +126,49 @@ def test_demo_8_is_text_only_and_uses_the_slide_prompt(server):
     cmd = __import__("test_claude_cli").FakePopen.cmd
     assert cmd[cmd.index("-p") + 1] == "Intervistami"
     assert cmd[cmd.index("--tools") + 1] == ""                        # nessuno strumento
+
+
+def test_tokens_returns_example_pieces_ids_and_claude_count(server, monkeypatch):
+    monkeypatch.setattr(live_server.tokens, "claude_count", lambda text: 7)  # niente chiamata reale a Claude
+    with request(f"{server}/tokens?text=Sia%20la%20luce.") as res:
+        body = json.loads(res.read())
+    assert "".join(t["text"] for t in body["tokens"]) == "Sia la luce."
+    assert all(isinstance(t["id"], int) for t in body["tokens"])
+    assert body["claude"] == 7
+    assert body["encoding"] == "o200k_base"
+
+
+def test_tokens_refuses_other_origins(server):
+    with pytest.raises(urllib.error.HTTPError) as err:
+        request(f"{server}/tokens?text=ciao", origin="http://evil.example")
+    assert err.value.code == 403
+
+
+def test_token_pieces_show_partial_characters_as_bytes():
+    # «☀» è spezzato su più token: i byte che non formano un carattere intero si vedono come \xNN, mai «�»
+    pieces = [t["text"] for t in live_server.tokens.example_tokens("luce ☀️")]
+    assert "�" not in "".join(pieces)
+    assert any("\\x" in p for p in pieces)
+
+
+def test_closed_page_frees_the_demo_for_the_next_run(server, monkeypatch):
+    from test_claude_cli import SilentPopen
+    import socket
+    import time
+    from urllib.parse import urlparse
+
+    monkeypatch.setattr(claude_cli.subprocess, "Popen", SilentPopen)
+    monkeypatch.setattr(live_server, "HEARTBEAT", 0.1)
+    port = urlparse(server).port
+    # La pagina avvia una demo e viene ricaricata (connessione chiusa) mentre Claude tace.
+    sock = socket.create_connection(("127.0.0.1", port))
+    sock.sendall(f"GET /run?demo=1&prompt=x HTTP/1.1\r\nHost: localhost:{port}\r\nOrigin: {ORIGIN}\r\n\r\n".encode())
+    time.sleep(0.3)
+    sock.close()
+    time.sleep(0.5)
+    assert SilentPopen.killed
+    # La demo è di nuovo libera: una nuova esecuzione parte invece di trovare «già in esecuzione».
+    monkeypatch.setattr(claude_cli.subprocess, "Popen", FakePopen)
+    steps = events(f"{server}/run?demo=1&prompt=ciao")
+    assert not any(s["kind"] == "error" for s in steps)
+    assert steps[-1]["kind"] == "end"

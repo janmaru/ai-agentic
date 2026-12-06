@@ -1,6 +1,7 @@
 """Gli intervalli di pagine nel navigator e nelle copertine devono coincidere con le sezioni reali.
 
-Le sezioni iniziano alle copertine «# N. Titolo» (indice URL, la copertina del deck è 0);
+Gli intervalli sono numeri di pagina, che partono da 1: pagina = indice dell'URL + 1.
+Le sezioni iniziano alle copertine «# N. Titolo»;
 l'ultima finisce prima della slide finale «# Grazie» («# Thank you» nel deck inglese).
 Vale per entrambe le lingue. Regola in .claude/rules/slides.md.
 """
@@ -24,7 +25,7 @@ def _real_ranges(slides):
     end = next(i for i, s in enumerate(slides) if FINAL.match(s.strip())) - 1
     nums = sorted(covers)
     return {
-        n: (covers[n], (covers[nums[k + 1]] - 1) if k + 1 < len(nums) else end)
+        n: (covers[n] + 1, (covers[nums[k + 1]] if k + 1 < len(nums) else end + 1))
         for k, n in enumerate(nums)
     }
 

@@ -76,6 +76,17 @@
 .reveal .tok-chips.center { justify-content: center; }
 .reveal .tok-chips.center:has(.hl) span:not(.hl) { opacity: 0.45; }
 .reveal .tok-chips.small span { padding: 0.1em 0.22em; font-size: 0.7em; }
+/* Finestra live con data-tokens: i token sotto il prompt e sotto ogni risposta, nello stesso
+   riquadro e separati da una linea; chip blu, pezzo sopra e ID sotto (slide «Il prompt: claude -p») */
+.reveal .live-in { background: var(--node); border-bottom: 1px solid var(--muted); }
+.reveal .live-in .live-prompt { border-bottom: 0; }
+.reveal .live-tokens { border-top: 1px solid var(--muted); margin: 0; padding: 0.45em 0.9em 0.5em; text-align: left; font-family: var(--r-main-font); }
+.reveal .live-answer .live-tokens { margin-top: 0.5em; padding: 0.45em 0 0.2em; }
+.reveal .tok-chips.tok-ids span { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; background: var(--accent-2-soft); border-color: var(--accent-2); }
+.reveal .tok-chips.tok-ids span.more { justify-content: center; background: var(--bg); border-style: dashed; color: var(--accent-2); }
+.reveal .tok-chips.tok-ids b { font-weight: 600; white-space: pre; color: var(--text); }
+.reveal .tok-chips.tok-ids i { font-style: normal; font-size: 0.6em; color: var(--accent-2); font-family: ui-monospace, monospace; }
+.reveal .live-tokens-note { margin-top: 0.3em; font-size: 0.62em; color: var(--muted); }
 .reveal .tok-row.bad .tok-chips span { background: transparent; border: 2px dashed var(--muted); color: var(--muted); }
 .reveal .tok-note { font-size: 0.75em; }
 .reveal .tok-row.bad .tok-note { color: var(--muted); }
@@ -400,11 +411,12 @@
 .reveal .coin-row img { height: 240px; width: auto; margin: 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 .reveal .coin-row figcaption b.emp { display: block; margin-top: 0.2em; font-size: 2.2em; line-height: 1; color: var(--text); }
 .reveal .path .rng { display: block; margin-top: 0.3em; font-size: 0.7em; font-weight: 400; color: var(--muted); }
-/* «Di che cosa parleremo»: lo stesso navigator in verticale, una sezione per riga (regge anche voci in più) */
-.reveal .path.agenda { flex-direction: column; max-width: 720px; gap: 0.35em; margin-top: 0.6em; }
-.reveal .path.agenda > div { display: flex; align-items: center; gap: 0.8em; text-align: left; padding: 0.4em 0.9em; font-size: 0.8em; }
-.reveal .path.agenda > div > b { font-size: 1.4em; width: 1.2em; text-align: center; }
-.reveal .path.agenda .rng { display: inline; margin: 0 0 0 auto; font-size: 0.75em; }
+/* «Di che cosa parleremo»: lista numerata pulita, senza riquadri (numero arancione, titolo nel colore del testo, pagine grigie, linea sottile tra le voci) */
+.reveal .path.agenda { flex-direction: column; max-width: 720px; gap: 0; margin-top: 0.8em; }
+.reveal .path.agenda > div { display: flex; align-items: baseline; gap: 0.9em; text-align: left; padding: 0.45em 0.2em; border: 0; border-bottom: 2px solid color-mix(in srgb, var(--muted) 30%, transparent); border-radius: 0; background: none; font-size: 0.85em; }
+.reveal .path.agenda > div:last-child { border-bottom: 0; }
+.reveal .path.agenda > div > b { font-size: 1.3em; width: 1.6em; color: var(--accent); }
+.reveal .path.agenda .rng { display: inline; margin: 0 0 0 auto; font-size: 0.7em; }
 .reveal .pagenum { position: absolute; top: 1.2vw; left: 1.5vw; z-index: 30; font-size: clamp(12px, 1.2vw, 24px); font-weight: 700; color: var(--muted); pointer-events: none; }
 .reveal .slidetags { position: absolute; bottom: 1.2vw; left: 1.5vw; z-index: 30; font-size: clamp(12px, 1.2vw, 24px); font-weight: 700; color: var(--muted); pointer-events: none; }
 /* selettore di lingua IT | EN (slides/lang.js): la lingua attiva in accento, l'altra è un link */

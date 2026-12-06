@@ -22,6 +22,56 @@ window.LiveDemo = {
       return node;
     };
 
+    // data-tokens: sotto il prompt e sotto ogni risposta, nello stesso riquadro e separati da una
+    // linea, i token che il modello riceve o produce (pezzi e ID di un tokenizer di esempio, più il
+    // conteggio esatto di Claude). Server: /tokens.
+    const MAX_CHIPS = 80;  // risposte lunghe: si mostrano i primi token e quanti ne restano
+    const tokenPanel = () => {
+      const isEn = () => window.DECK_LANG === 'en';  // letta tardi: lang.js può inizializzarsi dopo
+      const panel = el('div', 'live-tokens');
+      const chips = el('div', 'tok-chips tok-ids');
+      const note = el('div', 'live-tokens-note');
+      panel.append(chips, note);
+      const render = (data) => {
+        const shown = data.tokens.slice(0, MAX_CHIPS).map((t) => {
+          const chip = el('span');
+          chip.append(el('b', '', t.text.replace(/\n/g, '\\n')), el('i', '', String(t.id)));
+          return chip;
+        });
+        if (data.tokens.length > MAX_CHIPS) shown.push(el('span', 'more', `+${data.tokens.length - MAX_CHIPS}`));
+        chips.replaceChildren(...shown);
+        const en = isEn();
+        const claude = data.claude === null
+          ? (en ? 'Claude: count not available' : 'Claude: conteggio non disponibile')
+          : `Claude: ${data.claude} token`;
+        note.textContent = (en
+          ? `${data.tokens.length} tokens with an example tokenizer (${data.encoding}); Claude uses its own · `
+          : `${data.tokens.length} token con un tokenizer di esempio (${data.encoding}); Claude usa il suo · `) + claude;
+      };
+      panel.show = (text) => {
+        fetch(`${SERVER}/tokens?text=${encodeURIComponent(text)}`)
+          .then((r) => r.json())
+          .then(render)
+          .catch(() => { note.textContent = isEn() ? 'Demo server not reachable: start `make serve`.' : 'Server demo non raggiungibile: avvia `make serve`.'; });
+      };
+      return panel;
+    };
+    // Token del prompt, aggiornati mentre si scrive (casella vuota dopo l'invio: restano gli ultimi)
+    const promptTokens = (input) => {
+      const panel = tokenPanel();
+      let last = '';
+      let timer = null;
+      const update = () => {
+        const text = input.value.trim();
+        if (!text || text === last) return;
+        last = text;
+        panel.show(text);
+      };
+      input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 400); });
+      update();
+      return panel;
+    };
+
     document.querySelectorAll('.reveal .live').forEach((box) => {
       const demo = box.dataset.demo;
       const cmd = box.querySelector('.live-cmd-src').textContent.trim();
@@ -53,7 +103,14 @@ window.LiveDemo = {
       const actions = el('div', 'live-actions');
       actions.append(run, reset, save, status);
       const out = el('div', 'live-out');
-      box.append(head, input, actions, out);
+      const tokens = Boolean(box.dataset.tokens);
+      if (tokens) {  // prompt e suoi token nello stesso riquadro, separati da una linea
+        const area = el('div', 'live-in');
+        area.append(input, promptTokens(input));
+        box.append(head, area, actions, out);
+      } else {
+        box.append(head, input, actions, out);
+      }
       fit();
       deck.on('slidechanged', fit);
       deck.on('ready', fit);
@@ -66,9 +123,11 @@ window.LiveDemo = {
         out.scrollTop = out.scrollHeight;
         return node;
       };
+      let ticker = null;  // secondi trascorsi accanto a «Claude sta lavorando…»: si vede che la demo è viva
       const stop = () => {
         if (source) source.close();
         source = null;
+        clearInterval(ticker);
         run.disabled = false;
       };
 
@@ -97,7 +156,12 @@ window.LiveDemo = {
         fit();  // casella vuota: l'output torna alto per la risposta
         save.hidden = true;
         run.disabled = true;
+        const started = Date.now();
         status.textContent = 'Claude sta lavorando…';
+        clearInterval(ticker);
+        ticker = setInterval(() => {
+          status.textContent = `Claude sta lavorando… ${Math.round((Date.now() - started) / 1000)}s`;
+        }, 1000);
         let pending = [];  // il commento si mostra solo se segue uno strumento; l'ultimo testo è la risposta
         const url = `${SERVER}/run?demo=${demo}&continue=${inConversation ? 1 : 0}`
           + `&prompt=${encodeURIComponent(question)}`;
@@ -114,8 +178,14 @@ window.LiveDemo = {
             line(step.error ? 'live-error' : 'live-result',
                  `← ${step.text.slice(0, 160).replace(/\n/g, ' ')}…`);
           } else if (step.kind === 'done') {
+            clearInterval(ticker);
             const answer = el('div', 'live-answer');
             answer.innerHTML = toHtml(step.result);
+            if (tokens) {  // token della risposta nel suo riquadro, sotto una linea
+              const panel = tokenPanel();
+              answer.append(panel);
+              panel.show(step.result);
+            }
             out.append(answer);
             out.scrollTop = out.scrollHeight;
             status.textContent = `turni: ${step.turns} · ${step.seconds}s · stop: ${step.stop}`;
@@ -125,6 +195,7 @@ window.LiveDemo = {
             reset.hidden = false;
             input.placeholder = 'Inserisci domanda successiva';
           } else if (step.kind === 'error') {
+            clearInterval(ticker);
             line('live-error', step.text);
             status.textContent = '';
           } else if (step.kind === 'end') {

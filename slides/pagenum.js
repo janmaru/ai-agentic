@@ -1,8 +1,7 @@
-/* Etichetta in alto a sinistra: sezione e numero di pagina della slide (copertina e navigator
-   sono la sezione 0, «intro»).
-   Il numero è l'indice usato nell'URL (#/N): la copertina è 0. La sezione è quella della
-   copertina «N. Titolo» più vicina prima della slide (nessuna sezione per copertina,
-   indice e slide finale). */
+/* Etichetta in alto a sinistra: sezione e numero di pagina della slide.
+   Numerazione unica da 1 per tutto il deck: pagina = indice dell'URL (#/N) + 1, quindi la
+   copertina è «pag. 1». La sezione è quella della copertina «N. Titolo» più vicina prima della
+   slide; copertina, «Chi sono», agenda e slide finale mostrano solo la pagina. */
 window.PageNum = {
   id: 'pagenum',
   init(deck) {
@@ -21,15 +20,15 @@ window.PageNum = {
         const m = t.match(/^(\d)\.\s*(.+)$/);
         if (m) return `${m[1]} · ${m[2]}`;
       }
-      return '0 · intro';   // copertina e navigator: sezione 0
+      return null;   // slide prima della prima sezione: solo la pagina
     };
 
     const update = () => {
       const slides = deck.getSlides();
       const index = deck.getIndices().h;
       const sec = sectionOf(slides, index);
-      // copertina e navigator: «intro-0», «intro-1»; le altre slide: sezione e pagina
-      label.textContent = sec === '0 · intro' ? `intro-${index}` : (sec ? `${sec} · ` : '') + `${text().page} ${index}`;
+      // «pag. 4» oppure «1 · Che cos'è un agente? · pag. 4»
+      label.textContent = (sec ? `${sec} · ` : '') + `${text().page} ${index + 1}`;
     };
     // Flag della slide in basso a sinistra, dal commento `<!-- tags: all, internal -->`: «all>internal»
     const flags = document.createElement('div');

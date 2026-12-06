@@ -27,17 +27,30 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 ## Di che cosa parleremo
 
 <div class="path agenda">
-  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
-  <div><b>2</b>Come funziona<span class="rng">30-67</span></div>
-  <div><b>3</b>Governance<span class="rng">68-139</span></div>
-  <div><b>4</b>Le trappole<span class="rng">140-159</span></div>
+  <div><b>01</b>Che cos'è<span class="rng">4-30</span></div>
+  <div><b>02</b>Come funziona<span class="rng">31-68</span></div>
+  <div><b>03</b>Governance<span class="rng">69-140</span></div>
+  <div><b>04</b>Le trappole<span class="rng">141-160</span></div>
 </div>
 
 <!-- tags: all -->
 
 ---
 
-## Il prompt e la creazione
+# 1. Che cos'è un agente?
+
+<div class="path">
+  <div class="here"><b>1</b>Che cos'è<span class="rng">4-30</span></div>
+  <div><b>2</b>Come funziona<span class="rng">31-68</span></div>
+  <div><b>3</b>Governance<span class="rng">69-140</span></div>
+  <div><b>4</b>Le trappole<span class="rng">141-160</span></div>
+</div>
+
+<!-- tags: all -->
+
+---
+
+## L'agente primo
 
 <img src="img/creazione.jpg" alt="La creazione di Adamo, a rete arancione" style="width:80%; aspect-ratio:1200/540; object-fit:cover; object-position:center 52%; mix-blend-mode:multiply; display:block; margin:0 auto;">
 
@@ -50,24 +63,11 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 ## Il prompt: claude -p
 
-<div class="live" data-demo="1"><code class="live-cmd-src">claude -p "…" --tools ""</code><span class="live-prompt-src">Sia la luce.</span></div>
+<div class="live" data-demo="1" data-tokens="1" data-out="170"><code class="live-cmd-src">claude -p "…" --tools ""</code><span class="live-prompt-src">Sia la luce.</span></div>
 
 `claude -p` (print): modalità **non interattiva**. Esegue il prompt, stampa la risposta ed esce. Con `--continue` riprende la conversazione.
 
 <!-- tags: all, internal -->
-
----
-
-# 1. Che cos'è un agente?
-
-<div class="path">
-  <div class="here"><b>1</b>Che cos'è<span class="rng">5-29</span></div>
-  <div><b>2</b>Come funziona<span class="rng">30-67</span></div>
-  <div><b>3</b>Governance<span class="rng">68-139</span></div>
-  <div><b>4</b>Le trappole<span class="rng">140-159</span></div>
-</div>
-
-<!-- tags: all -->
 
 ---
 
@@ -632,10 +632,10 @@ peso = peso - passo * pendenza
 <span class="muted">Il modello, il contesto, gli strumenti</span>
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
-  <div class="here"><b>2</b>Come funziona<span class="rng">30-67</span></div>
-  <div><b>3</b>Governance<span class="rng">68-139</span></div>
-  <div><b>4</b>Le trappole<span class="rng">140-159</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-30</span></div>
+  <div class="here"><b>2</b>Come funziona<span class="rng">31-68</span></div>
+  <div><b>3</b>Governance<span class="rng">69-140</span></div>
+  <div><b>4</b>Le trappole<span class="rng">141-160</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1188,10 +1188,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
-  <div><b>2</b>Come funziona<span class="rng">30-67</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">68-139</span></div>
-  <div><b>4</b>Le trappole<span class="rng">140-159</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-30</span></div>
+  <div><b>2</b>Come funziona<span class="rng">31-68</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">69-140</span></div>
+  <div><b>4</b>Le trappole<span class="rng">141-160</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2587,10 +2587,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### Anche l'agente usa euristiche
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">5-29</span></div>
-  <div><b>2</b>Come funziona<span class="rng">30-67</span></div>
-  <div><b>3</b>Governance<span class="rng">68-139</span></div>
-  <div class="here"><b>4</b>Le trappole<span class="rng">140-159</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-30</span></div>
+  <div><b>2</b>Come funziona<span class="rng">31-68</span></div>
+  <div><b>3</b>Governance<span class="rng">69-140</span></div>
+  <div class="here"><b>4</b>Le trappole<span class="rng">141-160</span></div>
 </div>
 
 <!-- tags: all, internal -->

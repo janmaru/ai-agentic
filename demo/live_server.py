@@ -13,6 +13,7 @@ import json
 import os
 import tempfile
 import threading
+from contextlib import closing
 from functools import cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -21,11 +22,18 @@ from urllib.parse import parse_qs, urlparse
 import cli_01_simple_call as demo1
 import cli_02_tool_use as demo2
 import cli_03_agent as demo3
+import tokens
 from claude_cli import ClaudeNotFound, stream_claude
 
 PORT = int(os.getenv("LIVE_DEMO_PORT", "8765"))
 ALLOWED_ORIGINS = {f"http://{h}:{p}" for h in ("localhost", "127.0.0.1") for p in (8000, 8001)}  # 8001: seconda copia delle slide (set internal)
 MAX_PROMPT = 2000
+# Un `claude -p` che resta muto per RUN_TIMEOUT secondi viene fermato: la demo non resta bloccata.
+# Capita, raramente, su una domanda di continuazione (--resume): il processo resta vivo senza scrivere nulla.
+RUN_TIMEOUT = float(os.getenv("LIVE_DEMO_TIMEOUT", "90"))
+# Ogni HEARTBEAT secondi senza novità si scrive un commento SSE: se la pagina è stata chiusa o
+# ricaricata la scrittura fallisce subito e Claude Code viene fermato, invece di tenere occupata la demo.
+HEARTBEAT = 5.0
 
 
 @cache
@@ -86,6 +94,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlparse(self.path)
+        if url.path == "/tokens":
+            return self._tokens(url)
         if url.path != "/run":
             return self._json(404, {"error": "not found"})
         if not self._origin_ok():
@@ -110,27 +120,43 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.flush()
 
         if not run_lock.acquire(blocking=False):
-            send({"kind": "error", "text": "C'è già una demo in esecuzione."})
+            send({"kind": "error", "text": "C'è già una demo in esecuzione: aspetta che finisca o riprova tra qualche secondo."})
             return send({"kind": "end"})
         try:
-            for step in stream_claude(prompt, demo["folder"](), demo["tools"], demo["allowed"],
-                                      demo["system"], resume):
-                if step["kind"] == "done":
-                    if step.get("session"):
-                        sessions[key] = step["session"]
-                    if key == "3":
-                        last_report["text"] = demo3.clean_report(step["result"])
-                        step["result"] = last_report["text"]
-                        step["can_save"] = True
-                send(step)
+            steps = stream_claude(prompt, demo["folder"](), demo["tools"], demo["allowed"],
+                                  demo["system"], resume, timeout=RUN_TIMEOUT, heartbeat=HEARTBEAT)
+            with closing(steps):  # pagina chiusa: il generatore si chiude subito e ferma Claude Code
+                for step in steps:
+                    if step["kind"] == "ping":  # commento SSE: il browser lo ignora, ma una pagina chiusa fa fallire la scrittura
+                        self.wfile.write(b": ping\n\n")
+                        self.wfile.flush()
+                        continue
+                    if step["kind"] == "done":
+                        if step.get("session"):
+                            sessions[key] = step["session"]
+                        if key == "3":
+                            last_report["text"] = demo3.clean_report(step["result"])
+                            step["result"] = last_report["text"]
+                            step["can_save"] = True
+                    send(step)
             send({"kind": "end"})
         except ClaudeNotFound as exc:
             send({"kind": "error", "text": str(exc)})
             send({"kind": "end"})
         except (BrokenPipeError, ConnectionResetError):
-            pass  # la slide si è chiusa: stream_claude ha già fermato Claude Code
+            pass  # la slide si è chiusa: closing() ha già fermato Claude Code
         finally:
             run_lock.release()
+
+    def _tokens(self, url):
+        # Token del prompt per la finestra live: pezzi e ID del tokenizer di esempio, conteggio esatto di Claude.
+        if not self._origin_ok():
+            return self._json(403, {"error": "origin not allowed"})
+        text = parse_qs(url.query).get("text", [""])[0][:MAX_PROMPT]
+        if not text:
+            return self._json(200, {"tokens": [], "claude": None, "encoding": tokens.ENCODING})
+        self._json(200, {"tokens": tokens.example_tokens(text), "claude": tokens.claude_count(text),
+                         "encoding": tokens.ENCODING})
 
     def do_OPTIONS(self):
         if not self._origin_ok():

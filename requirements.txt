@@ -5,6 +5,7 @@ mkslides==2.0.24
 anthropic==2.14.0
 python-dotenv==1.2.4
 rich==15.0.0
+tiktoken==0.14.0
 
 # Tests
 pytest==9.2.0

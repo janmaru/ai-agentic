@@ -28,17 +28,30 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 ## What we will talk about
 
 <div class="path agenda">
-  <div><b>1</b>What is it<span class="rng">5-29</span></div>
-  <div><b>2</b>How it works<span class="rng">30-67</span></div>
-  <div><b>3</b>Governance<span class="rng">68-139</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">140-159</span></div>
+  <div><b>01</b>What is it<span class="rng">4-30</span></div>
+  <div><b>02</b>How it works<span class="rng">31-68</span></div>
+  <div><b>03</b>Governance<span class="rng">69-140</span></div>
+  <div><b>04</b>The pitfalls<span class="rng">141-160</span></div>
 </div>
 
 <!-- tags: all -->
 
 ---
 
-## The prompt and the creation
+# 1. What is an agent?
+
+<div class="path">
+  <div class="here"><b>1</b>What is it<span class="rng">4-30</span></div>
+  <div><b>2</b>How it works<span class="rng">31-68</span></div>
+  <div><b>3</b>Governance<span class="rng">69-140</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">141-160</span></div>
+</div>
+
+<!-- tags: all -->
+
+---
+
+## The prime agent
 
 <img src="img/creazione.jpg" alt="The Creation of Adam, in an orange net" style="width:80%; aspect-ratio:1200/540; object-fit:cover; object-position:center 52%; mix-blend-mode:multiply; display:block; margin:0 auto;">
 
@@ -51,24 +64,11 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 ## The prompt: claude -p
 
-<div class="live" data-demo="1"><code class="live-cmd-src">claude -p "…" --tools ""</code><span class="live-prompt-src">Let there be light.</span></div>
+<div class="live" data-demo="1" data-tokens="1" data-out="170"><code class="live-cmd-src">claude -p "…" --tools ""</code><span class="live-prompt-src">Let there be light.</span></div>
 
 `claude -p` (print): **non-interactive** mode. It runs the prompt, prints the answer and exits. With `--continue` it resumes the conversation.
 
 <!-- tags: all, internal -->
-
----
-
-# 1. What is an agent?
-
-<div class="path">
-  <div class="here"><b>1</b>What is it<span class="rng">5-29</span></div>
-  <div><b>2</b>How it works<span class="rng">30-67</span></div>
-  <div><b>3</b>Governance<span class="rng">68-139</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">140-159</span></div>
-</div>
-
-<!-- tags: all -->
 
 ---
 
@@ -633,10 +633,10 @@ weight = weight - step * slope
 <span class="muted">The model, the context, the tools</span>
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">5-29</span></div>
-  <div class="here"><b>2</b>How it works<span class="rng">30-67</span></div>
-  <div><b>3</b>Governance<span class="rng">68-139</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">140-159</span></div>
+  <div><b>1</b>What is it<span class="rng">4-30</span></div>
+  <div class="here"><b>2</b>How it works<span class="rng">31-68</span></div>
+  <div><b>3</b>Governance<span class="rng">69-140</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">141-160</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1189,10 +1189,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">5-29</span></div>
-  <div><b>2</b>How it works<span class="rng">30-67</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">68-139</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">140-159</span></div>
+  <div><b>1</b>What is it<span class="rng">4-30</span></div>
+  <div><b>2</b>How it works<span class="rng">31-68</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">69-140</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">141-160</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2588,10 +2588,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### The agent uses heuristics too
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">5-29</span></div>
-  <div><b>2</b>How it works<span class="rng">30-67</span></div>
-  <div><b>3</b>Governance<span class="rng">68-139</span></div>
-  <div class="here"><b>4</b>The pitfalls<span class="rng">140-159</span></div>
+  <div><b>1</b>What is it<span class="rng">4-30</span></div>
+  <div><b>2</b>How it works<span class="rng">31-68</span></div>
+  <div><b>3</b>Governance<span class="rng">69-140</span></div>
+  <div class="here"><b>4</b>The pitfalls<span class="rng">141-160</span></div>
 </div>
 
 <!-- tags: all, internal -->
