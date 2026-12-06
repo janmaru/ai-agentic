@@ -9,6 +9,7 @@ revealjs:
   history: true
   slideNumber: false   # il numero è nell'etichetta in alto a sinistra (slides/pagenum.js)
   hash: true
+  hashOneBasedIndex: true   # l'URL conta da 1 come l'etichetta in alto: #/6 è la pag. 6
   transition: slide
   width: 1280
   height: 720

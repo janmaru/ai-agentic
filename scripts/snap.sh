@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Screenshot della slide N dal server di `make serve`. Uso: scripts/snap.sh N [it|en]
+# Screenshot della pagina N (= #/N, l'URL conta da 1) dal server di `make serve`. Uso: scripts/snap.sh N [it|en]
 # it = :8000 (default), en = :8001. Stampa il percorso del PNG (in .claude/review/shots/, fuori da git).
 set -euo pipefail
 n="${1:?uso: scripts/snap.sh N [it|en]}"

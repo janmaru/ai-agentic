@@ -1,6 +1,6 @@
 """Gli intervalli di pagine nel navigator e nelle copertine devono coincidere con le sezioni reali.
 
-Gli intervalli sono numeri di pagina, che partono da 1: pagina = indice dell'URL + 1.
+Gli intervalli sono numeri di pagina, che partono da 1 come l'URL (#/N = pag. N, hashOneBasedIndex).
 Le sezioni iniziano alle copertine «# N. Titolo»;
 l'ultima finisce prima della slide finale «# Grazie» («# Thank you» nel deck inglese).
 Vale per entrambe le lingue. Regola in .claude/rules/slides.md.

@@ -21,7 +21,9 @@ Traduzione: tutto il deck (intro, sezioni 1-4 e «Thank you»), tradotto il 2026
 - i prompt delle finestre live (`#/4`, `#/62`, `#/76`-`#/78`, `#/86`, `#/96`, `#/97`, `#/99`) sono in inglese: la demo 7 chiede di rispondere in inglese; i dati delle demo 2 e 3 restano in italiano.
 Rivista da `slide-reviewer` solo su un campione (indici 1, 2, 10, 23, 46, 52, 53, 66, 67, 87, 108, 111, 117, 125, 126, 128), non sull'intero deck; non rivista con l'autore. Difetto già presente e identico nelle due lingue: in `#/67` il riquadro «Related Work» esce dal bordo inferiore (da riverificare con Opera: gli screenshot di Edge possono differire).
 
-## Mappa delle slide (indici URL, `#/N`, la copertina è 0; la pagina mostrata è N + 1)
+## Mappa delle slide (indici da 0, come erano gli URL fino al 06/12: oggi URL ed etichetta sono N + 1)
+
+Dal 06/12 l'URL conta da 1 (`hashOneBasedIndex`): `#/6` è la pag. 6. I numeri `#/N` scritti in questo file prima di allora, comprese le note del 06/12, sono indici da 0: la pagina è N + 1.
 
 | # | Slide |
 |---|-------|
