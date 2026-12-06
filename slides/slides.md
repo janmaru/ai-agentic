@@ -27,10 +27,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 ## Di che cosa parleremo
 
 <div class="path agenda">
-  <div><b>01</b>Che cos'è<span class="rng">4-30</span></div>
-  <div><b>02</b>Come funziona<span class="rng">31-68</span></div>
-  <div><b>03</b>Governance<span class="rng">69-140</span></div>
-  <div><b>04</b>Le trappole<span class="rng">141-160</span></div>
+  <div><b>01</b>Che cos'è<span class="rng">4-32</span></div>
+  <div><b>02</b>Come funziona<span class="rng">33-70</span></div>
+  <div><b>03</b>Governance<span class="rng">71-142</span></div>
+  <div><b>04</b>Le trappole<span class="rng">143-162</span></div>
 </div>
 
 <!-- tags: all -->
@@ -40,10 +40,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 # 1. Che cos'è un agente?
 
 <div class="path">
-  <div class="here"><b>1</b>Che cos'è<span class="rng">4-30</span></div>
-  <div><b>2</b>Come funziona<span class="rng">31-68</span></div>
-  <div><b>3</b>Governance<span class="rng">69-140</span></div>
-  <div><b>4</b>Le trappole<span class="rng">141-160</span></div>
+  <div class="here"><b>1</b>Che cos'è<span class="rng">4-32</span></div>
+  <div><b>2</b>Come funziona<span class="rng">33-70</span></div>
+  <div><b>3</b>Governance<span class="rng">71-142</span></div>
+  <div><b>4</b>Le trappole<span class="rng">143-162</span></div>
 </div>
 
 <!-- tags: all -->
@@ -77,13 +77,14 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
   <div class="agent">
     <div class="agent-io">prompt</div>
     <div class="agent-arrow">→</div>
-    <div class="agent-core black">
+    <div class="agent-core black iface">
       <div class="black-q">Agente<br><span class="black-sub">(Claude Code)</span></div>
       <div class="seg-row">
-        <div class="seg"><span class="seg-dot"></span>Interfaccia</div>
-        <div class="seg"><span class="seg-dot"></span>Contratto</div>
-        <div class="seg"><span class="seg-dot"></span>Funzionalità</div>
+        <div class="seg"><span class="seg-dot"></span><code>claude -p</code></div>
+        <div class="seg"><span class="seg-dot"></span><code>--tools</code></div>
+        <div class="seg"><span class="seg-dot"></span><code>--continue</code></div>
       </div>
+      <div class="seg-caption">interfaccia pubblica</div>
     </div>
     <div class="agent-arrow">→</div>
     <div class="agent-io out">&amp;lt;code&amp;gt;</div>
@@ -94,9 +95,38 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 ---
 
+## Il sillogismo
+
+<div class="myth">
+  <div class="myth-line">L'agente è una black box: chiunque può usarla.</div>
+  <div class="myth-line">Un prompt può generare codice.</div>
+  <div class="myth-line myth-end"><span class="myth-so">∴</span> Chiunque può fare il software engineer.</div>
+  <div class="myth-stamp fragment custom" role="img" aria-label="Timbro postale: mito, fallacia logica">
+    <svg viewBox="0 0 340 200" aria-hidden="true">
+      <defs>
+        <filter id="st-ink"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+        <path id="st-ring" d="M100,100 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"/>
+      </defs>
+      <g filter="url(#st-ink)">
+        <circle class="st-line" cx="100" cy="100" r="93"/>
+        <circle class="st-line thin" cx="100" cy="100" r="62"/>
+        <text class="st-arc"><textPath href="#st-ring">FALLACIA LOGICA ★ FALLACIA LOGICA ★ </textPath></text>
+        <text class="st-word" x="100" y="112">MITO</text>
+        <path class="st-wave" d="M200,70 q17,-12 34,0 t34,0 t34,0 t34,0"/>
+        <path class="st-wave" d="M200,100 q17,-12 34,0 t34,0 t34,0 t34,0"/>
+        <path class="st-wave" d="M200,130 q17,-12 34,0 t34,0 t34,0 t34,0"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- tags: all, internal -->
+
+---
+
 ## Chiunque può scrivere codice
 
-<img src="img/topo-cuoco.jpg" alt="Un topo con il cappello da cuoco davanti a una pentola e a un portatile, a rete arancione e blu" style="width:80%; aspect-ratio:4/3; object-fit:contain; mix-blend-mode:multiply; display:block; margin:0 auto; max-height:520px;">
+<img src="img/topo-cuoco.jpg" alt="Un topo con il cappello da cuoco davanti a una pentola e a un portatile, a rete arancione e blu" style="width:80%; aspect-ratio:4/3; object-fit:contain; mix-blend-mode:multiply; display:block; margin:0 auto; max-height:460px;">
 
 > «Anyone can cook.»
 > <small>Ratatouille, 2007</small>
@@ -105,13 +135,13 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 ---
 
-## Affidabilità
+## È affidabile?
 
 <div class="cli-frame">
   <div class="agent">
     <div class="agent-io wide">crea sito ecommerce come amazon</div>
     <div class="agent-arrow">→</div>
-    <div class="agent-core black">
+    <div class="agent-core black iface">
       <div class="black-q">Agente<br><span class="black-sub">(Claude Code)</span></div>
     </div>
     <div class="agent-arrow">→</div>
@@ -157,6 +187,16 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
   </div>
   </div>
 </div>
+
+<!-- tags: all, internal -->
+
+---
+
+## Affidabilità
+
+<p class="tg-def">produrre risultati <b class="tg-w">corretti</b> e <b class="tg-w">coerenti</b></p>
+
+<svg class="tg" viewBox="0 0 1080 340" role="img" aria-label="Tre bersagli: colpi sparsi dentro il cerchio centrale (corretti, non coerenti), colpi raggruppati fuori centro (coerenti, non corretti), colpi raggruppati al centro (affidabile)"><circle class="tg-ring fill" cx="180" cy="150" r="110"/><circle class="tg-ring" cx="180" cy="150" r="89"/><circle class="tg-ring fill" cx="180" cy="150" r="69"/><circle class="tg-ring" cx="180" cy="150" r="47"/><circle class="tg-ring fill" cx="180" cy="150" r="32"/><circle class="tg-center" cx="180" cy="150" r="5"/><circle class="tg-hit " cx="163" cy="144" r="8"/><circle class="tg-hit " cx="189" cy="131" r="8"/><circle class="tg-hit " cx="199" cy="157" r="8"/><circle class="tg-hit " cx="175" cy="168" r="8"/><circle class="tg-hit " cx="182" cy="148" r="8"/><circle class="tg-ring fill" cx="540" cy="150" r="110"/><circle class="tg-ring" cx="540" cy="150" r="89"/><circle class="tg-ring fill" cx="540" cy="150" r="69"/><circle class="tg-ring" cx="540" cy="150" r="47"/><circle class="tg-ring fill" cx="540" cy="150" r="32"/><circle class="tg-center" cx="540" cy="150" r="5"/><circle class="tg-hit " cx="590" cy="98" r="8"/><circle class="tg-hit " cx="606" cy="106" r="8"/><circle class="tg-hit " cx="598" cy="82" r="8"/><circle class="tg-hit " cx="580" cy="112" r="8"/><circle class="tg-hit " cx="614" cy="86" r="8"/><circle class="tg-ring fill" cx="900" cy="150" r="110"/><circle class="tg-ring" cx="900" cy="150" r="89"/><circle class="tg-ring fill" cx="900" cy="150" r="69"/><circle class="tg-ring" cx="900" cy="150" r="47"/><circle class="tg-ring fill" cx="900" cy="150" r="32"/><circle class="tg-center" cx="900" cy="150" r="5"/><circle class="tg-hit ok" cx="895" cy="147" r="6"/><circle class="tg-hit ok" cx="904" cy="144" r="6"/><circle class="tg-hit ok" cx="901" cy="155" r="6"/><circle class="tg-hit ok" cx="894" cy="154" r="6"/><circle class="tg-hit ok" cx="906" cy="152" r="6"/><text class="tg-label" x="180" y="315">corretti, non coerenti</text><text class="tg-label" x="540" y="315">coerenti, non corretti</text><text class="tg-label ok" x="900" y="315">affidabile</text></svg>
 
 <!-- tags: all, internal -->
 
@@ -632,10 +672,10 @@ peso = peso - passo * pendenza
 <span class="muted">Il modello, il contesto, gli strumenti</span>
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-30</span></div>
-  <div class="here"><b>2</b>Come funziona<span class="rng">31-68</span></div>
-  <div><b>3</b>Governance<span class="rng">69-140</span></div>
-  <div><b>4</b>Le trappole<span class="rng">141-160</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-32</span></div>
+  <div class="here"><b>2</b>Come funziona<span class="rng">33-70</span></div>
+  <div><b>3</b>Governance<span class="rng">71-142</span></div>
+  <div><b>4</b>Le trappole<span class="rng">143-162</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1188,10 +1228,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-30</span></div>
-  <div><b>2</b>Come funziona<span class="rng">31-68</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">69-140</span></div>
-  <div><b>4</b>Le trappole<span class="rng">141-160</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-32</span></div>
+  <div><b>2</b>Come funziona<span class="rng">33-70</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">71-142</span></div>
+  <div><b>4</b>Le trappole<span class="rng">143-162</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2587,10 +2627,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### Anche l'agente usa euristiche
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-30</span></div>
-  <div><b>2</b>Come funziona<span class="rng">31-68</span></div>
-  <div><b>3</b>Governance<span class="rng">69-140</span></div>
-  <div class="here"><b>4</b>Le trappole<span class="rng">141-160</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-32</span></div>
+  <div><b>2</b>Come funziona<span class="rng">33-70</span></div>
+  <div><b>3</b>Governance<span class="rng">71-142</span></div>
+  <div class="here"><b>4</b>Le trappole<span class="rng">143-162</span></div>
 </div>
 
 <!-- tags: all, internal -->
