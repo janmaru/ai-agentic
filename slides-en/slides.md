@@ -28,10 +28,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 ## What we will talk about
 
 <div class="path agenda">
-  <div><b>01</b>What is it<span class="rng">4-32</span></div>
-  <div><b>02</b>How it works<span class="rng">33-70</span></div>
-  <div><b>03</b>Governance<span class="rng">71-142</span></div>
-  <div><b>04</b>The pitfalls<span class="rng">143-162</span></div>
+  <div><b>01</b>What is it<span class="rng">4-33</span></div>
+  <div><b>02</b>How it works<span class="rng">34-71</span></div>
+  <div><b>03</b>Governance<span class="rng">72-143</span></div>
+  <div><b>04</b>The pitfalls<span class="rng">144-163</span></div>
 </div>
 
 <!-- tags: all -->
@@ -41,10 +41,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 # 1. What is an agent?
 
 <div class="path">
-  <div class="here"><b>1</b>What is it<span class="rng">4-32</span></div>
-  <div><b>2</b>How it works<span class="rng">33-70</span></div>
-  <div><b>3</b>Governance<span class="rng">71-142</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">143-162</span></div>
+  <div class="here"><b>1</b>What is it<span class="rng">4-33</span></div>
+  <div><b>2</b>How it works<span class="rng">34-71</span></div>
+  <div><b>3</b>Governance<span class="rng">72-143</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">144-163</span></div>
 </div>
 
 <!-- tags: all -->
@@ -287,29 +287,33 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 ---
 
-## So what?
+## Opening the black box
 
-To achieve **governance** we must understand the internal state of the black box: it has to be opened.
-
-<img class="sled-img" src="img/slitta.jpg" alt="A team of sled dogs pulls a sled carrying a large cube closed by straps, with an explorer on skis beside it">
+<img class="safe-img" src="img/cassaforte.jpg" alt="Two burglars at an old safe marked AI, its door already ajar: one listens to the combination clicks with a stethoscope, the other holds up a lantern">
 
 <!-- tags: all, internal -->
 
 ---
 
-## Deterministic and stochastic
+## Inside the black box
 
 <div class="cli-frame">
   <div class="agent">
     <div class="agent-io">prompt</div>
     <div class="agent-arrow">→</div>
-    <div class="agent-core">
-      <div class="agent-title">Agent</div>
+    <div class="agent-core black iface open">
       <div class="agent-inner">
-        <div class="agent-box fill-a">stochastic</div>
-        <div class="agent-loop">⇄</div>
-        <div class="agent-box fill-b">deterministic</div>
+        <div class="agent-box fill-a">generative<span class="box-sub">the model</span></div>
+        <div class="agent-loop duo"><span class="to-det">→</span><span class="to-gen">←</span></div>
+        <div class="agent-box fill-b">deterministic<span class="box-sub">the scripts</span></div>
       </div>
+      <div class="black-cover fragment fade-out"><div class="black-q">Agent<br><span class="black-sub">(Claude Code)</span></div></div>
+      <div class="seg-row">
+        <div class="seg"><span class="seg-dot"></span><code>claude -p</code></div>
+        <div class="seg"><span class="seg-dot"></span><code>--tools</code></div>
+        <div class="seg"><span class="seg-dot"></span><code>--continue</code></div>
+      </div>
+      <div class="seg-caption">public interface</div>
     </div>
     <div class="agent-arrow">→</div>
     <div class="agent-io out">&amp;lt;code&amp;gt;</div>
@@ -322,9 +326,9 @@ To achieve **governance** we must understand the internal state of the black box
 
 ## Deterministic systems
 
-<p class="below muted">traditional programming</p>
+<p class="below muted">Same data, same result.</p>
 
-<div class="ml">
+<div class="ml pair">
   <div class="ml-col">
     <div class="ml-box">Data</div>
     <div class="ml-box focus det">Program</div>
@@ -338,6 +342,20 @@ To achieve **governance** we must understand the internal state of the black box
 The rules are written by a dev.
 
 <!-- tags: all, internal -->
+
+---
+
+## Generative is stochastic
+
+<div class="stairs">
+  <div class="step s1"><b>random</b><span>you don’t know which outcome, but you know the possible ones</span></div>
+  <div class="step s2"><b>probabilistic</b><span class="step-f">p : Ω → [0, 1]</span><span>assigns each element of the sample space a measure</span></div>
+  <div class="step s3 top"><b>stochastic</b><span class="step-f">{X<sub>t</sub>}<sub>t ∈ T</sub></span><span>random variables indexed by one or more parameters, often time</span><span class="step-ex">e.g. the random walk</span></div>
+</div>
+
+<p class="stairs-close">It picks one token at a time: same prompt, a different path.</p>
+
+<!-- tags: all -->
 
 ---
 
@@ -369,7 +387,12 @@ The rules are written by a dev.
 
 ## Stochastic
 
+<div class="walk">
 <img src="img/stocastico.jpg" alt="Many broken trajectories starting from the same point and fanning out over time, one highlighted" class="prob-img">
+<span class="walk-start">prompt</span>
+<span class="walk-axis">one token after another →</span>
+<span class="walk-ends">different answers</span>
+</div>
 
 <p class="series">Random, probabilistic, stochastic</p>
 
@@ -396,20 +419,22 @@ Stochastic: the emphasis is on random behavior over time.
 
 ## Stochastic systems
 
-<p class="below muted">machine learning (ML) · deep learning: a neural network, an LLM</p>
+<p class="below muted">Same data, different results.</p>
 
-<div class="ml">
+<div class="ml pair">
   <div class="ml-col">
-    <div class="ml-box">Texts<div class="ml-sub">Before the release, run the …</div></div>
-    <div class="ml-box">Expected text<div class="ml-sub">next token: tests</div></div>
+    <div class="ml-box">Examples</div>
+    <div class="ml-cap">Before the release, run the …</div>
+    <div class="ml-box">Expected answers</div>
+    <div class="ml-cap out">tests</div>
   </div>
   <div class="agent-arrow">→</div>
   <div class="ml-box">Neural network</div>
   <div class="agent-arrow">→</div>
-  <div class="ml-box focus">Model (LLM)</div>
+  <div class="ml-box focus">Model</div>
 </div>
 
-The model learned from experience: the machine finds the rules from examples.
+The rules are found by the machine.
 
 <!-- tags: all, internal -->
 
@@ -417,31 +442,35 @@ The model learned from experience: the machine finds the rules from examples.
 
 ## Learning is a cycle
 
-<div class="ml">
-  <div class="ml-box"><div class="tok-chips"><span>run</span><span>the</span></div></div>
-  <div class="agent-arrow">→</div>
-  <div class="ml-box focus">Layer 1*</div>
-  <div class="agent-arrow">→</div>
-  <div class="ml-box focus">Layer 2</div>
-  <div class="agent-arrow">→</div>
-  <div class="ml-box focus">Layer 3</div>
-  <div class="agent-arrow">→</div>
-  <div class="ml-col ml-out">
-    <div class="ml-box"><div class="tok-chips"><span>commit</span></div><span class="cross">✗</span></div>
-    <div class="agent-arrow down">↓</div>
-    <div class="ml-box"><div class="tok-chips"><span>tests</span></div><span class="muted">expected</span></div>
-  </div>
-</div>
+<svg class="lc" viewBox="0 0 1100 440" role="img" aria-label="The learning loop: the context goes into the model, the prediction “commit” is wrong against the expected “tests”, the cost measures the error and falls from 100 to 0 as the loop repeats, the optimizer corrects the model’s weights and the loop starts again">
+<defs><marker id="lc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text class="lc-in" x="505" y="40">Before the release, run the …</text>
+<path class="lc-link" d="M505 54 V104" marker-end="url(#lc-arr)"/>
+<rect class="lc-model" x="355" y="110" width="300" height="110" rx="16"/>
+<text class="lc-h model" x="505" y="160">Model</text>
+<text class="lc-s model" x="505" y="194">(transformer)</text>
+<path class="lc-link" d="M659 165 H764" marker-end="url(#lc-arr)"/>
+<text class="lc-l" x="711" y="150">prediction</text>
+<rect class="lc-box" x="770" y="120" width="150" height="90" rx="14"/>
+<text class="lc-tok" x="845" y="160">commit</text>
+<text class="lc-x" x="845" y="196">✗</text>
+<rect class="lc-box" x="940" y="120" width="150" height="90" rx="14"/>
+<text class="lc-tok" x="1015" y="160">tests</text>
+<text class="lc-s" x="1015" y="194">expected</text>
+<path class="lc-link" d="M930 214 V276" marker-end="url(#lc-arr)"/>
+<rect class="lc-box" x="800" y="282" width="260" height="140" rx="14"/>
+<text class="lc-h" x="930" y="320">Cost (error)</text>
+<text class="lc-n" x="834" y="354">100</text>
+<polyline class="lc-curve" points="862,348 876,358 890,367 904,373 918,379 932,383 946,386 960,389 974,391 988,393 1002,394 1016,396 1030,396"/>
+<text class="lc-n" x="1044" y="404">0</text>
+<path class="lc-link" d="M796 352 H364" marker-end="url(#lc-arr)"/>
+<rect class="lc-box" x="60" y="300" width="300" height="104" rx="14"/>
+<text class="lc-h" x="210" y="342">Optimizer</text>
+<text class="lc-s" x="210" y="378">corrects the weights</text>
+<path class="lc-link" d="M210 296 V165 H349" marker-end="url(#lc-arr)"/>
+</svg>
 
-<div class="ml">
-  <div class="ml-box">Corrected weights</div>
-  <div class="agent-arrow">←</div>
-  <div class="ml-box">Error: distance from the expected</div>
-</div>
-
-Repeated millions of times, on examples.
-
-<p class="below muted">* A computation graph, like the ones built by frameworks such as TensorFlow.</p>
+<p class="lc-close">Like cat / not cat, but with ~200,000 classes: one per token.</p>
 
 <!-- tags: all -->
 
@@ -667,10 +696,10 @@ weight = weight - step * slope
 <span class="muted">The model, the context, the tools</span>
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-32</span></div>
-  <div class="here"><b>2</b>How it works<span class="rng">33-70</span></div>
-  <div><b>3</b>Governance<span class="rng">71-142</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">143-162</span></div>
+  <div><b>1</b>What is it<span class="rng">4-33</span></div>
+  <div class="here"><b>2</b>How it works<span class="rng">34-71</span></div>
+  <div><b>3</b>Governance<span class="rng">72-143</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">144-163</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1223,10 +1252,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-32</span></div>
-  <div><b>2</b>How it works<span class="rng">33-70</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">71-142</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">143-162</span></div>
+  <div><b>1</b>What is it<span class="rng">4-33</span></div>
+  <div><b>2</b>How it works<span class="rng">34-71</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">72-143</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">144-163</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2622,10 +2651,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### The agent uses heuristics too
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-32</span></div>
-  <div><b>2</b>How it works<span class="rng">33-70</span></div>
-  <div><b>3</b>Governance<span class="rng">71-142</span></div>
-  <div class="here"><b>4</b>The pitfalls<span class="rng">143-162</span></div>
+  <div><b>1</b>What is it<span class="rng">4-33</span></div>
+  <div><b>2</b>How it works<span class="rng">34-71</span></div>
+  <div><b>3</b>Governance<span class="rng">72-143</span></div>
+  <div class="here"><b>4</b>The pitfalls<span class="rng">144-163</span></div>
 </div>
 
 <!-- tags: all, internal -->
