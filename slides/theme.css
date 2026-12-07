@@ -254,6 +254,9 @@
 /* Pag. 25: sotto ogni riquadro il suo esempio di completamento (il testo, poi il token atteso in arancione) */
 .reveal .ml-cap { align-self: center; margin: -0.1em 0 0.2em; padding: 0.1em 0.6em; border: 2px solid var(--muted); border-radius: 8px; font-size: 0.55em; color: var(--text); white-space: nowrap; }
 .reveal .ml-cap.out { border-color: var(--accent); background: var(--accent); color: var(--bg); font-weight: 700; }
+/* «Il token successivo» (pag. 27): il token estratto in arancione, e il giro che ricomincia */
+.reveal .ml-box.pick { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.reveal .ml-loop { margin: -0.2em 0 0.3em; font-size: 0.65em; color: var(--accent); }
 /* «Imparare è un ciclo» (pag. 26): il ciclo di addestramento (modello, previsione contro atteso, costo, ottimizzatore),
    ripreso dalla slide di TensorFlow dell'autore; il costo scende da 100 a 0 */
 .reveal svg.lc { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; }
@@ -400,17 +403,23 @@
 .reveal .step.top b, .reveal .step.top span { color: var(--bg); }
 .reveal .step span.step-ex { margin-top: 0.4em; font-style: italic; }
 .reveal .stairs-close { max-width: 1000px; margin: 0.9em auto 0; font-size: 0.75em; }
-/* «Affidabilità»: definizione e tre bersagli (corretti / coerenti / affidabile), SVG tg-* */
+/* «Affidabilità»: definizione e la domanda «Quando inizia il tempo Unix?» fatta tre volte, tre colonne di risposte
+   (la data giusta in tre formati / sempre la stessa data sbagliata, grigio tratteggiato / sempre la data giusta, verde --ok: esito positivo, l'arancione sembrava un errore), classi rel-* */
 .reveal .tg-def { font-size: 1.05em; margin: 0.2em 0 0.4em; }
 .reveal .tg-def .tg-w { color: var(--accent); }
-.reveal svg.tg { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; }
-.reveal .tg-ring { fill: var(--bg); stroke: color-mix(in srgb, var(--muted) 55%, transparent); stroke-width: 2; }
-.reveal .tg-ring.fill { fill: color-mix(in srgb, var(--muted) 20%, var(--bg)); }
-.reveal .tg-center { fill: var(--muted); }
-.reveal .tg-hit { fill: var(--text); }
-.reveal .tg-hit.ok { fill: var(--accent); }
-.reveal .tg-label { fill: var(--text); font-size: 25px; text-anchor: middle; }
-.reveal .tg-label.ok { fill: var(--accent); font-weight: 700; }
+.reveal .rel-q { display: table; margin: 0.4em auto 0.8em; padding: 0.15em 0.8em; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 0.7em; }
+.reveal .rel { display: flex; justify-content: center; gap: 1.2em; }
+.reveal .rel-col { display: flex; flex-direction: column; align-items: center; width: 7.6em; }
+.reveal .rel-ans { display: flex; flex-direction: column; width: 100%; padding: 0.35em 0; border: 2px solid color-mix(in srgb, var(--muted) 35%, transparent); border-radius: 18px; background: var(--node); }
+.reveal .rel-a { padding: 0.22em 0; text-align: center; font-size: 0.82em; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.reveal .rel-a + .rel-a { border-top: 1px solid color-mix(in srgb, var(--muted) 20%, transparent); }
+.reveal .rel-col.off .rel-ans { border-style: dashed; background: var(--bg); }
+.reveal .rel-col.off .rel-a { color: var(--muted); }
+.reveal .rel-col.ok .rel-ans { border: 3px solid var(--ok); background: var(--ok-soft); }
+.reveal .rel-col.ok .rel-a { color: var(--ok); font-weight: 700; }
+.reveal .rel-col.ok .rel-a + .rel-a { border-top-color: color-mix(in srgb, var(--ok) 25%, transparent); }
+.reveal .rel-label { margin: 0.7em 0 0; font-size: 0.6em; color: var(--muted); white-space: nowrap; }
+.reveal .rel-col.ok .rel-label { color: var(--ok); font-weight: 700; }
 /* Matrice del rischio (pag. 13): caselle dal grigio all'arancione secondo probabilità + impatto */
 .reveal .rm-q { font-size: 0.95em; color: var(--muted); margin: 0.1em 0 0.3em; }
 .reveal svg.rm { display: block; width: 100%; max-width: 1080px; height: auto; margin: -0.3em auto 0; }
@@ -499,6 +508,14 @@
 .reveal .txt-img > div { flex: 1; }
 .reveal .txt-img img { flex: none; width: 520px; margin: 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 .reveal img.turtles { display: block; width: 620px; margin: 0.4em auto 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
+/* «Chi controlla il controllore?» (pag. 14): l'immagine a sinistra e la storiella della vecchietta e dell'astronomo a destra, classi tt-* */
+.reveal .tt { display: flex; align-items: center; justify-content: center; gap: 1.2em; }
+.reveal .tt img.turtles { width: 500px; margin: 0; flex: none; }
+.reveal .tt-talk { display: flex; flex-direction: column; gap: 0.7em; max-width: 13em; text-align: left; font-size: 0.8em; }
+.reveal .tt-line { margin: 0; color: var(--text); }
+.reveal .tt-who { display: block; font-size: 0.65em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.reveal .tt-line.q { padding-left: 1.2em; }
+.reveal .tt-line.end { color: var(--accent); font-weight: 700; }
 .reveal img.prob-img { display: block; width: 700px; margin: 0.3em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 /* Stocastico (pag. 23): le traiettorie lette come un LLM; il punto di partenza è il prompt, ogni passo un token,
    ogni punto d'arrivo una risposta diversa (posizioni in percentuale sull'immagine img/stocastico.jpg) */

@@ -199,7 +199,13 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 <p class="tg-def">producing <b class="tg-w">correct</b> and <b class="tg-w">consistent</b> results</p>
 
-<svg class="tg" viewBox="0 0 1080 340" role="img" aria-label="Three targets: hits scattered inside the central circle (correct, not consistent), hits grouped off centre (consistent, not correct), hits grouped in the centre (reliable)"><circle class="tg-ring fill" cx="180" cy="150" r="110"/><circle class="tg-ring" cx="180" cy="150" r="89"/><circle class="tg-ring fill" cx="180" cy="150" r="69"/><circle class="tg-ring" cx="180" cy="150" r="47"/><circle class="tg-ring fill" cx="180" cy="150" r="32"/><circle class="tg-center" cx="180" cy="150" r="5"/><circle class="tg-hit " cx="163" cy="144" r="8"/><circle class="tg-hit " cx="189" cy="131" r="8"/><circle class="tg-hit " cx="199" cy="157" r="8"/><circle class="tg-hit " cx="175" cy="168" r="8"/><circle class="tg-hit " cx="182" cy="148" r="8"/><circle class="tg-ring fill" cx="540" cy="150" r="110"/><circle class="tg-ring" cx="540" cy="150" r="89"/><circle class="tg-ring fill" cx="540" cy="150" r="69"/><circle class="tg-ring" cx="540" cy="150" r="47"/><circle class="tg-ring fill" cx="540" cy="150" r="32"/><circle class="tg-center" cx="540" cy="150" r="5"/><circle class="tg-hit " cx="590" cy="98" r="8"/><circle class="tg-hit " cx="606" cy="106" r="8"/><circle class="tg-hit " cx="598" cy="82" r="8"/><circle class="tg-hit " cx="580" cy="112" r="8"/><circle class="tg-hit " cx="614" cy="86" r="8"/><circle class="tg-ring fill" cx="900" cy="150" r="110"/><circle class="tg-ring" cx="900" cy="150" r="89"/><circle class="tg-ring fill" cx="900" cy="150" r="69"/><circle class="tg-ring" cx="900" cy="150" r="47"/><circle class="tg-ring fill" cx="900" cy="150" r="32"/><circle class="tg-center" cx="900" cy="150" r="5"/><circle class="tg-hit ok" cx="895" cy="147" r="6"/><circle class="tg-hit ok" cx="904" cy="144" r="6"/><circle class="tg-hit ok" cx="901" cy="155" r="6"/><circle class="tg-hit ok" cx="894" cy="154" r="6"/><circle class="tg-hit ok" cx="906" cy="152" r="6"/><text class="tg-label" x="180" y="315">correct, not consistent</text><text class="tg-label" x="540" y="315">consistent, not correct</text><text class="tg-label ok" x="900" y="315">reliable</text></svg>
+<p class="rel-q">When does Unix time begin?</p>
+
+<div class="rel" role="img" aria-label="The question “When does Unix time begin?” asked three times: the right date written three different ways (correct, not consistent), always the same wrong date (consistent, not correct), always the right date in the same format (reliable)">
+  <div class="rel-col"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">1 January 1970</span><span class="rel-a">1970-01-01</span></div><p class="rel-label">correct, not consistent</p></div>
+  <div class="rel-col off"><div class="rel-ans"><span class="rel-a">12/31/1969</span><span class="rel-a">12/31/1969</span><span class="rel-a">12/31/1969</span></div><p class="rel-label">consistent, not correct</p></div>
+  <div class="rel-col ok"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span></div><p class="rel-label">reliable</p></div>
+</div>
 
 <!-- tags: all, internal -->
 
@@ -259,7 +265,17 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 ## Who watches the watchmen?
 
-<img class="turtles" src="img/tartarughe.jpg" alt="The globe resting on the shell of a turtle, which stands on another turtle, and so on: a tower of turtles, smaller and fainter toward the bottom">
+<div class="tt">
+  <img class="turtles" src="img/tartarughe.jpg" alt="The globe resting on the shell of a turtle, which stands on another turtle, and so on: a tower of turtles, smaller and fainter toward the bottom">
+  <div class="tt-talk">
+  <p class="tt-line"><span class="tt-who">the old lady</span>“The Earth rests on the shell of a great turtle.”</p>
+  <p class="tt-line q"><span class="tt-who">the astronomer</span>“And what does the turtle rest on?”</p>
+  <p class="tt-line end"><span class="tt-who">the old lady</span>“Obviously: on another turtle.”</p>
+  </div>
+</div>
+
+Note:
+An old lady goes to hear an astronomer talk about the solar system. After two hours she raises her hand: “You've said a load of nonsense, the Earth rests on the shell of a great turtle.” The astronomer laughs: “Fine, but what does the turtle rest on?” And she says: “Obviously, on another turtle.”
 
 <!-- tags: all, internal -->
 
@@ -481,16 +497,18 @@ The rules are found by the machine.
 *Before the release, run the …*
 
 <div class="ml">
-  <div class="ml-box">Context</div>
+  <div class="ml-box">Prompt</div>
   <div class="agent-arrow">→</div>
   <div class="ml-box focus">LLM</div>
   <div class="agent-arrow">→</div>
   <div class="ml-col">
-    <div class="ml-box">tests · 62%</div>
+    <div class="ml-box pick">tests · 62%</div>
     <div class="ml-box">checks · 21%</div>
     <div class="ml-box">commits · 9%</div>
   </div>
 </div>
+
+<p class="ml-loop">↺ “tests” is appended to the prompt, and it starts again</p>
 
 The model does not decide: it assigns probabilities, and the token is drawn.
 

@@ -198,7 +198,13 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 <p class="tg-def">produrre risultati <b class="tg-w">corretti</b> e <b class="tg-w">coerenti</b></p>
 
-<svg class="tg" viewBox="0 0 1080 340" role="img" aria-label="Tre bersagli: colpi sparsi dentro il cerchio centrale (corretti, non coerenti), colpi raggruppati fuori centro (coerenti, non corretti), colpi raggruppati al centro (affidabile)"><circle class="tg-ring fill" cx="180" cy="150" r="110"/><circle class="tg-ring" cx="180" cy="150" r="89"/><circle class="tg-ring fill" cx="180" cy="150" r="69"/><circle class="tg-ring" cx="180" cy="150" r="47"/><circle class="tg-ring fill" cx="180" cy="150" r="32"/><circle class="tg-center" cx="180" cy="150" r="5"/><circle class="tg-hit " cx="163" cy="144" r="8"/><circle class="tg-hit " cx="189" cy="131" r="8"/><circle class="tg-hit " cx="199" cy="157" r="8"/><circle class="tg-hit " cx="175" cy="168" r="8"/><circle class="tg-hit " cx="182" cy="148" r="8"/><circle class="tg-ring fill" cx="540" cy="150" r="110"/><circle class="tg-ring" cx="540" cy="150" r="89"/><circle class="tg-ring fill" cx="540" cy="150" r="69"/><circle class="tg-ring" cx="540" cy="150" r="47"/><circle class="tg-ring fill" cx="540" cy="150" r="32"/><circle class="tg-center" cx="540" cy="150" r="5"/><circle class="tg-hit " cx="590" cy="98" r="8"/><circle class="tg-hit " cx="606" cy="106" r="8"/><circle class="tg-hit " cx="598" cy="82" r="8"/><circle class="tg-hit " cx="580" cy="112" r="8"/><circle class="tg-hit " cx="614" cy="86" r="8"/><circle class="tg-ring fill" cx="900" cy="150" r="110"/><circle class="tg-ring" cx="900" cy="150" r="89"/><circle class="tg-ring fill" cx="900" cy="150" r="69"/><circle class="tg-ring" cx="900" cy="150" r="47"/><circle class="tg-ring fill" cx="900" cy="150" r="32"/><circle class="tg-center" cx="900" cy="150" r="5"/><circle class="tg-hit ok" cx="895" cy="147" r="6"/><circle class="tg-hit ok" cx="904" cy="144" r="6"/><circle class="tg-hit ok" cx="901" cy="155" r="6"/><circle class="tg-hit ok" cx="894" cy="154" r="6"/><circle class="tg-hit ok" cx="906" cy="152" r="6"/><text class="tg-label" x="180" y="315">corretti, non coerenti</text><text class="tg-label" x="540" y="315">coerenti, non corretti</text><text class="tg-label ok" x="900" y="315">affidabile</text></svg>
+<p class="rel-q">Quando inizia il tempo Unix?</p>
+
+<div class="rel" role="img" aria-label="Tre volte la domanda «Quando inizia il tempo Unix?»: la data giusta scritta in tre modi diversi (corretti, non coerenti), sempre la stessa data sbagliata (coerenti, non corretti), sempre la data giusta nello stesso formato (affidabile)">
+  <div class="rel-col"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">1 gennaio 1970</span><span class="rel-a">1970-01-01</span></div><p class="rel-label">corretti, non coerenti</p></div>
+  <div class="rel-col off"><div class="rel-ans"><span class="rel-a">31/12/1969</span><span class="rel-a">31/12/1969</span><span class="rel-a">31/12/1969</span></div><p class="rel-label">coerenti, non corretti</p></div>
+  <div class="rel-col ok"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span></div><p class="rel-label">affidabile</p></div>
+</div>
 
 <!-- tags: all, internal -->
 
@@ -258,7 +264,17 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 ## Chi controlla il controllore?
 
-<img class="turtles" src="img/tartarughe.jpg" alt="Il globo terrestre sul guscio di una tartaruga, che sta su un'altra tartaruga, e così via: una torre di tartarughe sempre più piccole e sbiadite verso il basso">
+<div class="tt">
+  <img class="turtles" src="img/tartarughe.jpg" alt="Il globo terrestre sul guscio di una tartaruga, che sta su un'altra tartaruga, e così via: una torre di tartarughe sempre più piccole e sbiadite verso il basso">
+  <div class="tt-talk">
+  <p class="tt-line"><span class="tt-who">la vecchietta</span>«La Terra poggia sul guscio di una grande tartaruga.»</p>
+  <p class="tt-line q"><span class="tt-who">l'astronomo</span>«E la tartaruga, su cosa poggia?»</p>
+  <p class="tt-line end"><span class="tt-who">la vecchietta</span>«È ovvio: su un'altra tartaruga.»</p>
+  </div>
+</div>
+
+Note:
+Una vecchietta va a sentire un astronomo che parla del sistema solare. Dopo due ore alza la mano: «Ha detto un cumulo di sciocchezze, la Terra poggia sul guscio di una grande tartaruga». L'astronomo ride: «Ok, ma su cosa poggia la tartaruga?». E lei: «È ovvio, su un'altra tartaruga».
 
 <!-- tags: all, internal -->
 
@@ -480,16 +496,18 @@ Le regole le trova la macchina.
 *Prima del rilascio esegui i …*
 
 <div class="ml">
-  <div class="ml-box">Contesto</div>
+  <div class="ml-box">Prompt</div>
   <div class="agent-arrow">→</div>
   <div class="ml-box focus">LLM</div>
   <div class="agent-arrow">→</div>
   <div class="ml-col">
-    <div class="ml-box">test · 62%</div>
+    <div class="ml-box pick">test · 62%</div>
     <div class="ml-box">controlli · 21%</div>
     <div class="ml-box">commit · 9%</div>
   </div>
 </div>
+
+<p class="ml-loop">↺ «test» si aggiunge al prompt, e si ricomincia</p>
 
 Il modello non decide: assegna probabilità, e il token viene estratto.
 
