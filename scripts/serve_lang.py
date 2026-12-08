@@ -33,7 +33,7 @@ def main(lang: str, port: str, tag: str = "all") -> None:
     sync(tag, dest, lang)
     threading.Thread(target=watch, args=(tag, dest, lang), daemon=True).start()
     subprocess.run(
-        [sys.executable, "-m", "mkslides", "serve", str(dest), "-f", "mkslides.yml", "-a", f"localhost:{port}"],
+        [sys.executable, "scripts/mkslides_v.py", "serve", str(dest), "-f", "mkslides.yml", "-a", f"localhost:{port}"],
         cwd=ROOT,
         check=False,
     )

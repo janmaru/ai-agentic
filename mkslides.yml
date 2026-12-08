@@ -60,19 +60,19 @@ plugins:
     extra_javascript:
       - https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.6.0/plugin/mermaid/mermaid.js
   - extra_css:
-      - theme.css
+      - theme.css?v=${deck_version:}   # versione = timestamp della generazione (scripts/mkslides_v.py): il browser non usa la cache
   - name: LiveDemo   # finestre demo live (slides/live.js + demo/live_server.py)
     extra_javascript:
-      - live.js
+      - live.js?v=${deck_version:}
   - name: Decor   # disegni negli angoli delle slide (slides/decor.js, img/sprite/)
     extra_javascript:
-      - decor.js
+      - decor.js?v=${deck_version:}
   - name: Lang   # selettore IT | EN in alto a destra (slides/lang.js); va prima di PageNum, che ne usa i testi
     extra_javascript:
-      - lang.js
+      - lang.js?v=${deck_version:}
   - name: PageNum   # sezione e pagina in alto a sinistra (slides/pagenum.js)
     extra_javascript:
-      - pagenum.js
+      - pagenum.js?v=${deck_version:}
   - name: CodeColors   # separa tipi e funzioni predefinite nel codice (slides/codecolors.js)
     extra_javascript:
-      - codecolors.js
+      - codecolors.js?v=${deck_version:}

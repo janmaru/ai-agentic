@@ -10,19 +10,19 @@ setup:
 	@test -f .env || cp .env.example .env
 
 serve:            ## live-reload slides at http://localhost:8000 (it) and :8001 (en) + live demo server on :8765
-	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/serve_lang.py en 8001 & $(BIN)/mkslides serve slides
+	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/serve_lang.py en 8001 & $(PY) scripts/mkslides_v.py serve slides
 
 serve-tag:        ## solo le slide con un flag: make serve-tag TAG=internal (all = tutte); l'italiano richiede di rilanciare dopo una modifica
 	$(PY) scripts/filter_slides.py $(TAG) .tmp-slides
-	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/serve_lang.py en 8001 $(TAG) & $(BIN)/mkslides serve .tmp-slides -f mkslides.yml
+	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/serve_lang.py en 8001 $(TAG) & $(PY) scripts/mkslides_v.py serve .tmp-slides -f mkslides.yml
 
 live:             ## only the live demo server (for slides already served elsewhere)
 	$(PY) demo/live_server.py
 
 build:            ## static HTML into ./site (it) and ./site/en (en)
-	$(BIN)/mkslides build slides
+	$(PY) scripts/mkslides_v.py build slides
 	$(PY) scripts/filter_slides.py all .tmp-slides-en en
-	$(BIN)/mkslides build .tmp-slides-en -f mkslides.yml -d site/en
+	$(PY) scripts/mkslides_v.py build .tmp-slides-en -f mkslides.yml -d site/en
 
 test:             ## offline tests: demo tools + slide build
 	$(PY) -m pytest -q tests

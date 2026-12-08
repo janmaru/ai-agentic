@@ -28,10 +28,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 ## What we will talk about
 
 <div class="path agenda">
-  <div><b>01</b>What is it<span class="rng">4-33</span></div>
-  <div><b>02</b>How it works<span class="rng">34-71</span></div>
-  <div><b>03</b>Governance<span class="rng">72-143</span></div>
-  <div><b>04</b>The pitfalls<span class="rng">144-163</span></div>
+  <div><b>01</b>What is it<span class="rng">4-34</span></div>
+  <div><b>02</b>How it works<span class="rng">35-72</span></div>
+  <div><b>03</b>Governance<span class="rng">73-144</span></div>
+  <div><b>04</b>The pitfalls<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all -->
@@ -41,10 +41,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 # 1. What is an agent?
 
 <div class="path">
-  <div class="here"><b>1</b>What is it<span class="rng">4-33</span></div>
-  <div><b>2</b>How it works<span class="rng">34-71</span></div>
-  <div><b>3</b>Governance<span class="rng">72-143</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">144-163</span></div>
+  <div class="here"><b>1</b>What is it<span class="rng">4-34</span></div>
+  <div><b>2</b>How it works<span class="rng">35-72</span></div>
+  <div><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all -->
@@ -253,11 +253,11 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 ---
 
-## Risk control
+## Anatomy of risk
 
 <p class="rm-q">If the system is unreliable, how do I deal with the risks?</p>
 
-<svg class="rm" viewBox="0 0 1080 432" role="img" aria-label="Three by three risk matrix, likelihood across and impact up, from grey to orange. The risk sits in the high and likely cell: preventing moves it to a lower likelihood, mitigating to a lower impact"><defs><marker id="rm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="rm-c s2" x="330" y="30" width="110" height="110"/><rect class="rm-c s3" x="440" y="30" width="110" height="110"/><rect class="rm-c s4" x="550" y="30" width="110" height="110"/><rect class="rm-c s1" x="330" y="140" width="110" height="110"/><rect class="rm-c s2" x="440" y="140" width="110" height="110"/><rect class="rm-c s3" x="550" y="140" width="110" height="110"/><rect class="rm-c s0" x="330" y="250" width="110" height="110"/><rect class="rm-c s1" x="440" y="250" width="110" height="110"/><rect class="rm-c s2" x="550" y="250" width="110" height="110"/><text class="rm-tick" x="385" y="390">low</text><text class="rm-tick end" x="316" y="313">low</text><text class="rm-tick" x="495" y="390">medium</text><text class="rm-tick end" x="316" y="203">medium</text><text class="rm-tick" x="605" y="390">high</text><text class="rm-tick end" x="316" y="93">high</text><text class="rm-axis" x="495" y="426">likelihood →</text><text class="rm-axis" transform="translate(210 195) rotate(-90)">impact →</text><path class="rm-move" d="M579 85 H405" marker-end="url(#rm-arr)"/><path class="rm-move" d="M605 111 V285" marker-end="url(#rm-arr)"/><circle class="rm-risk" cx="605" cy="85" r="18"/><text class="rm-way" x="710" y="100"><tspan class="rm-w">← prevent</tspan></text><text class="rm-way sub" x="710" y="134">less likely</text><text class="rm-way" x="710" y="240"><tspan class="rm-w">↓ mitigate</tspan></text><text class="rm-way sub" x="710" y="274">less damage</text></svg>
+<svg class="rm" viewBox="0 0 1000 480" role="img" aria-label="Three by three risk matrix, likelihood across and impact up, from white to orange. The risk, a DROP TABLE on PostgreSQL run by the agent, sits in the high and likely cell: preventing (no DROP permission) moves it to a lower likelihood, mitigating (point-in-time recovery) to a lower impact"><defs><marker id="rm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="rm-c s2" x="300" y="80" width="110" height="110"/><rect class="rm-c s3" x="410" y="80" width="110" height="110"/><rect class="rm-c s4" x="520" y="80" width="110" height="110"/><rect class="rm-c s1" x="300" y="190" width="110" height="110"/><rect class="rm-c s2" x="410" y="190" width="110" height="110"/><rect class="rm-c s3" x="520" y="190" width="110" height="110"/><rect class="rm-c s0" x="300" y="300" width="110" height="110"/><rect class="rm-c s1" x="410" y="300" width="110" height="110"/><rect class="rm-c s2" x="520" y="300" width="110" height="110"/><text class="rm-tick" x="355" y="440">low</text><text class="rm-tick end" x="286" y="363">low</text><text class="rm-tick" x="465" y="440">medium</text><text class="rm-tick end" x="286" y="253">medium</text><text class="rm-tick" x="575" y="440">high</text><text class="rm-tick end" x="286" y="143">high</text><text class="rm-axis" x="465" y="476">likelihood →</text><text class="rm-axis" transform="translate(170 245) rotate(-90)">impact →</text><path class="rm-move" d="M551 135 H330" marker-end="url(#rm-arr)"/><text class="rm-way" x="300" y="58"><tspan class="rm-w">← prevent</tspan><tspan class="rm-s"> · no DROP permission</tspan></text><path class="rm-move" d="M575 159 V365" marker-end="url(#rm-arr)"/><text class="rm-way" x="654" y="355"><tspan class="rm-w">↓ mitigate</tspan></text><text class="rm-way rm-s" x="654" y="385">point-in-time recovery</text><circle class="rm-risk" cx="575" cy="135" r="16"/><text class="rm-what" x="654" y="135">DROP TABLE</text><text class="rm-way rm-s" x="654" y="163">on PostgreSQL</text></svg>
 
 <!-- tags: all, internal -->
 
@@ -266,9 +266,9 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 ## Who watches the watchmen?
 
 <div class="tt">
-  <img class="turtles" src="img/tartarughe.jpg" alt="The globe resting on the shell of a turtle, which stands on another turtle, and so on: a tower of turtles, smaller and fainter toward the bottom">
+  <img class="turtles" src="img/tartarughe-globo.jpg" alt="The globe, with blue oceans, on the shell of a turtle, which stands on another turtle; below, the hint of a third turtle">
   <div class="tt-talk">
-  <p class="tt-line"><span class="tt-who">the old lady</span>“The Earth rests on the shell of a great turtle.”</p>
+  <p class="tt-line"><span class="tt-who">the old lady</span>“<span class="tt-hl">You've talked a load of nonsense:</span> the Earth rests on the shell of a great turtle.”</p>
   <p class="tt-line q"><span class="tt-who">the astronomer</span>“And what does the turtle rest on?”</p>
   <p class="tt-line end"><span class="tt-who">the old lady</span>“Obviously: on another turtle.”</p>
   </div>
@@ -276,6 +276,39 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 Note:
 An old lady goes to hear an astronomer talk about the solar system. After two hours she raises her hand: “You've said a load of nonsense, the Earth rests on the shell of a great turtle.” The astronomer laughs: “Fine, but what does the turtle rest on?” And she says: “Obviously, on another turtle.”
+
+<!-- tags: all, internal -->
+
+---
+
+## Code and documentation
+
+<p class="rm-q">Who guarantees they are consistent?</p>
+
+<div class="cols dv">
+<div>
+
+<p class="dv-file">Sconto.cs</p>
+
+```csharp
+decimal Sconto(decimal totale)
+{
+    if (totale > 100)
+        return totale * 0.10m;
+    return 0;
+}
+```
+
+</div>
+<div>
+
+<p class="dv-file">docs/sconto.md <span class="dv-gen">generated by the agent</span></p>
+<div class="dv-doc"><b>Discount</b><br>Orders <span class="dv-x">of €100 or more</span> get a 10% discount.<div class="dv-impl">⇒ <code>totale <span class="dv-ring">&amp;gt;=</span> 100</code></div></div>
+
+</div>
+</div>
+
+<p class="dv-cap">Total €100: the code gives no discount, the documentation says it does.</p>
 
 <!-- tags: all, internal -->
 
@@ -714,10 +747,10 @@ weight = weight - step * slope
 <span class="muted">The model, the context, the tools</span>
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-33</span></div>
-  <div class="here"><b>2</b>How it works<span class="rng">34-71</span></div>
-  <div><b>3</b>Governance<span class="rng">72-143</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">144-163</span></div>
+  <div><b>1</b>What is it<span class="rng">4-34</span></div>
+  <div class="here"><b>2</b>How it works<span class="rng">35-72</span></div>
+  <div><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1270,10 +1303,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-33</span></div>
-  <div><b>2</b>How it works<span class="rng">34-71</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">72-143</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">144-163</span></div>
+  <div><b>1</b>What is it<span class="rng">4-34</span></div>
+  <div><b>2</b>How it works<span class="rng">35-72</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2669,10 +2702,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### The agent uses heuristics too
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-33</span></div>
-  <div><b>2</b>How it works<span class="rng">34-71</span></div>
-  <div><b>3</b>Governance<span class="rng">72-143</span></div>
-  <div class="here"><b>4</b>The pitfalls<span class="rng">144-163</span></div>
+  <div><b>1</b>What is it<span class="rng">4-34</span></div>
+  <div><b>2</b>How it works<span class="rng">35-72</span></div>
+  <div><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div class="here"><b>4</b>The pitfalls<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all, internal -->

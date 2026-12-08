@@ -27,10 +27,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 ## Di che cosa parleremo
 
 <div class="path agenda">
-  <div><b>01</b>Che cos'è<span class="rng">4-33</span></div>
-  <div><b>02</b>Come funziona<span class="rng">34-71</span></div>
-  <div><b>03</b>Governance<span class="rng">72-143</span></div>
-  <div><b>04</b>Le trappole<span class="rng">144-163</span></div>
+  <div><b>01</b>Che cos'è<span class="rng">4-34</span></div>
+  <div><b>02</b>Come funziona<span class="rng">35-72</span></div>
+  <div><b>03</b>Governance<span class="rng">73-144</span></div>
+  <div><b>04</b>Le trappole<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all -->
@@ -40,10 +40,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 # 1. Che cos'è un agente?
 
 <div class="path">
-  <div class="here"><b>1</b>Che cos'è<span class="rng">4-33</span></div>
-  <div><b>2</b>Come funziona<span class="rng">34-71</span></div>
-  <div><b>3</b>Governance<span class="rng">72-143</span></div>
-  <div><b>4</b>Le trappole<span class="rng">144-163</span></div>
+  <div class="here"><b>1</b>Che cos'è<span class="rng">4-34</span></div>
+  <div><b>2</b>Come funziona<span class="rng">35-72</span></div>
+  <div><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div><b>4</b>Le trappole<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all -->
@@ -252,11 +252,11 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 ---
 
-## Controllo del rischio
+## Anatomia del rischio
 
 <p class="rm-q">Se il sistema è inaffidabile, come affronto i rischi?</p>
 
-<svg class="rm" viewBox="0 0 1080 432" role="img" aria-label="Matrice del rischio tre per tre, probabilità in orizzontale e impatto in verticale, dal grigio all’arancione. Il rischio sta nella casella alta e probabile: prevenire lo sposta verso una probabilità più bassa, mitigare verso un impatto più basso"><defs><marker id="rm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="rm-c s2" x="330" y="30" width="110" height="110"/><rect class="rm-c s3" x="440" y="30" width="110" height="110"/><rect class="rm-c s4" x="550" y="30" width="110" height="110"/><rect class="rm-c s1" x="330" y="140" width="110" height="110"/><rect class="rm-c s2" x="440" y="140" width="110" height="110"/><rect class="rm-c s3" x="550" y="140" width="110" height="110"/><rect class="rm-c s0" x="330" y="250" width="110" height="110"/><rect class="rm-c s1" x="440" y="250" width="110" height="110"/><rect class="rm-c s2" x="550" y="250" width="110" height="110"/><text class="rm-tick" x="385" y="390">basso</text><text class="rm-tick end" x="316" y="313">basso</text><text class="rm-tick" x="495" y="390">medio</text><text class="rm-tick end" x="316" y="203">medio</text><text class="rm-tick" x="605" y="390">alto</text><text class="rm-tick end" x="316" y="93">alto</text><text class="rm-axis" x="495" y="426">probabilità →</text><text class="rm-axis" transform="translate(210 195) rotate(-90)">impatto →</text><path class="rm-move" d="M579 85 H405" marker-end="url(#rm-arr)"/><path class="rm-move" d="M605 111 V285" marker-end="url(#rm-arr)"/><circle class="rm-risk" cx="605" cy="85" r="18"/><text class="rm-way" x="710" y="100"><tspan class="rm-w">← prevenire</tspan></text><text class="rm-way sub" x="710" y="134">meno probabile</text><text class="rm-way" x="710" y="240"><tspan class="rm-w">↓ mitigare</tspan></text><text class="rm-way sub" x="710" y="274">meno danni</text></svg>
+<svg class="rm" viewBox="0 0 1000 480" role="img" aria-label="Matrice del rischio tre per tre, probabilità in orizzontale e impatto in verticale, dal bianco all’arancione. Il rischio, un DROP TABLE su PostgreSQL eseguito dall’agente, sta nella casella alta e probabile: prevenire (niente permesso di DROP) lo sposta verso una probabilità più bassa, mitigare (point-in-time recovery) verso un impatto più basso"><defs><marker id="rm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="rm-c s2" x="300" y="80" width="110" height="110"/><rect class="rm-c s3" x="410" y="80" width="110" height="110"/><rect class="rm-c s4" x="520" y="80" width="110" height="110"/><rect class="rm-c s1" x="300" y="190" width="110" height="110"/><rect class="rm-c s2" x="410" y="190" width="110" height="110"/><rect class="rm-c s3" x="520" y="190" width="110" height="110"/><rect class="rm-c s0" x="300" y="300" width="110" height="110"/><rect class="rm-c s1" x="410" y="300" width="110" height="110"/><rect class="rm-c s2" x="520" y="300" width="110" height="110"/><text class="rm-tick" x="355" y="440">basso</text><text class="rm-tick end" x="286" y="363">basso</text><text class="rm-tick" x="465" y="440">medio</text><text class="rm-tick end" x="286" y="253">medio</text><text class="rm-tick" x="575" y="440">alto</text><text class="rm-tick end" x="286" y="143">alto</text><text class="rm-axis" x="465" y="476">probabilità →</text><text class="rm-axis" transform="translate(170 245) rotate(-90)">impatto →</text><path class="rm-move" d="M551 135 H330" marker-end="url(#rm-arr)"/><text class="rm-way" x="300" y="58"><tspan class="rm-w">← prevenire</tspan><tspan class="rm-s"> · niente permesso di DROP</tspan></text><path class="rm-move" d="M575 159 V365" marker-end="url(#rm-arr)"/><text class="rm-way" x="654" y="355"><tspan class="rm-w">↓ mitigare</tspan></text><text class="rm-way rm-s" x="654" y="385">point-in-time recovery</text><circle class="rm-risk" cx="575" cy="135" r="16"/><text class="rm-what" x="654" y="135">DROP TABLE</text><text class="rm-way rm-s" x="654" y="163">su PostgreSQL</text></svg>
 
 <!-- tags: all, internal -->
 
@@ -265,9 +265,9 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 ## Chi controlla il controllore?
 
 <div class="tt">
-  <img class="turtles" src="img/tartarughe.jpg" alt="Il globo terrestre sul guscio di una tartaruga, che sta su un'altra tartaruga, e così via: una torre di tartarughe sempre più piccole e sbiadite verso il basso">
+  <img class="turtles" src="img/tartarughe-globo.jpg" alt="Il globo terrestre, con i mari blu, sul guscio di una tartaruga, che sta su un'altra tartaruga; sotto si intravede una terza tartaruga">
   <div class="tt-talk">
-  <p class="tt-line"><span class="tt-who">la vecchietta</span>«La Terra poggia sul guscio di una grande tartaruga.»</p>
+  <p class="tt-line"><span class="tt-who">la vecchietta</span>«<span class="tt-hl">Lei ha detto un cumulo di sciocchezze:</span> la Terra poggia sul guscio di una grande tartaruga.»</p>
   <p class="tt-line q"><span class="tt-who">l'astronomo</span>«E la tartaruga, su cosa poggia?»</p>
   <p class="tt-line end"><span class="tt-who">la vecchietta</span>«È ovvio: su un'altra tartaruga.»</p>
   </div>
@@ -275,6 +275,39 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 Note:
 Una vecchietta va a sentire un astronomo che parla del sistema solare. Dopo due ore alza la mano: «Ha detto un cumulo di sciocchezze, la Terra poggia sul guscio di una grande tartaruga». L'astronomo ride: «Ok, ma su cosa poggia la tartaruga?». E lei: «È ovvio, su un'altra tartaruga».
+
+<!-- tags: all, internal -->
+
+---
+
+## Codice e documentazione
+
+<p class="rm-q">Chi garantisce che siano coerenti?</p>
+
+<div class="cols dv">
+<div>
+
+<p class="dv-file">Sconto.cs</p>
+
+```csharp
+decimal Sconto(decimal totale)
+{
+    if (totale > 100)
+        return totale * 0.10m;
+    return 0;
+}
+```
+
+</div>
+<div>
+
+<p class="dv-file">docs/sconto.md <span class="dv-gen">generato dall'agente</span></p>
+<div class="dv-doc"><b>Sconto</b><br>Gli ordini <span class="dv-x">da 100 € in su</span> hanno uno sconto del 10%.<div class="dv-impl">⇒ <code>totale <span class="dv-ring">&amp;gt;=</span> 100</code></div></div>
+
+</div>
+</div>
+
+<p class="dv-cap">Totale 100 €: il codice non fa lo sconto, la documentazione sì.</p>
 
 <!-- tags: all, internal -->
 
@@ -713,10 +746,10 @@ peso = peso - passo * pendenza
 <span class="muted">Il modello, il contesto, gli strumenti</span>
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-33</span></div>
-  <div class="here"><b>2</b>Come funziona<span class="rng">34-71</span></div>
-  <div><b>3</b>Governance<span class="rng">72-143</span></div>
-  <div><b>4</b>Le trappole<span class="rng">144-163</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-34</span></div>
+  <div class="here"><b>2</b>Come funziona<span class="rng">35-72</span></div>
+  <div><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div><b>4</b>Le trappole<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1269,10 +1302,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-33</span></div>
-  <div><b>2</b>Come funziona<span class="rng">34-71</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">72-143</span></div>
-  <div><b>4</b>Le trappole<span class="rng">144-163</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-34</span></div>
+  <div><b>2</b>Come funziona<span class="rng">35-72</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div><b>4</b>Le trappole<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2668,10 +2701,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### Anche l'agente usa euristiche
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-33</span></div>
-  <div><b>2</b>Come funziona<span class="rng">34-71</span></div>
-  <div><b>3</b>Governance<span class="rng">72-143</span></div>
-  <div class="here"><b>4</b>Le trappole<span class="rng">144-163</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-34</span></div>
+  <div><b>2</b>Come funziona<span class="rng">35-72</span></div>
+  <div><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div class="here"><b>4</b>Le trappole<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all, internal -->

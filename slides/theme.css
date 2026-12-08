@@ -17,7 +17,7 @@
   --node: #F5F8FD;        /* grigio-blu chiarissimo: riquadri dei diagrammi */
   --ok: #098658;         /* verde: solo per un esito positivo (passa), come i numeri del codice */
   --ok-soft: rgba(9, 134, 88, 0.10);
-  --mark: #DC2626;        /* rosso: solo per cerchiare un dettaglio da mostrare (rettangolo di evidenziazione), mai come significato */
+  --mark: #DC2626;        /* rosso: per cerchiare un dettaglio da mostrare e per segnare un errore (pag. 15) */
 
   --r-background-color: var(--bg);
   --r-main-color: var(--text);
@@ -422,22 +422,35 @@
 .reveal .rel-col.ok .rel-label { color: var(--ok); font-weight: 700; }
 /* Matrice del rischio (pag. 13): caselle dal grigio all'arancione secondo probabilità + impatto */
 .reveal .rm-q { font-size: 0.95em; color: var(--muted); margin: 0.1em 0 0.3em; }
+/* «Codice e documentazione» (pag. 15): il codice a sinistra, la documentazione generata a destra, che dice un'altra cosa (classi dv-*) */
+.reveal .cols.dv { align-items: flex-start; margin-top: 0.4em; padding: 0 1.5em; }
+.reveal .cols.dv pre { margin: 0; font-size: 0.7em; }
+.reveal .dv-file { margin: 0 0 0.2em; font-size: 0.7em; color: var(--muted); font-family: var(--r-code-font, monospace); }
+.reveal .dv-gen { margin-left: 0.4em; padding: 0 0.5em; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-family: var(--r-main-font); font-size: 0.85em; }
+.reveal .dv-doc { padding: 0.6em 0.8em; border: 2px solid color-mix(in srgb, var(--muted) 35%, transparent); border-radius: 12px; background: var(--node); line-height: 1.4; }
+.reveal .dv-x { color: var(--mark); font-weight: 700; } /* l'errore in rosso */
+/* nella documentazione, la condizione che implica (>=) con il cerchio rosso --mark sul confronto */
+.reveal .dv-impl { margin-top: 0.4em; font-size: 0.8em; color: var(--muted); }
+.reveal .dv-impl code { color: var(--text); }
+.reveal .dv-ring { display: inline-block; padding: 0 0.25em; border: 3px solid var(--mark); border-radius: 50%; }
+.reveal .dv-cap { margin-top: 0.3em; font-size: 0.8em; color: var(--mark); font-weight: 700; }
 .reveal svg.rm { display: block; width: 100%; max-width: 1080px; height: auto; margin: -0.3em auto 0; }
 .reveal .rm-c { stroke: var(--bg); stroke-width: 4; }
-.reveal .rm-c.s0 { fill: color-mix(in srgb, var(--muted) 12%, var(--bg)); }
-.reveal .rm-c.s1 { fill: color-mix(in srgb, var(--muted) 24%, var(--bg)); }
-.reveal .rm-c.s2 { fill: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
-.reveal .rm-c.s3 { fill: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+.reveal .rm-c.s0 { fill: color-mix(in srgb, var(--accent) 5%, var(--bg)); }  /* «Anatomia del rischio» (pag. 13): l'arancione cresce con probabilità + impatto */
+.reveal .rm-c.s1 { fill: color-mix(in srgb, var(--accent) 15%, var(--bg)); }
+.reveal .rm-c.s2 { fill: color-mix(in srgb, var(--accent) 30%, var(--bg)); }
+.reveal .rm-c.s3 { fill: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
 .reveal .rm-c.s4 { fill: color-mix(in srgb, var(--accent) 75%, var(--bg)); }
 .reveal .rm-tick { fill: var(--muted); font-size: 22px; text-anchor: middle; }
 .reveal .rm-tick.end { text-anchor: end; }
 .reveal .rm-axis { fill: var(--text); font-size: 26px; font-weight: 700; text-anchor: middle; }
 .reveal .rm-risk { fill: var(--bg); stroke: var(--text); stroke-width: 5; }
-.reveal .rm-move { fill: none; stroke: var(--text); stroke-width: 4; stroke-dasharray: 10 8; }
-.reveal svg.rm marker path { fill: var(--text); }
-.reveal .rm-way { font-size: 32px; }
+.reveal .rm-move { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 10 8; } /* frecce arancioni come le loro scritte */
+.reveal svg.rm marker path { fill: var(--accent); }
+.reveal .rm-way { font-size: 26px; }
 .reveal .rm-w { font-weight: 700; fill: var(--accent); }
-.reveal .rm-way.sub { fill: var(--muted); font-size: 24px; }
+.reveal .rm-s { fill: var(--muted); font-size: 20px; font-weight: 400; }
+.reveal .rm-what { fill: var(--muted); font-size: 20px; }
 /* Governance (pag. 15): il NIST AI RMF; Map, Measure, Manage poggiano su Govern, trasversale; Measure (il controllo) in arancione come la matrice della 13 */
 .reveal svg.nist { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0.4em auto 0; }
 .reveal .nist-box { fill: color-mix(in srgb, var(--muted) 14%, var(--bg)); }
@@ -510,12 +523,18 @@
 .reveal img.turtles { display: block; width: 620px; margin: 0.4em auto 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
 /* «Chi controlla il controllore?» (pag. 14): l'immagine a sinistra e la storiella della vecchietta e dell'astronomo a destra, classi tt-* */
 .reveal .tt { display: flex; align-items: center; justify-content: center; gap: 1.2em; }
-.reveal .tt img.turtles { width: 500px; margin: 0; flex: none; }
-.reveal .tt-talk { display: flex; flex-direction: column; gap: 0.7em; max-width: 13em; text-align: left; font-size: 0.8em; }
-.reveal .tt-line { margin: 0; color: var(--text); }
-.reveal .tt-who { display: block; font-size: 0.65em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-.reveal .tt-line.q { padding-left: 1.2em; }
-.reveal .tt-line.end { color: var(--accent); font-weight: 700; }
+.reveal .tt img.turtles { width: 380px; margin: 0; flex: none; -webkit-mask-image: none; mask-image: none; }
+/* il dialogo a fumetti: la vecchietta a sinistra (bordo arancione, l'ultima battuta piena), l'astronomo a destra (grigio-blu),
+   la punta sotto verso chi parla e il nome di chi parla sotto, accanto alla punta */
+.reveal .tt-talk { display: flex; flex-direction: column; gap: 1.3em; width: 15em; text-align: left; font-size: 0.72em; }
+.reveal .tt-line { position: relative; align-self: flex-start; max-width: 76%; margin: 0 0 0.9em; padding: 0.4em 0.75em; border: 2px solid var(--accent); border-radius: 18px; background: var(--bg); color: var(--text); line-height: 1.3; }
+.reveal .tt-line::after { content: ""; position: absolute; bottom: -12px; left: 24px; border: 12px solid transparent; border-bottom: 0; border-top-color: var(--accent); }
+.reveal .tt-who { position: absolute; bottom: -1.75em; left: 3.6em; font-size: 0.62em; font-weight: 400; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+.reveal .tt-line.q { align-self: flex-end; border-color: color-mix(in srgb, var(--muted) 45%, transparent); background: var(--node); }
+.reveal .tt-line.q::after { left: auto; right: 24px; border-top-color: color-mix(in srgb, var(--muted) 45%, transparent); }
+.reveal .tt-line.q .tt-who { left: auto; right: 3.6em; }
+.reveal .tt-hl { color: var(--accent); } /* la prima frase della vecchietta, «Lei ha detto un cumulo di sciocchezze» */
+.reveal .tt-line.end { background: var(--accent); color: var(--bg); font-weight: 700; }
 .reveal img.prob-img { display: block; width: 700px; margin: 0.3em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 /* Stocastico (pag. 23): le traiettorie lette come un LLM; il punto di partenza è il prompt, ogni passo un token,
    ogni punto d'arrivo una risposta diversa (posizioni in percentuale sull'immagine img/stocastico.jpg) */

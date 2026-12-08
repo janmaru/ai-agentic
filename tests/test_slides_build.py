@@ -10,7 +10,7 @@ from conftest import ROOT
 
 def _build(source, dest):
     subprocess.run(
-        [sys.executable, "-m", "mkslides", "build", source, "-f", "mkslides.yml", "-d", dest],
+        [sys.executable, "scripts/mkslides_v.py", "build", source, "-f", "mkslides.yml", "-d", dest],
         cwd=ROOT,
         check=True,
         capture_output=True,
@@ -20,7 +20,7 @@ def _build(source, dest):
 
 def _check(html):
     assert "RevealMermaid" in html
-    assert "theme.css" in html
+    assert "theme.css?v=" in html, "i file del deck hanno la versione in query string (scripts/mkslides_v.py)"
     assert "lang.js" in html
 
 
