@@ -281,7 +281,7 @@
 /* «La fine del prompt»: stessi chip di «Il token successivo»; sopra il modello addestrato continua il testo (grigio tratteggiato,
    scartato), sotto dopo il fine tuning i token speciali pieni con l'ID: <|endofprompt|> blu (chiude il prompt), <|endoftext|> arancione (il modello si ferma) */
 .reveal .fp-svg { display: block; width: 1150px; max-width: 100%; margin: 0.8em auto 0; overflow: visible; }
-.reveal .fp-svg.fp-wide { width: 1240px; max-width: none; margin-left: calc(50% - 620px); } /* «La fine del prompt»: più larga del contenuto */
+.reveal .fp-svg.fp-wide { width: 1240px; max-width: none; margin-left: calc(50% - 620px); } /* «La fine del prompt» e «Fermarsi per uno strumento»: più larga del contenuto */
 .reveal .nx-chip.base { fill: var(--bg); stroke: var(--muted); stroke-dasharray: 6 4; }
 .reveal .nx-tok.base { fill: var(--muted); }
 .reveal .nx-chip.sp-p { fill: var(--accent-2); stroke: var(--accent-2); }
