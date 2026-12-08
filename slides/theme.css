@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Manrope:wght@500;600;700&family=Special+Elite&display=swap");
 /* Overrides on top of the reveal.js "black" theme. */
 /* Palette del deck: sfondo bianco, famiglia del blu.
    Testo blu scuro; grigi e superfici sono grigio-blu della stessa famiglia; arancio come accento.
@@ -278,6 +278,17 @@
 .reveal .nx-tok.out { fill: var(--bg); font-weight: 700; }
 .reveal .nx-v.p { fill: var(--accent-2); }
 .reveal .nx-v.r { fill: var(--accent); }
+/* «La fine del prompt»: stessi chip di «Il token successivo»; sopra il modello addestrato continua il testo (grigio tratteggiato,
+   scartato), sotto dopo il fine tuning i token speciali pieni con l'ID: <|endofprompt|> blu (chiude il prompt), <|endoftext|> arancione (il modello si ferma) */
+.reveal .fp-svg { display: block; width: 1150px; max-width: 100%; margin: 0.8em auto 0; overflow: visible; }
+.reveal .nx-chip.base { fill: var(--bg); stroke: var(--muted); stroke-dasharray: 6 4; }
+.reveal .nx-tok.base { fill: var(--muted); }
+.reveal .nx-chip.sp-p { fill: var(--accent-2); stroke: var(--accent-2); }
+.reveal .nx-chip.sp-r { fill: var(--accent); stroke: var(--accent); }
+.reveal .nx-tok.sp-p, .reveal .nx-tok.sp-r { fill: var(--bg); font-weight: 700; }
+.reveal .fp-id { fill: var(--muted); font-family: ui-monospace, monospace; font-size: 15px; text-anchor: middle; }
+.reveal .fp-h { fill: var(--accent); font-size: 20px; font-weight: 700; }
+.reveal .fp-n { fill: var(--muted); font-size: 18px; }
 .reveal .nx-vec { fill: none; stroke-width: 2; }
 .reveal .nx-vec.p { stroke: var(--accent-2); }
 .reveal .nx-vec.r { stroke: var(--accent); }
@@ -507,24 +518,12 @@
 .reveal .sign::after { bottom: 14px; }
 .reveal .sign.no { color: var(--text); background: var(--bg); border: 7px solid var(--bg); outline: 5px solid var(--muted); outline-offset: -12px; transform: rotate(-2deg); }
 .reveal .sign.yes { z-index: 1; margin-top: 0.35em; color: var(--bg); background: var(--accent); border: 7px solid var(--accent); outline: 4px solid var(--bg); outline-offset: -12px; transform: rotate(-15deg); }
-/* «Il sillogismo»: due premesse e la conclusione (∴); il timbro postale arancione che la smentisce compare al clic su «Chiunque può scrivere codice», sopra l'immagine (myth-pic) */
+/* «Il sillogismo»: due premesse e la conclusione (∴); myth-pic è il contenitore dell'immagine di «Chiunque può scrivere codice» */
 .reveal .myth { max-width: 900px; margin: 1em auto 0; text-align: left; }
 .reveal .myth-line { font-size: 0.95em; padding: 0.35em 0; border-bottom: 2px solid color-mix(in srgb, var(--muted) 30%, transparent); }
 .reveal .myth-end { border-bottom: 0; padding-top: 0.6em; font-weight: 700; }
 .reveal .myth-so { color: var(--accent); margin-right: 0.3em; }
 .reveal .myth-pic { position: relative; }
-.reveal .myth-stamp { position: absolute; right: 2%; bottom: 0.2em; width: 330px; pointer-events: none; mix-blend-mode: multiply; }
-.reveal .myth-stamp svg { display: block; width: 100%; height: auto; }
-.reveal .myth-stamp .st-line { fill: none; stroke: var(--accent); stroke-width: 7; }
-.reveal .myth-stamp .st-line.thin { stroke-width: 3; }
-.reveal .myth-stamp .st-arc { fill: var(--accent); font-size: 17px; font-weight: 800; letter-spacing: 2.4px; }
-.reveal .myth-stamp .st-word { fill: var(--accent); font-size: 38px; font-weight: 800; letter-spacing: 3px; text-anchor: middle; }
-.reveal .myth-stamp .st-wave { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
-/* Transizione «timbrata» (fragment custom): al clic il timbro arriva più grande e si posa inclinato */
-/* (l'ingrandimento sta solo nell'animazione: a riposo la misura è normale e reveal.js non ricentra la slide) */
-.reveal .myth-stamp.fragment.custom { opacity: 0; transform: rotate(-18deg); }
-.reveal .myth-stamp.fragment.custom.visible { opacity: 0.85; animation: stamp-in 0.3s cubic-bezier(.2,.8,.3,1.2); }
-@keyframes stamp-in { from { opacity: 0; transform: rotate(-18deg) scale(1.6); } to { opacity: 0.85; transform: rotate(-18deg) scale(1); } }
 
 /* Voce di vocabolario (stile enciclopedia): serif, parola in grassetto, pronuncia, sensi numerati */
 .reveal .dict { max-width: 900px; margin: 0.6em auto; padding: 0.8em 1.4em 1em; text-align: left; font-family: Georgia, "Times New Roman", serif; background: var(--surface); border-top: 4px double var(--text); border-bottom: 1px solid var(--muted); }
@@ -542,6 +541,7 @@
 .reveal .dict-field { font-family: var(--r-main-font, sans-serif); font-variant: small-caps; font-weight: 700; font-size: 0.8em; color: var(--muted); margin-right: 0.4em; letter-spacing: 0.04em; }
 /* Titolo a due colori: contiene sia il testo per il genio (arancione) sia il codice (blu) */
 .reveal h3 .cover-sub { color: var(--accent); } /* sottotitolo della copertina: arancione, il titolo resta blu */
+.reveal h1 .aaa { color: var(--accent); } /* copertina: le tre A di Autonomous Agent AI in arancione */
 .reveal h1 .duo { background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 /* Serie «Casuale, probabilistico, stocastico»: etichetta in basso a sinistra, nell'angolo della slide (le slide che la usano hanno la classe corner) */
 .reveal .slides section.corner { top: 0 !important; height: 100% !important; display: flex !important; flex-direction: column; justify-content: center; }
@@ -628,17 +628,19 @@
 .reveal .cols .tag.both { background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); border-color: transparent; color: var(--bg); font-weight: 700; } /* usa sia il testo per il genio sia il codice */
 
 /* Chi sono: passaporto come sfondo (img/passaporto.jpg, 1200x900); foto e righe posizionate in % sul riquadro e sulle tre righe dell'immagine (righe a y 43%, 49.7%, 56.3%, x da 54.3% a 83.5%) */
-.reveal .passport { position: relative; width: 780px; margin: 0 auto; aspect-ratio: 4 / 3; }
+.reveal .passport { position: relative; width: 980px; margin: -80px auto -120px; aspect-ratio: 4 / 3; } /* più grande: l'immagine ha molto bianco sopra e sotto */
+.reveal section:has(> .passport) h2 { position: relative; z-index: 1; } /* il titolo sopra il bianco dell'immagine */
 .reveal .passport img { position: absolute; margin: 0; border: 0; box-shadow: none; background: transparent; max-width: none; }
 .reveal .passport .pp-bg { inset: 0; width: 100%; height: 100%; }
 .reveal .passport .pp-photo { left: 20.6%; top: 29.4%; width: 19.6%; height: 32.6%; object-fit: cover; border-radius: 8px; transform: rotate(-3deg); }
 .reveal .passport .pp-stamp { position: absolute; left: 35.4%; top: 55.5%; width: 11%; transform: rotate(-14deg); fill: none; stroke: var(--accent); stroke-width: 3; opacity: 0.85; mix-blend-mode: multiply; }
 .reveal .passport .pp-stamp .pp-code { stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
-.reveal .passport .pp-line { position: absolute; left: 54.3%; width: 29.2%; text-align: left; font-size: 0.85em; line-height: 1; white-space: nowrap; color: var(--text); }
-.reveal .passport .pp-name { top: 36.5%; font-weight: 800; font-size: 0.46em; }
-.reveal .passport .pp-role { top: 43.1%; font-size: 0.46em; }
-.reveal .passport .pp-co { top: 49.2%; font-size: 0.46em; color: var(--accent); font-weight: 700; }
-.reveal .passport .pp-motto { top: 56%; font-size: 0.42em; line-height: 1.25; white-space: normal; font-style: italic; color: var(--muted); }
+.reveal .passport .pp-line { position: absolute; left: 54.3%; width: 29.2%; text-align: left; font-size: 0.85em; line-height: 1; white-space: nowrap; color: var(--text); font-family: "Special Elite", "Courier New", monospace; } /* caratteri da macchina da scrivere */
+.reveal .passport .pp-name { top: 36.5%; font-weight: 800; font-size: 0.5em; }
+.reveal .passport .pp-role { top: 43.1%; font-size: 0.46em; font-weight: 700; }
+.reveal .passport .pp-co { top: 49.2%; font-size: 0.5em; color: var(--accent); font-weight: 700; }
+.reveal .passport .pp-lbl { font-weight: 400; font-style: normal; color: var(--muted); } /* Surname:, Job:, Company:, Notes: */
+.reveal .passport .pp-motto { top: 56%; font-size: 0.46em; line-height: 1.25; white-space: normal; font-style: italic; color: var(--muted); }
 .reveal img.safe-img { display: block; width: 700px; margin: 0.3em auto 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 86%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 86%, transparent 100%); }
 
 /* Git flow: develop evidenziato (arancione, focus), gli altri branch blu */

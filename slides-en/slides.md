@@ -1,4 +1,4 @@
-# Agentic AI
+# <span class="aaa">A</span>utonomous <span class="aaa">A</span>gent <span class="aaa">A</span>I
 
 ### <span class="cover-sub">One year of coding without writing code</span>
 
@@ -15,10 +15,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
   <img class="pp-bg" src="img/passaporto.jpg" alt="An open passport with a photo box and three lines">
   <img class="pp-photo" src="img/mauro.jpg" alt="Mauro Ghiani">
   <svg class="pp-stamp" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="24"/><path class="pp-code" d="M41 42 L32 50 L41 58 M55 40 L45 60 M59 42 L68 50 L59 58"/></svg>
-  <div class="pp-line pp-name">Mauro Ghiani</div>
-  <div class="pp-line pp-role">Senior Software Developer</div>
-  <div class="pp-line pp-motto">I used to write code.<br>Now I read context.</div>
-  <div class="pp-line pp-co">Blexin</div>
+  <div class="pp-line pp-name"><span class="pp-lbl">Surname:</span> Mauro Ghiani</div>
+  <div class="pp-line pp-role"><span class="pp-lbl">Job:</span> Senior Software Developer</div>
+  <div class="pp-line pp-motto"><span class="pp-lbl">Notes:</span><br>I used to write code.<br>Now I read context.</div>
+  <div class="pp-line pp-co"><span class="pp-lbl">Company:</span> Blexin</div>
 </div>
 
 <!-- tags: all, internal -->
@@ -28,10 +28,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 ## What we will talk about
 
 <div class="path agenda">
-  <div><b>01</b>What is it<span class="rng">4-34</span></div>
-  <div><b>02</b>How it works<span class="rng">35-72</span></div>
-  <div><b>03</b>Governance<span class="rng">73-144</span></div>
-  <div><b>04</b>The pitfalls<span class="rng">145-164</span></div>
+  <div><b>01</b>What is it<span class="rng">4-36</span></div>
+  <div><b>02</b>How it works<span class="rng">37-74</span></div>
+  <div><b>03</b>Governance<span class="rng">75-146</span></div>
+  <div><b>04</b>The pitfalls<span class="rng">147-166</span></div>
 </div>
 
 <!-- tags: all -->
@@ -41,10 +41,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 # 1. What is an agent?
 
 <div class="path">
-  <div class="here"><b>1</b>What is it<span class="rng">4-34</span></div>
-  <div><b>2</b>How it works<span class="rng">35-72</span></div>
-  <div><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
+  <div class="here"><b>1</b>What is it<span class="rng">4-36</span></div>
+  <div><b>2</b>How it works<span class="rng">37-74</span></div>
+  <div><b>3</b>Governance<span class="rng">75-146</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">147-166</span></div>
 </div>
 
 <!-- tags: all -->
@@ -112,27 +112,16 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 <div class="myth-pic">
   <img src="img/topo-cuoco.jpg" alt="A mouse in a chef's hat in front of a pot and a laptop, drawn in an orange and blue net" style="width:80%; aspect-ratio:4/3; object-fit:contain; mix-blend-mode:multiply; display:block; margin:0 auto; max-height:460px;">
-  <div class="myth-stamp fragment custom" role="img" aria-label="Postmark: myth, debunked">
-    <svg viewBox="0 0 340 200" aria-hidden="true">
-      <defs>
-        <filter id="st-ink"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
-        <path id="st-ring" d="M100,100 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"/>
-      </defs>
-      <g filter="url(#st-ink)">
-        <circle class="st-line" cx="100" cy="100" r="93"/>
-        <circle class="st-line thin" cx="100" cy="100" r="62"/>
-        <text class="st-arc"><textPath href="#st-ring">DEBUNKED ★ DEBUNKED ★ </textPath></text>
-        <text class="st-word" x="100" y="112">MYTH</text>
-        <path class="st-wave" d="M200,70 q17,-12 34,0 t34,0 t34,0 t34,0"/>
-        <path class="st-wave" d="M200,100 q17,-12 34,0 t34,0 t34,0 t34,0"/>
-        <path class="st-wave" d="M200,130 q17,-12 34,0 t34,0 t34,0 t34,0"/>
-      </g>
-    </svg>
-  </div>
 </div>
 
 > “Anyone can cook.”
 > <small>Ratatouille, 2007</small>
+
+<!-- tags: all, internal -->
+
+---
+
+## Prompt Engineering
 
 <!-- tags: all, internal -->
 
@@ -736,6 +725,82 @@ The rules are found by the machine.
 
 ---
 
+## The end of the prompt
+
+<p class="rm-q">Fine tuning teaches the model where the prompt ends and when to stop.</p>
+
+<svg class="fp-svg" viewBox="0 0 1360 250" role="img" aria-label="Two rows. The trained model, after the prompt “Before the commit, run the tests.”, continues the text: “Before the push, …”. After fine tuning, the prompt ends with the special token &lt;|endofprompt|&gt;, the model answers “OK, which … ?” and stops with &lt;|endoftext|&gt;">
+  <defs><marker id="fp-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill"/></marker></defs>
+  <text x="30" y="36" class="fp-h">trained model</text>
+  <rect x="30" y="50" width="88" height="38" rx="8" class="nx-chip p"/>
+  <text x="74.0" y="75" class="nx-tok p">Before</text>
+  <rect x="124" y="50" width="52" height="38" rx="8" class="nx-chip p"/>
+  <text x="150.0" y="75" class="nx-tok p">the</text>
+  <rect x="182" y="50" width="88" height="38" rx="8" class="nx-chip p"/>
+  <text x="226.0" y="75" class="nx-tok p">commit</text>
+  <rect x="276" y="50" width="30" height="38" rx="8" class="nx-chip p"/>
+  <text x="291.0" y="75" class="nx-tok p">,</text>
+  <rect x="312" y="50" width="52" height="38" rx="8" class="nx-chip p"/>
+  <text x="338.0" y="75" class="nx-tok p">run</text>
+  <rect x="370" y="50" width="52" height="38" rx="8" class="nx-chip p"/>
+  <text x="396.0" y="75" class="nx-tok p">the</text>
+  <rect x="428" y="50" width="76" height="38" rx="8" class="nx-chip p"/>
+  <text x="466.0" y="75" class="nx-tok p">tests</text>
+  <rect x="510" y="50" width="30" height="38" rx="8" class="nx-chip p"/>
+  <text x="525.0" y="75" class="nx-tok p">.</text>
+  <path d="M552 69.0 H592" class="nx-arr" marker-end="url(#fp-m)"/>
+  <rect x="604" y="50" width="88" height="38" rx="8" class="nx-chip base"/>
+  <text x="648.0" y="75" class="nx-tok base">Before</text>
+  <rect x="698" y="50" width="52" height="38" rx="8" class="nx-chip base"/>
+  <text x="724.0" y="75" class="nx-tok base">the</text>
+  <rect x="756" y="50" width="64" height="38" rx="8" class="nx-chip base"/>
+  <text x="788.0" y="75" class="nx-tok base">push</text>
+  <rect x="826" y="50" width="30" height="38" rx="8" class="nx-chip base"/>
+  <text x="841.0" y="75" class="nx-tok base">,</text>
+  <rect x="862" y="50" width="30" height="38" rx="8" class="nx-chip base"/>
+  <text x="877.0" y="75" class="nx-tok base">…</text>
+  <text x="906" y="75" class="fp-n">continues the text</text>
+  <text x="30" y="156" class="fp-h">after fine tuning</text>
+  <rect x="30" y="170" width="88" height="38" rx="8" class="nx-chip p"/>
+  <text x="74.0" y="195" class="nx-tok p">Before</text>
+  <rect x="124" y="170" width="52" height="38" rx="8" class="nx-chip p"/>
+  <text x="150.0" y="195" class="nx-tok p">the</text>
+  <rect x="182" y="170" width="88" height="38" rx="8" class="nx-chip p"/>
+  <text x="226.0" y="195" class="nx-tok p">commit</text>
+  <rect x="276" y="170" width="30" height="38" rx="8" class="nx-chip p"/>
+  <text x="291.0" y="195" class="nx-tok p">,</text>
+  <rect x="312" y="170" width="52" height="38" rx="8" class="nx-chip p"/>
+  <text x="338.0" y="195" class="nx-tok p">run</text>
+  <rect x="370" y="170" width="52" height="38" rx="8" class="nx-chip p"/>
+  <text x="396.0" y="195" class="nx-tok p">the</text>
+  <rect x="428" y="170" width="76" height="38" rx="8" class="nx-chip p"/>
+  <text x="466.0" y="195" class="nx-tok p">tests</text>
+  <rect x="510" y="170" width="30" height="38" rx="8" class="nx-chip p"/>
+  <text x="525.0" y="195" class="nx-tok p">.</text>
+  <rect x="546" y="170" width="196" height="38" rx="8" class="nx-chip sp-p"/>
+  <text x="644.0" y="195" class="nx-tok sp-p">&lt;|endofprompt|&gt;</text>
+  <text x="644.0" y="228" class="fp-id">200018</text>
+  <path d="M754 189.0 H794" class="nx-arr" marker-end="url(#fp-m)"/>
+  <rect x="806" y="170" width="40" height="38" rx="8" class="nx-chip r"/>
+  <text x="826.0" y="195" class="nx-tok r">OK</text>
+  <rect x="852" y="170" width="30" height="38" rx="8" class="nx-chip r"/>
+  <text x="867.0" y="195" class="nx-tok r">,</text>
+  <rect x="888" y="170" width="76" height="38" rx="8" class="nx-chip r"/>
+  <text x="926.0" y="195" class="nx-tok r">which</text>
+  <rect x="970" y="170" width="30" height="38" rx="8" class="nx-chip r"/>
+  <text x="985.0" y="195" class="nx-tok r">…</text>
+  <rect x="1006" y="170" width="30" height="38" rx="8" class="nx-chip r"/>
+  <text x="1021.0" y="195" class="nx-tok r">?</text>
+  <rect x="1042" y="170" width="172" height="38" rx="8" class="nx-chip sp-r"/>
+  <text x="1128.0" y="195" class="nx-tok sp-r">&lt;|endoftext|&gt;</text>
+  <text x="1128.0" y="228" class="fp-id">199999</text>
+  <text x="1228" y="195" class="fp-n">and stops</text>
+</svg>
+
+<!-- tags: all -->
+
+---
+
 ## What is Claude Code?
 
 <div class="cli-frame">
@@ -846,10 +911,10 @@ The rules are found by the machine.
 <span class="muted">The model, the context, the tools</span>
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-34</span></div>
-  <div class="here"><b>2</b>How it works<span class="rng">35-72</span></div>
-  <div><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
+  <div><b>1</b>What is it<span class="rng">4-36</span></div>
+  <div class="here"><b>2</b>How it works<span class="rng">37-74</span></div>
+  <div><b>3</b>Governance<span class="rng">75-146</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">147-166</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1402,10 +1467,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-34</span></div>
-  <div><b>2</b>How it works<span class="rng">35-72</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
+  <div><b>1</b>What is it<span class="rng">4-36</span></div>
+  <div><b>2</b>How it works<span class="rng">37-74</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">75-146</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">147-166</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2801,10 +2866,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### The agent uses heuristics too
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-34</span></div>
-  <div><b>2</b>How it works<span class="rng">35-72</span></div>
-  <div><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div class="here"><b>4</b>The pitfalls<span class="rng">145-164</span></div>
+  <div><b>1</b>What is it<span class="rng">4-36</span></div>
+  <div><b>2</b>How it works<span class="rng">37-74</span></div>
+  <div><b>3</b>Governance<span class="rng">75-146</span></div>
+  <div class="here"><b>4</b>The pitfalls<span class="rng">147-166</span></div>
 </div>
 
 <!-- tags: all, internal -->
