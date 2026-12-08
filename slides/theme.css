@@ -247,17 +247,17 @@
 .reveal .tool-chip.built { border-color: var(--accent-2); background: var(--accent-2-soft); }
 .reveal .tool-chip .muted { font-size: 0.8em; }
 
-/* Sistemi deterministici e stocastici (pag. 19 e 25, stessa struttura): ingressi, elaborazione, uscita */
+/* Sistemi deterministici e stocastici (pag. 20 e 26, stessa struttura): ingressi, elaborazione, uscita */
 .reveal .ml { display: flex; align-items: center; justify-content: center; gap: 0.4em; max-width: 1000px; margin: 0.8em auto; }
 .reveal .ml-col { display: flex; flex-direction: column; gap: 0.3em; }
-.reveal .ml.pair .ml-box { white-space: nowrap; }  /* pag. 19 e 25: stesse dimensioni, niente a capo */
-/* Pag. 25: sotto ogni riquadro il suo esempio di completamento (il testo, poi il token atteso in arancione) */
+.reveal .ml.pair .ml-box { white-space: nowrap; }  /* pag. 20 e 26: stesse dimensioni, niente a capo */
+/* Pag. 26: sotto ogni riquadro il suo esempio di completamento (il testo, poi il token atteso in arancione) */
 .reveal .ml-cap { align-self: center; margin: -0.1em 0 0.2em; padding: 0.1em 0.6em; border: 2px solid var(--muted); border-radius: 8px; font-size: 0.55em; color: var(--text); white-space: nowrap; }
 .reveal .ml-cap.out { border-color: var(--accent); background: var(--accent); color: var(--bg); font-weight: 700; }
-/* «Il token successivo» (pag. 27): il token estratto in arancione, e il giro che ricomincia */
+/* «Il token successivo» (pag. 28): il token estratto in arancione, e il giro che ricomincia */
 .reveal .ml-box.pick { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .reveal .ml-loop { margin: -0.2em 0 0.3em; font-size: 0.65em; color: var(--accent); }
-/* «Imparare è un ciclo» (pag. 26): il ciclo di addestramento (modello, previsione contro atteso, costo, ottimizzatore),
+/* «Imparare è un ciclo» (pag. 27): il ciclo di addestramento (modello, previsione contro atteso, costo, ottimizzatore),
    ripreso dalla slide di TensorFlow dell'autore; il costo scende da 100 a 0 */
 .reveal svg.lc { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; }
 .reveal .lc-box { fill: var(--node); stroke: var(--muted); stroke-width: 3; }
@@ -380,7 +380,7 @@
 .reveal .agent-core.black .agent-title { background: none; -webkit-text-fill-color: var(--bg); color: var(--bg); }
 .reveal .black-q { color: var(--bg); font-size: 1.1em; line-height: 1.3; padding: 0.6em 0; }
 .reveal .black-sub { font-size: 0.6em; opacity: 0.8; }
-/* «Dentro la black box» (pag. 18): la scatola della pag. 7 aperta; il coperchio scuro sparisce al clic e mostra
+/* «Dentro la black box» (pag. 19): la scatola della pag. 7 aperta; il coperchio scuro sparisce al clic e mostra
    la parte generativa (arancione) e quella deterministica (blu) */
 .reveal .agent-core.black.open { background: var(--surface); padding: 1.1em 0.8em; }
 .reveal .agent-core.open .agent-box { display: flex; flex-direction: column; gap: 0.2em; }
@@ -390,7 +390,7 @@
 .reveal .agent-loop.duo { display: flex; flex-direction: column; line-height: 0.8; }
 .reveal .agent-loop.duo .to-det { color: var(--accent); }
 .reveal .agent-loop.duo .to-gen { color: var(--accent-2); }
-/* «Generativo è stocastico» (pag. 20): tre gradini, ogni termine aggiunge qualcosa al precedente; l'ultimo in arancione */
+/* «Generativo è stocastico» (pag. 21): tre gradini, ogni termine aggiunge qualcosa al precedente; l'ultimo in arancione */
 .reveal .stairs { display: flex; align-items: flex-end; justify-content: center; gap: 0.4em; max-width: 1100px; margin: 0.6em auto 0; }
 .reveal .step { flex: 1; display: flex; flex-direction: column; gap: 0.25em; padding: 0.5em 0.6em; border-radius: 14px 14px 0 0; text-align: left; background: color-mix(in srgb, var(--muted) 14%, var(--bg)); }
 .reveal .step.s1 { min-height: 3.6em; }
@@ -420,7 +420,7 @@
 .reveal .rel-col.ok .rel-a + .rel-a { border-top-color: color-mix(in srgb, var(--ok) 25%, transparent); }
 .reveal .rel-label { margin: 0.7em 0 0; font-size: 0.6em; color: var(--muted); white-space: nowrap; }
 .reveal .rel-col.ok .rel-label { color: var(--ok); font-weight: 700; }
-/* Matrice del rischio (pag. 13): caselle dal grigio all'arancione secondo probabilità + impatto */
+/* Matrice del rischio (pag. 13): caselle dal bianco all'arancione secondo probabilità + impatto */
 .reveal .rm-q { font-size: 0.95em; color: var(--muted); margin: 0.1em 0 0.3em; }
 /* «Codice e documentazione» (pag. 15): il codice a sinistra, la documentazione generata a destra, che dice un'altra cosa (classi dv-*) */
 .reveal .cols.dv { align-items: flex-start; margin-top: 0.4em; padding: 0 1.5em; }
@@ -451,7 +451,7 @@
 .reveal .rm-w { font-weight: 700; fill: var(--accent); }
 .reveal .rm-s { fill: var(--muted); font-size: 20px; font-weight: 400; }
 .reveal .rm-what { fill: var(--muted); font-size: 20px; }
-/* Governance (pag. 15): il NIST AI RMF; Map, Measure, Manage poggiano su Govern, trasversale; Measure (il controllo) in arancione come la matrice della 13 */
+/* Governance (pag. 16): il NIST AI RMF; Map, Measure, Manage poggiano su Govern, trasversale; Measure (il controllo) in arancione come la matrice della 13 */
 .reveal svg.nist { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0.4em auto 0; }
 .reveal .nist-box { fill: color-mix(in srgb, var(--muted) 14%, var(--bg)); }
 .reveal .nist-box.ctl { fill: var(--accent); }
@@ -462,7 +462,7 @@
 .reveal .nist-link { fill: none; stroke: var(--muted); stroke-width: 4; }
 .reveal svg.nist marker path { fill: var(--muted); }
 .reveal .nist-src { fill: var(--muted); font-size: 24px; text-anchor: middle; }
-/* Cartelli su un palo (pag. 16): sullo sfondo la strada bianca tra le colline (img/campagna.jpg, tenue); il palo alto
+/* Cartelli su un palo (pag. 17): sullo sfondo la strada bianca tra le colline (img/campagna.jpg, tenue); il palo alto
    è piantato sul bordo destro della strada; sopra, quasi dritto, ciò che la governance non fa; sotto, storto, ciò che fa */
 .reveal .scene { position: relative; width: 740px; margin: 0.1em auto 0; }
 .reveal .scene img.land { display: block; width: 100%; margin: 0; border: 0; box-shadow: none; background: transparent; opacity: 0.45; mix-blend-mode: multiply;
@@ -536,7 +536,7 @@
 .reveal .tt-hl { color: var(--accent); } /* la prima frase della vecchietta, «Lei ha detto un cumulo di sciocchezze» */
 .reveal .tt-line.end { background: var(--accent); color: var(--bg); font-weight: 700; }
 .reveal img.prob-img { display: block; width: 700px; margin: 0.3em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
-/* Stocastico (pag. 23): le traiettorie lette come un LLM; il punto di partenza è il prompt, ogni passo un token,
+/* Stocastico (pag. 24): le traiettorie lette come un LLM; il punto di partenza è il prompt, ogni passo un token,
    ogni punto d'arrivo una risposta diversa (posizioni in percentuale sull'immagine img/stocastico.jpg) */
 .reveal .walk { position: relative; width: 700px; margin: 0.3em auto; }
 .reveal .walk img.prob-img { margin: 0; }
