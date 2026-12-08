@@ -640,25 +640,97 @@ The rules are found by the machine.
 
 ## The next token
 
-*Before the release, run the …*
+<p class="rm-q">The weights are now fixed: the model is in use.</p>
 
-<div class="ml">
-  <div class="ml-box">Prompt</div>
-  <div class="agent-arrow">→</div>
-  <div class="ml-box focus">LLM</div>
-  <div class="agent-arrow">→</div>
-  <div class="ml-col">
-    <div class="ml-box pick">tests · 62%</div>
-    <div class="ml-box">checks · 21%</div>
-    <div class="ml-box">commits · 9%</div>
-  </div>
-</div>
+<svg class="nx-svg" viewBox="0 0 989 260" role="img" aria-label="The prompt as blue tokens and the answer written so far as orange tokens, in a row, each with its vector below, inside the attention rectangle; an arc starts from the first token and reaches the new token, “tests”">
+  <defs><marker id="nx-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill"/></marker><marker id="nx-mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill-p"/></marker><marker id="nx-mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill-a"/></marker><marker id="nx-ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill-a"/></marker></defs>
+  <rect x="20" y="20" width="816" height="232" rx="16" class="nx-box"/>
+  <text x="36" y="48" class="nx-h">attention</text>
+  <rect x="50" y="70" width="96" height="40" rx="8" class="nx-chip p"/>
+  <text x="98.0" y="97" class="nx-tok">Before</text>
+  <rect x="90.5" y="120" width="15" height="15" class="nx-v p" style="opacity:0.33"/>
+  <rect x="90.5" y="138" width="15" height="15" class="nx-v p" style="opacity:0.56"/>
+  <rect x="90.5" y="156" width="15" height="15" class="nx-v p" style="opacity:0.43"/>
+  <rect x="90.5" y="174" width="15" height="15" class="nx-v p" style="opacity:0.6"/>
+  <path d="M111.5 120 V189" class="nx-vec p" marker-end="url(#nx-mp)"/>
+  <rect x="153" y="70" width="57" height="40" rx="8" class="nx-chip p"/>
+  <text x="181.5" y="97" class="nx-tok">the</text>
+  <rect x="174.0" y="120" width="15" height="15" class="nx-v p" style="opacity:0.62"/>
+  <rect x="174.0" y="138" width="15" height="15" class="nx-v p" style="opacity:0.2"/>
+  <rect x="174.0" y="156" width="15" height="15" class="nx-v p" style="opacity:0.16"/>
+  <rect x="174.0" y="174" width="15" height="15" class="nx-v p" style="opacity:0.78"/>
+  <path d="M195.0 120 V189" class="nx-vec p" marker-end="url(#nx-mp)"/>
+  <rect x="217" y="70" width="96" height="40" rx="8" class="nx-chip p"/>
+  <text x="265.0" y="97" class="nx-tok">commit</text>
+  <rect x="257.5" y="120" width="15" height="15" class="nx-v p" style="opacity:0.34"/>
+  <rect x="257.5" y="138" width="15" height="15" class="nx-v p" style="opacity:0.33"/>
+  <rect x="257.5" y="156" width="15" height="15" class="nx-v p" style="opacity:0.9"/>
+  <rect x="257.5" y="174" width="15" height="15" class="nx-v p" style="opacity:0.5"/>
+  <path d="M278.5 120 V189" class="nx-vec p" marker-end="url(#nx-mp)"/>
+  <rect x="320" y="70" width="34" height="40" rx="8" class="nx-chip p"/>
+  <text x="337.0" y="97" class="nx-tok">,</text>
+  <rect x="329.5" y="120" width="15" height="15" class="nx-v p" style="opacity:0.78"/>
+  <rect x="329.5" y="138" width="15" height="15" class="nx-v p" style="opacity:0.51"/>
+  <rect x="329.5" y="156" width="15" height="15" class="nx-v p" style="opacity:0.63"/>
+  <rect x="329.5" y="174" width="15" height="15" class="nx-v p" style="opacity:0.26"/>
+  <path d="M350.5 120 V189" class="nx-vec p" marker-end="url(#nx-mp)"/>
+  <rect x="361" y="70" width="57" height="40" rx="8" class="nx-chip p"/>
+  <text x="389.5" y="97" class="nx-tok">run</text>
+  <rect x="382.0" y="120" width="15" height="15" class="nx-v p" style="opacity:0.63"/>
+  <rect x="382.0" y="138" width="15" height="15" class="nx-v p" style="opacity:0.8"/>
+  <rect x="382.0" y="156" width="15" height="15" class="nx-v p" style="opacity:0.54"/>
+  <rect x="382.0" y="174" width="15" height="15" class="nx-v p" style="opacity:0.71"/>
+  <path d="M403.0 120 V189" class="nx-vec p" marker-end="url(#nx-mp)"/>
+  <rect x="425" y="70" width="57" height="40" rx="8" class="nx-chip p"/>
+  <text x="453.5" y="97" class="nx-tok">the</text>
+  <rect x="446.0" y="120" width="15" height="15" class="nx-v p" style="opacity:0.65"/>
+  <rect x="446.0" y="138" width="15" height="15" class="nx-v p" style="opacity:0.2"/>
+  <rect x="446.0" y="156" width="15" height="15" class="nx-v p" style="opacity:0.72"/>
+  <rect x="446.0" y="174" width="15" height="15" class="nx-v p" style="opacity:0.59"/>
+  <path d="M467.0 120 V189" class="nx-vec p" marker-end="url(#nx-mp)"/>
+  <rect x="489" y="70" width="83" height="40" rx="8" class="nx-chip p"/>
+  <text x="530.5" y="97" class="nx-tok">tests</text>
+  <rect x="523.0" y="120" width="15" height="15" class="nx-v p" style="opacity:0.38"/>
+  <rect x="523.0" y="138" width="15" height="15" class="nx-v p" style="opacity:0.17"/>
+  <rect x="523.0" y="156" width="15" height="15" class="nx-v p" style="opacity:0.8"/>
+  <rect x="523.0" y="174" width="15" height="15" class="nx-v p" style="opacity:0.5"/>
+  <path d="M544.0 120 V189" class="nx-vec p" marker-end="url(#nx-mp)"/>
+  <rect x="579" y="70" width="34" height="40" rx="8" class="nx-chip p"/>
+  <text x="596.0" y="97" class="nx-tok">.</text>
+  <rect x="588.5" y="120" width="15" height="15" class="nx-v p" style="opacity:0.69"/>
+  <rect x="588.5" y="138" width="15" height="15" class="nx-v p" style="opacity:0.81"/>
+  <rect x="588.5" y="156" width="15" height="15" class="nx-v p" style="opacity:0.69"/>
+  <rect x="588.5" y="174" width="15" height="15" class="nx-v p" style="opacity:0.84"/>
+  <path d="M609.5 120 V189" class="nx-vec p" marker-end="url(#nx-mp)"/>
+  <rect x="631" y="70" width="44" height="40" rx="8" class="nx-chip r"/>
+  <text x="653.0" y="97" class="nx-tok">OK</text>
+  <rect x="645.5" y="120" width="15" height="15" class="nx-v r" style="opacity:0.45"/>
+  <rect x="645.5" y="138" width="15" height="15" class="nx-v r" style="opacity:0.75"/>
+  <rect x="645.5" y="156" width="15" height="15" class="nx-v r" style="opacity:0.48"/>
+  <rect x="645.5" y="174" width="15" height="15" class="nx-v r" style="opacity:0.85"/>
+  <path d="M666.5 120 V189" class="nx-vec r" marker-end="url(#nx-mr)"/>
+  <rect x="682" y="70" width="34" height="40" rx="8" class="nx-chip r"/>
+  <text x="699.0" y="97" class="nx-tok">,</text>
+  <rect x="691.5" y="120" width="15" height="15" class="nx-v r" style="opacity:0.81"/>
+  <rect x="691.5" y="138" width="15" height="15" class="nx-v r" style="opacity:0.22"/>
+  <rect x="691.5" y="156" width="15" height="15" class="nx-v r" style="opacity:0.25"/>
+  <rect x="691.5" y="174" width="15" height="15" class="nx-v r" style="opacity:0.31"/>
+  <path d="M712.5 120 V189" class="nx-vec r" marker-end="url(#nx-mr)"/>
+  <rect x="723" y="70" width="83" height="40" rx="8" class="nx-chip r"/>
+  <text x="764.5" y="97" class="nx-tok">which</text>
+  <rect x="757.0" y="120" width="15" height="15" class="nx-v r" style="opacity:0.87"/>
+  <rect x="757.0" y="138" width="15" height="15" class="nx-v r" style="opacity:0.48"/>
+  <rect x="757.0" y="156" width="15" height="15" class="nx-v r" style="opacity:0.62"/>
+  <rect x="757.0" y="174" width="15" height="15" class="nx-v r" style="opacity:0.38"/>
+  <path d="M778.0 120 V189" class="nx-vec r" marker-end="url(#nx-mr)"/>
+  <path d="M98.0 196 V210 Q98.0 222 110.0 222 H915.5 Q927.5 222 927.5 210 V118" class="nx-arc" marker-end="url(#nx-ma)"/>
+  <text x="116.0" y="214" class="nx-s">from the first token</text>
+  <rect x="886" y="70" width="83" height="40" rx="8" class="nx-chip out"/>
+  <text x="927.5" y="97" class="nx-tok out">tests</text>
+  <path d="M842 90.0 H878" class="nx-arr" marker-end="url(#nx-m)"/>
+</svg>
 
-<p class="ml-loop">↺ “tests” is appended to the prompt, and it starts again</p>
-
-The model does not decide: it assigns probabilities, and the token is drawn.
-
-<p class="below muted">indicative example</p>
+<p class="ml-loop">↺ “tests” is appended to the answer, and it starts again</p>
 
 <!-- tags: all -->
 

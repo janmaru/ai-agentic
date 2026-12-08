@@ -265,7 +265,28 @@
 /* «Il token successivo»: il token estratto in arancione, e il giro che ricomincia */
 .reveal .ml-box.pick { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .reveal .ml-loop { margin: -0.2em 0 0.3em; font-size: 0.65em; color: var(--accent); }
-.reveal .ml-box .tok-next { margin-left: 0.12em; padding: 0 0.3em; border: 2px dashed var(--muted); border-radius: 6px; color: var(--muted); } /* «Il token successivo»: il token che verrebbe dopo («controlli» = « controll» + «i») */
+/* «Il token successivo»: il prompt (blu) e la risposta scritta fin lì (arancione) in orizzontale, ognuno con il suo vettore sotto,
+   dentro il rettangolo dell'attenzione; l'arco parte dal primo token e arriva al token nuovo, arancione pieno, fuori dal rettangolo */
+.reveal .nx-svg { display: block; width: 1050px; max-width: 100%; margin: 0.6em auto 0.2em; overflow: visible; }
+.reveal .nx-box { fill: none; stroke: var(--accent); stroke-width: 4; }
+.reveal .nx-h { fill: var(--accent); font-size: 20px; font-weight: 700; }
+.reveal .nx-chip { stroke-width: 2.5; }
+.reveal .nx-chip.p { fill: var(--accent-2-soft); stroke: var(--accent-2); }
+.reveal .nx-chip.r { fill: var(--accent-soft); stroke: var(--accent); }
+.reveal .nx-chip.out { fill: var(--accent); stroke: var(--accent); }
+.reveal .nx-tok { fill: var(--text); font-family: ui-monospace, monospace; font-size: 21px; text-anchor: middle; }
+.reveal .nx-tok.out { fill: var(--bg); font-weight: 700; }
+.reveal .nx-v.p { fill: var(--accent-2); }
+.reveal .nx-v.r { fill: var(--accent); }
+.reveal .nx-vec { fill: none; stroke-width: 2; }
+.reveal .nx-vec.p { stroke: var(--accent-2); }
+.reveal .nx-vec.r { stroke: var(--accent); }
+.reveal .nx-fill-p { fill: var(--accent-2); }
+.reveal .nx-arc { fill: none; stroke: var(--accent); stroke-width: 3; }
+.reveal .nx-s { fill: var(--muted); font-size: 15px; }
+.reveal .nx-arr { fill: none; stroke: var(--muted); stroke-width: 3; }
+.reveal .nx-fill { fill: var(--muted); }
+.reveal .nx-fill-a { fill: var(--accent); }
 /* «Imparare è un ciclo»: il ciclo di addestramento (modello, previsione contro atteso, costo, ottimizzatore),
    ripreso dalla slide di TensorFlow dell'autore; il costo scende da 100 a 0 */
 .reveal svg.lc { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; }
