@@ -27,10 +27,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 ## Di che cosa parleremo
 
 <div class="path agenda">
-  <div><b>01</b>Che cos'è<span class="rng">4-34</span></div>
-  <div><b>02</b>Come funziona<span class="rng">35-72</span></div>
-  <div><b>03</b>Governance<span class="rng">73-144</span></div>
-  <div><b>04</b>Le trappole<span class="rng">145-164</span></div>
+  <div><b>01</b>Che cos'è<span class="rng">4-35</span></div>
+  <div><b>02</b>Come funziona<span class="rng">36-73</span></div>
+  <div><b>03</b>Governance<span class="rng">74-145</span></div>
+  <div><b>04</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all -->
@@ -40,10 +40,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 # 1. Che cos'è un agente?
 
 <div class="path">
-  <div class="here"><b>1</b>Che cos'è<span class="rng">4-34</span></div>
-  <div><b>2</b>Come funziona<span class="rng">35-72</span></div>
-  <div><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div><b>4</b>Le trappole<span class="rng">145-164</span></div>
+  <div class="here"><b>1</b>Che cos'è<span class="rng">4-35</span></div>
+  <div><b>2</b>Come funziona<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all -->
@@ -327,7 +327,7 @@ decimal Sconto(decimal totale)
 <img class="land" src="img/campagna.jpg" alt="Una strada bianca di campagna, con i solchi delle ruote e l'erba ai bordi, che serpeggia tra le colline toscane con i cipressi">
 <div class="post">
   <div class="sign no">Non rende<br>un sistema <b>affidabile</b>.</div>
-  <div class="sign yes">Rende <b>governabile</b><br>il rischio<br>dell'inaffidabilità.</div>
+  <div class="sign yes">Rende <b>governabile</b><br>il rischio.</div>
 </div>
 </div>
 
@@ -337,7 +337,9 @@ decimal Sconto(decimal totale)
 
 ## Aprire la black box
 
-<img class="safe-img" src="img/cassaforte.jpg" alt="Due ladri davanti a una vecchia cassaforte con la scritta AI, la porta già socchiusa: uno ascolta i clic della combinazione con lo stetoscopio, l’altro alza una lanterna">
+<p class="rm-q">Per governarla, bisogna capire cosa c’è dentro.</p>
+
+<img class="safe-img" src="img/cassaforte-chiusa.jpg" alt="Due ladri con cappello e mascherina accanto a una vecchia cassaforte chiusa con la scritta AI: uno, in ginocchio, ascolta con lo stetoscopio, l’altro alza una lanterna">
 
 <!-- tags: all, internal -->
 
@@ -372,9 +374,22 @@ decimal Sconto(decimal totale)
 
 ---
 
+## Da dove viene la variazione
+
+<div class="cols var">
+<div class="var-box det"><span class="tag det">deterministico</span><p><b>Stesse condizioni iniziali, stesso risultato: è consistente.</b></p><p>Se il risultato cambia, è cambiato qualcosa nelle condizioni iniziali: la variazione viene da fuori e si spiega. Es. <code>random()</code> con il seed fissato.</p></div>
+<div class="var-box sto"><span class="tag sto">stocastico</span><p><b>Stesse condizioni iniziali, una distribuzione di risultati.</b></p><p>La variazione fa parte del processo: si ripete la distribuzione, non il singolo risultato. Es. l’LLM sceglie ogni token a sorte, ma i più probabili escono più spesso.</p></div>
+</div>
+
+<p class="var-foot">La differenza non sta nel fatto che il risultato cambi, ma da dove viene la variazione.</p>
+
+<!-- tags: all, internal -->
+
+---
+
 ## Sistemi deterministici
 
-<p class="below muted">Stessi dati, stesso risultato.</p>
+<p class="below muted">Stesse condizioni iniziali, stesso risultato.</p>
 
 <div class="ml pair">
   <div class="ml-col">
@@ -388,6 +403,8 @@ decimal Sconto(decimal totale)
 </div>
 
 Le regole le scrive un dev.
+
+<p class="below muted"><code>random()</code> è una condizione iniziale: con lo stesso seed, il risultato si ripete.</p>
 
 <!-- tags: all, internal -->
 
@@ -467,7 +484,7 @@ Stocastico: l'accento è sul comportamento casuale nel tempo.
 
 ## Sistemi stocastici
 
-<p class="below muted">Stessi dati, risultati diversi.</p>
+<p class="below muted">Stesse condizioni iniziali, risultati diversi.</p>
 
 <div class="ml pair">
   <div class="ml-col">
@@ -746,10 +763,10 @@ peso = peso - passo * pendenza
 <span class="muted">Il modello, il contesto, gli strumenti</span>
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-34</span></div>
-  <div class="here"><b>2</b>Come funziona<span class="rng">35-72</span></div>
-  <div><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div><b>4</b>Le trappole<span class="rng">145-164</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-35</span></div>
+  <div class="here"><b>2</b>Come funziona<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1302,10 +1319,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-34</span></div>
-  <div><b>2</b>Come funziona<span class="rng">35-72</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div><b>4</b>Le trappole<span class="rng">145-164</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-35</span></div>
+  <div><b>2</b>Come funziona<span class="rng">36-73</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2701,10 +2718,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### Anche l'agente usa euristiche
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-34</span></div>
-  <div><b>2</b>Come funziona<span class="rng">35-72</span></div>
-  <div><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div class="here"><b>4</b>Le trappole<span class="rng">145-164</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-35</span></div>
+  <div><b>2</b>Come funziona<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div class="here"><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->

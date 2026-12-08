@@ -17,7 +17,7 @@
   --node: #F5F8FD;        /* grigio-blu chiarissimo: riquadri dei diagrammi */
   --ok: #098658;         /* verde: solo per un esito positivo (passa), come i numeri del codice */
   --ok-soft: rgba(9, 134, 88, 0.10);
-  --mark: #DC2626;        /* rosso: per cerchiare un dettaglio da mostrare e per segnare un errore (pag. 15) */
+  --mark: #DC2626;        /* rosso: per cerchiare un dettaglio da mostrare e per segnare un errore («Codice e documentazione») */
 
   --r-background-color: var(--bg);
   --r-main-color: var(--text);
@@ -113,15 +113,15 @@
 .reveal .card.solo .tok-chips { flex-wrap: nowrap; }
 .reveal .card.solo .tok-pair .tok-chips span { font-size: 0.85em; }
 .reveal .card.solo .tok-pair b { font-size: 1em; }
-/* Testo sotto la card (slide #/6 e #/7): più piccolo */
+/* Testo sotto la card (below): più piccolo */
 .reveal .below { font-size: 0.7em; }
 .reveal .card-title.sep { margin-top: 0.5em; padding-top: 0.4em; border-top: 1px solid var(--node); }
-/* Slide #/6: righe della card più compatte */
+/* Card a una colonna (card solo): righe più compatte */
 .reveal .card.solo .tok-pair { margin: 0.12em 0; }
 .reveal .card.solo .card-title.sep { margin-top: 0.3em; padding-top: 0.3em; }
 /* highlight.js imposta lo scroll orizzontale: il codice lungo va a capo */
 .reveal pre code.hljs { white-space: pre-wrap !important; overflow-x: hidden !important; }
-/* Lisca di pesce (#/33): SVG con coda, spina, lische, cause e testa; colori dalla palette */
+/* «Lisca di pesce (Ishikawa)»: SVG con coda, spina, lische, cause e testa; colori dalla palette */
 .reveal .fishbone { width: 100%; max-width: 1100px; margin: 0.2em auto; display: block; font-family: var(--r-main-font); }
 .reveal .fishbone .spine { stroke: var(--text); stroke-width: 7; }
 .reveal .fishbone .arrowhead, .reveal .fishbone .tail { fill: var(--text); }
@@ -130,7 +130,7 @@
 .reveal .fishbone .cause text { fill: var(--text); font-size: 26px; font-weight: 600; }
 .reveal .fishbone .head rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; }
 .reveal .fishbone .head text { fill: var(--accent); font-size: 30px; font-weight: 700; }
-/* Il ciclo (#/20): sequenza di messaggi in HTML, leggibile da lontano */
+/* «Il ciclo: pensa, agisce, osserva»: sequenza di messaggi in HTML, leggibile da lontano */
 .reveal .seq { display: flex; flex-direction: column; gap: 0.3em; width: 92%; margin: 0.4em auto; font-size: 0.7em; text-align: left; }
 .reveal .seq-row { display: grid; grid-template-columns: 8.5em 1.2em 8.5em 1fr; align-items: center; gap: 0.4em; }
 .reveal .seq .who { padding: 0.15em 0.5em; border-radius: 8px; background: var(--node); border: 2px solid var(--muted); text-align: center; white-space: nowrap; }
@@ -247,17 +247,25 @@
 .reveal .tool-chip.built { border-color: var(--accent-2); background: var(--accent-2-soft); }
 .reveal .tool-chip .muted { font-size: 0.8em; }
 
-/* Sistemi deterministici e stocastici (pag. 20 e 26, stessa struttura): ingressi, elaborazione, uscita */
+/* «Da dove viene la variazione»: due riquadri, deterministico (blu) e stocastico (arancione), e la frase che li distingue */
+.reveal .cols.var { gap: 1.2em; margin-top: 0.5em; padding: 0 2em; font-size: 0.72em; }
+.reveal .var-box { padding: 1em 1.1em; border: 3px solid var(--accent-2); border-radius: 16px; background: var(--accent-2-soft); }
+.reveal .var-box.sto { border-color: var(--accent); background: var(--accent-soft); }
+.reveal .var-box p { margin: 0.8em 0 0; line-height: 1.55; }
+.reveal .var-box.det b { color: var(--accent-2); }
+.reveal .var-box.sto b { color: var(--accent); }
+.reveal .var-foot { margin-top: 0.6em; font-size: 0.72em; color: var(--text); font-weight: 700; }
+/* «Sistemi deterministici» e «Sistemi stocastici» (stessa struttura): ingressi, elaborazione, uscita */
 .reveal .ml { display: flex; align-items: center; justify-content: center; gap: 0.4em; max-width: 1000px; margin: 0.8em auto; }
 .reveal .ml-col { display: flex; flex-direction: column; gap: 0.3em; }
-.reveal .ml.pair .ml-box { white-space: nowrap; }  /* pag. 20 e 26: stesse dimensioni, niente a capo */
-/* Pag. 26: sotto ogni riquadro il suo esempio di completamento (il testo, poi il token atteso in arancione) */
+.reveal .ml.pair .ml-box { white-space: nowrap; }  /* deterministici e stocastici: stesse dimensioni, niente a capo */
+/* «Sistemi stocastici»: sotto ogni riquadro il suo esempio di completamento (il testo, poi il token atteso in arancione) */
 .reveal .ml-cap { align-self: center; margin: -0.1em 0 0.2em; padding: 0.1em 0.6em; border: 2px solid var(--muted); border-radius: 8px; font-size: 0.55em; color: var(--text); white-space: nowrap; }
 .reveal .ml-cap.out { border-color: var(--accent); background: var(--accent); color: var(--bg); font-weight: 700; }
-/* «Il token successivo» (pag. 28): il token estratto in arancione, e il giro che ricomincia */
+/* «Il token successivo»: il token estratto in arancione, e il giro che ricomincia */
 .reveal .ml-box.pick { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .reveal .ml-loop { margin: -0.2em 0 0.3em; font-size: 0.65em; color: var(--accent); }
-/* «Imparare è un ciclo» (pag. 27): il ciclo di addestramento (modello, previsione contro atteso, costo, ottimizzatore),
+/* «Imparare è un ciclo»: il ciclo di addestramento (modello, previsione contro atteso, costo, ottimizzatore),
    ripreso dalla slide di TensorFlow dell'autore; il costo scende da 100 a 0 */
 .reveal svg.lc { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; }
 .reveal .lc-box { fill: var(--node); stroke: var(--muted); stroke-width: 3; }
@@ -380,7 +388,7 @@
 .reveal .agent-core.black .agent-title { background: none; -webkit-text-fill-color: var(--bg); color: var(--bg); }
 .reveal .black-q { color: var(--bg); font-size: 1.1em; line-height: 1.3; padding: 0.6em 0; }
 .reveal .black-sub { font-size: 0.6em; opacity: 0.8; }
-/* «Dentro la black box» (pag. 19): la scatola della pag. 7 aperta; il coperchio scuro sparisce al clic e mostra
+/* «Dentro la black box»: la scatola di «Black box» aperta; il coperchio scuro sparisce al clic e mostra
    la parte generativa (arancione) e quella deterministica (blu) */
 .reveal .agent-core.black.open { background: var(--surface); padding: 1.1em 0.8em; }
 .reveal .agent-core.open .agent-box { display: flex; flex-direction: column; gap: 0.2em; }
@@ -390,7 +398,7 @@
 .reveal .agent-loop.duo { display: flex; flex-direction: column; line-height: 0.8; }
 .reveal .agent-loop.duo .to-det { color: var(--accent); }
 .reveal .agent-loop.duo .to-gen { color: var(--accent-2); }
-/* «Generativo è stocastico» (pag. 21): tre gradini, ogni termine aggiunge qualcosa al precedente; l'ultimo in arancione */
+/* «Generativo è stocastico»: tre gradini, ogni termine aggiunge qualcosa al precedente; l'ultimo in arancione */
 .reveal .stairs { display: flex; align-items: flex-end; justify-content: center; gap: 0.4em; max-width: 1100px; margin: 0.6em auto 0; }
 .reveal .step { flex: 1; display: flex; flex-direction: column; gap: 0.25em; padding: 0.5em 0.6em; border-radius: 14px 14px 0 0; text-align: left; background: color-mix(in srgb, var(--muted) 14%, var(--bg)); }
 .reveal .step.s1 { min-height: 3.6em; }
@@ -420,9 +428,9 @@
 .reveal .rel-col.ok .rel-a + .rel-a { border-top-color: color-mix(in srgb, var(--ok) 25%, transparent); }
 .reveal .rel-label { margin: 0.7em 0 0; font-size: 0.6em; color: var(--muted); white-space: nowrap; }
 .reveal .rel-col.ok .rel-label { color: var(--ok); font-weight: 700; }
-/* Matrice del rischio (pag. 13): caselle dal bianco all'arancione secondo probabilità + impatto */
+/* «Anatomia del rischio», la matrice: caselle dal bianco all'arancione secondo probabilità + impatto */
 .reveal .rm-q { font-size: 0.95em; color: var(--muted); margin: 0.1em 0 0.3em; }
-/* «Codice e documentazione» (pag. 15): il codice a sinistra, la documentazione generata a destra, che dice un'altra cosa (classi dv-*) */
+/* «Codice e documentazione»: il codice a sinistra, la documentazione generata a destra, che dice un'altra cosa (classi dv-*) */
 .reveal .cols.dv { align-items: flex-start; margin-top: 0.4em; padding: 0 1.5em; }
 .reveal .cols.dv pre { margin: 0; font-size: 0.7em; }
 .reveal .dv-file { margin: 0 0 0.2em; font-size: 0.7em; color: var(--muted); font-family: var(--r-code-font, monospace); }
@@ -436,7 +444,7 @@
 .reveal .dv-cap { margin-top: 0.3em; font-size: 0.8em; color: var(--mark); font-weight: 700; }
 .reveal svg.rm { display: block; width: 100%; max-width: 1080px; height: auto; margin: -0.3em auto 0; }
 .reveal .rm-c { stroke: var(--bg); stroke-width: 4; }
-.reveal .rm-c.s0 { fill: color-mix(in srgb, var(--accent) 5%, var(--bg)); }  /* «Anatomia del rischio» (pag. 13): l'arancione cresce con probabilità + impatto */
+.reveal .rm-c.s0 { fill: color-mix(in srgb, var(--accent) 5%, var(--bg)); }  /* l'arancione cresce con probabilità + impatto */
 .reveal .rm-c.s1 { fill: color-mix(in srgb, var(--accent) 15%, var(--bg)); }
 .reveal .rm-c.s2 { fill: color-mix(in srgb, var(--accent) 30%, var(--bg)); }
 .reveal .rm-c.s3 { fill: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
@@ -451,7 +459,7 @@
 .reveal .rm-w { font-weight: 700; fill: var(--accent); }
 .reveal .rm-s { fill: var(--muted); font-size: 20px; font-weight: 400; }
 .reveal .rm-what { fill: var(--muted); font-size: 20px; }
-/* Governance (pag. 16): il NIST AI RMF; Map, Measure, Manage poggiano su Govern, trasversale; Measure (il controllo) in arancione come la matrice della 13 */
+/* «Governance»: il NIST AI RMF; Map, Measure, Manage poggiano su Govern, trasversale; Measure (il controllo) in arancione come la matrice di «Anatomia del rischio» */
 .reveal svg.nist { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0.4em auto 0; }
 .reveal .nist-box { fill: color-mix(in srgb, var(--muted) 14%, var(--bg)); }
 .reveal .nist-box.ctl { fill: var(--accent); }
@@ -462,7 +470,7 @@
 .reveal .nist-link { fill: none; stroke: var(--muted); stroke-width: 4; }
 .reveal svg.nist marker path { fill: var(--muted); }
 .reveal .nist-src { fill: var(--muted); font-size: 24px; text-anchor: middle; }
-/* Cartelli su un palo (pag. 17): sullo sfondo la strada bianca tra le colline (img/campagna.jpg, tenue); il palo alto
+/* «La governance», cartelli su un palo: sullo sfondo la strada bianca tra le colline (img/campagna.jpg, tenue); il palo alto
    è piantato sul bordo destro della strada; sopra, quasi dritto, ciò che la governance non fa; sotto, storto, ciò che fa */
 .reveal .scene { position: relative; width: 740px; margin: 0.1em auto 0; }
 .reveal .scene img.land { display: block; width: 100%; margin: 0; border: 0; box-shadow: none; background: transparent; opacity: 0.45; mix-blend-mode: multiply;
@@ -477,7 +485,7 @@
 .reveal .sign::after { bottom: 14px; }
 .reveal .sign.no { color: var(--text); background: var(--bg); border: 7px solid var(--bg); outline: 5px solid var(--muted); outline-offset: -12px; transform: rotate(-2deg); }
 .reveal .sign.yes { z-index: 1; margin-top: 0.35em; color: var(--bg); background: var(--accent); border: 7px solid var(--accent); outline: 4px solid var(--bg); outline-offset: -12px; transform: rotate(-15deg); }
-/* «Il sillogismo» (pag. 8): due premesse e la conclusione (∴); il timbro postale arancione che la smentisce compare al clic sulla pag. 9, sopra l'immagine (myth-pic) */
+/* «Il sillogismo»: due premesse e la conclusione (∴); il timbro postale arancione che la smentisce compare al clic su «Chiunque può scrivere codice», sopra l'immagine (myth-pic) */
 .reveal .myth { max-width: 900px; margin: 1em auto 0; text-align: left; }
 .reveal .myth-line { font-size: 0.95em; padding: 0.35em 0; border-bottom: 2px solid color-mix(in srgb, var(--muted) 30%, transparent); }
 .reveal .myth-end { border-bottom: 0; padding-top: 0.6em; font-weight: 700; }
@@ -521,7 +529,7 @@
 .reveal .txt-img > div { flex: 1; }
 .reveal .txt-img img { flex: none; width: 520px; margin: 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 .reveal img.turtles { display: block; width: 620px; margin: 0.4em auto 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
-/* «Chi controlla il controllore?» (pag. 14): l'immagine a sinistra e la storiella della vecchietta e dell'astronomo a destra, classi tt-* */
+/* «Chi controlla il controllore?»: l'immagine a sinistra e la storiella della vecchietta e dell'astronomo a destra, classi tt-* */
 .reveal .tt { display: flex; align-items: center; justify-content: center; gap: 1.2em; }
 .reveal .tt img.turtles { width: 380px; margin: 0; flex: none; -webkit-mask-image: none; mask-image: none; }
 /* il dialogo a fumetti: la vecchietta a sinistra (bordo arancione, l'ultima battuta piena), l'astronomo a destra (grigio-blu),
@@ -536,7 +544,7 @@
 .reveal .tt-hl { color: var(--accent); } /* la prima frase della vecchietta, «Lei ha detto un cumulo di sciocchezze» */
 .reveal .tt-line.end { background: var(--accent); color: var(--bg); font-weight: 700; }
 .reveal img.prob-img { display: block; width: 700px; margin: 0.3em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
-/* Stocastico (pag. 24): le traiettorie lette come un LLM; il punto di partenza è il prompt, ogni passo un token,
+/* «Stocastico», le traiettorie: le traiettorie lette come un LLM; il punto di partenza è il prompt, ogni passo un token,
    ogni punto d'arrivo una risposta diversa (posizioni in percentuale sull'immagine img/stocastico.jpg) */
 .reveal .walk { position: relative; width: 700px; margin: 0.3em auto; }
 .reveal .walk img.prob-img { margin: 0; }

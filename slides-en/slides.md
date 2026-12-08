@@ -28,10 +28,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 ## What we will talk about
 
 <div class="path agenda">
-  <div><b>01</b>What is it<span class="rng">4-34</span></div>
-  <div><b>02</b>How it works<span class="rng">35-72</span></div>
-  <div><b>03</b>Governance<span class="rng">73-144</span></div>
-  <div><b>04</b>The pitfalls<span class="rng">145-164</span></div>
+  <div><b>01</b>What is it<span class="rng">4-35</span></div>
+  <div><b>02</b>How it works<span class="rng">36-73</span></div>
+  <div><b>03</b>Governance<span class="rng">74-145</span></div>
+  <div><b>04</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all -->
@@ -41,10 +41,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 # 1. What is an agent?
 
 <div class="path">
-  <div class="here"><b>1</b>What is it<span class="rng">4-34</span></div>
-  <div><b>2</b>How it works<span class="rng">35-72</span></div>
-  <div><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
+  <div class="here"><b>1</b>What is it<span class="rng">4-35</span></div>
+  <div><b>2</b>How it works<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all -->
@@ -328,7 +328,7 @@ decimal Sconto(decimal totale)
 <img class="land" src="img/campagna.jpg" alt="A white country road, with wheel ruts and grass along its edges, winding through Tuscan hills with cypress trees">
 <div class="post">
   <div class="sign no">It does not make<br>a system <b>reliable</b>.</div>
-  <div class="sign yes">It makes the risk<br>of unreliability<br><b>governable</b>.</div>
+  <div class="sign yes">It makes the risk<br><b>governable</b>.</div>
 </div>
 </div>
 
@@ -338,7 +338,9 @@ decimal Sconto(decimal totale)
 
 ## Opening the black box
 
-<img class="safe-img" src="img/cassaforte.jpg" alt="Two burglars at an old safe marked AI, its door already ajar: one listens to the combination clicks with a stethoscope, the other holds up a lantern">
+<p class="rm-q">To govern it, we need to know what’s inside.</p>
+
+<img class="safe-img" src="img/cassaforte-chiusa.jpg" alt="Two burglars with flat caps and eye masks beside an old locked safe marked AI: one kneels and listens with a stethoscope, the other holds up a lantern">
 
 <!-- tags: all, internal -->
 
@@ -373,9 +375,22 @@ decimal Sconto(decimal totale)
 
 ---
 
+## Where variation comes from
+
+<div class="cols var">
+<div class="var-box det"><span class="tag det">deterministic</span><p><b>Same initial conditions, same result: it is consistent.</b></p><p>If the result changes, something in the initial conditions changed: the variation comes from outside and can be explained. E.g. <code>random()</code> with a fixed seed.</p></div>
+<div class="var-box sto"><span class="tag sto">stochastic</span><p><b>Same initial conditions, a distribution of results.</b></p><p>Variation is part of the process: the distribution repeats, not the single result. E.g. the LLM picks every token at random, but the most likely ones come up more often.</p></div>
+</div>
+
+<p class="var-foot">The difference is not whether the result changes, but where the variation comes from.</p>
+
+<!-- tags: all, internal -->
+
+---
+
 ## Deterministic systems
 
-<p class="below muted">Same data, same result.</p>
+<p class="below muted">Same initial conditions, same result.</p>
 
 <div class="ml pair">
   <div class="ml-col">
@@ -389,6 +404,8 @@ decimal Sconto(decimal totale)
 </div>
 
 The rules are written by a dev.
+
+<p class="below muted"><code>random()</code> is an initial condition: with the same seed, the result repeats.</p>
 
 <!-- tags: all, internal -->
 
@@ -468,7 +485,7 @@ Stochastic: the emphasis is on random behavior over time.
 
 ## Stochastic systems
 
-<p class="below muted">Same data, different results.</p>
+<p class="below muted">Same initial conditions, different results.</p>
 
 <div class="ml pair">
   <div class="ml-col">
@@ -747,10 +764,10 @@ weight = weight - step * slope
 <span class="muted">The model, the context, the tools</span>
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-34</span></div>
-  <div class="here"><b>2</b>How it works<span class="rng">35-72</span></div>
-  <div><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
+  <div><b>1</b>What is it<span class="rng">4-35</span></div>
+  <div class="here"><b>2</b>How it works<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1303,10 +1320,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-34</span></div>
-  <div><b>2</b>How it works<span class="rng">35-72</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
+  <div><b>1</b>What is it<span class="rng">4-35</span></div>
+  <div><b>2</b>How it works<span class="rng">36-73</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2702,10 +2719,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### The agent uses heuristics too
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-34</span></div>
-  <div><b>2</b>How it works<span class="rng">35-72</span></div>
-  <div><b>3</b>Governance<span class="rng">73-144</span></div>
-  <div class="here"><b>4</b>The pitfalls<span class="rng">145-164</span></div>
+  <div><b>1</b>What is it<span class="rng">4-35</span></div>
+  <div><b>2</b>How it works<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div class="here"><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
