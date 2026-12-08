@@ -28,10 +28,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 ## What we will talk about
 
 <div class="path agenda">
-  <div><b>01</b>What is it<span class="rng">4-36</span></div>
-  <div><b>02</b>How it works<span class="rng">37-74</span></div>
-  <div><b>03</b>Governance<span class="rng">75-146</span></div>
-  <div><b>04</b>The pitfalls<span class="rng">147-166</span></div>
+  <div><b>01</b>What is it<span class="rng">4-37</span></div>
+  <div><b>02</b>How it works<span class="rng">38-75</span></div>
+  <div><b>03</b>Governance<span class="rng">76-147</span></div>
+  <div><b>04</b>The pitfalls<span class="rng">148-167</span></div>
 </div>
 
 <!-- tags: all -->
@@ -41,10 +41,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 # 1. What is an agent?
 
 <div class="path">
-  <div class="here"><b>1</b>What is it<span class="rng">4-36</span></div>
-  <div><b>2</b>How it works<span class="rng">37-74</span></div>
-  <div><b>3</b>Governance<span class="rng">75-146</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">147-166</span></div>
+  <div class="here"><b>1</b>What is it<span class="rng">4-37</span></div>
+  <div><b>2</b>How it works<span class="rng">38-75</span></div>
+  <div><b>3</b>Governance<span class="rng">76-147</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">148-167</span></div>
 </div>
 
 <!-- tags: all -->
@@ -727,9 +727,9 @@ The rules are found by the machine.
 
 ## The end of the prompt
 
-<p class="rm-q">Fine tuning teaches the model where the prompt ends and when to stop.</p>
+<p class="rm-q">Fine tuning</p>
 
-<svg class="fp-svg" viewBox="0 0 1360 250" role="img" aria-label="Two rows. The trained model, after the prompt “Before the commit, run the tests.”, continues the text: “Before the push, …”. After fine tuning, the prompt ends with the special token &lt;|endofprompt|&gt;, the model answers “OK, which … ?” and stops with &lt;|endoftext|&gt;">
+<svg class="fp-svg fp-wide" viewBox="0 0 1360 250" role="img" aria-label="Two rows. The trained model, after the prompt “Before the commit, run the tests.”, continues the text: “Before the push, …”. After fine tuning, the prompt ends with the special token &lt;|endofprompt|&gt;, the model answers “OK, which … ?” and stops with &lt;|endoftext|&gt;">
   <defs><marker id="fp-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill"/></marker></defs>
   <text x="30" y="36" class="fp-h">trained model</text>
   <rect x="30" y="50" width="88" height="38" rx="8" class="nx-chip p"/>
@@ -795,6 +795,45 @@ The rules are found by the machine.
   <text x="1128.0" y="195" class="nx-tok sp-r">&lt;|endoftext|&gt;</text>
   <text x="1128.0" y="228" class="fp-id">199999</text>
   <text x="1228" y="195" class="fp-n">and stops</text>
+</svg>
+
+<!-- tags: all -->
+
+---
+
+## Stopping for a tool
+
+<p class="rm-q">Fine tuning</p>
+
+<svg class="fp-svg fp-wide" viewBox="0 0 1334 410" role="img" aria-label="Three rows. The model, after the prompt “Before the commit, run the tests.”, writes the call “Bash: make test” and stops. The program runs make test and returns “32 passed”. The model, with prompt, call and result in the context, answers “The tests pass.” and stops">
+  <defs><marker id="tc-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill"/></marker></defs>
+  <text x="30" y="36" class="fp-h">the model</text>
+  <rect x="30" y="50" width="453" height="38" rx="8" class="nx-chip p"/>
+  <text x="256.5" y="75" class="nx-tok">Before the commit, run the tests.</text>
+  <path d="M495 69.0 H535" class="nx-arr" marker-end="url(#tc-m)"/>
+  <rect x="547" y="50" width="219" height="38" rx="8" class="nx-chip r"/>
+  <text x="656.5" y="75" class="nx-tok">Bash: make test</text>
+  <text x="780" y="75" class="fp-n">asks for the tool and stops</text>
+  <text x="547" y="166" class="fp-h det">the program</text>
+  <rect x="547" y="180" width="141" height="38" rx="8" class="nx-chip p"/>
+  <text x="617.5" y="205" class="nx-tok">make test</text>
+  <path d="M700 199.0 H740" class="nx-arr" marker-end="url(#tc-m)"/>
+  <rect x="752" y="180" width="141" height="38" rx="8" class="nx-chip p"/>
+  <text x="822.5" y="205" class="nx-tok">32 passed</text>
+  <text x="907" y="205" class="fp-n">runs it and returns the result</text>
+  <path d="M567 92 V146" class="nx-arr" marker-end="url(#tc-m)"/>
+  <path d="M30 298 H1199" class="tc-sep"/>
+  <text x="30" y="346" class="fp-h">the model, with the result in the context</text>
+  <rect x="30" y="360" width="453" height="38" rx="8" class="nx-chip p"/>
+  <text x="256.5" y="385" class="nx-tok">Before the commit, run the tests.</text>
+  <rect x="489" y="360" width="219" height="38" rx="8" class="nx-chip r"/>
+  <text x="598.5" y="385" class="nx-tok">Bash: make test</text>
+  <rect x="714" y="360" width="141" height="38" rx="8" class="nx-chip p"/>
+  <text x="784.5" y="385" class="nx-tok">32 passed</text>
+  <path d="M867 379.0 H907" class="nx-arr" marker-end="url(#tc-m)"/>
+  <rect x="919" y="360" width="219" height="38" rx="8" class="nx-chip r"/>
+  <text x="1028.5" y="385" class="nx-tok">The tests pass.</text>
+  <text x="1152" y="385" class="fp-n">answers and stops</text>
 </svg>
 
 <!-- tags: all -->
@@ -911,10 +950,10 @@ The rules are found by the machine.
 <span class="muted">The model, the context, the tools</span>
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-36</span></div>
-  <div class="here"><b>2</b>How it works<span class="rng">37-74</span></div>
-  <div><b>3</b>Governance<span class="rng">75-146</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">147-166</span></div>
+  <div><b>1</b>What is it<span class="rng">4-37</span></div>
+  <div class="here"><b>2</b>How it works<span class="rng">38-75</span></div>
+  <div><b>3</b>Governance<span class="rng">76-147</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">148-167</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1467,10 +1506,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-36</span></div>
-  <div><b>2</b>How it works<span class="rng">37-74</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">75-146</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">147-166</span></div>
+  <div><b>1</b>What is it<span class="rng">4-37</span></div>
+  <div><b>2</b>How it works<span class="rng">38-75</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">76-147</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">148-167</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2866,10 +2905,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### The agent uses heuristics too
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-36</span></div>
-  <div><b>2</b>How it works<span class="rng">37-74</span></div>
-  <div><b>3</b>Governance<span class="rng">75-146</span></div>
-  <div class="here"><b>4</b>The pitfalls<span class="rng">147-166</span></div>
+  <div><b>1</b>What is it<span class="rng">4-37</span></div>
+  <div><b>2</b>How it works<span class="rng">38-75</span></div>
+  <div><b>3</b>Governance<span class="rng">76-147</span></div>
+  <div class="here"><b>4</b>The pitfalls<span class="rng">148-167</span></div>
 </div>
 
 <!-- tags: all, internal -->
