@@ -247,7 +247,7 @@
 .reveal .tool-chip.built { border-color: var(--accent-2); background: var(--accent-2-soft); }
 .reveal .tool-chip .muted { font-size: 0.8em; }
 
-/* «Da dove viene la variazione»: due riquadri, deterministico (blu) e stocastico (arancione), e la frase che li distingue */
+/* «Differenze di filosofia»: due riquadri, deterministico (blu) e stocastico (arancione), e la frase che li distingue */
 .reveal .cols.var { gap: 1.2em; margin-top: 0.5em; padding: 0 2em; font-size: 0.72em; }
 .reveal .var-box { padding: 1em 1.1em; border: 3px solid var(--accent-2); border-radius: 16px; background: var(--accent-2-soft); }
 .reveal .var-box.sto { border-color: var(--accent); background: var(--accent-soft); }
@@ -265,6 +265,7 @@
 /* «Il token successivo»: il token estratto in arancione, e il giro che ricomincia */
 .reveal .ml-box.pick { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .reveal .ml-loop { margin: -0.2em 0 0.3em; font-size: 0.65em; color: var(--accent); }
+.reveal .ml-box .tok-next { margin-left: 0.12em; padding: 0 0.3em; border: 2px dashed var(--muted); border-radius: 6px; color: var(--muted); } /* «Il token successivo»: il token che verrebbe dopo («controlli» = « controll» + «i») */
 /* «Imparare è un ciclo»: il ciclo di addestramento (modello, previsione contro atteso, costo, ottimizzatore),
    ripreso dalla slide di TensorFlow dell'autore; il costo scende da 100 a 0 */
 .reveal svg.lc { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; }
@@ -557,9 +558,23 @@
 .reveal .nn-svg, .reveal .gd-svg { display: block; width: 860px; max-width: 100%; margin: 0.2em auto; overflow: visible; }
 .reveal .nn-edge { stroke: var(--muted); stroke-width: 1.5; opacity: 0.55; }
 .reveal .nn-bg { fill: var(--bg); }
+.reveal .nn-edge.hot { stroke: var(--accent); stroke-width: 2.5; opacity: 1; } /* le linee con il peso scritto */
+.reveal .nn-more { fill: var(--muted); font-size: 34px; font-weight: 700; text-anchor: middle; } /* i puntini: i token prima degli ingressi, le altre uscite (una per token) */
+.reveal .nn-brace { fill: none; stroke: var(--muted); stroke-width: 2; } /* la parola intera accanto ai suoi token */
+.reveal .nn-word { fill: var(--text); font-family: ui-monospace, monospace; font-size: 26px; }
 .reveal .nn-node { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
 .reveal .nn-w { fill: var(--accent); font-weight: 700; font-size: 24px; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
 .reveal .nn-tok { fill: var(--text); font-family: ui-monospace, monospace; font-size: 26px; }
+/* «Una rete e i suoi pesi»: la rete a sinistra (due terzi, è il soggetto), la discesa del gradiente a destra (un terzo, in verticale), con la didascalia sotto */
+.reveal .nn-pair { display: flex; align-items: center; gap: 1em; }
+.reveal .nn-pair > div:first-child { flex: 2; }
+.reveal .nn-pair > div:last-child { flex: 1; }
+.reveal .nn-pair .nn-svg, .reveal .nn-pair .gd-svg { width: 100%; margin: 0; }
+.reveal .nn-pair .gd-svg { height: 300px; }
+.reveal .nn-pair .nn-tok, .reveal .nn-pair .nn-word { font-size: 28px; }
+.reveal .nn-pair .nn-w { font-size: 26px; }
+.reveal .nn-pair .gd-lbl { font-size: 40px; }
+.reveal .gd-note { margin: 0.3em 0 0; font-size: 0.55em; color: var(--text); text-align: center; }
 .reveal .gd-axis { stroke: var(--accent-2); stroke-width: 4; }
 .reveal .gd-lbl { fill: var(--accent-2); font-size: 26px; font-weight: 700; }
 .reveal .gd-min { fill: var(--accent); }

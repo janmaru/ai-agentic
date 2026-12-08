@@ -28,10 +28,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 ## What we will talk about
 
 <div class="path agenda">
-  <div><b>01</b>What is it<span class="rng">4-35</span></div>
-  <div><b>02</b>How it works<span class="rng">36-73</span></div>
-  <div><b>03</b>Governance<span class="rng">74-145</span></div>
-  <div><b>04</b>The pitfalls<span class="rng">146-165</span></div>
+  <div><b>01</b>What is it<span class="rng">4-34</span></div>
+  <div><b>02</b>How it works<span class="rng">35-72</span></div>
+  <div><b>03</b>Governance<span class="rng">73-144</span></div>
+  <div><b>04</b>The pitfalls<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all -->
@@ -41,10 +41,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 # 1. What is an agent?
 
 <div class="path">
-  <div class="here"><b>1</b>What is it<span class="rng">4-35</span></div>
-  <div><b>2</b>How it works<span class="rng">36-73</span></div>
-  <div><b>3</b>Governance<span class="rng">74-145</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
+  <div class="here"><b>1</b>What is it<span class="rng">4-34</span></div>
+  <div><b>2</b>How it works<span class="rng">35-72</span></div>
+  <div><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all -->
@@ -375,7 +375,7 @@ decimal Sconto(decimal totale)
 
 ---
 
-## Where variation comes from
+## A difference in philosophy
 
 <div class="cols var">
 <div class="var-box det"><span class="tag det">deterministic</span><p><b>Same initial conditions, same result: it is consistent.</b></p><p>If the result changes, something in the initial conditions changed: the variation comes from outside and can be explained. E.g. <code>random()</code> with a fixed seed.</p></div>
@@ -536,7 +536,103 @@ The rules are found by the machine.
 <path class="lc-link" d="M210 296 V165 H349" marker-end="url(#lc-arr)"/>
 </svg>
 
-<p class="lc-close">Like cat / not cat, but with ~200,000 classes: one per token.</p>
+<p class="lc-close">Like cat / not cat (<i>labeled</i>), but with ~200,000 classes (<i>self-supervised</i>): one per token.</p>
+
+<!-- tags: all -->
+
+---
+
+## A network and its weights
+
+<div class="nn-pair">
+<div>
+
+<svg class="nn-svg" viewBox="0 0 1000 440" role="img" aria-label="A small neural network: the last tokens of the prompt as inputs, four hidden nodes, two tokens as outputs; every connection has a weight">
+  <line x1="210" y1="70" x2="500" y2="165" class="nn-edge"/>
+  <line x1="210" y1="70" x2="500" y2="260" class="nn-edge"/>
+  <line x1="210" y1="70" x2="500" y2="355" class="nn-edge"/>
+  <line x1="210" y1="165" x2="500" y2="70" class="nn-edge"/>
+  <line x1="210" y1="165" x2="500" y2="260" class="nn-edge"/>
+  <line x1="210" y1="165" x2="500" y2="355" class="nn-edge"/>
+  <line x1="210" y1="260" x2="500" y2="70" class="nn-edge"/>
+  <line x1="210" y1="260" x2="500" y2="165" class="nn-edge"/>
+  <line x1="210" y1="260" x2="500" y2="260" class="nn-edge"/>
+  <line x1="210" y1="260" x2="500" y2="355" class="nn-edge"/>
+  <line x1="210" y1="355" x2="500" y2="70" class="nn-edge"/>
+  <line x1="210" y1="355" x2="500" y2="165" class="nn-edge"/>
+  <line x1="210" y1="355" x2="500" y2="260" class="nn-edge"/>
+  <line x1="500" y1="70" x2="790" y2="160" class="nn-edge"/>
+  <line x1="500" y1="70" x2="790" y2="264" class="nn-edge"/>
+  <line x1="500" y1="165" x2="790" y2="264" class="nn-edge"/>
+  <line x1="500" y1="260" x2="790" y2="160" class="nn-edge"/>
+  <line x1="500" y1="260" x2="790" y2="264" class="nn-edge"/>
+  <line x1="500" y1="355" x2="790" y2="160" class="nn-edge"/>
+  <line x1="210" y1="70" x2="500" y2="70" class="nn-edge hot"/>
+  <line x1="210" y1="165" x2="500" y2="165" class="nn-edge hot"/>
+  <line x1="210" y1="355" x2="500" y2="355" class="nn-edge hot"/>
+  <line x1="500" y1="165" x2="790" y2="160" class="nn-edge hot"/>
+  <line x1="500" y1="355" x2="790" y2="264" class="nn-edge hot"/>
+  <text x="355" y="58" class="nn-w">0.8</text>
+  <text x="300" y="153" class="nn-w">−0.3</text>
+  <text x="355" y="385" class="nn-w">0.5</text>
+  <text x="690" y="148" class="nn-w">1.2</text>
+  <text x="668" y="336" class="nn-w">−0.7</text>
+  <text x="210" y="34" class="nn-more">⋮</text>
+  <circle cx="210" cy="70" r="22" class="nn-bg"/>
+  <circle cx="210" cy="70" r="22" class="nn-node"/>
+  <text x="172" y="78" class="nn-tok" text-anchor="end">release</text>
+  <circle cx="210" cy="165" r="22" class="nn-bg"/>
+  <circle cx="210" cy="165" r="22" class="nn-node"/>
+  <text x="172" y="173" class="nn-tok" text-anchor="end">,</text>
+  <circle cx="210" cy="260" r="22" class="nn-bg"/>
+  <circle cx="210" cy="260" r="22" class="nn-node"/>
+  <text x="172" y="268" class="nn-tok" text-anchor="end">run</text>
+  <circle cx="210" cy="355" r="22" class="nn-bg"/>
+  <circle cx="210" cy="355" r="22" class="nn-node"/>
+  <text x="172" y="363" class="nn-tok" text-anchor="end">the</text>
+  <circle cx="500" cy="70" r="22" class="nn-bg"/>
+  <circle cx="500" cy="70" r="22" class="nn-node"/>
+  <circle cx="500" cy="165" r="22" class="nn-bg"/>
+  <circle cx="500" cy="165" r="22" class="nn-node"/>
+  <circle cx="500" cy="260" r="22" class="nn-bg"/>
+  <circle cx="500" cy="260" r="22" class="nn-node"/>
+  <circle cx="500" cy="355" r="22" class="nn-bg"/>
+  <circle cx="500" cy="355" r="22" class="nn-node"/>
+  <circle cx="790" cy="160" r="22" class="nn-bg"/>
+  <circle cx="790" cy="160" r="22" class="nn-node"/>
+  <text x="828" y="168" class="nn-tok">tests</text>
+  <circle cx="790" cy="264" r="22" class="nn-bg"/>
+  <circle cx="790" cy="264" r="22" class="nn-node"/>
+  <text x="828" y="272" class="nn-tok">commit</text>
+  <text x="790" y="330" class="nn-more">⋮</text>
+</svg>
+
+</div>
+<div>
+
+<svg class="gd-svg" viewBox="0 0 600 600" role="img" aria-label="Gradient descent: the ball rolls down the error curve, one step at a time, toward the minimum">
+  <defs><marker id="gd-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gd-fill"/></marker></defs>
+  <line x1="70" y1="540" x2="570" y2="540" class="gd-axis"/>
+  <line x1="70" y1="540" x2="70" y2="40" class="gd-axis"/>
+  <text x="570" y="588" class="gd-lbl" text-anchor="end">weight</text>
+  <text x="88" y="52" class="gd-lbl">error</text>
+  <polyline points="100,90.0 110,123.2 120,154.9 130,185.1 140,213.9 150,241.1 160,266.9 170,291.3 180,314.1 190,335.5 200,355.4 210,373.8 220,390.8 230,406.3 240,420.3 250,432.8 260,443.9 270,453.5 280,461.6 290,468.2 300,473.4 310,477.1 320,479.3 330,480.0 340,479.3 350,477.1 360,473.4 370,468.2 380,461.6 390,453.5 400,443.9 410,432.8 420,420.3 430,406.3 440,390.8 450,373.8 460,355.4 470,335.5 480,314.1 490,291.3 500,266.9 510,241.1 520,213.9 530,185.1 540,154.9 550,123.2 560,90.0" class="gd-curve"/>
+  <line x1="107" y1="140" x2="170" y2="305" class="gd-arrow" marker-end="url(#gd-m)"/>
+  <line x1="184" y1="335" x2="227" y2="403" class="gd-arrow" marker-end="url(#gd-m)"/>
+  <line x1="249" y1="428" x2="282" y2="452" class="gd-arrow" marker-end="url(#gd-m)"/>
+  <circle cx="115" cy="139.2" r="11" class="gd-dot"/>
+  <circle cx="190" cy="335.5" r="11" class="gd-dot"/>
+  <circle cx="250" cy="432.8" r="11" class="gd-dot"/>
+  <circle cx="310" cy="477.1" r="11" class="gd-dot"/>
+  <text x="350" y="522" class="gd-lbl gd-min" text-anchor="middle">minimum</text>
+</svg>
+
+<p class="gd-note">Finding the minimum error:<br><i>gradient descent</i></p>
+
+</div>
+</div>
+
+<p class="below">Every connection has a weight: a number. Learning means finding the right weights.</p>
 
 <!-- tags: all -->
 
@@ -563,92 +659,6 @@ The rules are found by the machine.
 The model does not decide: it assigns probabilities, and the token is drawn.
 
 <p class="below muted">indicative example</p>
-
-<!-- tags: all -->
-
----
-
-## A network and its weights
-
-<svg class="nn-svg" viewBox="0 0 1000 440" role="img" aria-label="A small neural network: three inputs, four hidden nodes, two outputs; each arrow has a weight">
-  <line x1="210" y1="110" x2="500" y2="70" class="nn-edge"/>
-  <line x1="210" y1="110" x2="500" y2="165" class="nn-edge"/>
-  <line x1="210" y1="110" x2="500" y2="260" class="nn-edge"/>
-  <line x1="210" y1="110" x2="500" y2="355" class="nn-edge"/>
-  <line x1="210" y1="212" x2="500" y2="70" class="nn-edge"/>
-  <line x1="210" y1="212" x2="500" y2="165" class="nn-edge"/>
-  <line x1="210" y1="212" x2="500" y2="260" class="nn-edge"/>
-  <line x1="210" y1="212" x2="500" y2="355" class="nn-edge"/>
-  <line x1="210" y1="314" x2="500" y2="70" class="nn-edge"/>
-  <line x1="210" y1="314" x2="500" y2="165" class="nn-edge"/>
-  <line x1="210" y1="314" x2="500" y2="260" class="nn-edge"/>
-  <line x1="210" y1="314" x2="500" y2="355" class="nn-edge"/>
-  <line x1="500" y1="70" x2="790" y2="160" class="nn-edge"/>
-  <line x1="500" y1="70" x2="790" y2="264" class="nn-edge"/>
-  <line x1="500" y1="165" x2="790" y2="160" class="nn-edge"/>
-  <line x1="500" y1="165" x2="790" y2="264" class="nn-edge"/>
-  <line x1="500" y1="260" x2="790" y2="160" class="nn-edge"/>
-  <line x1="500" y1="260" x2="790" y2="264" class="nn-edge"/>
-  <line x1="500" y1="355" x2="790" y2="160" class="nn-edge"/>
-  <line x1="500" y1="355" x2="790" y2="264" class="nn-edge"/>
-  <text x="355" y="84" class="nn-w">0.8</text>
-  <text x="355" y="182" class="nn-w">−0.3</text>
-  <text x="326" y="286" class="nn-w">0.5</text>
-  <text x="645" y="156" class="nn-w">1.2</text>
-  <text x="645" y="304" class="nn-w">−0.7</text>
-  <circle cx="210" cy="110" r="22" class="nn-bg"/>
-  <circle cx="210" cy="110" r="22" class="nn-node"/>
-  <text x="172" y="118" class="nn-tok" text-anchor="end">release</text>
-  <circle cx="210" cy="212" r="22" class="nn-bg"/>
-  <circle cx="210" cy="212" r="22" class="nn-node"/>
-  <text x="172" y="220" class="nn-tok" text-anchor="end">run</text>
-  <circle cx="210" cy="314" r="22" class="nn-bg"/>
-  <circle cx="210" cy="314" r="22" class="nn-node"/>
-  <text x="172" y="322" class="nn-tok" text-anchor="end">the</text>
-  <circle cx="500" cy="70" r="22" class="nn-bg"/>
-  <circle cx="500" cy="70" r="22" class="nn-node"/>
-  <circle cx="500" cy="165" r="22" class="nn-bg"/>
-  <circle cx="500" cy="165" r="22" class="nn-node"/>
-  <circle cx="500" cy="260" r="22" class="nn-bg"/>
-  <circle cx="500" cy="260" r="22" class="nn-node"/>
-  <circle cx="500" cy="355" r="22" class="nn-bg"/>
-  <circle cx="500" cy="355" r="22" class="nn-node"/>
-  <circle cx="790" cy="160" r="22" class="nn-bg"/>
-  <circle cx="790" cy="160" r="22" class="nn-node"/>
-  <text x="828" y="168" class="nn-tok">tests</text>
-  <circle cx="790" cy="264" r="22" class="nn-bg"/>
-  <circle cx="790" cy="264" r="22" class="nn-node"/>
-  <text x="828" y="272" class="nn-tok">commit</text>
-</svg>
-
-<p class="below">Every arrow has a weight: a number. Learning means finding the right weights.</p>
-
-<!-- tags: all -->
-
----
-
-## Gradient descent
-
-<svg class="gd-svg" viewBox="0 0 1000 440" role="img" aria-label="Gradient descent: the ball rolls down the error curve, one step at a time, toward the minimum">
-  <defs><marker id="gd-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gd-fill"/></marker></defs>
-  <line x1="120" y1="390" x2="900" y2="390" class="gd-axis"/>
-  <line x1="120" y1="390" x2="120" y2="40" class="gd-axis"/>
-  <text x="900" y="425" class="gd-lbl" text-anchor="end">weight</text>
-  <text x="105" y="50" class="gd-lbl" text-anchor="end">error</text>
-  <polyline points="150,117 160,130 170,142 180,153 190,165 200,176 210,187 220,197 230,207 240,217 250,226 260,235 270,244 280,252 290,260 300,268 310,275 320,282 330,289 340,295 350,301 360,306 370,312 380,317 390,321 400,326 410,329 420,333 430,336 440,339 450,342 460,344 470,346 480,347 490,348 500,349 510,350 520,350 530,350 540,349 550,348 560,347 570,346 580,344 590,342 600,339 610,336 620,333 630,329 640,326 650,321 660,317 670,312 680,306 690,301 700,295 710,289 720,282 730,275 740,268 750,260 760,252 770,244 780,235 790,226 800,217 810,207 820,197 830,187 840,176 850,165 860,153 870,142 880,130 890,117" class="gd-curve"/>
-  <line x1="202" y1="161" x2="286" y2="260" class="gd-arrow" marker-end="url(#gd-m)"/>
-  <line x1="312" y1="264" x2="386" y2="318" class="gd-arrow" marker-end="url(#gd-m)"/>
-  <line x1="412" y1="322" x2="486" y2="341" class="gd-arrow" marker-end="url(#gd-m)"/>
-  <circle cx="190" cy="165" r="11" class="gd-dot"/>
-  <circle cx="300" cy="268" r="11" class="gd-dot"/>
-  <circle cx="400" cy="326" r="11" class="gd-dot"/>
-  <circle cx="500" cy="349" r="11" class="gd-dot"/>
-  <text x="520" y="385" class="gd-lbl gd-min" text-anchor="middle">minimum</text>
-</svg>
-
-```python
-weight = weight - step * slope
-```
 
 <!-- tags: all -->
 
@@ -764,10 +774,10 @@ weight = weight - step * slope
 <span class="muted">The model, the context, the tools</span>
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-35</span></div>
-  <div class="here"><b>2</b>How it works<span class="rng">36-73</span></div>
-  <div><b>3</b>Governance<span class="rng">74-145</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
+  <div><b>1</b>What is it<span class="rng">4-34</span></div>
+  <div class="here"><b>2</b>How it works<span class="rng">35-72</span></div>
+  <div><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1320,10 +1330,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-35</span></div>
-  <div><b>2</b>How it works<span class="rng">36-73</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">74-145</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
+  <div><b>1</b>What is it<span class="rng">4-34</span></div>
+  <div><b>2</b>How it works<span class="rng">35-72</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2719,10 +2729,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### The agent uses heuristics too
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-35</span></div>
-  <div><b>2</b>How it works<span class="rng">36-73</span></div>
-  <div><b>3</b>Governance<span class="rng">74-145</span></div>
-  <div class="here"><b>4</b>The pitfalls<span class="rng">146-165</span></div>
+  <div><b>1</b>What is it<span class="rng">4-34</span></div>
+  <div><b>2</b>How it works<span class="rng">35-72</span></div>
+  <div><b>3</b>Governance<span class="rng">73-144</span></div>
+  <div class="here"><b>4</b>The pitfalls<span class="rng">145-164</span></div>
 </div>
 
 <!-- tags: all, internal -->
