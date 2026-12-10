@@ -12,6 +12,8 @@ Quattro sezioni, in quest'ordine: 1 Che cos'è un agente, 2 Come funziona, 3 Gov
 
 La parte deterministica sostiene il mondo stocastico dell'agente. Non lo imprigiona.
 
+Le due pagine del genio («Il genio della lampada», «Il genio della gabbia», con la fascia «Metafora») aprono la sezione 3 Governance, subito dopo la copertina: introducono jailing, harness e la governance in generale, che servono da lì in poi (la sezione 2 non li usa).
+
 - **Genio** = il modello (nuvola stocastica). **Gabbia** o **lampada** = i mezzi deterministici.
 - **Jailing** (blu): la parte deterministica, cioè CLI, script, librerie, permessi, hook.
 - **Harness** (arancione): ciò che governa il modello, cioè `CLAUDE.md`, regole, skill, testo letto da Claude. È in `.claude/` e include anche testo non deterministico.

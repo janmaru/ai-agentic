@@ -17,6 +17,7 @@
   --node: #F5F8FD;        /* grigio-blu chiarissimo: riquadri dei diagrammi */
   --ok: #098658;         /* verde: solo per un esito positivo (passa), come i numeri del codice */
   --ok-soft: rgba(9, 134, 88, 0.10);
+  --meta: #0F766E;        /* verde-acqua, tra il blu del testo e il verde --ok: solo per la fascia «Metafora» (5.5) */
   --mark: #DC2626;        /* rosso: per cerchiare un dettaglio da mostrare e per segnare un errore («Codice e documentazione») */
 
   --r-background-color: var(--bg);
@@ -552,6 +553,7 @@
    tutte uguali, cateti di 170px; la slide ha la classe example, che la fa occupare tutta la slide come .corner */
 .reveal .slides section.example { top: 0 !important; height: 100% !important; display: flex !important; flex-direction: column; justify-content: center; }
 .reveal .ex-corner { position: absolute; top: 0; right: 0; width: 170px; height: 170px; overflow: hidden; pointer-events: none; z-index: 5; }
+.reveal .ex-corner.meta span { background: var(--meta); } /* «Metafora»: stessa fascia, verde-acqua */
 .reveal .ex-corner span { position: absolute; top: 38px; right: -62px; width: 250px; padding: 6px 0; transform: rotate(45deg); background: var(--accent-2); color: var(--bg); font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; }
 /* Serie «Casuale, probabilistico, stocastico»: etichetta in basso a sinistra, nell'angolo della slide (le slide che la usano hanno la classe corner) */
 .reveal .slides section.corner { top: 0 !important; height: 100% !important; display: flex !important; flex-direction: column; justify-content: center; }
@@ -635,6 +637,14 @@
 /* colore di ogni flag, globale: si cambia qui (`t-NOME`); un flag non elencato prende --accent-2 */
 .reveal .slidetags .t-all { color: var(--text); font-weight: 700; }
 .reveal .slidetags .t-internal { color: var(--accent); font-weight: 700; }
+/* «La definizione»: tre parti, ognuna con un'icona sopra l'etichetta (rete per l'LLM, chiave inglese per gli strumenti, anello con la freccia per il ciclo), testo più piccolo e arioso */
+.reveal .cols.def3 { font-size: 0.66em; gap: 2.2em; margin-top: 0.6em; line-height: 1.45; }
+.reveal .cols.def3 .tag { display: table; margin: 0 auto 0.55em; } /* centrata sotto l'icona */
+.reveal .def-ico { display: block; width: 60px; height: 60px; margin: 0 auto 0.45em; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.reveal .def-ico circle { fill: var(--bg); }
+.reveal .def-ico.sto { stroke: var(--accent); }
+.reveal .def-ico.det { stroke: var(--accent-2); }
+.reveal .def-ico .head { fill: var(--accent-2); stroke: none; } /* la punta della freccia dell'anello */
 .reveal .cols .tag.both { background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); border-color: transparent; color: var(--bg); font-weight: 700; } /* usa sia il testo per il genio sia il codice */
 
 /* Chi sono: passaporto come sfondo (img/passaporto.jpg, 1200x900); foto e righe posizionate in % sul riquadro e sulle tre righe dell'immagine (righe a y 43%, 49.7%, 56.3%, x da 54.3% a 83.5%) */

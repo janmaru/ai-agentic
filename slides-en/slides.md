@@ -28,9 +28,9 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 ## What we will talk about
 
 <div class="path agenda">
-  <div><b>01</b>What an agent is<span class="rng">4-35</span></div>
-  <div><b>02</b>How an agent works<span class="rng">36-73</span></div>
-  <div><b>03</b>How to govern an agent<span class="rng">74-145</span></div>
+  <div><b>01</b>What an agent is<span class="rng">4-33</span></div>
+  <div><b>02</b>How an agent works<span class="rng">34-71</span></div>
+  <div><b>03</b>How to govern an agent<span class="rng">72-145</span></div>
   <div><b>04</b>The pitfalls of agents<span class="rng">146-165</span></div>
 </div>
 
@@ -41,9 +41,9 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 # 1. What is an agent?
 
 <div class="path">
-  <div class="here"><b>1</b>What is it<span class="rng">4-35</span></div>
-  <div><b>2</b>How it works<span class="rng">36-73</span></div>
-  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div class="here"><b>1</b>What is it<span class="rng">4-33</span></div>
+  <div><b>2</b>How it works<span class="rng">34-71</span></div>
+  <div><b>3</b>Governance<span class="rng">72-145</span></div>
   <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
@@ -868,68 +868,13 @@ The rules are found by the machine.
 
 ## The definition
 
-> An **agent** is an LLM that **uses tools in a loop** to reach a **goal**, deciding on its own the next step.
+> An **agent** is a software system.
 
-<div class="cols">
-<div><span class="tag">Goal</span><br>what we want to achieve</div>
-<div><span class="tag sto">LLM</span><br>reasons and decides</div>
-<div><span class="tag det">Tools</span><br>act on the world</div>
-<div><span class="tag both">Loop</span><br>observes → corrects</div>
+<div class="cols def3">
+<div><svg class="def-ico sto" viewBox="0 0 56 56" aria-hidden="true"><path d="M10 16 L28 10 M10 16 L28 28 M10 40 L28 28 M10 40 L28 46 M28 10 L46 28 M28 28 L46 28 M28 46 L46 28"/><circle cx="10" cy="16" r="4.5"/><circle cx="10" cy="40" r="4.5"/><circle cx="28" cy="10" r="4.5"/><circle cx="28" cy="28" r="4.5"/><circle cx="28" cy="46" r="4.5"/><circle cx="46" cy="28" r="4.5"/></svg><span class="tag sto">LLM</span>an autoregressive transformer with fixed weights that generates one token at a time, conditioned on the <b>context</b></div>
+<div><svg class="def-ico det" viewBox="0 0 56 56" aria-hidden="true"><path d="M39 8 A11 11 0 0 0 27 22 L9 40 A5 5 0 0 0 16 47 L34 29 A11 11 0 0 0 48 17 L41 24 L34 22 L32 15 Z"/></svg><span class="tag det">Tools</span>deterministic functions with a declared name and parameters</div>
+<div><svg class="def-ico det" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 10 A18 18 0 1 1 12.4 19"/><polygon class="head" points="15.9,12.9 16.6,23.7 6.2,17.7"/></svg><span class="tag det">Control loop</span>deterministic: if the model’s output is a tool call, it executes it and appends the result to the context; otherwise it terminates and returns the answer</div>
 </div>
-
-<p class="below">The agent does not see the whole world: it sees only what the tools show it. This is partial observability.</p>
-
-<!-- tags: all -->
-
----
-
-## The genie in the lamp
-
-<svg class="genio-svg" viewBox="0 0 1000 440" role="img" aria-label="The genie coming out of the lamp: the lamp is deterministic, the genie is the stochastic model">
-  <defs>
-    <marker id="gh-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-b"/></marker>
-    <marker id="gh-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-a"/></marker>
-  </defs>
-  <image href="img/lampada-genio.jpg" x="220" y="10" width="560" height="418" class="gh-img"/>
-  <ellipse cx="506" cy="362" rx="125" ry="62" class="gh-ring-b"/>
-  <ellipse cx="500" cy="125" rx="95" ry="115" class="gh-ring-a"/>
-  <line x1="300" y1="392" x2="395" y2="392" class="gh-line-b" marker-end="url(#gh-b2)"/>
-  <line x1="790" y1="125" x2="608" y2="125" class="gh-line-a" marker-end="url(#gh-a2)"/>
-  <text x="10" y="310" class="gh-t gh-t-b">Jailing</text>
-  <text x="10" y="346" class="gh-s">supports the genie (deterministic)</text>
-  <text x="10" y="378" class="gh-s">CLI · scripts · permissions · hooks</text>
-  <text x="800" y="97" class="gh-t gh-t-a">Harness</text>
-  <text x="800" y="133" class="gh-s">contains the genie (stochastic)</text>
-  <text x="800" y="165" class="gh-s">CLAUDE.md · rules · skills</text>
-</svg>
-
-<p class="below">Jailing alone is not enough: we must also work on the genie to contain it.</p>
-
-<!-- tags: all -->
-
----
-
-## The genie in the cage
-
-<svg class="genio-svg" viewBox="0 0 1000 440" role="img" aria-label="The genie coming out of the cage: the cage is deterministic, the genie is the stochastic model">
-  <defs>
-    <marker id="gh-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-b"/></marker>
-    <marker id="gh-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-a"/></marker>
-  </defs>
-  <image href="img/gabbia-genio.jpg" x="220" y="10" width="560" height="418" class="gh-img"/>
-  <ellipse cx="499" cy="338" rx="72" ry="96" class="gh-ring-b"/>
-  <ellipse cx="507" cy="125" rx="95" ry="112" class="gh-ring-a"/>
-  <line x1="300" y1="392" x2="432" y2="392" class="gh-line-b" marker-end="url(#gh-b)"/>
-  <line x1="790" y1="125" x2="608" y2="125" class="gh-line-a" marker-end="url(#gh-a)"/>
-  <text x="10" y="310" class="gh-t gh-t-b">Jailing</text>
-  <text x="10" y="346" class="gh-s">supports the genie (deterministic)</text>
-  <text x="10" y="378" class="gh-s">CLI · scripts · permissions · hooks</text>
-  <text x="800" y="97" class="gh-t gh-t-a">Harness</text>
-  <text x="800" y="133" class="gh-s">contains the genie (stochastic)</text>
-  <text x="800" y="165" class="gh-s">CLAUDE.md · rules · skills</text>
-</svg>
-
-<p class="below">Jailing alone is not enough: we must also work on the genie to contain it.</p>
 
 <!-- tags: all -->
 
@@ -940,9 +885,9 @@ The rules are found by the machine.
 <span class="muted">The model, the context, the tools</span>
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-35</span></div>
-  <div class="here"><b>2</b>How it works<span class="rng">36-73</span></div>
-  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>1</b>What is it<span class="rng">4-33</span></div>
+  <div class="here"><b>2</b>How it works<span class="rng">34-71</span></div>
+  <div><b>3</b>Governance<span class="rng">72-145</span></div>
   <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
@@ -1496,13 +1441,73 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-35</span></div>
-  <div><b>2</b>How it works<span class="rng">36-73</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>1</b>What is it<span class="rng">4-33</span></div>
+  <div><b>2</b>How it works<span class="rng">34-71</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">72-145</span></div>
   <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
+
+---
+
+<!-- .slide: class="example" -->
+
+## The genie in the lamp
+
+<div class="ex-corner meta"><span>Metaphor</span></div>
+
+<svg class="genio-svg" viewBox="0 0 1000 440" role="img" aria-label="The genie coming out of the lamp: the lamp is deterministic, the genie is the stochastic model">
+  <defs>
+    <marker id="gh-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-b"/></marker>
+    <marker id="gh-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-a"/></marker>
+  </defs>
+  <image href="img/lampada-genio.jpg" x="220" y="10" width="560" height="418" class="gh-img"/>
+  <ellipse cx="506" cy="362" rx="125" ry="62" class="gh-ring-b"/>
+  <ellipse cx="500" cy="125" rx="95" ry="115" class="gh-ring-a"/>
+  <line x1="300" y1="392" x2="395" y2="392" class="gh-line-b" marker-end="url(#gh-b2)"/>
+  <line x1="790" y1="125" x2="608" y2="125" class="gh-line-a" marker-end="url(#gh-a2)"/>
+  <text x="10" y="310" class="gh-t gh-t-b">Jailing</text>
+  <text x="10" y="346" class="gh-s">supports the genie (deterministic)</text>
+  <text x="10" y="378" class="gh-s">CLI · scripts · permissions · hooks</text>
+  <text x="800" y="97" class="gh-t gh-t-a">Harness</text>
+  <text x="800" y="133" class="gh-s">contains the genie (stochastic)</text>
+  <text x="800" y="165" class="gh-s">CLAUDE.md · rules · skills</text>
+</svg>
+
+<p class="below">Jailing alone is not enough: we must also work on the genie to contain it.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example" -->
+
+## The genie in the cage
+
+<div class="ex-corner meta"><span>Metaphor</span></div>
+
+<svg class="genio-svg" viewBox="0 0 1000 440" role="img" aria-label="The genie coming out of the cage: the cage is deterministic, the genie is the stochastic model">
+  <defs>
+    <marker id="gh-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-b"/></marker>
+    <marker id="gh-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-a"/></marker>
+  </defs>
+  <image href="img/gabbia-genio.jpg" x="220" y="10" width="560" height="418" class="gh-img"/>
+  <ellipse cx="499" cy="338" rx="72" ry="96" class="gh-ring-b"/>
+  <ellipse cx="507" cy="125" rx="95" ry="112" class="gh-ring-a"/>
+  <line x1="300" y1="392" x2="432" y2="392" class="gh-line-b" marker-end="url(#gh-b)"/>
+  <line x1="790" y1="125" x2="608" y2="125" class="gh-line-a" marker-end="url(#gh-a)"/>
+  <text x="10" y="310" class="gh-t gh-t-b">Jailing</text>
+  <text x="10" y="346" class="gh-s">supports the genie (deterministic)</text>
+  <text x="10" y="378" class="gh-s">CLI · scripts · permissions · hooks</text>
+  <text x="800" y="97" class="gh-t gh-t-a">Harness</text>
+  <text x="800" y="133" class="gh-s">contains the genie (stochastic)</text>
+  <text x="800" y="165" class="gh-s">CLAUDE.md · rules · skills</text>
+</svg>
+
+<p class="below">Jailing alone is not enough: we must also work on the genie to contain it.</p>
+
+<!-- tags: all -->
 
 ---
 
@@ -2895,9 +2900,9 @@ public bool Apply(Document doc)</code></pre></div>
 ### The agent uses heuristics too
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-35</span></div>
-  <div><b>2</b>How it works<span class="rng">36-73</span></div>
-  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>1</b>What is it<span class="rng">4-33</span></div>
+  <div><b>2</b>How it works<span class="rng">34-71</span></div>
+  <div><b>3</b>Governance<span class="rng">72-145</span></div>
   <div class="here"><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 

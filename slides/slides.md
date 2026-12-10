@@ -27,9 +27,9 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 ## Di che cosa parleremo
 
 <div class="path agenda">
-  <div><b>01</b>Che cos'è un agente<span class="rng">4-35</span></div>
-  <div><b>02</b>Come funziona un agente<span class="rng">36-73</span></div>
-  <div><b>03</b>Come governare un agente<span class="rng">74-145</span></div>
+  <div><b>01</b>Che cos'è un agente<span class="rng">4-33</span></div>
+  <div><b>02</b>Come funziona un agente<span class="rng">34-71</span></div>
+  <div><b>03</b>Come governare un agente<span class="rng">72-145</span></div>
   <div><b>04</b>Le trappole degli agenti<span class="rng">146-165</span></div>
 </div>
 
@@ -40,9 +40,9 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 # 1. Che cos'è un agente?
 
 <div class="path">
-  <div class="here"><b>1</b>Che cos'è<span class="rng">4-35</span></div>
-  <div><b>2</b>Come funziona<span class="rng">36-73</span></div>
-  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div class="here"><b>1</b>Che cos'è<span class="rng">4-33</span></div>
+  <div><b>2</b>Come funziona<span class="rng">34-71</span></div>
+  <div><b>3</b>Governance<span class="rng">72-145</span></div>
   <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
@@ -878,68 +878,13 @@ Le regole le trova la macchina.
 
 ## La definizione
 
-> Un **agente** è un LLM che **usa strumenti in un ciclo** per raggiungere un **obiettivo**, decidendo da solo il passo successivo.
+> Un **agente** è un sistema software.
 
-<div class="cols">
-<div><span class="tag">Obiettivo</span><br>ciò che si vuole ottenere</div>
-<div><span class="tag sto">LLM</span><br>ragiona e decide</div>
-<div><span class="tag det">Strumenti</span><br>agiscono sul mondo</div>
-<div><span class="tag both">Ciclo</span><br>osserva → corregge</div>
+<div class="cols def3">
+<div><svg class="def-ico sto" viewBox="0 0 56 56" aria-hidden="true"><path d="M10 16 L28 10 M10 16 L28 28 M10 40 L28 28 M10 40 L28 46 M28 10 L46 28 M28 28 L46 28 M28 46 L46 28"/><circle cx="10" cy="16" r="4.5"/><circle cx="10" cy="40" r="4.5"/><circle cx="28" cy="10" r="4.5"/><circle cx="28" cy="28" r="4.5"/><circle cx="28" cy="46" r="4.5"/><circle cx="46" cy="28" r="4.5"/></svg><span class="tag sto">LLM</span>un transformer autoregressivo, con pesi fissi, che genera un token alla volta condizionato dal <b>contesto</b></div>
+<div><svg class="def-ico det" viewBox="0 0 56 56" aria-hidden="true"><path d="M39 8 A11 11 0 0 0 27 22 L9 40 A5 5 0 0 0 16 47 L34 29 A11 11 0 0 0 48 17 L41 24 L34 22 L32 15 Z"/></svg><span class="tag det">Strumenti</span>funzioni deterministiche con nome e parametri dichiarati</div>
+<div><svg class="def-ico det" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 10 A18 18 0 1 1 12.4 19"/><polygon class="head" points="15.9,12.9 16.6,23.7 6.2,17.7"/></svg><span class="tag det">Ciclo di controllo</span>deterministico: se l’output del modello è una chiamata a uno strumento, la esegue e ne accoda il risultato al contesto; altrimenti termina e restituisce la risposta</div>
 </div>
-
-<p class="below">L'agente non vede tutto il mondo: vede solo ciò che gli strumenti gli mostrano. È osservabilità parziale.</p>
-
-<!-- tags: all -->
-
----
-
-## Il genio della lampada
-
-<svg class="genio-svg" viewBox="0 0 1000 440" role="img" aria-label="Il genio che esce dalla lampada: la lampada è deterministica, il genio è il modello stocastico">
-  <defs>
-    <marker id="gh-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-b"/></marker>
-    <marker id="gh-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-a"/></marker>
-  </defs>
-  <image href="img/lampada-genio.jpg" x="220" y="10" width="560" height="418" class="gh-img"/>
-  <ellipse cx="506" cy="362" rx="125" ry="62" class="gh-ring-b"/>
-  <ellipse cx="500" cy="125" rx="95" ry="115" class="gh-ring-a"/>
-  <line x1="300" y1="392" x2="395" y2="392" class="gh-line-b" marker-end="url(#gh-b2)"/>
-  <line x1="790" y1="125" x2="608" y2="125" class="gh-line-a" marker-end="url(#gh-a2)"/>
-  <text x="10" y="310" class="gh-t gh-t-b">Jailing</text>
-  <text x="10" y="346" class="gh-s">sostiene il genio (deterministico)</text>
-  <text x="10" y="378" class="gh-s">CLI · script · permessi · hook</text>
-  <text x="800" y="97" class="gh-t gh-t-a">Harness</text>
-  <text x="800" y="133" class="gh-s">contiene il genio (stocastico)</text>
-  <text x="800" y="165" class="gh-s">CLAUDE.md · regole · skill</text>
-</svg>
-
-<p class="below">Il jailing da solo non basta: bisogna lavorare anche sul genio per contenerlo.</p>
-
-<!-- tags: all -->
-
----
-
-## Il genio della gabbia
-
-<svg class="genio-svg" viewBox="0 0 1000 440" role="img" aria-label="Il genio che esce dalla gabbia: la gabbia è deterministica, il genio è il modello stocastico">
-  <defs>
-    <marker id="gh-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-b"/></marker>
-    <marker id="gh-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-a"/></marker>
-  </defs>
-  <image href="img/gabbia-genio.jpg" x="220" y="10" width="560" height="418" class="gh-img"/>
-  <ellipse cx="499" cy="338" rx="72" ry="96" class="gh-ring-b"/>
-  <ellipse cx="507" cy="125" rx="95" ry="112" class="gh-ring-a"/>
-  <line x1="300" y1="392" x2="432" y2="392" class="gh-line-b" marker-end="url(#gh-b)"/>
-  <line x1="790" y1="125" x2="608" y2="125" class="gh-line-a" marker-end="url(#gh-a)"/>
-  <text x="10" y="310" class="gh-t gh-t-b">Jailing</text>
-  <text x="10" y="346" class="gh-s">sostiene il genio (deterministico)</text>
-  <text x="10" y="378" class="gh-s">CLI · script · permessi · hook</text>
-  <text x="800" y="97" class="gh-t gh-t-a">Harness</text>
-  <text x="800" y="133" class="gh-s">contiene il genio (stocastico)</text>
-  <text x="800" y="165" class="gh-s">CLAUDE.md · regole · skill</text>
-</svg>
-
-<p class="below">Il jailing da solo non basta: bisogna lavorare anche sul genio per contenerlo.</p>
 
 <!-- tags: all -->
 
@@ -950,9 +895,9 @@ Le regole le trova la macchina.
 <span class="muted">Il modello, il contesto, gli strumenti</span>
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-35</span></div>
-  <div class="here"><b>2</b>Come funziona<span class="rng">36-73</span></div>
-  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-33</span></div>
+  <div class="here"><b>2</b>Come funziona<span class="rng">34-71</span></div>
+  <div><b>3</b>Governance<span class="rng">72-145</span></div>
   <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
@@ -1506,13 +1451,73 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-35</span></div>
-  <div><b>2</b>Come funziona<span class="rng">36-73</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-33</span></div>
+  <div><b>2</b>Come funziona<span class="rng">34-71</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">72-145</span></div>
   <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
+
+---
+
+<!-- .slide: class="example" -->
+
+## Il genio della lampada
+
+<div class="ex-corner meta"><span>Metafora</span></div>
+
+<svg class="genio-svg" viewBox="0 0 1000 440" role="img" aria-label="Il genio che esce dalla lampada: la lampada è deterministica, il genio è il modello stocastico">
+  <defs>
+    <marker id="gh-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-b"/></marker>
+    <marker id="gh-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-a"/></marker>
+  </defs>
+  <image href="img/lampada-genio.jpg" x="220" y="10" width="560" height="418" class="gh-img"/>
+  <ellipse cx="506" cy="362" rx="125" ry="62" class="gh-ring-b"/>
+  <ellipse cx="500" cy="125" rx="95" ry="115" class="gh-ring-a"/>
+  <line x1="300" y1="392" x2="395" y2="392" class="gh-line-b" marker-end="url(#gh-b2)"/>
+  <line x1="790" y1="125" x2="608" y2="125" class="gh-line-a" marker-end="url(#gh-a2)"/>
+  <text x="10" y="310" class="gh-t gh-t-b">Jailing</text>
+  <text x="10" y="346" class="gh-s">sostiene il genio (deterministico)</text>
+  <text x="10" y="378" class="gh-s">CLI · script · permessi · hook</text>
+  <text x="800" y="97" class="gh-t gh-t-a">Harness</text>
+  <text x="800" y="133" class="gh-s">contiene il genio (stocastico)</text>
+  <text x="800" y="165" class="gh-s">CLAUDE.md · regole · skill</text>
+</svg>
+
+<p class="below">Il jailing da solo non basta: bisogna lavorare anche sul genio per contenerlo.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example" -->
+
+## Il genio della gabbia
+
+<div class="ex-corner meta"><span>Metafora</span></div>
+
+<svg class="genio-svg" viewBox="0 0 1000 440" role="img" aria-label="Il genio che esce dalla gabbia: la gabbia è deterministica, il genio è il modello stocastico">
+  <defs>
+    <marker id="gh-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-b"/></marker>
+    <marker id="gh-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gh-fill-a"/></marker>
+  </defs>
+  <image href="img/gabbia-genio.jpg" x="220" y="10" width="560" height="418" class="gh-img"/>
+  <ellipse cx="499" cy="338" rx="72" ry="96" class="gh-ring-b"/>
+  <ellipse cx="507" cy="125" rx="95" ry="112" class="gh-ring-a"/>
+  <line x1="300" y1="392" x2="432" y2="392" class="gh-line-b" marker-end="url(#gh-b)"/>
+  <line x1="790" y1="125" x2="608" y2="125" class="gh-line-a" marker-end="url(#gh-a)"/>
+  <text x="10" y="310" class="gh-t gh-t-b">Jailing</text>
+  <text x="10" y="346" class="gh-s">sostiene il genio (deterministico)</text>
+  <text x="10" y="378" class="gh-s">CLI · script · permessi · hook</text>
+  <text x="800" y="97" class="gh-t gh-t-a">Harness</text>
+  <text x="800" y="133" class="gh-s">contiene il genio (stocastico)</text>
+  <text x="800" y="165" class="gh-s">CLAUDE.md · regole · skill</text>
+</svg>
+
+<p class="below">Il jailing da solo non basta: bisogna lavorare anche sul genio per contenerlo.</p>
+
+<!-- tags: all -->
 
 ---
 
@@ -2905,9 +2910,9 @@ public bool Apply(Document doc)</code></pre></div>
 ### Anche l'agente usa euristiche
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-35</span></div>
-  <div><b>2</b>Come funziona<span class="rng">36-73</span></div>
-  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-33</span></div>
+  <div><b>2</b>Come funziona<span class="rng">34-71</span></div>
+  <div><b>3</b>Governance<span class="rng">72-145</span></div>
   <div class="here"><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
