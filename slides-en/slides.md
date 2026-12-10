@@ -1,4 +1,4 @@
-# <span class="aaa">A</span>utonomous <span class="aaa">A</span>gent <span class="aaa">A</span>I
+# <span class="aaa">A</span>utonomous <span class="aaa">A</span>I <span class="aaa">A</span>gent
 
 ### <span class="cover-sub">One year of coding without writing code</span>
 
@@ -28,10 +28,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 ## What we will talk about
 
 <div class="path agenda">
-  <div><b>01</b>What is it<span class="rng">4-37</span></div>
-  <div><b>02</b>How it works<span class="rng">38-75</span></div>
-  <div><b>03</b>Governance<span class="rng">76-147</span></div>
-  <div><b>04</b>The pitfalls<span class="rng">148-167</span></div>
+  <div><b>01</b>What an agent is<span class="rng">4-35</span></div>
+  <div><b>02</b>How an agent works<span class="rng">36-73</span></div>
+  <div><b>03</b>How to govern an agent<span class="rng">74-145</span></div>
+  <div><b>04</b>The pitfalls of agents<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all -->
@@ -41,10 +41,10 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 # 1. What is an agent?
 
 <div class="path">
-  <div class="here"><b>1</b>What is it<span class="rng">4-37</span></div>
-  <div><b>2</b>How it works<span class="rng">38-75</span></div>
-  <div><b>3</b>Governance<span class="rng">76-147</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">148-167</span></div>
+  <div class="here"><b>1</b>What is it<span class="rng">4-35</span></div>
+  <div><b>2</b>How it works<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all -->
@@ -57,16 +57,6 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 > “Let there be light.” And there was light.
 > <small>Genesis 1:3</small>
-
-<!-- tags: all, internal -->
-
----
-
-## The prompt: claude -p
-
-<div class="live" data-demo="1" data-tokens="1" data-out="170"><code class="live-cmd-src">claude -p "…" --tools ""</code><span class="live-prompt-src">Let there be light.</span></div>
-
-`claude -p` (print): **non-interactive** mode. It runs the prompt, prints the answer and exits. With `--continue` it resumes the conversation.
 
 <!-- tags: all, internal -->
 
@@ -123,12 +113,6 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 ## Prompt Engineering
 
-<!-- tags: all, internal -->
-
----
-
-## Is it reliable?
-
 <div class="cli-frame">
   <div class="agent">
     <div class="agent-io wide">create an ecommerce site like amazon</div>
@@ -184,23 +168,7 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 ---
 
-## Reliability
-
-<p class="tg-def">producing <b class="tg-w">correct</b> and <b class="tg-w">consistent</b> results</p>
-
-<p class="rel-q">When does Unix time begin?</p>
-
-<div class="rel" role="img" aria-label="The question “When does Unix time begin?” asked three times: the right date written three different ways (correct, not consistent), always the same wrong date (consistent, not correct), always the right date in the same format (reliable)">
-  <div class="rel-col"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">1 January 1970</span><span class="rel-a">1970-01-01</span></div><p class="rel-label">correct, not consistent</p></div>
-  <div class="rel-col off"><div class="rel-ans"><span class="rel-a">12/31/1969</span><span class="rel-a">12/31/1969</span><span class="rel-a">12/31/1969</span></div><p class="rel-label">consistent, not correct</p></div>
-  <div class="rel-col ok"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span></div><p class="rel-label">reliable</p></div>
-</div>
-
-<!-- tags: all, internal -->
-
----
-
-## Where unreliability comes from
+## The system is not reliable
 
 <svg class="ur" viewBox="0 0 1180 440" role="img" aria-label="The prompt «create an ecommerce site like amazon» with two empty boxes: «like amazon» leads to ambiguous natural language, the empty boxes to missing specifications, the whole prompt to the model that chooses by probability">
   <defs><marker id="ur-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
@@ -242,9 +210,27 @@ Note: Goal: understand what an agent is, how it works inside, what pitfalls it h
 
 ---
 
-## Anatomy of risk
+## Reliability
 
-<p class="rm-q">If the system is unreliable, how do I deal with the risks?</p>
+<p class="tg-def">producing <b class="tg-w">correct</b> and <b class="tg-w">consistent</b> results</p>
+
+<p class="rel-q">What is the Unix epoch?</p>
+
+<div class="rel" role="img" aria-label="The question “What is the Unix epoch?” asked three times: the right date written three different ways (correct, not consistent), always the same wrong date (consistent, not correct), always the right date in the same format (reliable)">
+  <div class="rel-col"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">1 January 1970</span><span class="rel-a">1970-01-01</span></div><p class="rel-label">correct, not consistent</p></div>
+  <div class="rel-col off"><div class="rel-ans"><span class="rel-a">12/31/1969</span><span class="rel-a">12/31/1969</span><span class="rel-a">12/31/1969</span></div><p class="rel-label">consistent, not correct*</p></div>
+  <div class="rel-col ok"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span></div><p class="rel-label">reliable</p></div>
+</div>
+
+<p class="rel-note">* Midnight UTC read in a time zone west of Greenwich.</p>
+
+<!-- tags: all, internal -->
+
+---
+
+## The risks of an unreliable system
+
+<p class="rm-q">Anatomy of risk</p>
 
 <svg class="rm" viewBox="0 0 1000 480" role="img" aria-label="Three by three risk matrix, likelihood across and impact up, from white to orange. The risk, a DROP TABLE on PostgreSQL run by the agent, sits in the high and likely cell: preventing (no DROP permission) moves it to a lower likelihood, mitigating (point-in-time recovery) to a lower impact"><defs><marker id="rm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="rm-c s2" x="300" y="80" width="110" height="110"/><rect class="rm-c s3" x="410" y="80" width="110" height="110"/><rect class="rm-c s4" x="520" y="80" width="110" height="110"/><rect class="rm-c s1" x="300" y="190" width="110" height="110"/><rect class="rm-c s2" x="410" y="190" width="110" height="110"/><rect class="rm-c s3" x="520" y="190" width="110" height="110"/><rect class="rm-c s0" x="300" y="300" width="110" height="110"/><rect class="rm-c s1" x="410" y="300" width="110" height="110"/><rect class="rm-c s2" x="520" y="300" width="110" height="110"/><text class="rm-tick" x="355" y="440">low</text><text class="rm-tick end" x="286" y="363">low</text><text class="rm-tick" x="465" y="440">medium</text><text class="rm-tick end" x="286" y="253">medium</text><text class="rm-tick" x="575" y="440">high</text><text class="rm-tick end" x="286" y="143">high</text><text class="rm-axis" x="465" y="476">likelihood →</text><text class="rm-axis" transform="translate(170 245) rotate(-90)">impact →</text><path class="rm-move" d="M551 135 H330" marker-end="url(#rm-arr)"/><text class="rm-way" x="300" y="58"><tspan class="rm-w">← prevent</tspan><tspan class="rm-s"> · no DROP permission</tspan></text><path class="rm-move" d="M575 159 V365" marker-end="url(#rm-arr)"/><text class="rm-way" x="654" y="355"><tspan class="rm-w">↓ mitigate</tspan></text><text class="rm-way rm-s" x="654" y="385">point-in-time recovery</text><circle class="rm-risk" cx="575" cy="135" r="16"/><text class="rm-what" x="654" y="135">DROP TABLE</text><text class="rm-way rm-s" x="654" y="163">on PostgreSQL</text></svg>
 
@@ -270,7 +256,11 @@ An old lady goes to hear an astronomer talk about the solar system. After two ho
 
 ---
 
+<!-- .slide: class="example" -->
+
 ## Code and documentation
+
+<div class="ex-corner"><span>Example</span></div>
 
 <p class="rm-q">Who guarantees they are consistent?</p>
 
@@ -950,10 +940,10 @@ The rules are found by the machine.
 <span class="muted">The model, the context, the tools</span>
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-37</span></div>
-  <div class="here"><b>2</b>How it works<span class="rng">38-75</span></div>
-  <div><b>3</b>Governance<span class="rng">76-147</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">148-167</span></div>
+  <div><b>1</b>What is it<span class="rng">4-35</span></div>
+  <div class="here"><b>2</b>How it works<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1506,10 +1496,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-37</span></div>
-  <div><b>2</b>How it works<span class="rng">38-75</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">76-147</span></div>
-  <div><b>4</b>The pitfalls<span class="rng">148-167</span></div>
+  <div><b>1</b>What is it<span class="rng">4-35</span></div>
+  <div><b>2</b>How it works<span class="rng">36-73</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2905,10 +2895,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### The agent uses heuristics too
 
 <div class="path">
-  <div><b>1</b>What is it<span class="rng">4-37</span></div>
-  <div><b>2</b>How it works<span class="rng">38-75</span></div>
-  <div><b>3</b>Governance<span class="rng">76-147</span></div>
-  <div class="here"><b>4</b>The pitfalls<span class="rng">148-167</span></div>
+  <div><b>1</b>What is it<span class="rng">4-35</span></div>
+  <div><b>2</b>How it works<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div class="here"><b>4</b>The pitfalls<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -3222,5 +3212,15 @@ The agent proposes, the person decides.
 ### Questions?
 
 <span class="muted">Code and slides: github.com/janmaru/ai-agentic</span>
+
+<!-- tags: all, internal -->
+
+---
+
+## The prompt: claude -p
+
+<div class="live" data-demo="1" data-tokens="1" data-out="170"><code class="live-cmd-src">claude -p "…" --tools ""</code><span class="live-prompt-src">Let there be light.</span></div>
+
+`claude -p` (print): **non-interactive** mode. It runs the prompt, prints the answer and exits. With `--continue` it resumes the conversation.
 
 <!-- tags: all, internal -->

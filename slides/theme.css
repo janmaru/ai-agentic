@@ -208,7 +208,7 @@
 /* Black box: sugli spinotti i metodi pubblici di Claude Code, in arancione come il layer dell'interfaccia (in blu non si distinguevano dalla scatola), sotto la didascalia */
 .reveal .seg code { color: var(--accent); font-size: 0.95em; }
 .reveal .seg-caption { position: absolute; top: calc(100% + 7em); left: 0; right: 0; text-align: center; font-size: 0.5em; color: var(--muted); }
-/* Prompt con tre cause dell'inaffidabilità (slide «Da dove nasce l'inaffidabilità», SVG `ur-*`) */
+/* Prompt con tre cause dell'inaffidabilità (slide «Il sistema non è affidabile», SVG `ur-*`) */
 .reveal svg.ur { display: block; width: 100%; max-width: 1150px; height: auto; margin: 0.3em auto 0; }
 .reveal .ur-box { fill: var(--node); stroke: var(--muted); stroke-width: 3; }
 .reveal .ur-txt { fill: var(--text); font-size: 34px; }
@@ -465,7 +465,8 @@
 .reveal .rel-col.ok .rel-a + .rel-a { border-top-color: color-mix(in srgb, var(--ok) 25%, transparent); }
 .reveal .rel-label { margin: 0.7em 0 0; font-size: 0.6em; color: var(--muted); white-space: nowrap; }
 .reveal .rel-col.ok .rel-label { color: var(--ok); font-weight: 700; }
-/* «Anatomia del rischio», la matrice: caselle dal bianco all'arancione secondo probabilità + impatto */
+.reveal .rel-note { margin: 0.8em 0 0; font-size: 0.65em; color: var(--accent-2); } /* «Affidabilità»: la nota con l'asterisco sul fuso orario */
+/* «I rischi di un sistema inaffidabile», la matrice: caselle dal bianco all'arancione secondo probabilità + impatto */
 .reveal .rm-q { font-size: 0.95em; color: var(--muted); margin: 0.1em 0 0.3em; }
 /* «Codice e documentazione»: il codice a sinistra, la documentazione generata a destra, che dice un'altra cosa (classi dv-*) */
 .reveal .cols.dv { align-items: flex-start; margin-top: 0.4em; padding: 0 1.5em; }
@@ -496,7 +497,7 @@
 .reveal .rm-w { font-weight: 700; fill: var(--accent); }
 .reveal .rm-s { fill: var(--muted); font-size: 20px; font-weight: 400; }
 .reveal .rm-what { fill: var(--muted); font-size: 20px; }
-/* «Governance»: il NIST AI RMF; Map, Measure, Manage poggiano su Govern, trasversale; Measure (il controllo) in arancione come la matrice di «Anatomia del rischio» */
+/* «Governance»: il NIST AI RMF; Map, Measure, Manage poggiano su Govern, trasversale; Measure (il controllo) in arancione come la matrice di «I rischi di un sistema inaffidabile» */
 .reveal svg.nist { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0.4em auto 0; }
 .reveal .nist-box { fill: color-mix(in srgb, var(--muted) 14%, var(--bg)); }
 .reveal .nist-box.ctl { fill: var(--accent); }
@@ -545,8 +546,13 @@
 .reveal .dict-field { font-family: var(--r-main-font, sans-serif); font-variant: small-caps; font-weight: 700; font-size: 0.8em; color: var(--muted); margin-right: 0.4em; letter-spacing: 0.04em; }
 /* Titolo a due colori: contiene sia il testo per il genio (arancione) sia il codice (blu) */
 .reveal h3 .cover-sub { color: var(--accent); } /* sottotitolo della copertina: arancione, il titolo resta blu */
-.reveal h1 .aaa { color: var(--accent); } /* copertina: le tre A di Autonomous Agent AI in arancione */
+.reveal h1 .aaa { color: var(--accent); } /* copertina: le tre A di Agenti Artificiali Autonomi / Autonomous AI Agent in arancione */
 .reveal h1 .duo { background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+/* Fasce a 45° nell'angolo in alto a destra della slide («Esempio», «Codice», «Demo»; per ora «Codice e documentazione»):
+   tutte uguali, cateti di 170px; la slide ha la classe example, che la fa occupare tutta la slide come .corner */
+.reveal .slides section.example { top: 0 !important; height: 100% !important; display: flex !important; flex-direction: column; justify-content: center; }
+.reveal .ex-corner { position: absolute; top: 0; right: 0; width: 170px; height: 170px; overflow: hidden; pointer-events: none; z-index: 5; }
+.reveal .ex-corner span { position: absolute; top: 38px; right: -62px; width: 250px; padding: 6px 0; transform: rotate(45deg); background: var(--accent-2); color: var(--bg); font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; }
 /* Serie «Casuale, probabilistico, stocastico»: etichetta in basso a sinistra, nell'angolo della slide (le slide che la usano hanno la classe corner) */
 .reveal .slides section.corner { top: 0 !important; height: 100% !important; display: flex !important; flex-direction: column; justify-content: center; }
 .reveal .series { position: absolute; left: 1.5vw; bottom: 1.5vw; margin: 0; font-size: 0.75em; font-weight: 700; color: var(--muted); }

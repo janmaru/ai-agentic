@@ -1,4 +1,4 @@
-# <span class="aaa">A</span>utonomous <span class="aaa">A</span>gent <span class="aaa">A</span>I
+# <span class="aaa">A</span>genti <span class="aaa">A</span>rtificiali <span class="aaa">A</span>utonomi
 
 ### <span class="cover-sub">Un anno di sviluppo senza scrivere codice</span>
 
@@ -27,10 +27,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 ## Di che cosa parleremo
 
 <div class="path agenda">
-  <div><b>01</b>Che cos'è<span class="rng">4-37</span></div>
-  <div><b>02</b>Come funziona<span class="rng">38-75</span></div>
-  <div><b>03</b>Governance<span class="rng">76-147</span></div>
-  <div><b>04</b>Le trappole<span class="rng">148-167</span></div>
+  <div><b>01</b>Che cos'è un agente<span class="rng">4-35</span></div>
+  <div><b>02</b>Come funziona un agente<span class="rng">36-73</span></div>
+  <div><b>03</b>Come governare un agente<span class="rng">74-145</span></div>
+  <div><b>04</b>Le trappole degli agenti<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all -->
@@ -40,10 +40,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 # 1. Che cos'è un agente?
 
 <div class="path">
-  <div class="here"><b>1</b>Che cos'è<span class="rng">4-37</span></div>
-  <div><b>2</b>Come funziona<span class="rng">38-75</span></div>
-  <div><b>3</b>Governance<span class="rng">76-147</span></div>
-  <div><b>4</b>Le trappole<span class="rng">148-167</span></div>
+  <div class="here"><b>1</b>Che cos'è<span class="rng">4-35</span></div>
+  <div><b>2</b>Come funziona<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all -->
@@ -56,16 +56,6 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 > «Sia la luce.» E la luce fu.
 > <small>Genesi 1,3</small>
-
-<!-- tags: all, internal -->
-
----
-
-## Il prompt: claude -p
-
-<div class="live" data-demo="1" data-tokens="1" data-out="170"><code class="live-cmd-src">claude -p "…" --tools ""</code><span class="live-prompt-src">Sia la luce.</span></div>
-
-`claude -p` (print): modalità **non interattiva**. Esegue il prompt, stampa la risposta ed esce. Con `--continue` riprende la conversazione.
 
 <!-- tags: all, internal -->
 
@@ -113,7 +103,7 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
   <img src="img/topo-cuoco.jpg" alt="Un topo con il cappello da cuoco davanti a una pentola e a un portatile, a rete arancione e blu" style="width:80%; aspect-ratio:4/3; object-fit:contain; mix-blend-mode:multiply; display:block; margin:0 auto; max-height:460px;">
 </div>
 
-> «Anyone can cook.»
+> «Chiunque può cucinare.»
 > <small>Ratatouille, 2007</small>
 
 <!-- tags: all, internal -->
@@ -121,12 +111,6 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 ---
 
 ## Prompt Engineering
-
-<!-- tags: all, internal -->
-
----
-
-## È affidabile?
 
 <div class="cli-frame">
   <div class="agent">
@@ -183,23 +167,7 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 ---
 
-## Affidabilità
-
-<p class="tg-def">produrre risultati <b class="tg-w">corretti</b> e <b class="tg-w">coerenti</b></p>
-
-<p class="rel-q">Quando inizia il tempo Unix?</p>
-
-<div class="rel" role="img" aria-label="Tre volte la domanda «Quando inizia il tempo Unix?»: la data giusta scritta in tre modi diversi (corretti, non coerenti), sempre la stessa data sbagliata (coerenti, non corretti), sempre la data giusta nello stesso formato (affidabile)">
-  <div class="rel-col"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">1 gennaio 1970</span><span class="rel-a">1970-01-01</span></div><p class="rel-label">corretti, non coerenti</p></div>
-  <div class="rel-col off"><div class="rel-ans"><span class="rel-a">31/12/1969</span><span class="rel-a">31/12/1969</span><span class="rel-a">31/12/1969</span></div><p class="rel-label">coerenti, non corretti</p></div>
-  <div class="rel-col ok"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span></div><p class="rel-label">affidabile</p></div>
-</div>
-
-<!-- tags: all, internal -->
-
----
-
-## Da dove nasce l'inaffidabilità
+## Il sistema non è affidabile
 
 <svg class="ur" viewBox="0 0 1180 440" role="img" aria-label="Il prompt «crea sito ecommerce come amazon» con due caselle vuote: «come amazon» porta al linguaggio naturale ambiguo, le caselle vuote alle specifiche mancanti, il prompt intero al modello che sceglie per probabilità">
   <defs><marker id="ur-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
@@ -241,9 +209,27 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 ---
 
-## Anatomia del rischio
+## Affidabilità
 
-<p class="rm-q">Se il sistema è inaffidabile, come affronto i rischi?</p>
+<p class="tg-def">produrre risultati <b class="tg-w">corretti</b> e <b class="tg-w">coerenti</b></p>
+
+<p class="rel-q">Qual è l’epoca di Unix?</p>
+
+<div class="rel" role="img" aria-label="Tre volte la domanda «Qual è l’epoca di Unix?»: la data giusta scritta in tre modi diversi (corretti, non coerenti), sempre la stessa data sbagliata (coerenti, non corretti), sempre la data giusta nello stesso formato (affidabile)">
+  <div class="rel-col"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">1 gennaio 1970</span><span class="rel-a">1970-01-01</span></div><p class="rel-label">corretti, non coerenti</p></div>
+  <div class="rel-col off"><div class="rel-ans"><span class="rel-a">31/12/1969</span><span class="rel-a">31/12/1969</span><span class="rel-a">31/12/1969</span></div><p class="rel-label">coerenti, non corretti*</p></div>
+  <div class="rel-col ok"><div class="rel-ans"><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span><span class="rel-a">01/01/1970</span></div><p class="rel-label">affidabile</p></div>
+</div>
+
+<p class="rel-note">* La mezzanotte UTC letta in un fuso a ovest di Greenwich.</p>
+
+<!-- tags: all, internal -->
+
+---
+
+## I rischi di un sistema inaffidabile
+
+<p class="rm-q">Anatomia del rischio</p>
 
 <svg class="rm" viewBox="0 0 1000 480" role="img" aria-label="Matrice del rischio tre per tre, probabilità in orizzontale e impatto in verticale, dal bianco all’arancione. Il rischio, un DROP TABLE su PostgreSQL eseguito dall’agente, sta nella casella alta e probabile: prevenire (niente permesso di DROP) lo sposta verso una probabilità più bassa, mitigare (point-in-time recovery) verso un impatto più basso"><defs><marker id="rm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="rm-c s2" x="300" y="80" width="110" height="110"/><rect class="rm-c s3" x="410" y="80" width="110" height="110"/><rect class="rm-c s4" x="520" y="80" width="110" height="110"/><rect class="rm-c s1" x="300" y="190" width="110" height="110"/><rect class="rm-c s2" x="410" y="190" width="110" height="110"/><rect class="rm-c s3" x="520" y="190" width="110" height="110"/><rect class="rm-c s0" x="300" y="300" width="110" height="110"/><rect class="rm-c s1" x="410" y="300" width="110" height="110"/><rect class="rm-c s2" x="520" y="300" width="110" height="110"/><text class="rm-tick" x="355" y="440">basso</text><text class="rm-tick end" x="286" y="363">basso</text><text class="rm-tick" x="465" y="440">medio</text><text class="rm-tick end" x="286" y="253">medio</text><text class="rm-tick" x="575" y="440">alto</text><text class="rm-tick end" x="286" y="143">alto</text><text class="rm-axis" x="465" y="476">probabilità →</text><text class="rm-axis" transform="translate(170 245) rotate(-90)">impatto →</text><path class="rm-move" d="M551 135 H330" marker-end="url(#rm-arr)"/><text class="rm-way" x="300" y="58"><tspan class="rm-w">← prevenire</tspan><tspan class="rm-s"> · niente permesso di DROP</tspan></text><path class="rm-move" d="M575 159 V365" marker-end="url(#rm-arr)"/><text class="rm-way" x="654" y="355"><tspan class="rm-w">↓ mitigare</tspan></text><text class="rm-way rm-s" x="654" y="385">point-in-time recovery</text><circle class="rm-risk" cx="575" cy="135" r="16"/><text class="rm-what" x="654" y="135">DROP TABLE</text><text class="rm-way rm-s" x="654" y="163">su PostgreSQL</text></svg>
 
@@ -269,7 +255,11 @@ Una vecchietta va a sentire un astronomo che parla del sistema solare. Dopo due 
 
 ---
 
+<!-- .slide: class="example" -->
+
 ## Codice e documentazione
+
+<div class="ex-corner"><span>Esempio</span></div>
 
 <p class="rm-q">Chi garantisce che siano coerenti?</p>
 
@@ -960,10 +950,10 @@ Le regole le trova la macchina.
 <span class="muted">Il modello, il contesto, gli strumenti</span>
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-37</span></div>
-  <div class="here"><b>2</b>Come funziona<span class="rng">38-75</span></div>
-  <div><b>3</b>Governance<span class="rng">76-147</span></div>
-  <div><b>4</b>Le trappole<span class="rng">148-167</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-35</span></div>
+  <div class="here"><b>2</b>Come funziona<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -1516,10 +1506,10 @@ flowchart LR
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-37</span></div>
-  <div><b>2</b>Come funziona<span class="rng">38-75</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">76-147</span></div>
-  <div><b>4</b>Le trappole<span class="rng">148-167</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-35</span></div>
+  <div><b>2</b>Come funziona<span class="rng">36-73</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -2915,10 +2905,10 @@ public bool Apply(Document doc)</code></pre></div>
 ### Anche l'agente usa euristiche
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-37</span></div>
-  <div><b>2</b>Come funziona<span class="rng">38-75</span></div>
-  <div><b>3</b>Governance<span class="rng">76-147</span></div>
-  <div class="here"><b>4</b>Le trappole<span class="rng">148-167</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-35</span></div>
+  <div><b>2</b>Come funziona<span class="rng">36-73</span></div>
+  <div><b>3</b>Governance<span class="rng">74-145</span></div>
+  <div class="here"><b>4</b>Le trappole<span class="rng">146-165</span></div>
 </div>
 
 <!-- tags: all, internal -->
@@ -3232,5 +3222,15 @@ L'agente propone, la persona decide.
 ### Domande?
 
 <span class="muted">Codice e slide: github.com/janmaru/ai-agentic</span>
+
+<!-- tags: all, internal -->
+
+---
+
+## Il prompt: claude -p
+
+<div class="live" data-demo="1" data-tokens="1" data-out="170"><code class="live-cmd-src">claude -p "…" --tools ""</code><span class="live-prompt-src">Sia la luce.</span></div>
+
+`claude -p` (print): modalità **non interattiva**. Esegue il prompt, stampa la risposta ed esce. Con `--continue` riprende la conversazione.
 
 <!-- tags: all, internal -->
