@@ -4,7 +4,7 @@
 
 Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole ha e vederne uno dal vivo.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -20,17 +20,17 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
   <div class="pp-line pp-co"><span class="pp-lbl">Company:</span> Blexin</div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
 ## Di che cosa parleremo
 
 <div class="path agenda">
-  <div><b>01</b>Che cos'è un agente<span class="rng">4-33</span></div>
-  <div><b>02</b>Come funziona un agente<span class="rng">34-71</span></div>
-  <div><b>03</b>Come governare un agente<span class="rng">72-145</span></div>
-  <div><b>04</b>Le trappole degli agenti<span class="rng">146-165</span></div>
+  <div><b>01</b>Che cos'è un agente<span class="rng">4-37</span></div>
+  <div><b>02</b>Come funziona un agente<span class="rng">38-75</span></div>
+  <div><b>03</b>Come governare un agente<span class="rng">76-150</span></div>
+  <div><b>04</b>Le trappole degli agenti<span class="rng">151-170</span></div>
 </div>
 
 <!-- tags: all -->
@@ -40,10 +40,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 # 1. Che cos'è un agente?
 
 <div class="path">
-  <div class="here"><b>1</b>Che cos'è<span class="rng">4-33</span></div>
-  <div><b>2</b>Come funziona<span class="rng">34-71</span></div>
-  <div><b>3</b>Governance<span class="rng">72-145</span></div>
-  <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
+  <div class="here"><b>1</b>Che cos'è<span class="rng">4-37</span></div>
+  <div><b>2</b>Come funziona<span class="rng">38-75</span></div>
+  <div><b>3</b>Governance<span class="rng">76-150</span></div>
+  <div><b>4</b>Le trappole<span class="rng">151-170</span></div>
 </div>
 
 <!-- tags: all -->
@@ -57,7 +57,7 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 > «Sia la luce.» E la luce fu.
 > <small>Genesi 1,3</small>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -81,7 +81,7 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
   </div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -90,10 +90,10 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 <div class="myth">
   <div class="myth-line">L'agente è una black box: chiunque può usarla.</div>
   <div class="myth-line">Un prompt può generare codice.</div>
-  <div class="myth-line myth-end"><span class="myth-so">∴</span> Chiunque può fare il software engineer.</div>
+  <div class="myth-line myth-end"><span class="myth-so">∴</span> Chiunque può <span class="myth-err">fare il software engineer</span>.</div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -106,7 +106,7 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 > «Chiunque può cucinare.»
 > <small>Ratatouille, 2007</small>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -114,72 +114,62 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 <div class="cli-frame">
   <div class="agent">
-    <div class="agent-io wide">crea sito ecommerce come amazon</div>
-    <div class="agent-arrow">→</div>
+    <div class="agent-io wide fragment" data-fragment-index="0">crea sito ecommerce come amazon</div>
+    <div class="agent-arrow fragment" data-fragment-index="0">→</div>
     <div class="agent-core black iface">
       <div class="black-q">Agente<br><span class="black-sub">(Claude Code)</span></div>
     </div>
-    <div class="agent-arrow">→</div>
-    <div class="agent-io out mock">
-    <svg viewBox="0 0 190 158" role="img" aria-label="Mockup di un sito ecommerce: intestazione con ricerca e carrello, categorie, griglia di prodotti">
+    <div class="agent-arrow fragment" data-fragment-index="1">→</div>
+    <div class="agent-io out mock fragment" data-fragment-index="1">
+    <svg viewBox="0 0 190 158" role="img" aria-label="Un sito ecommerce dipinto come un quadro astratto: la barra in alto è un’onda blu, il logo un cerchio rosso, la ricerca un’ellisse attraversata da una linea, il carrello una stella; sotto, al posto del banner e dei prodotti, macchie, cerchi, un triangolo e una mezzaluna">
       <rect x="1" y="1" width="188" height="156" rx="6" class="mk-win"/>
       <rect x="1" y="1" width="188" height="12" rx="6" class="mk-bar"/>
       <circle cx="9" cy="7" r="2" class="mk-dot"/><circle cx="16" cy="7" r="2" class="mk-dot"/><circle cx="23" cy="7" r="2" class="mk-dot"/>
-      <rect x="1" y="13" width="188" height="20" class="mk-head"/>
-      <rect x="8" y="19" width="22" height="8" rx="2" class="mk-logo"/>
-      <rect x="38" y="18" width="110" height="10" rx="3" class="mk-search"/>
-      <rect x="156" y="19" width="26" height="8" rx="2" class="mk-logo"/>
-      <rect x="10" y="40" width="30" height="5" rx="2" class="mk-line"/>
-      <rect x="46" y="40" width="30" height="5" rx="2" class="mk-line"/>
-      <rect x="82" y="40" width="30" height="5" rx="2" class="mk-line"/>
-      <rect x="10" y="52" width="170" height="20" rx="3" class="mk-banner"/>
-      <rect x="10" y="78" width="52" height="32" class="mk-card"/>
-      <rect x="14" y="82" width="44" height="14" class="mk-img"/>
-      <rect x="14" y="99" width="28" height="3" class="mk-line"/>
-      <rect x="14" y="104" width="14" height="3" class="mk-btn"/>
-      <rect x="70" y="78" width="52" height="32" class="mk-card"/>
-      <rect x="74" y="82" width="44" height="14" class="mk-img"/>
-      <rect x="74" y="99" width="28" height="3" class="mk-line"/>
-      <rect x="74" y="104" width="14" height="3" class="mk-btn"/>
-      <rect x="130" y="78" width="52" height="32" class="mk-card"/>
-      <rect x="134" y="82" width="44" height="14" class="mk-img"/>
-      <rect x="134" y="99" width="28" height="3" class="mk-line"/>
-      <rect x="134" y="104" width="14" height="3" class="mk-btn"/>
-      <rect x="10" y="116" width="52" height="32" class="mk-card"/>
-      <rect x="14" y="120" width="44" height="14" class="mk-img"/>
-      <rect x="14" y="137" width="28" height="3" class="mk-line"/>
-      <rect x="14" y="142" width="14" height="3" class="mk-btn"/>
-      <rect x="70" y="116" width="52" height="32" class="mk-card"/>
-      <rect x="74" y="120" width="44" height="14" class="mk-img"/>
-      <rect x="74" y="137" width="28" height="3" class="mk-line"/>
-      <rect x="74" y="142" width="14" height="3" class="mk-btn"/>
-      <rect x="130" y="116" width="52" height="32" class="mk-card"/>
-      <rect x="134" y="120" width="44" height="14" class="mk-img"/>
-      <rect x="134" y="137" width="28" height="3" class="mk-line"/>
-      <rect x="134" y="142" width="14" height="3" class="mk-btn"/>
-          <g class="mk-x fragment"><line x1="14" y1="20" x2="176" y2="148"/><line x1="176" y1="20" x2="14" y2="148"/></g>
+      <path d="M1 18 C30 10 50 34 85 22 S140 12 189 26 L189 36 C150 26 120 44 80 34 S25 26 1 34 Z" class="art-b"/>
+      <circle cx="20" cy="26" r="9" class="art-r"/><circle cx="20" cy="26" r="13" class="art-ln"/>
+      <ellipse cx="96" cy="27" rx="42" ry="5" class="art-w" transform="rotate(-6 96 27)"/>
+      <path d="M58 34 L140 18" class="art-ln"/>
+      <g class="art-ln"><path d="M170 14 V34"/><path d="M160 24 H180"/><path d="M163 17 L177 31"/><path d="M177 17 L163 31"/></g>
+      <circle cx="177" cy="44" r="2.5" class="art-k"/>
+      <path d="M14 62 C30 44 70 50 96 56 S160 40 172 58 C180 72 140 82 100 74 S30 86 14 62 Z" class="art-o"/>
+      <path d="M40 64 Q90 40 150 66" class="art-ln"/>
+      <circle cx="90" cy="62" r="3" class="art-k"/>
+      <rect x="18" y="92" width="30" height="30" class="art-bs" transform="rotate(-12 33 107)"/>
+      <circle cx="33" cy="107" r="9" class="art-r"/>
+      <circle cx="33" cy="107" r="3" class="art-k"/>
+      <path d="M78 128 L100 86 L122 128 Z" class="art-b"/>
+      <circle cx="100" cy="114" r="6" class="art-w"/>
+      <path d="M162 90 A18 18 0 1 0 162 126 A24 24 0 0 1 162 90 Z" class="art-k"/>
+      <circle cx="140" cy="118" r="5" class="art-o"/>
+      <path d="M10 140 C40 124 60 150 90 138 S150 126 182 146" class="art-ln"/>
+      <path d="M56 94 C66 84 70 104 62 110 S50 120 58 130" class="art-ln"/>
+      <circle cx="58" cy="132" r="4" class="art-o"/>
+      <circle cx="124" cy="96" r="2" class="art-k"/><circle cx="130" cy="88" r="1.5" class="art-k"/><circle cx="114" cy="140" r="2" class="art-r"/>
+      <g class="art-ln"><path d="M168 138 V150"/><path d="M162 144 H174"/></g>
     </svg>
   </div>
   </div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
 ## Il sistema non è affidabile
 
-<svg class="ur" viewBox="0 0 1180 440" role="img" aria-label="Il prompt «crea sito ecommerce come amazon» con due caselle vuote: «come amazon» porta al linguaggio naturale ambiguo, le caselle vuote alle specifiche mancanti, il prompt intero al modello che sceglie per probabilità">
-  <defs><marker id="ur-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<svg class="ur" viewBox="0 0 1180 492" role="img" aria-label="Il prompt «crea sito ecommerce come amazon» con due caselle vuote: «come amazon» porta al linguaggio naturale ambiguo, le caselle vuote alle specifiche mancanti, il prompt intero al modello che sceglie per probabilità">
+  <defs><marker id="ur-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="ur-arr-pe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker><marker id="ur-arr-mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
   <rect class="ur-box" x="60" y="10" width="820" height="80" rx="14"/>
   <text class="ur-txt" x="85" y="62">crea sito ecommerce</text>
   <text class="ur-txt" x="440" y="62">come amazon</text>
   <path class="ur-amb" d="M440 76 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/>
   <rect class="ur-gap" x="680" y="30" width="80" height="44" rx="8"/><text class="ur-q" x="720" y="62">?</text>
   <rect class="ur-gap" x="776" y="30" width="80" height="44" rx="8"/><text class="ur-q" x="816" y="62">?</text>
-  <path class="ur-link" d="M560 86 C560 150 200 130 200 186" marker-end="url(#ur-arr)"/>
-  <path class="ur-link" d="M768 76 C768 150 590 130 590 186" marker-end="url(#ur-arr)"/>
-  <path class="ur-link" d="M880 50 H980 V186" marker-end="url(#ur-arr)"/>
+  <path class="ur-link pe" d="M560 86 C560 150 200 130 200 186" marker-end="url(#ur-arr-pe)"/>
+  <path class="ur-link pe" d="M768 76 C768 150 590 130 590 186" marker-end="url(#ur-arr-pe)"/>
+  <path class="ur-link mo" d="M880 50 H980 V186" marker-end="url(#ur-arr-mo)"/>
+  <rect class="ur-pe" x="6" y="160" width="778" height="306" rx="18"/>
+  <rect class="ur-pe-bg" x="235" y="446" width="320" height="42" rx="21"/><text class="ur-pe-t" x="395" y="476">Prompt Engineering</text>
   <rect class="ur-card" x="20" y="192" width="360" height="240" rx="14"/>
   <text class="ur-h" x="200" y="236">Linguaggio naturale</text>
   <rect class="ur-chip" x="36" y="258" width="100" height="36" rx="18"/><text class="ur-c" x="86" y="283">la grafica?</text>
@@ -205,7 +195,7 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 <p class="below muted">esempio indicativo</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -223,7 +213,7 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 <p class="rel-note">* La mezzanotte UTC letta in un fuso a ovest di Greenwich.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -233,7 +223,7 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 
 <svg class="rm" viewBox="0 0 1000 480" role="img" aria-label="Matrice del rischio tre per tre, probabilità in orizzontale e impatto in verticale, dal bianco all’arancione. Il rischio, un DROP TABLE su PostgreSQL eseguito dall’agente, sta nella casella alta e probabile: prevenire (niente permesso di DROP) lo sposta verso una probabilità più bassa, mitigare (point-in-time recovery) verso un impatto più basso"><defs><marker id="rm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="rm-c s2" x="300" y="80" width="110" height="110"/><rect class="rm-c s3" x="410" y="80" width="110" height="110"/><rect class="rm-c s4" x="520" y="80" width="110" height="110"/><rect class="rm-c s1" x="300" y="190" width="110" height="110"/><rect class="rm-c s2" x="410" y="190" width="110" height="110"/><rect class="rm-c s3" x="520" y="190" width="110" height="110"/><rect class="rm-c s0" x="300" y="300" width="110" height="110"/><rect class="rm-c s1" x="410" y="300" width="110" height="110"/><rect class="rm-c s2" x="520" y="300" width="110" height="110"/><text class="rm-tick" x="355" y="440">basso</text><text class="rm-tick end" x="286" y="363">basso</text><text class="rm-tick" x="465" y="440">medio</text><text class="rm-tick end" x="286" y="253">medio</text><text class="rm-tick" x="575" y="440">alto</text><text class="rm-tick end" x="286" y="143">alto</text><text class="rm-axis" x="465" y="476">probabilità →</text><text class="rm-axis" transform="translate(170 245) rotate(-90)">impatto →</text><path class="rm-move" d="M551 135 H330" marker-end="url(#rm-arr)"/><text class="rm-way" x="300" y="58"><tspan class="rm-w">← prevenire</tspan><tspan class="rm-s"> · niente permesso di DROP</tspan></text><path class="rm-move" d="M575 159 V365" marker-end="url(#rm-arr)"/><text class="rm-way" x="654" y="355"><tspan class="rm-w">↓ mitigare</tspan></text><text class="rm-way rm-s" x="654" y="385">point-in-time recovery</text><circle class="rm-risk" cx="575" cy="135" r="16"/><text class="rm-what" x="654" y="135">DROP TABLE</text><text class="rm-way rm-s" x="654" y="163">su PostgreSQL</text></svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -251,7 +241,7 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
 Note:
 Una vecchietta va a sentire un astronomo che parla del sistema solare. Dopo due ore alza la mano: «Ha detto un cumulo di sciocchezze, la Terra poggia sul guscio di una grande tartaruga». L'astronomo ride: «Ok, ma su cosa poggia la tartaruga?». E lei: «È ovvio, su un'altra tartaruga».
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -288,15 +278,15 @@ decimal Sconto(decimal totale)
 
 <p class="dv-cap">Totale 100 €: il codice non fa lo sconto, la documentazione sì.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
 ## Governance\*
 
-<svg class="nist" viewBox="0 0 1080 420" role="img" aria-label="Il NIST AI Risk Management Framework: tre funzioni in fila, Map (mappare i rischi), Measure (il controllo, in arancione), Manage (prevenire, mitigare), che poggiano su una fascia Govern trasversale: politiche, ruoli, responsabilità, processi"><defs><marker id="nist-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="nist-box" x="60" y="30" width="260" height="150" rx="16"/><text class="nist-name" x="190" y="100">Map</text><text class="nist-sub" x="190" y="140">mappare i rischi</text><path class="nist-link" d="M334 105 H396" marker-end="url(#nist-arr)"/><rect class="nist-box ctl" x="410" y="30" width="260" height="150" rx="16"/><text class="nist-name ctl" x="540" y="100">Measure</text><text class="nist-sub ctl" x="540" y="140">controllo</text><path class="nist-link" d="M684 105 H746" marker-end="url(#nist-arr)"/><rect class="nist-box" x="760" y="30" width="260" height="150" rx="16"/><text class="nist-name" x="890" y="100">Manage</text><text class="nist-sub" x="890" y="140">prevenire, mitigare</text><rect class="nist-gov" x="40" y="204" width="1000" height="130" rx="16"/><text class="nist-name" x="540" y="264">Govern</text><text class="nist-sub" x="540" y="304">politiche · ruoli · responsabilità · processi</text><text class="nist-src" x="540" y="378">* NIST AI Risk Management Framework (AI RMF 1.0), gennaio 2023</text></svg>
+<svg class="nist" viewBox="0 0 1080 420" role="img" aria-label="Il NIST AI Risk Management Framework: tre funzioni in fila, Mappare (i rischi), Misurare (il controllo, in arancione), Gestire (prevenire, mitigare), che poggiano su una fascia Governare trasversale: politiche, ruoli, responsabilità, processi"><defs><marker id="nist-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="nist-box" x="60" y="30" width="260" height="150" rx="16"/><text class="nist-name" x="190" y="100">Mappare</text><text class="nist-sub" x="190" y="140">i rischi</text><path class="nist-link" d="M334 105 H396" marker-end="url(#nist-arr)"/><rect class="nist-box ctl" x="410" y="30" width="260" height="150" rx="16"/><text class="nist-name ctl" x="540" y="100">Misurare</text><text class="nist-sub ctl" x="540" y="140">controllo</text><path class="nist-link" d="M684 105 H746" marker-end="url(#nist-arr)"/><rect class="nist-box" x="760" y="30" width="260" height="150" rx="16"/><text class="nist-name" x="890" y="100">Gestire</text><text class="nist-sub" x="890" y="140">prevenire, mitigare</text><rect class="nist-gov" x="40" y="204" width="1000" height="130" rx="16"/><text class="nist-name" x="540" y="264">Governare</text><text class="nist-sub" x="540" y="304">politiche · ruoli · responsabilità · processi</text><text class="nist-src" x="540" y="378">* NIST AI Risk Management Framework (AI RMF 1.0), gennaio 2023</text></svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -310,7 +300,7 @@ decimal Sconto(decimal totale)
 </div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -318,9 +308,9 @@ decimal Sconto(decimal totale)
 
 <p class="rm-q">Per governarla, bisogna capire cosa c’è dentro.</p>
 
-<img class="safe-img" src="img/cassaforte-chiusa.jpg" alt="Due ladri con cappello e mascherina accanto a una vecchia cassaforte chiusa con la scritta AI: uno, in ginocchio, ascolta con lo stetoscopio, l’altro alza una lanterna">
+<img class="jack-img" src="img/jack-in-the-box.jpg" alt="Un Jack in the Box: dalla scatola blu con la scritta AGENT AI, appena aperta, salta fuori su una molla un giullare coloratissimo che ride a braccia aperte">
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -349,20 +339,22 @@ decimal Sconto(decimal totale)
   </div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
 ## Differenze di filosofia
 
 <div class="cols var">
-<div class="var-box det"><span class="tag det">deterministico</span><p><b>Stesse condizioni iniziali, stesso risultato: è consistente.</b></p><p>Se il risultato cambia, è cambiato qualcosa nelle condizioni iniziali: la variazione viene da fuori e si spiega. Es. <code>random()</code> con il seed fissato.</p></div>
-<div class="var-box sto"><span class="tag sto">stocastico</span><p><b>Stesse condizioni iniziali, una distribuzione di risultati.</b></p><p>La variazione fa parte del processo: si ripete la distribuzione, non il singolo risultato. Es. l’LLM sceglie ogni token a sorte, ma i più probabili escono più spesso.</p></div>
+<div class="var-box det"><span class="tag det">deterministico</span><p><b>Stesso input, stesso output.</b></p><div class="var-ex"><code>random(seed=42)</code><div class="var-runs"><span>→ 7</span><span>→ 7</span><span>→ 7</span></div></div><p class="var-note">se cambia, è cambiato l’input</p></div>
+<div class="var-box sto"><span class="tag sto">stocastico</span><p><b>Stesso input, una distribuzione.</b></p><div class="var-ex"><code class="var-q">«Il cielo è …»</code><div class="var-dist"><span class="var-w">blu</span><span class="var-bar" style="width:100%"></span><span class="var-p">62%</span><span class="var-w">grigio</span><span class="var-bar" style="width:44%"></span><span class="var-p">27%</span><span class="var-w">rosso</span><span class="var-bar" style="width:18%"></span><span class="var-p">11%</span></div></div><p class="var-note">la variazione è nel processo</p></div>
 </div>
 
-<p class="var-foot">La differenza non sta nel fatto che il risultato cambi, ma da dove viene la variazione.</p>
+<p class="var-foot">Conta da dove viene la variazione.</p>
 
-<!-- tags: all, internal -->
+<p class="below muted">esempio indicativo</p>
+
+<!-- tags: all -->
 
 ---
 
@@ -385,7 +377,7 @@ Le regole le scrive un dev.
 
 <p class="below muted"><code>random()</code> è una condizione iniziale: con lo stesso seed, il risultato si ripete.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -409,8 +401,6 @@ Le regole le scrive un dev.
 
 <img src="img/dado-carta.jpg" alt="Un dado fermo su un cinque e un mazzo di carte a ventaglio con l'asso di cuori estratto" class="dado-carta">
 
-<p class="series">Casuale, probabilistico, stocastico</p>
-
 <!-- tags: all -->
 
 ---
@@ -420,8 +410,6 @@ Le regole le scrive un dev.
 ## Probabilistico
 
 <img src="img/probabilistico.jpg" alt="Sei barre basse, ognuna con probabilità 1/6, una per faccia del dado, su un asse da 0 a 1" class="prob-img">
-
-<p class="series">Casuale, probabilistico, stocastico</p>
 
 <!-- tags: all -->
 
@@ -438,8 +426,6 @@ Le regole le scrive un dev.
 <span class="walk-ends">risposte diverse</span>
 </div>
 
-<p class="series">Casuale, probabilistico, stocastico</p>
-
 <!-- tags: all -->
 
 ---
@@ -453,11 +439,9 @@ Le regole le scrive un dev.
 <figure><img src="img/griglia-lanci.jpg" alt="Una griglia di 90 lanci: teste a rete, croci solo contorno"><figcaption>90 lanci: una realizzazione<br>di un processo stocastico</figcaption></figure>
 </div>
 
-Stocastico: l'accento è sul comportamento casuale nel tempo.
+Comportamento casuale nel tempo.
 
-<p class="series">Casuale, probabilistico, stocastico</p>
-
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -468,7 +452,7 @@ Stocastico: l'accento è sul comportamento casuale nel tempo.
 <div class="ml pair">
   <div class="ml-col">
     <div class="ml-box">Esempi</div>
-    <div class="ml-cap">Prima del rilascio esegui i …</div>
+    <div class="ml-cap">«Prima del rilascio esegui i …»</div>
     <div class="ml-box">Risposte attese</div>
     <div class="ml-cap out">test</div>
   </div>
@@ -480,7 +464,7 @@ Stocastico: l'accento è sul comportamento casuale nel tempo.
 
 Le regole le trova la macchina.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -620,12 +604,17 @@ Le regole le trova la macchina.
 
 ## Il token successivo
 
-<p class="rm-q">I pesi ora sono fissi: il modello si usa.</p>
+<p class="rm-q">Non risponde: riparte dal prompt e aggiunge un token.</p>
 
-<svg class="nx-svg" viewBox="0 0 975 260" role="img" aria-label="Il prompt in token blu e la risposta scritta fin lì in token arancioni, in orizzontale, ognuno con il suo vettore sotto, dentro il rettangolo dell'attenzione; un arco parte dal primo token e arriva al token nuovo, «test»">
+<svg class="nx-svg" viewBox="0 0 975 315" role="img" aria-label="Il prompt in token blu e la risposta scritta fin lì in token arancioni, in orizzontale, ognuno con il suo vettore sotto, dentro il rettangolo dell'attenzione; un arco parte dal primo token e arriva al token nuovo, «test». Una graffa blu sopra i token blu dice «il tuo prompt», una arancione sopra quelli arancioni «la risposta fin qui».">
   <defs><marker id="nx-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill"/></marker><marker id="nx-mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill-p"/></marker><marker id="nx-mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill-a"/></marker><marker id="nx-ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill-a"/></marker></defs>
-  <rect x="20" y="20" width="815" height="232" rx="16" class="nx-box"/>
+  <rect x="20" y="20" width="815" height="287" rx="16" class="nx-box"/>
   <text x="36" y="48" class="nx-h">attenzione</text>
+  <path d="M50.0 112 Q50.0 102 60.0 102 H321.0 Q331.0 102 331.0 92 Q331.0 102 341.0 102 H602.0 Q612.0 102 612.0 112" class="nx-br p"/>
+  <text x="331.0" y="84" class="nx-bl p">il tuo prompt</text>
+  <path d="M630.0 112 Q630.0 102 640.0 102 H707.5 Q717.5 102 717.5 92 Q717.5 102 727.5 102 H795.0 Q805.0 102 805.0 112" class="nx-br r"/>
+  <text x="717.5" y="84" class="nx-bl r">la risposta fin qui</text>
+  <g transform="translate(0 55)">
   <rect x="50" y="70" width="83" height="40" rx="8" class="nx-chip p"/>
   <text x="91.5" y="97" class="nx-tok">Prima</text>
   <rect x="84.0" y="120" width="15" height="15" class="nx-v p" style="opacity:0.33"/>
@@ -715,6 +704,7 @@ Le regole le trova la macchina.
   <rect x="885" y="70" width="70" height="40" rx="8" class="nx-chip out"/>
   <text x="920.0" y="97" class="nx-tok out">test</text>
   <path d="M841 90.0 H877" class="nx-arr" marker-end="url(#nx-m)"/>
+  </g>
 </svg>
 
 <p class="ml-loop">↺ «test» si aggiunge alla risposta, e si ricomincia</p>
@@ -723,117 +713,120 @@ Le regole le trova la macchina.
 
 ---
 
-## La fine del prompt
+## Fine tuning
 
-<p class="rm-q">Fine tuning</p>
+<p class="rm-q ok">La fine del prompt</p>
 
-<svg class="fp-svg fp-wide" viewBox="0 0 1358 250" role="img" aria-label="Due righe. Il modello addestrato, dopo il prompt «Prima del commit esegui i test.», continua il testo: «Prima del push …». Dopo il fine tuning, il prompt finisce con il token speciale &lt;|endofprompt|&gt;, il modello risponde «Ok, quali … ?» e si ferma con &lt;|endoftext|&gt;">
+<svg class="fp-svg fp-wide" viewBox="0 0 1242 274" role="img" aria-label="Due righe. Il modello addestrato, dopo il prompt «Prima del commit esegui i test.», continua il testo: «Prima del push …». Dopo il fine tuning, il prompt finisce con il token speciale &lt;|endofprompt|&gt;, il modello risponde «Ok, quali … ?» e si ferma con &lt;|endoftext|&gt;">
   <defs><marker id="fp-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill"/></marker></defs>
   <text x="30" y="36" class="fp-h">modello addestrato</text>
-  <rect x="30" y="50" width="76" height="38" rx="8" class="nx-chip p"/>
-  <text x="68.0" y="75" class="nx-tok p">Prima</text>
-  <rect x="112" y="50" width="52" height="38" rx="8" class="nx-chip p"/>
-  <text x="138.0" y="75" class="nx-tok p">del</text>
-  <rect x="170" y="50" width="88" height="38" rx="8" class="nx-chip p"/>
-  <text x="214.0" y="75" class="nx-tok p">commit</text>
-  <rect x="264" y="50" width="40" height="38" rx="8" class="nx-chip p"/>
-  <text x="284.0" y="75" class="nx-tok p">es</text>
-  <rect x="310" y="50" width="40" height="38" rx="8" class="nx-chip p"/>
-  <text x="330.0" y="75" class="nx-tok p">eg</text>
-  <rect x="356" y="50" width="40" height="38" rx="8" class="nx-chip p"/>
-  <text x="376.0" y="75" class="nx-tok p">ui</text>
-  <rect x="402" y="50" width="30" height="38" rx="8" class="nx-chip p"/>
-  <text x="417.0" y="75" class="nx-tok p">i</text>
-  <rect x="438" y="50" width="64" height="38" rx="8" class="nx-chip p"/>
-  <text x="470.0" y="75" class="nx-tok p">test</text>
-  <rect x="508" y="50" width="30" height="38" rx="8" class="nx-chip p"/>
-  <text x="523.0" y="75" class="nx-tok p">.</text>
-  <path d="M550 69.0 H590" class="nx-arr" marker-end="url(#fp-m)"/>
-  <rect x="602" y="50" width="76" height="38" rx="8" class="nx-chip base"/>
-  <text x="640.0" y="75" class="nx-tok base">Prima</text>
-  <rect x="684" y="50" width="52" height="38" rx="8" class="nx-chip base"/>
-  <text x="710.0" y="75" class="nx-tok base">del</text>
-  <rect x="742" y="50" width="64" height="38" rx="8" class="nx-chip base"/>
-  <text x="774.0" y="75" class="nx-tok base">push</text>
-  <rect x="812" y="50" width="30" height="38" rx="8" class="nx-chip base"/>
-  <text x="827.0" y="75" class="nx-tok base">…</text>
-  <text x="856" y="75" class="fp-n">continua il testo</text>
-  <text x="30" y="156" class="fp-h">dopo il fine tuning</text>
-  <rect x="30" y="170" width="76" height="38" rx="8" class="nx-chip p"/>
-  <text x="68.0" y="195" class="nx-tok p">Prima</text>
-  <rect x="112" y="170" width="52" height="38" rx="8" class="nx-chip p"/>
-  <text x="138.0" y="195" class="nx-tok p">del</text>
-  <rect x="170" y="170" width="88" height="38" rx="8" class="nx-chip p"/>
-  <text x="214.0" y="195" class="nx-tok p">commit</text>
-  <rect x="264" y="170" width="40" height="38" rx="8" class="nx-chip p"/>
-  <text x="284.0" y="195" class="nx-tok p">es</text>
-  <rect x="310" y="170" width="40" height="38" rx="8" class="nx-chip p"/>
-  <text x="330.0" y="195" class="nx-tok p">eg</text>
-  <rect x="356" y="170" width="40" height="38" rx="8" class="nx-chip p"/>
-  <text x="376.0" y="195" class="nx-tok p">ui</text>
-  <rect x="402" y="170" width="30" height="38" rx="8" class="nx-chip p"/>
-  <text x="417.0" y="195" class="nx-tok p">i</text>
-  <rect x="438" y="170" width="64" height="38" rx="8" class="nx-chip p"/>
-  <text x="470.0" y="195" class="nx-tok p">test</text>
-  <rect x="508" y="170" width="30" height="38" rx="8" class="nx-chip p"/>
-  <text x="523.0" y="195" class="nx-tok p">.</text>
-  <rect x="544" y="170" width="196" height="38" rx="8" class="nx-chip sp-p"/>
-  <text x="642.0" y="195" class="nx-tok sp-p">&lt;|endofprompt|&gt;</text>
-  <text x="642.0" y="228" class="fp-id">200018</text>
-  <path d="M752 189.0 H792" class="nx-arr" marker-end="url(#fp-m)"/>
-  <rect x="804" y="170" width="40" height="38" rx="8" class="nx-chip r"/>
-  <text x="824.0" y="195" class="nx-tok r">Ok</text>
-  <rect x="850" y="170" width="30" height="38" rx="8" class="nx-chip r"/>
-  <text x="865.0" y="195" class="nx-tok r">,</text>
-  <rect x="886" y="170" width="76" height="38" rx="8" class="nx-chip r"/>
-  <text x="924.0" y="195" class="nx-tok r">quali</text>
-  <rect x="968" y="170" width="30" height="38" rx="8" class="nx-chip r"/>
-  <text x="983.0" y="195" class="nx-tok r">…</text>
-  <rect x="1004" y="170" width="30" height="38" rx="8" class="nx-chip r"/>
-  <text x="1019.0" y="195" class="nx-tok r">?</text>
-  <rect x="1040" y="170" width="172" height="38" rx="8" class="nx-chip sp-r"/>
-  <text x="1126.0" y="195" class="nx-tok sp-r">&lt;|endoftext|&gt;</text>
-  <text x="1126.0" y="228" class="fp-id">199999</text>
-  <text x="1226" y="195" class="fp-n">e si ferma</text>
+  <rect x="30" y="50" width="76" height="56" rx="8" class="nx-chip p"/>
+  <text x="68.0" y="85" class="nx-tok p">Prima</text>
+  <rect x="112" y="50" width="52" height="56" rx="8" class="nx-chip p"/>
+  <text x="138.0" y="85" class="nx-tok p">del</text>
+  <rect x="170" y="50" width="88" height="56" rx="8" class="nx-chip p"/>
+  <text x="214.0" y="85" class="nx-tok p">commit</text>
+  <rect x="264" y="50" width="40" height="56" rx="8" class="nx-chip p"/>
+  <text x="284.0" y="85" class="nx-tok p">es</text>
+  <rect x="310" y="50" width="40" height="56" rx="8" class="nx-chip p"/>
+  <text x="330.0" y="85" class="nx-tok p">eg</text>
+  <rect x="356" y="50" width="40" height="56" rx="8" class="nx-chip p"/>
+  <text x="376.0" y="85" class="nx-tok p">ui</text>
+  <rect x="402" y="50" width="30" height="56" rx="8" class="nx-chip p"/>
+  <text x="417.0" y="85" class="nx-tok p">i</text>
+  <rect x="438" y="50" width="64" height="56" rx="8" class="nx-chip p"/>
+  <text x="470.0" y="85" class="nx-tok p">test</text>
+  <rect x="508" y="50" width="30" height="56" rx="8" class="nx-chip p"/>
+  <text x="523.0" y="85" class="nx-tok p">.</text>
+  <path d="M550 78 H590" class="nx-arr" marker-end="url(#fp-m)"/>
+  <rect x="602" y="50" width="76" height="56" rx="8" class="nx-chip base"/>
+  <text x="640.0" y="85" class="nx-tok base">Prima</text>
+  <rect x="684" y="50" width="52" height="56" rx="8" class="nx-chip base"/>
+  <text x="710.0" y="85" class="nx-tok base">del</text>
+  <rect x="742" y="50" width="64" height="56" rx="8" class="nx-chip base"/>
+  <text x="774.0" y="85" class="nx-tok base">push</text>
+  <rect x="812" y="50" width="30" height="56" rx="8" class="nx-chip base"/>
+  <text x="827.0" y="85" class="nx-tok base">…</text>
+  <text x="602" y="36" class="fp-n">continua il testo</text>
+  <text x="30" y="174" class="fp-h">dopo il fine tuning</text>
+  <rect x="30" y="188" width="76" height="56" rx="8" class="nx-chip p"/>
+  <text x="68.0" y="223" class="nx-tok p">Prima</text>
+  <rect x="112" y="188" width="52" height="56" rx="8" class="nx-chip p"/>
+  <text x="138.0" y="223" class="nx-tok p">del</text>
+  <rect x="170" y="188" width="88" height="56" rx="8" class="nx-chip p"/>
+  <text x="214.0" y="223" class="nx-tok p">commit</text>
+  <rect x="264" y="188" width="40" height="56" rx="8" class="nx-chip p"/>
+  <text x="284.0" y="223" class="nx-tok p">es</text>
+  <rect x="310" y="188" width="40" height="56" rx="8" class="nx-chip p"/>
+  <text x="330.0" y="223" class="nx-tok p">eg</text>
+  <rect x="356" y="188" width="40" height="56" rx="8" class="nx-chip p"/>
+  <text x="376.0" y="223" class="nx-tok p">ui</text>
+  <rect x="402" y="188" width="30" height="56" rx="8" class="nx-chip p"/>
+  <text x="417.0" y="223" class="nx-tok p">i</text>
+  <rect x="438" y="188" width="64" height="56" rx="8" class="nx-chip p"/>
+  <text x="470.0" y="223" class="nx-tok p">test</text>
+  <rect x="508" y="188" width="30" height="56" rx="8" class="nx-chip p"/>
+  <text x="523.0" y="223" class="nx-tok p">.</text>
+  <rect x="544" y="188" width="196" height="56" rx="8" class="nx-chip sp-p"/>
+  <text x="642.0" y="223" class="nx-tok sp-p">&lt;|endofprompt|&gt;</text>
+  <text x="642.0" y="264" class="fp-id">200018</text>
+  <path d="M752 216 H792" class="nx-arr" marker-end="url(#fp-m)"/>
+  <rect x="804" y="188" width="40" height="56" rx="8" class="nx-chip r"/>
+  <text x="824.0" y="223" class="nx-tok r">Ok</text>
+  <rect x="850" y="188" width="30" height="56" rx="8" class="nx-chip r"/>
+  <text x="865.0" y="223" class="nx-tok r">,</text>
+  <rect x="886" y="188" width="76" height="56" rx="8" class="nx-chip r"/>
+  <text x="924.0" y="223" class="nx-tok r">quali</text>
+  <rect x="968" y="188" width="30" height="56" rx="8" class="nx-chip r"/>
+  <text x="983.0" y="223" class="nx-tok r">…</text>
+  <rect x="1004" y="188" width="30" height="56" rx="8" class="nx-chip r"/>
+  <text x="1019.0" y="223" class="nx-tok r">?</text>
+  <rect x="1040" y="188" width="172" height="56" rx="8" class="nx-chip sp-r"/>
+  <text x="1126.0" y="223" class="nx-tok sp-r">&lt;|endoftext|&gt;</text>
+  <text x="1126.0" y="264" class="fp-id">199999</text>
+  <text x="804" y="174" class="fp-n">e si ferma</text>
 </svg>
 
 <!-- tags: all -->
 
 ---
 
-## Fermarsi per uno strumento
+<!-- .slide: class="no-decor-bottom" -->
 
-<p class="rm-q">Fine tuning</p>
+## Fine tuning
 
-<svg class="fp-svg fp-wide" viewBox="0 0 1308 410" role="img" aria-label="Tre righe. Il modello, dopo il prompt «Prima del commit esegui i test.», scrive la chiamata «Bash: make test» e si ferma. Il programma esegue make test e restituisce «32 passed». Il modello, con prompt, chiamata e risultato nel contesto, risponde «I test passano.» e si ferma">
-  <defs><marker id="tc-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill"/></marker></defs>
+<p class="rm-q ok">Fermarsi per uno strumento</p>
+
+<svg class="fp-svg fp-wide" viewBox="0 0 1308 438" role="img" aria-label="Tre righe. Il modello, dopo il prompt «Prima del commit esegui i test.», scrive la chiamata «Bash: make test» e si ferma. Il programma esegue make test e restituisce «32 passed», che torna al modello. Il modello, con prompt, chiamata e risultato nel contesto, risponde «I test passano.» e si ferma">
+  <defs><marker id="tc-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill"/></marker><marker id="tc-mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill-p"/></marker></defs>
   <text x="30" y="36" class="fp-h">il modello</text>
-  <rect x="30" y="50" width="427" height="38" rx="8" class="nx-chip p"/>
-  <text x="243.5" y="75" class="nx-tok">Prima del commit esegui i test.</text>
-  <path d="M469 69.0 H509" class="nx-arr" marker-end="url(#tc-m)"/>
-  <rect x="521" y="50" width="219" height="38" rx="8" class="nx-chip r"/>
-  <text x="630.5" y="75" class="nx-tok">Bash: make test</text>
-  <text x="754" y="75" class="fp-n">chiede lo strumento e si ferma</text>
-  <text x="521" y="166" class="fp-h det">il programma</text>
-  <rect x="521" y="180" width="141" height="38" rx="8" class="nx-chip p"/>
-  <text x="591.5" y="205" class="nx-tok">make test</text>
-  <path d="M674 199.0 H714" class="nx-arr" marker-end="url(#tc-m)"/>
-  <rect x="726" y="180" width="141" height="38" rx="8" class="nx-chip p"/>
-  <text x="796.5" y="205" class="nx-tok">32 passed</text>
-  <text x="881" y="205" class="fp-n">esegue e restituisce il risultato</text>
-  <path d="M541 92 V146" class="nx-arr" marker-end="url(#tc-m)"/>
-  <path d="M30 298 H1173" class="tc-sep"/>
-  <text x="30" y="346" class="fp-h">il modello, con il risultato nel contesto</text>
-  <rect x="30" y="360" width="427" height="38" rx="8" class="nx-chip p"/>
-  <text x="243.5" y="385" class="nx-tok">Prima del commit esegui i test.</text>
-  <rect x="463" y="360" width="219" height="38" rx="8" class="nx-chip r"/>
-  <text x="572.5" y="385" class="nx-tok">Bash: make test</text>
-  <rect x="688" y="360" width="141" height="38" rx="8" class="nx-chip p"/>
-  <text x="758.5" y="385" class="nx-tok">32 passed</text>
-  <path d="M841 379.0 H881" class="nx-arr" marker-end="url(#tc-m)"/>
-  <rect x="893" y="360" width="219" height="38" rx="8" class="nx-chip r"/>
-  <text x="1002.5" y="385" class="nx-tok">I test passano.</text>
-  <text x="1126" y="385" class="fp-n">risponde e si ferma</text>
+  <rect x="30" y="50" width="427" height="56" rx="8" class="nx-chip p"/>
+  <text x="243.5" y="85" class="nx-tok">Prima del commit esegui i test.</text>
+  <path d="M469 78 H509" class="nx-arr" marker-end="url(#tc-m)"/>
+  <rect x="521" y="50" width="219" height="56" rx="8" class="nx-chip r"/>
+  <text x="630.5" y="85" class="nx-tok">Bash: make test</text>
+  <text x="754" y="85" class="fp-n">chiede lo strumento e si ferma</text>
+  <text x="521" y="184" class="fp-h det">il programma</text>
+  <rect x="521" y="198" width="141" height="56" rx="8" class="nx-chip p"/>
+  <text x="591.5" y="233" class="nx-tok">make test</text>
+  <path d="M674 226 H714" class="nx-arr" marker-end="url(#tc-m)"/>
+  <rect x="726" y="198" width="141" height="56" rx="8" class="nx-chip p"/>
+  <text x="796.5" y="233" class="nx-tok">32 passed</text>
+  <text x="881" y="233" class="fp-n">esegue e restituisce il risultato</text>
+  <path d="M541 110 V164" class="nx-arr" marker-end="url(#tc-m)"/>
+  <path d="M796.5 258 V312 H758.5 V366" class="tc-back" marker-end="url(#tc-mb)"/>
+  <text x="810.5" y="300" class="tc-back-l">torna al modello</text>
+  <text x="30" y="358" class="fp-h">il modello, con il risultato nel contesto</text>
+  <rect x="30" y="372" width="427" height="56" rx="8" class="nx-chip p"/>
+  <text x="243.5" y="407" class="nx-tok">Prima del commit esegui i test.</text>
+  <rect x="463" y="372" width="219" height="56" rx="8" class="nx-chip r"/>
+  <text x="572.5" y="407" class="nx-tok">Bash: make test</text>
+  <rect x="688" y="372" width="141" height="56" rx="8" class="nx-chip p"/>
+  <text x="758.5" y="407" class="nx-tok">32 passed</text>
+  <path d="M841 400 H881" class="nx-arr" marker-end="url(#tc-m)"/>
+  <rect x="893" y="372" width="219" height="56" rx="8" class="nx-chip r"/>
+  <text x="1002.5" y="407" class="nx-tok">I test passano.</text>
+  <text x="1126" y="407" class="fp-n">risponde e si ferma</text>
 </svg>
 
 <!-- tags: all -->
@@ -876,14 +869,156 @@ Le regole le trova la macchina.
 
 ---
 
-## La definizione
+## Senza agency
 
-> Un **agente** è un sistema software.
+<p class="rm-q">Da solo, il modello genera testo: non ha agency.</p>
+
+<svg class="fp-svg fp-wide ag-svg" viewBox="0 0 1160 250" role="img" aria-label="Due righe. «2 + 2 = ?» entra nell’LLM, che risponde 4: giusto, l’ha visto infinite volte nell’addestramento. «48731 × 9267 = ?» entra nell’LLM, che risponde 451.583.977: sbagliato, non l’ha mai visto e lo stima">
+  <defs>
+    <marker id="ag0-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ag-f u"/></marker>
+    <marker id="ag0-ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ag-f a"/></marker>
+  </defs>
+  <rect x="30" y="20" width="270" height="80" rx="14" class="ag-box u"/>
+  <text x="165" y="66" class="ag-m big">2 + 2 = ?</text>
+  <path d="M308 60 H370" class="ag-a u" marker-end="url(#ag0-mu)"/>
+  <rect x="380" y="20" width="150" height="80" rx="14" class="ag-box a"/>
+  <text x="455" y="69" class="ag-t a">LLM</text>
+  <path d="M538 60 H600" class="ag-a a" marker-end="url(#ag0-ma)"/>
+  <rect x="610" y="20" width="200" height="80" rx="14" class="ag-box a"/>
+  <text x="710" y="66" class="ag-m big">4</text>
+  <text x="835" y="54" class="ag-v ok">✓ giusto</text>
+  <text x="835" y="82" class="ag-n">visto infinite volte nell’addestramento</text>
+  <rect x="30" y="150" width="270" height="80" rx="14" class="ag-box u"/>
+  <text x="165" y="196" class="ag-m big">48731 × 9267 = ?</text>
+  <path d="M308 190 H370" class="ag-a u" marker-end="url(#ag0-mu)"/>
+  <rect x="380" y="150" width="150" height="80" rx="14" class="ag-box a"/>
+  <text x="455" y="199" class="ag-t a">LLM</text>
+  <path d="M538 190 H600" class="ag-a a" marker-end="url(#ag0-ma)"/>
+  <rect x="610" y="150" width="200" height="80" rx="14" class="ag-box a"/>
+  <text x="710" y="196" class="ag-m big">451.583.977</text>
+  <text x="835" y="184" class="ag-v ko">✗ sbagliato</text>
+  <text x="835" y="212" class="ag-n">mai visto: lo stima</text>
+</svg>
+
+<p class="below muted">esempio indicativo</p>
+
+<!-- tags: all -->
+
+---
+
+## Con agency
+
+<p class="rm-q">L’agente interpreta, delega il calcolo e riconsegna il risultato.</p>
+
+<svg class="fp-svg fp-wide ag-svg" viewBox="0 0 1160 300" role="img" aria-label="Un ciclo. L’utente chiede all’agente «48731 × 9267 = ?». L’agente (LLM) capisce l’intento e decide di delegare il calcolo a uno script: chiama calc(48731*9267). Lo script, deterministico (o un sub-agent), restituisce 451590177, che torna all’agente e non all’utente. L’agente scrive l’output finale 451.590.177 per l’utente">
+  <defs>
+    <marker id="ag-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ag-f u"/></marker>
+    <marker id="ag-ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ag-f a"/></marker>
+    <marker id="ag-md" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ag-f d"/></marker>
+    <marker id="ag-mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ag-f o"/></marker>
+  </defs>
+  <rect x="30" y="70" width="150" height="210" rx="16" class="ag-box u"/>
+  <image href="img/utente.jpg" x="36" y="80" width="138" height="150" preserveAspectRatio="xMidYMid meet" class="ag-img"/>
+  <text x="105" y="262" class="ag-t u">utente</text>
+  <rect x="360" y="70" width="440" height="210" rx="18" class="ag-box a w"/>
+  <text x="580" y="115" class="ag-t a">Agente · LLM</text>
+  <circle cx="404" cy="173" r="16" class="ag-n1"/><text x="404" y="180" class="ag-nt">1</text>
+  <text x="432" y="180" class="ag-s"><tspan class="ag-v">capisce</tspan><tspan dx="12">l’intento</tspan></text>
+  <circle cx="404" cy="228" r="16" class="ag-n2"/><text x="404" y="235" class="ag-nt">2</text>
+  <text x="432" y="235" class="ag-s"><tspan class="ag-v dec">decide</tspan><tspan dx="12">di delegare a uno script</tspan></text>
+  <rect x="980" y="70" width="150" height="210" rx="16" class="ag-box d"/>
+  <text x="1055" y="130" class="ag-t d">script</text>
+  <text x="1055" y="175" class="ag-m d">calc()</text>
+  <text x="1055" y="220" class="ag-c d">deterministico</text>
+  <text x="1055" y="245" class="ag-c d">(o sub-agent)</text>
+  <text x="270" y="106" class="ag-m">48731 × 9267 = ?</text>
+  <path d="M186 120 H350" class="ag-a u" marker-end="url(#ag-mu)"/>
+  <text x="270" y="148" class="ag-c u">prompt</text>
+  <text x="890" y="106" class="ag-m a">calc(48731*9267)</text>
+  <path d="M806 120 H970" class="ag-a a" marker-end="url(#ag-ma)"/>
+  <text x="890" y="148" class="ag-c a">decisione</text>
+  <text x="890" y="216" class="ag-m d">451590177</text>
+  <path d="M974 230 H810" class="ag-a d" marker-end="url(#ag-md)"/>
+  <text x="890" y="258" class="ag-c d">torna all’agente</text>
+  <text x="270" y="216" class="ag-m o">451.590.177</text>
+  <path d="M354 230 H190" class="ag-a o" marker-end="url(#ag-mo)"/>
+  <text x="270" y="258" class="ag-c o">output finale</text>
+</svg>
+
+<!-- tags: all -->
+
+---
+
+<p class="def-lead">Un <b>agente</b> è un sistema software.</p>
 
 <div class="cols def3">
-<div><svg class="def-ico sto" viewBox="0 0 56 56" aria-hidden="true"><path d="M10 16 L28 10 M10 16 L28 28 M10 40 L28 28 M10 40 L28 46 M28 10 L46 28 M28 28 L46 28 M28 46 L46 28"/><circle cx="10" cy="16" r="4.5"/><circle cx="10" cy="40" r="4.5"/><circle cx="28" cy="10" r="4.5"/><circle cx="28" cy="28" r="4.5"/><circle cx="28" cy="46" r="4.5"/><circle cx="46" cy="28" r="4.5"/></svg><span class="tag sto">LLM</span>un transformer autoregressivo, con pesi fissi, che genera un token alla volta condizionato dal <b>contesto</b></div>
-<div><svg class="def-ico det" viewBox="0 0 56 56" aria-hidden="true"><path d="M39 8 A11 11 0 0 0 27 22 L9 40 A5 5 0 0 0 16 47 L34 29 A11 11 0 0 0 48 17 L41 24 L34 22 L32 15 Z"/></svg><span class="tag det">Strumenti</span>funzioni deterministiche con nome e parametri dichiarati</div>
-<div><svg class="def-ico det" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 10 A18 18 0 1 1 12.4 19"/><polygon class="head" points="15.9,12.9 16.6,23.7 6.2,17.7"/></svg><span class="tag det">Ciclo di controllo</span>deterministico: se l’output del modello è una chiamata a uno strumento, la esegue e ne accoda il risultato al contesto; altrimenti termina e restituisce la risposta</div>
+<div class="def-card sto"><span class="tag sto">LLM</span><svg class="def-ico sto" viewBox="0 0 56 56" aria-hidden="true"><path d="M10 16 L28 10 M10 16 L28 28 M10 40 L28 28 M10 40 L28 46 M28 10 L46 28 M28 28 L46 28 M28 46 L46 28"/><circle cx="10" cy="16" r="4.5"/><circle cx="10" cy="40" r="4.5"/><circle cx="28" cy="10" r="4.5"/><circle cx="28" cy="28" r="4.5"/><circle cx="28" cy="46" r="4.5"/><circle cx="46" cy="28" r="4.5"/></svg><p>un transformer autoregressivo, con pesi fissi, che genera un token alla volta condizionato dal <b>contesto</b></p></div>
+<div class="def-plus">+</div>
+<div class="def-card loop"><span class="tag loop">Ciclo di controllo</span><svg class="def-ico loop" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 10 A18 18 0 1 1 12.4 19"/><polygon class="head" points="15.9,12.9 16.6,23.7 6.2,17.7"/></svg><p>deterministico: passa agli strumenti le chiamate del modello e ne accoda il risultato al contesto, finché il modello non risponde</p></div>
+<div class="def-plus">+</div>
+<div class="def-card det"><span class="tag det">Strumenti</span><svg class="def-ico det" viewBox="0 0 56 56" aria-hidden="true"><path d="M39 8 A11 11 0 0 0 27 22 L9 40 A5 5 0 0 0 16 47 L34 29 A11 11 0 0 0 48 17 L41 24 L34 22 L32 15 Z"/></svg><p>funzioni deterministiche con nome e parametri dichiarati</p></div>
+</div>
+
+<!-- tags: all -->
+
+---
+
+## Le parti di un agente
+
+<p class="rm-q">Agente = Contesto + Modello + Controllo + Azioni + Stato</p>
+
+<svg class="pt-svg" viewBox="0 0 1200 444" role="img" aria-label="Una catena: il contesto entra nel modello, che decide; il controllo stabilisce se può farlo e quando fermarsi; le azioni vengono eseguite e il risultato torna nel contesto. Sotto, lo stato, che resta tra un passo e l’altro">
+  <defs>
+    <marker id="pt-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill"/></marker>
+    <marker id="pt-mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nx-fill-p"/></marker>
+    <linearGradient id="pt-both"><stop offset="50%" class="pt-g1"/><stop offset="50%" class="pt-g2"/></linearGradient>
+  </defs>
+  <rect x="20" y="20" width="250" height="214" rx="16" class="pt-box sto"/>
+  <rect x="75" y="36" width="140" height="38" rx="19" class="pt-tag sto"/>
+  <text x="145" y="62" class="pt-tag-t">Contesto</text>
+  <text x="145" y="110" class="pt-d">ciò che il modello</text>
+  <text x="145" y="142" class="pt-d">vede ora</text>
+  <text x="145" y="178" class="pt-e">prompt, <tspan class="pt-code">CLAUDE.md</tspan></text>
+  <path d="M40 196 H250" class="pt-sep"/>
+  <text x="145" y="224" class="pt-res">risultati</text>
+  <rect x="330" y="20" width="200" height="214" rx="16" class="pt-box sto"/>
+  <rect x="366.5" y="36" width="127" height="38" rx="19" class="pt-tag sto"/>
+  <text x="430" y="62" class="pt-tag-t">Modello</text>
+  <text x="430" y="110" class="pt-d">decide</text>
+  <text x="430" y="196" class="pt-e">Claude</text>
+  <rect x="610" y="20" width="250" height="214" rx="16" class="pt-box ctl"/>
+  <rect x="658.5" y="36" width="153" height="38" rx="19" class="pt-tag ctl"/>
+  <text x="735" y="62" class="pt-tag-t">Controllo</text>
+  <text x="735" y="110" class="pt-d">può farlo?</text>
+  <text x="735" y="142" class="pt-d">quando si ferma?</text>
+  <text x="735" y="196" class="pt-e">permessi, hook</text>
+  <rect x="940" y="20" width="240" height="214" rx="16" class="pt-box det"/>
+  <rect x="1003" y="36" width="114" height="38" rx="19" class="pt-tag det"/>
+  <text x="1060" y="62" class="pt-tag-t">Azioni</text>
+  <text x="1060" y="110" class="pt-d">ciò che il sistema</text>
+  <text x="1060" y="142" class="pt-d">può fare</text>
+  <text x="1060" y="183" class="pt-e">Read · Edit · Bash</text>
+  <path d="M278 115 H322" class="nx-arr" marker-end="url(#pt-m)"/>
+  <path d="M538 115 H602" class="nx-arr" marker-end="url(#pt-m)"/>
+  <path d="M868 115 H932" class="nx-arr" marker-end="url(#pt-m)"/>
+  <text x="1052" y="209" class="pt-e" text-anchor="end" style="text-anchor:end">MCP ·</text>
+  <rect x="1060" y="188" width="70" height="28" rx="14" fill="url(#pt-both)"/>
+  <text x="1095" y="208" class="pt-skill">skill</text>
+  <path d="M1060 238 V286 H145 V242" class="tc-back" marker-end="url(#pt-mb)"/>
+  <text x="602.5" y="276" class="tc-back-l pt-c">il risultato torna nel contesto</text>
+  <rect x="20" y="324" width="1160" height="100" rx="16" class="pt-box det"/>
+  <rect x="549.5" y="340" width="101" height="38" rx="19" class="pt-tag det"/>
+  <text x="600" y="366" class="pt-tag-t">Stato</text>
+  <text x="600" y="408" class="pt-d">ciò che resta tra un passo e l’altro: la conversazione, <tspan class="pt-cmd">--continue</tspan></text>
+</svg>
+
+<!-- tags: all -->
+
+---
+
+<div class="pio">
+<img src="img/pioniere.jpg" alt="Uno scienziato degli anni ’50, in giacca e cravatta, spiega qualcosa indicando un grande calcolatore a valvole">
+<div class="pio-say">Lo stesso <b>modello</b>, con <b>contesto</b>, <b>controllo</b> e <b>azioni</b> diverse, è un <b>agente diverso</b>.</div>
 </div>
 
 <!-- tags: all -->
@@ -895,13 +1030,13 @@ Le regole le trova la macchina.
 <span class="muted">Il modello, il contesto, gli strumenti</span>
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-33</span></div>
-  <div class="here"><b>2</b>Come funziona<span class="rng">34-71</span></div>
-  <div><b>3</b>Governance<span class="rng">72-145</span></div>
-  <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-37</span></div>
+  <div class="here"><b>2</b>Come funziona<span class="rng">38-75</span></div>
+  <div><b>3</b>Governance<span class="rng">76-150</span></div>
+  <div><b>4</b>Le trappole<span class="rng">151-170</span></div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -911,7 +1046,7 @@ Un modello che prevede la parola successiva.
 
 Tutto qui.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -923,7 +1058,7 @@ Il modello non vede parole ma token.
 
 In media un token è circa ¾ di parola.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -951,7 +1086,7 @@ In media un token è circa ¾ di parola.
 
 <span class="muted">Esempio indicativo. Tecnica più diffusa: BPE (Byte Pair Encoding).</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -976,7 +1111,7 @@ In media un token è circa ¾ di parola.
 
 <p class="below">Cambiare tokenizer = riaddestrare il modello.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -995,7 +1130,7 @@ In media un token è circa ¾ di parola.
 
 <p class="below">Il training è identico: statistiche sui pezzi più frequenti. Cambia solo da dove si parte: byte, non lettere.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1010,7 +1145,7 @@ In media un token è circa ¾ di parola.
 | tetto | 12% |
 | … | |
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1027,7 +1162,7 @@ fino alla fine della risposta
 
 <span class="muted">«Fine» è un token come gli altri: il modello l'ha imparato dai testi di esempio, che a un certo punto finiscono.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1037,7 +1172,7 @@ Miliardi di numeri: i pesi.
 
 Come le sinapsi del cervello.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1047,7 +1182,7 @@ Cervello: circa 10<sup>15</sup> connessioni.
 
 Grandi LLM: centinaia o migliaia di miliardi di parametri.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1057,7 +1192,7 @@ Legge trilioni di token: quasi tutto internet.
 
 Indovina la parola dopo, sbaglia, corregge i pesi.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1071,7 +1206,7 @@ Indovina la parola dopo, sbaglia, corregge i pesi.
   <div class="pipe-step focus">Feedback umano<br><span class="muted">risposte migliori</span></div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1091,7 +1226,7 @@ Alta: osa di più, più creativa e più errori.
 
 <p class="below">Un nome preso dalla fisica: freddo = ordinato e prevedibile, caldo = agitato e imprevedibile.<br>La sceglie chi chiama il modello (parametro API), non chi chatta. Nei modelli Claude attuali non è più regolabile.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1107,7 +1242,7 @@ Alta: osa di più, più creativa e più errori.
 
 <p class="below">Effort alto = più token e più tempo, non più fantasia. Su Claude l'effort si imposta (<code>output_config.effort</code>, da <code>low</code> a <code>max</code>). Per la maggior parte dei casi basta il default: su Opus 5.5 è <code>medium</code>. La temperatura no.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1118,7 +1253,7 @@ Alta: osa di più, più creativa e più errori.
 <div><span class="tag">Transformer</span><br>tutte le parole insieme,<br>in parallelo</div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1128,7 +1263,7 @@ Ogni token diventa una lista di numeri.
 
 Parole simili → numeri vicini.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1138,7 +1273,7 @@ Ogni parola guarda tutte le altre
 
 e decide quali sono importanti per lei.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1148,7 +1283,7 @@ e decide quali sono importanti per lei.
 
 «stanco» si riferisce a «gatto».
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1162,7 +1297,7 @@ e decide quali sono importanti per lei.
 
 Come in biblioteca: domanda, etichetta, contenuto.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1172,7 +1307,7 @@ Si ricalcola a ogni domanda.
 
 Dipende dal testo in ingresso.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1182,7 +1317,7 @@ Tante attention in parallelo.
 
 Ognuna si specializza: grammatica, posizione, riferimenti.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1192,7 +1327,7 @@ Decine di strati uno sopra l'altro.
 
 Ogni strato raffina il significato.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1210,7 +1345,7 @@ Ogni strato raffina il significato.
   <div class="pipe-step">Prossimo<br>token</div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1227,7 +1362,7 @@ Il ragionamento è testo come gli altri: ogni parola entra nel contesto e viene 
 
 <p class="below">Più il modello ragiona, più contesto occupa.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1247,7 +1382,7 @@ La memoria di lavoro del modello.
 
 Quello che non ci sta, il modello non lo vede.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1259,7 +1394,7 @@ Salvo strumenti che gli ridanno il contesto.
 
 <span class="muted">Esempio: Claude Code carica `CLAUDE.md` all'inizio di ogni sessione.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1273,7 +1408,7 @@ Salvo strumenti che gli ridanno il contesto.
 
 Raddoppi il testo, quadruplichi il lavoro.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1289,7 +1424,7 @@ Osserva: 42
 
 **"Ci sono 42 ordini aperti."**
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1305,7 +1440,7 @@ flowchart LR
     M -- fatto --> A([Risposta / risultato])
 ```
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1323,7 +1458,7 @@ flowchart LR
   <div class="seq-row"><span class="who ai">Claude</span><span class="arr">→</span><span class="who">Il nostro codice</span><span class="msg">risposta finale</span></div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1333,7 +1468,7 @@ Scrive quale strumento usare.
 
 Il programma lo esegue e gli ridà il risultato.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1355,7 +1490,7 @@ def aggregate_csv(name: str, group_by: str, value_column: str) -> str:
 Il modello vede solo **nome**, **descrizione** e **parametri**.<br>
 <span class="muted">Scrivere buone descrizioni degli strumenti è il nuovo prompt engineering.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1384,7 +1519,7 @@ Il modello vede solo **nome**, **descrizione** e **parametri**.<br>
 
 <span class="muted">Si parte dalla soluzione più semplice: una chiamata → un workflow → un agente.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1399,7 +1534,7 @@ flowchart LR
 
 **MCP**: un'integrazione, ogni client.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1412,7 +1547,7 @@ flowchart LR
 | Ciclo | Predefinito | Fino all'obiettivo |
 | Ideale per | Processi ripetibili | Compiti aperti |
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1425,7 +1560,7 @@ flowchart LR
 
 <span class="muted">Se anche una sola risposta è "no": una singola chiamata o un workflow.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1436,7 +1571,7 @@ flowchart LR
 3. All'inizio, una persona approva ogni azione
 4. Misurare con un piccolo insieme di casi di prova, poi aumentare l'autonomia
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1444,20 +1579,20 @@ flowchart LR
 
 <span class="muted">— George E. P. Box</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
 # 3. Governance
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-33</span></div>
-  <div><b>2</b>Come funziona<span class="rng">34-71</span></div>
-  <div class="here"><b>3</b>Governance<span class="rng">72-145</span></div>
-  <div><b>4</b>Le trappole<span class="rng">146-165</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-37</span></div>
+  <div><b>2</b>Come funziona<span class="rng">38-75</span></div>
+  <div class="here"><b>3</b>Governance<span class="rng">76-150</span></div>
+  <div><b>4</b>Le trappole<span class="rng">151-170</span></div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1521,11 +1656,23 @@ flowchart LR
 
 ---
 
+## Agency, harness, jailing
+
+<div class="agent-tools doc3 aj3">
+<div><div class="aj-pic"><img src="img/agency.jpg" alt="Una mano preme un tasto di una piccola calcolatrice meccanica, da cui esce una striscia di carta"></div><span class="tag both">Agency</span><div class="dc-t">può agire?</div><div class="aj-d">la decisione del modello diventa un’azione e il risultato torna all’agente</div><div class="dc-ex">lo strumento <code>calc</code>: <code>451590177</code> torna all’agente</div></div>
+<div><div class="aj-pic"><img src="img/harness.jpg" alt="Uno scalatore che traversa una parete di roccia, a braccia e gambe aperte, con imbragatura, corda e moschettoni"></div><span class="tag sto">Harness</span><div class="dc-t">come decide?</div><div class="aj-d">il testo che orienta le decisioni del modello</div><div class="dc-ex"><code>CLAUDE.md</code>: «per i calcoli usa sempre lo script»</div></div>
+<div><div class="aj-pic"><img src="img/jailing.jpg" alt="Un cancello di ferro chiuso con catena e lucchetto; dietro, un filo di fumo si ferma sulle sbarre"></div><span class="tag det">Jailing</span><div class="dc-t">fino a dove?</div><div class="aj-d">i limiti deterministici: ciò che non può fare</div><div class="dc-ex">il permesso che nega <code>DROP TABLE</code></div></div>
+</div>
+
+<!-- tags: all -->
+
+---
+
 ## DoC
 
 Document as Code
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1552,7 +1699,7 @@ Document as Code
 <div class="lg-label"><b>Progetto leg<i class="ai">AI</i>cy</b><span>nato prima dell'AI</span></div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1584,7 +1731,7 @@ Document as Code
   <circle cx="400" cy="350" r="11" class="gf-c"/>
 </svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1608,13 +1755,13 @@ Document as Code
   <circle cx="580" cy="320" r="13" class="gf-cd"/>
 </svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
 # <span class="duo">Skill</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1631,7 +1778,7 @@ Document as Code
   </ol>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1649,7 +1796,7 @@ Istruzioni scritte una volta, che Claude usa quando servono.
 <div><span class="tag">A comando</span><br>tu la chiami con <code>/azdo</code></div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1659,7 +1806,7 @@ Istruzioni scritte una volta, che Claude usa quando servono.
 macOS    <span class="b">~/.claude/skills/</span>doc-scanner/<span class="o">SKILL.md</span>
 Windows  <span class="b">C:\Users\&amp;lt;utente&amp;gt;\.claude\skills\</span>doc-scanner\<span class="o">SKILL.md</span></code></pre>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1678,7 +1825,7 @@ Non vive nella singola repository:
 <img src="img/oni.jpg" alt="Un oni, il demone giapponese delle feste, con maschera cornuta e una mazza chiodata sulla spalla">
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1712,7 +1859,7 @@ Non vive nella singola repository:
   <circle cx="690" cy="385" r="13" class="gf-cd rec"/>
 </svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1731,7 +1878,7 @@ name: doc-scanner
 5. README.md alla radice con la struttura del repository.
 Non modificare il codice.</span></code></pre>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1743,7 +1890,7 @@ Non modificare il codice.</span></code></pre>
 <div><span class="tag">Glossario</span><div class="dc-t">una voce per ogni termine del dominio</div><div class="dc-ex"><b>Pila di vassoi</b>: un gruppo di vassoi vuoti impilati</div></div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1765,7 +1912,7 @@ Non modificare il codice.</span></code></pre>
     ├── <span class="o">modello-missioni.md</span>
     └── <span class="o">stato-impianto.md</span></code></pre>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1792,7 +1939,7 @@ Non modificare il codice.</span></code></pre>
         ├── watchdog.md
         └── modello-udc.md</span></code></pre>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1835,7 +1982,7 @@ Claude non li utilizza: niente vector database, niente chunk.
 <div><span class="tag">Codice</span><div class="dc-t">complicato</div><div class="dc-ex">Claude Code usa <code>grep</code> e <code>glob</code></div></div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1854,7 +2001,7 @@ L'LLM naviga un albero del documento, come farebbe una persona.
 <img src="img/albero.jpg" alt="Un albero spoglio d'inverno; un solo percorso, dal tronco a un ramo, è evidenziato in blu">
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1901,7 +2048,7 @@ tipo: funzionale</span>        <span class="d"># tecnica | funzionale | riferime
 stato: validato</span>         <span class="d"># validato | bozza | obsoleto</span>
 ---</code></pre>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1916,7 +2063,7 @@ Se c'è solo il codice, l'unica sorgente di verità è il **codice**.
 <img src="img/sorgente-codice.jpg" alt="Un muro coperto di codice scritto a mano come un graffito; da un punto del muro esce un'unica sorgente d'acqua e un uomo si china a guardarla">
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1938,7 +2085,7 @@ Il problema è **sincronizzare** entrambi.
 <img src="img/sorgente-docs.jpg" alt="Un muro coperto di frasi di documenti scritte a mano; da un punto del muro esce un'unica sorgente d'acqua blu e un uomo si china a guardarla">
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1946,7 +2093,7 @@ Il problema è **sincronizzare** entrambi.
 
 <img class="conv-img" src="img/convergenze.jpg" alt="Un muro diviso a metà: a sinistra rosso con del codice, a destra blu con dei documenti; da ciascuna metà esce una sorgente d'acqua e i due rivoli corrono paralleli senza unirsi">
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1966,7 +2113,7 @@ Il problema è **sincronizzare** entrambi.
   <line x1="252" y1="275" x2="284" y2="275" class="emb-arr" marker-end="url(#ly-ah)"/>
 </svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -1987,7 +2134,7 @@ Il problema è **sincronizzare** entrambi.
   <text x="634" y="286" class="cm-f miss">nessun documento</text>
 </svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2018,7 +2165,7 @@ Il problema è **sincronizzare** entrambi.
   <text x="500" y="410" class="dk-ex" text-anchor="middle">Docs: non necessario — &amp;lt;motivo&amp;gt;</text>
 </svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2046,7 +2193,7 @@ Il problema è **sincronizzare** entrambi.
   <text x="750" y="372" class="sr-ex" text-anchor="middle">/pr-ready apre la PR</text>
 </svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2064,7 +2211,7 @@ Il problema è **sincronizzare** entrambi.
 └── <span class="o">testing.md</span>           <span class="b">paths: tests/**/*.cs</span>
 </code></pre>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2091,19 +2238,19 @@ Il problema è **sincronizzare** entrambi.
   <text x="520" y="385" class="gf-name" text-anchor="middle">rebase</text>
 </svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
 ## Migrazione completata
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
 ## Come si lavora a regime?
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2130,7 +2277,7 @@ Il problema è **sincronizzare** entrambi.
   <text x="520" y="385" class="gf-name" text-anchor="middle">rebase da develop</text>
 </svg>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2142,7 +2289,7 @@ Un file che spiega all'agente il progetto.
 - regole e convenzioni
 - come si compila e si testa
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2170,7 +2317,7 @@ nel [`README.md`](README.md). Questo file contiene solo le regole di lavoro per 
 
 <span class="muted">Il CLAUDE.md di Rytmo.Index. Altri file si importano con `@percorso`. Meglio restare sotto le 200 righe.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2207,7 +2354,7 @@ nel [`README.md`](README.md). Questo file contiene solo le regole di lavoro per 
   nel repository.
 ```
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2217,7 +2364,7 @@ nel [`README.md`](README.md). Questo file contiene solo le regole di lavoro per 
 
 <p class="below">Il CLAUDE.md viene caricato a ogni sessione: ogni regola vecchia costa token e può confondere il modello. Rivedilo ogni tanto.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2263,7 +2410,7 @@ nel [`README.md`](README.md). Questo file contiene solo le regole di lavoro per 
 
 <span class="muted">Le stesse cartelle esistono in `~/.claude/` per le impostazioni personali.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2271,13 +2418,13 @@ nel [`README.md`](README.md). Questo file contiene solo le regole di lavoro per 
 
 <img class="conv-img" src="img/team.jpg" alt="Quattro sviluppatori, due donne e due uomini, intorno a un tavolo rotondo con i portatili e un libro aperto al centro; una passa un foglio al collega">
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
 ## E la gestione della vita del software?
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2304,7 +2451,7 @@ nel [`README.md`](README.md). Questo file contiene solo le regole di lavoro per 
 
 <p class="below">Il prompt non è una frase: è un work item, con il suo ID.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2340,7 +2487,7 @@ nel [`README.md`](README.md). Questo file contiene solo le regole di lavoro per 
   </div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2360,7 +2507,7 @@ nel [`README.md`](README.md). Questo file contiene solo le regole di lavoro per 
 
 Lo script rifiuta ciò che il modello non deve fare, anche se la skill non lo dicesse.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2386,7 +2533,7 @@ name: azdo
 
 <p class="below">Le letture sono già autorizzate in <code>allowed-tools</code>, le scritture chiedono conferma. Tutto il resto è testo: Claude lo legge e può sbagliare.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2405,7 +2552,7 @@ azdo.py send &amp;lt;POST|PATCH|PUT&amp;gt; &amp;lt;percorso&amp;gt; &amp;lt;fil
 
 <p class="below">La regola «mai completare una PR» è nella skill e anche qui. Qui non dipende dal modello.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2430,7 +2577,7 @@ def check_body(raw, path):
 
 <p class="below">Estratto: i controlli girano prima di ogni scrittura. Le regole non stanno nel prompt.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2457,7 +2604,7 @@ if reason:
 
 <p class="below">Estratto semplificato. Anche il messaggio d'errore dice al modello cosa fare invece.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2476,7 +2623,7 @@ if reason:
 
 <p class="below">Chi chiama lo script è un modello: ogni codice gli dice anche cosa fare dopo.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2497,7 +2644,7 @@ def fail(message):
 <div><span class="tag det">deterministico</span><br>Lo script fissa la regola: esce al primo errore (o al massimo 3 tentativi) e dice cosa fare.</div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2507,7 +2654,7 @@ Come l'auto a guida autonoma, che guida solo con feedback continuo, il codice af
 
 <img src="img/feedback-auto.jpg" alt="Un'auto con archi di sensori che toccano gli alberi e il bordo della strada" class="prob-img">
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2525,7 +2672,7 @@ Come l'auto a guida autonoma, che guida solo con feedback continuo, il codice af
 
 <p class="below">Spesso il limite non è cosa sa fare l'IA, ma quanto bene spieghi quello che vuoi.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2535,7 +2682,7 @@ Come l'auto a guida autonoma, che guida solo con feedback continuo, il codice af
 
 <p class="below">Prova tu: cambia il prompt e chiedi lo stesso in prosa. Quanto ci metti a leggerlo?</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2545,7 +2692,7 @@ Come l'auto a guida autonoma, che guida solo con feedback continuo, il codice af
 
 <p class="below">Scegliere costa meno che correggere: con cinque opzioni, una è più vicina a ciò che vuoi.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2561,7 +2708,7 @@ Ogni correzione allunga la chat e lascia l'errore nel contesto.
 
 <p class="below">Esempio: l'estrazione conta anche gli abbonamenti passati. Si torna al primo prompt e si aggiunge: «conta solo gli abbonamenti cancellati».</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2581,7 +2728,7 @@ Esc Esc        (a prompt vuoto)
 
 <p class="below">Il prompt scelto torna nella casella, da modificare e rinviare. Non sostituisce Git: le modifiche fatte dai comandi bash non sono tracciate.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2595,7 +2742,7 @@ Esc Esc        (a prompt vuoto)
 
 <p class="below">Di default Claude compatta solo quando il contesto è quasi pieno (circa 967K token su una finestra da 1M): prima, la chat può già peggiorare. Per cambiare lavoro conviene <code>/clear</code>.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2611,7 +2758,7 @@ Un riassunto sceglie cosa tenere: un dettaglio può sparire.
 
 <p class="below">Per questo <code>/compact</code> accetta istruzioni su cosa conservare. Dopo la compattazione, <code>CLAUDE.md</code> viene ricaricato da disco: ciò che deve restare sempre va lì.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2628,7 +2775,7 @@ Un riassunto sceglie cosa tenere: un dettaglio può sparire.
 
 <p class="below">Torni dopo una pausa lunga: il primo messaggio è più lento e più costoso. <code>/usage</code> dice se la cache è calda o fredda. Il 1/20 vale per Opus 5.5.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2647,7 +2794,7 @@ Un riassunto sceglie cosa tenere: un dettaglio può sparire.
 
 <p class="below">Si usa mentre Claude lavora, senza interromperlo. Per scoprire qualcosa di nuovo serve invece un sotto-agente. Sul desktop: Ctrl+; (Cmd+; su Mac).</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2668,7 +2815,7 @@ disable-model-invocation: true
 Si lancia con `/release-notes`.<br>
 <span class="muted">`disable-model-invocation: true`: parte solo se la chiamiamo noi.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2678,7 +2825,7 @@ Si lancia con `/release-notes`.<br>
 
 <p class="below">Le skill migliori nascono da lavoro già fatto: dagli esempi che ti sono piaciuti, o dopo averlo svolto insieme a Claude. In Cowork su Mac si può anche registrare («Record a skill»).</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2693,7 +2840,7 @@ Si lancia con `/release-notes`.<br>
 
 <p class="below">Una regola scritta in una skill è solo testo, e il modello può sbagliare. Lo script e i permessi sono codice: la rispettano sempre.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2708,7 +2855,7 @@ Si lancia con `/release-notes`.<br>
 
 <p class="below">Harness: ciò che governa Claude in <code>.claude/</code>. Jailing: ciò che è deterministico. Il testo delle regole è harness, ma non è jailing.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2728,7 +2875,7 @@ precise e concrete su qualità, sicurezza e buone pratiche.
 
 Lavora in un contesto separato, con i suoi strumenti: qui solo lettura.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2748,7 +2895,7 @@ model: haiku      # in .claude/agents/<nome>.md
 
 <p class="below">Ogni sotto-agente ha il suo contesto e restituisce solo il riassunto finale. Per leggere e cercare bastano i modelli economici: se non lo scrivi, usa lo stesso modello della conversazione. Esempio di prompt: «analizza le 500 proposte con 100 sotto-agenti da cinque ciascuno».</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2762,7 +2909,7 @@ model: haiku      # in .claude/agents/<nome>.md
 
 <p class="below">Il progetto avvia un thread per ogni compito. I thread girano in parallelo e condividono repository, istruzioni e memoria. Public beta su Pro, Max e Ultra (non su Team ed Enterprise).</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2774,7 +2921,7 @@ Siamo noi a decidere cosa può fare da solo.
 
 <span class="muted">Nelle demo: `--tools Read,Glob,Grep --allowedTools "Read(./**)"`</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2797,7 +2944,7 @@ Siamo noi a decidere cosa può fare da solo.
 
 `allow`: senza chiedere · `ask`: chiede sempre · `deny`: mai.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2820,7 +2967,7 @@ Siamo noi a decidere cosa può fare da solo.
 Dopo ogni modifica a un file, Claude Code lancia il formattatore.<br>
 <span class="muted">Non decide il modello: lo garantisce il programma.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2828,7 +2975,7 @@ Dopo ogni modifica a un file, Claude Code lancia il formattatore.<br>
 
 <span class="muted">make demo1 · make demo2 · make demo3</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2838,7 +2985,7 @@ Dopo ogni modifica a un file, Claude Code lancia il formattatore.<br>
 
 Un prompt entra, una risposta esce. **Nessuno strumento, nessun ciclo.**
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2848,7 +2995,7 @@ Un prompt entra, una risposta esce. **Nessuno strumento, nessun ciclo.**
 
 Claude **chiede** lo strumento `Read`, il programma lo **esegue** e gli ridà il risultato.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2869,7 +3016,7 @@ while True:
 
 È quello che Claude Code (o il tool runner dell'SDK) fa per noi.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2879,7 +3026,7 @@ while True:
 
 <span class="muted">Solo lettura: `report.md` si salva solo se una persona approva.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2901,7 +3048,7 @@ public bool Apply(Document doc)</code></pre></div>
 <div><span class="tag">Il work item sta nel commit</span><div class="dc-t">e nella PR</div><div class="dc-ex"><code>fix(picking): corretta la regola di classe (#8109)</code></div></div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2910,13 +3057,13 @@ public bool Apply(Document doc)</code></pre></div>
 ### Anche l'agente usa euristiche
 
 <div class="path">
-  <div><b>1</b>Che cos'è<span class="rng">4-33</span></div>
-  <div><b>2</b>Come funziona<span class="rng">34-71</span></div>
-  <div><b>3</b>Governance<span class="rng">72-145</span></div>
-  <div class="here"><b>4</b>Le trappole<span class="rng">146-165</span></div>
+  <div><b>1</b>Che cos'è<span class="rng">4-37</span></div>
+  <div><b>2</b>Come funziona<span class="rng">38-75</span></div>
+  <div><b>3</b>Governance<span class="rng">76-150</span></div>
+  <div class="here"><b>4</b>Le trappole<span class="rng">151-170</span></div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2930,7 +3077,7 @@ if (string.IsNullOrBlank(nome)) return;   // non esiste in .NET
 
 <span class="muted">Esempio: il metodo vero è `string.IsNullOrWhiteSpace`. Il nome inventato è plausibile, quindi convince.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2942,7 +3089,7 @@ invece di dire «non so».
 
 <span class="muted">Per questo: verifica.</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2962,7 +3109,7 @@ Il modello perde dettagli e confonde le cose.
 
 <p class="below">Esempio: dopo ore di lavoro, una regola data all'inizio non viene più rispettata. Compattare = riassumere le parti vecchie per continuare.</p>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2974,7 +3121,7 @@ Non possiamo prevedere tutti i risultati.
 
 <span class="muted">Herbert Simon – Nobel per l'economia 1978</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2986,7 +3133,7 @@ Non possiamo prevedere tutti i risultati.
 <div><span class="tag">Satisficing</span><br>Una soluzione sufficiente invece della migliore.</div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -2998,7 +3145,7 @@ Una variante dell'ancoraggio: l'ancora è la nostra opinione.
 
 Il modello rischia di concentrarsi lì e trovare "conferme", anche se il bug è altrove.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3011,7 +3158,7 @@ flowchart LR
     B[Il bug vero: altrove,<br/>mai controllato]
 ```
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3024,7 +3171,7 @@ flowchart LR
 
 Una risposta che conferma quello che pensavi già.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3032,7 +3179,7 @@ Una risposta che conferma quello che pensavi già.
 
 È quella credibile, che sposta la risposta senza che nessuno se ne accorga.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3061,7 +3208,7 @@ Kaoru Ishikawa, controllo qualità, anni '60: prima tutte le cause possibili, po
 
 La nostra ipotesi diventa una lisca tra le altre, non la risposta.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3080,7 +3227,7 @@ Non proporre ancora cause né soluzioni.
 
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3096,7 +3243,7 @@ Solo alla fine confronta le cause con l'ipotesi del service desk.
 
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3128,7 +3275,7 @@ Il repo usa già System.Text.Json: ora ci sono due librerie per la stessa cosa.
 </div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3161,7 +3308,7 @@ La soluzione migliore, mai cercata: perché udc è null? La causa è nella query
 </div>
 </div>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3171,7 +3318,7 @@ Decide con regole pratiche, come noi.
 
 E come noi eredita i pregiudizi dai dati.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3186,7 +3333,7 @@ E come noi eredita i pregiudizi dai dati.
 | Dati che escono dall'azienda | Scegliere cosa entra nel contesto, policy chiare |
 | Difficile da capire cosa è successo | Tracciare ogni chiamata a strumento, valutazioni (eval) |
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3198,7 +3345,7 @@ Costa: ogni token si paga.
 
 I dati che gli diamo escono dall'azienda.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3210,7 +3357,7 @@ Rilasci senza controllo.
 
 Dati dei clienti senza verifica.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3218,7 +3365,7 @@ Dati dei clienti senza verifica.
 
 L'agente propone, la persona decide.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3228,7 +3375,7 @@ L'agente propone, la persona decide.
 
 <span class="muted">Codice e slide: github.com/janmaru/ai-agentic</span>
 
-<!-- tags: all, internal -->
+<!-- tags: all -->
 
 ---
 
@@ -3238,4 +3385,4 @@ L'agente propone, la persona decide.
 
 `claude -p` (print): modalità **non interattiva**. Esegue il prompt, stampa la risposta ed esce. Con `--continue` riprende la conversazione.
 
-<!-- tags: all, internal -->
+<!-- tags: all -->

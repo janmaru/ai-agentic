@@ -12,7 +12,7 @@ setup:
 serve:            ## live-reload slides at http://localhost:8000 (it) and :8001 (en) + live demo server on :8765
 	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/serve_lang.py en 8001 & $(PY) scripts/mkslides_v.py serve slides
 
-serve-tag:        ## solo le slide con un flag: make serve-tag TAG=internal (all = tutte); l'italiano richiede di rilanciare dopo una modifica
+serve-tag:        ## solo le slide con un flag: make serve-tag TAG=nome (all = tutte); l'italiano richiede di rilanciare dopo una modifica
 	$(PY) scripts/filter_slides.py $(TAG) .tmp-slides
 	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/serve_lang.py en 8001 $(TAG) & $(PY) scripts/mkslides_v.py serve .tmp-slides -f mkslides.yml
 

@@ -89,6 +89,7 @@ window.Decor = {
 
     deck.on('ready', () => {
       const backgrounds = document.querySelectorAll('.reveal .backgrounds > .slide-background');
+      const slides = deck.getSlides();
       const queues = { 'top-right': [], 'bottom-left': [] };
       const next = (place, avoid) => {
         const q = queues[place];
@@ -106,8 +107,16 @@ window.Decor = {
         }
         const top = next('top-right', -1);
         const bottom = next('bottom-left', top);
-        content.append(corner(SPRITES[top], Math.floor(rand() * TINTS.length), 'top-right'),
-                       corner(SPRITES[bottom], Math.floor(rand() * TINTS.length), 'bottom-left'));
+        // Le due tinte si estraggono sempre, nello stesso ordine di prima: rand() ha il seme fisso,
+        // quindi saltarne una sposterebbe le decorazioni di tutte le slide successive.
+        const topTint = Math.floor(rand() * TINTS.length);
+        const bottomTint = Math.floor(rand() * TINTS.length);
+        content.append(corner(SPRITES[top], topTint, 'top-right'));
+        // Una slide con la classe no-decor-bottom (<!-- .slide: class="no-decor-bottom" -->) non ha il disegno
+        // in basso a sinistra: serve quando il contenuto arriva fin lì.
+        if (!slides[i] || !slides[i].classList.contains('no-decor-bottom')) {
+          content.append(corner(SPRITES[bottom], bottomTint, 'bottom-left'));
+        }
       });
     });
   },

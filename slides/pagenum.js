@@ -30,7 +30,7 @@ window.PageNum = {
       // «pag. 4» oppure «1 · Che cos'è un agente? · pag. 4»
       label.textContent = (sec ? `${sec} · ` : '') + `${text().page} ${index + 1}`;
     };
-    // Flag della slide in basso a sinistra, dal commento `<!-- tags: all, internal -->`: «all>internal»
+    // Flag della slide in basso a sinistra, dal commento `<!-- tags: all -->`: «all» (più flag: «all>nome»)
     const flags = document.createElement('div');
     flags.className = 'slidetags';
     document.querySelector('.reveal').append(flags);

@@ -186,10 +186,11 @@
 .reveal .agent-io.wide { width: 8.5em; }
 .reveal .agent-io.out.mock { width: 11em; padding: 0.3em; } .reveal .agent-io.mock svg { display: block; width: 100%; height: auto; }
 .reveal .mk-win { fill: var(--bg); stroke: var(--muted); stroke-width: 2; } .reveal .mk-bar { fill: var(--surface); } .reveal .mk-dot { fill: var(--muted); }
-.reveal .mk-head { fill: var(--accent-2); } .reveal .mk-logo { fill: var(--bg); } .reveal .mk-search { fill: var(--bg); }
-.reveal .mk-banner { fill: var(--accent-soft); } .reveal .mk-card { fill: var(--bg); stroke: var(--muted); stroke-width: 1; }
-.reveal .mk-img { fill: var(--surface); } .reveal .mk-line { fill: var(--muted); } .reveal .mk-btn { fill: var(--accent); }
-.reveal .mk-x line { stroke: var(--accent); stroke-width: 9; stroke-linecap: round; }
+/* art-*: il sito di «Prompt Engineering» dipinto come un quadro astratto (alla Miró / Kandinsky), solo colori della palette */
+.reveal .art-ln { fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linecap: round; }
+.reveal .art-k { fill: var(--text); } .reveal .art-r { fill: var(--mark); } .reveal .art-o { fill: var(--accent); }
+.reveal .art-b { fill: var(--accent-2); } .reveal .art-bs { fill: var(--accent-2-soft); } .reveal .art-w { fill: var(--bg); stroke: var(--text); stroke-width: 1; }
+.reveal .agent-io.mock svg { overflow: hidden; }
 .reveal .agent-arrow { flex: none; font-size: 1.6em; color: var(--muted); }
 .reveal .agent-core { flex: 1; padding: 0.4em 0.5em 0.6em; border: 3px solid var(--muted); border-radius: 16px; background: var(--surface); }
 .reveal .agent-title { font-weight: 700; font-size: 0.7em; margin-bottom: 0.4em; background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
@@ -208,7 +209,9 @@
 .reveal .seg-dot { position: absolute; top: 2em; left: 50%; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--accent); transform: translateX(-50%); }
 /* Black box: sugli spinotti i metodi pubblici di Claude Code, in arancione come il layer dell'interfaccia (in blu non si distinguevano dalla scatola), sotto la didascalia */
 .reveal .seg code { color: var(--accent); font-size: 0.95em; }
-.reveal .seg-caption { position: absolute; top: calc(100% + 7em); left: 0; right: 0; text-align: center; font-size: 0.5em; color: var(--muted); }
+/* seg-caption: la graffa sotto i tre comandi e, sotto la graffa, «interfaccia pubblica» */
+.reveal .seg-caption { position: absolute; top: calc(100% + 5.6em); left: 0; right: 0; text-align: center; font-size: 0.55em; font-weight: 700; color: var(--text); }
+.reveal .seg-caption::before { content: ""; display: block; width: 74%; height: 1.4em; margin: 0 auto 0.3em; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 30' preserveAspectRatio='none'%3E%3Cpath d='M3 2 Q3 15 30 15 H270 Q300 15 300 28 Q300 15 330 15 H570 Q597 15 597 2' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 30' preserveAspectRatio='none'%3E%3Cpath d='M3 2 Q3 15 30 15 H270 Q300 15 300 28 Q300 15 330 15 H570 Q597 15 597 2' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 /* Prompt con tre cause dell'inaffidabilità (slide «Il sistema non è affidabile», SVG `ur-*`) */
 .reveal svg.ur { display: block; width: 100%; max-width: 1150px; height: auto; margin: 0.3em auto 0; }
 .reveal .ur-box { fill: var(--node); stroke: var(--muted); stroke-width: 3; }
@@ -218,6 +221,9 @@
 .reveal .ur-q { fill: var(--muted); font-size: 30px; font-weight: 700; text-anchor: middle; }
 .reveal .ur-link { fill: none; stroke: var(--muted); stroke-width: 3; }
 .reveal #ur-arr path { fill: var(--muted); }
+/* le frecce verso le carte di Prompt Engineering sono blu come il riquadro, quella verso il modello arancione come la sua carta */
+.reveal .ur-link.pe { stroke: var(--accent-2); } .reveal #ur-arr-pe path { fill: var(--accent-2); }
+.reveal .ur-link.mo { stroke: var(--accent); } .reveal #ur-arr-mo path { fill: var(--accent); }
 .reveal .ur-card { fill: var(--node); stroke: var(--muted); stroke-width: 3; }
 .reveal .ur-card.stoch { fill: var(--accent-soft); stroke: var(--accent); }
 .reveal .ur-h { fill: var(--accent); font-size: 28px; font-weight: 700; text-anchor: middle; }
@@ -227,6 +233,10 @@
 .reveal .ur-c.l { text-anchor: start; font-size: 20px; }
 .reveal .ur-bar { fill: var(--accent); }
 .reveal .ur-s { fill: var(--text); font-size: 25px; text-anchor: middle; }
+/* ur-pe: il riquadro «Prompt Engineering» intorno a linguaggio naturale e specifiche (i problemi dell'approccio), tratteggiato blu senza fondo (le carte restano col loro colore), con l'etichetta a pillola blu sul bordo inferiore; il modello resta fuori */
+.reveal .ur-pe { fill: none; stroke: var(--accent-2); stroke-width: 4; stroke-dasharray: 12 7; }
+.reveal .ur-pe-bg { fill: var(--accent-2); }
+.reveal .ur-pe-t { fill: var(--bg); font-size: 26px; font-weight: 700; text-anchor: middle; }
 .reveal .cli-frame { max-width: 1180px; margin: 0.5em auto 0.4em; padding: 0.2em 0.5em 0.4em; border: 3px dashed var(--muted); border-radius: 18px; }
 .reveal .cli-title { text-align: left; color: var(--muted); font-weight: 700; font-size: 0.65em; }
 .reveal .cli-frame .agent { margin: 0.2em auto 0; }
@@ -256,12 +266,26 @@
 .reveal .var-box.det b { color: var(--accent-2); }
 .reveal .var-box.sto b { color: var(--accent); }
 .reveal .var-foot { margin-top: 0.6em; font-size: 0.72em; color: var(--text); font-weight: 700; }
+/* «Differenze di filosofia»: una frase per carta, un esempio (tre esecuzioni con lo stesso seed / le probabilità del prossimo token, barre come in «Il sistema non è affidabile») e una nota breve */
+.reveal .var-box { display: flex; flex-direction: column; }
+.reveal .var-box > .tag { align-self: flex-start; }
+.reveal .var-box p b { font-size: 1.15em; line-height: 1.3; }
+.reveal .var-ex { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.6em; margin-top: 0.9em; }
+.reveal .var-ex code { font-size: 1em; }
+.reveal .var-box.sto .var-ex code.var-q { font-family: inherit; color: var(--text); background: none; }
+.reveal .var-runs { display: flex; gap: 1.2em; font-size: 1.2em; font-weight: 700; color: var(--accent-2); }
+.reveal .var-dist { display: grid; grid-template-columns: auto 1fr 3em; align-items: center; gap: 0.35em 0.6em; }
+.reveal .var-w { text-align: right; }
+.reveal .var-bar { display: block; height: 0.9em; border-radius: 4px; background: var(--accent); }
+.reveal .var-p { font-weight: 700; color: var(--accent); }
+.reveal .var-box p.var-note { margin-top: 0.8em; color: var(--muted); font-style: italic; }
 /* «Sistemi deterministici» e «Sistemi stocastici» (stessa struttura): ingressi, elaborazione, uscita */
 .reveal .ml { display: flex; align-items: center; justify-content: center; gap: 0.4em; max-width: 1000px; margin: 0.8em auto; }
 .reveal .ml-col { display: flex; flex-direction: column; gap: 0.3em; }
 .reveal .ml.pair .ml-box { white-space: nowrap; }  /* deterministici e stocastici: stesse dimensioni, niente a capo */
 /* «Sistemi stocastici»: sotto ogni riquadro il suo esempio di completamento (il testo, poi il token atteso in arancione) */
-.reveal .ml-cap { align-self: center; margin: -0.1em 0 0.2em; padding: 0.1em 0.6em; border: 2px solid var(--muted); border-radius: 8px; font-size: 0.55em; color: var(--text); white-space: nowrap; }
+/* ml-cap: l'esempio (arancione chiaro, tra virgolette) e la sua risposta attesa (.out, arancione pieno): una coppia, staccata dal blu dei riquadri */
+.reveal .ml-cap { align-self: center; margin: -0.1em 0 0.2em; padding: 0.15em 0.7em; border: 2px solid var(--accent); border-radius: 8px; background: var(--accent-soft); font-size: 0.7em; color: var(--accent); font-weight: 600; white-space: nowrap; }
 .reveal .ml-cap.out { border-color: var(--accent); background: var(--accent); color: var(--bg); font-weight: 700; }
 /* «Il token successivo»: il token estratto in arancione, e il giro che ricomincia */
 .reveal .ml-box.pick { border-color: var(--accent); color: var(--accent); font-weight: 700; }
@@ -279,10 +303,10 @@
 .reveal .nx-tok.out { fill: var(--bg); font-weight: 700; }
 .reveal .nx-v.p { fill: var(--accent-2); }
 .reveal .nx-v.r { fill: var(--accent); }
-/* «La fine del prompt»: stessi chip di «Il token successivo»; sopra il modello addestrato continua il testo (grigio tratteggiato,
+/* «Fine tuning» (sottotitolo «La fine del prompt»): stessi chip di «Il token successivo»; sopra il modello addestrato continua il testo (grigio tratteggiato,
    scartato), sotto dopo il fine tuning i token speciali pieni con l'ID: <|endofprompt|> blu (chiude il prompt), <|endoftext|> arancione (il modello si ferma) */
 .reveal .fp-svg { display: block; width: 1150px; max-width: 100%; margin: 0.8em auto 0; overflow: visible; }
-.reveal .fp-svg.fp-wide { width: 1240px; max-width: none; margin-left: calc(50% - 620px); } /* «La fine del prompt» e «Fermarsi per uno strumento»: più larga del contenuto */
+.reveal .fp-svg.fp-wide { width: 1240px; max-width: none; margin-left: calc(50% - 620px); } /* le due «Fine tuning» (sottotitoli «La fine del prompt» e «Fermarsi per uno strumento»), «Senza agency» e «Con agency»: più larga del contenuto */
 .reveal .nx-chip.base { fill: var(--bg); stroke: var(--muted); stroke-dasharray: 6 4; }
 .reveal .nx-tok.base { fill: var(--muted); }
 .reveal .nx-chip.sp-p { fill: var(--accent-2); stroke: var(--accent-2); }
@@ -291,9 +315,10 @@
 .reveal .fp-id { fill: var(--muted); font-family: ui-monospace, monospace; font-size: 15px; text-anchor: middle; }
 .reveal .fp-h { fill: var(--accent); font-size: 20px; font-weight: 700; }
 .reveal .fp-n { fill: var(--muted); font-size: 18px; }
-/* «Fermarsi per uno strumento»: stessi chip; l'etichetta del programma (deterministico) è blu */
+/* «Fine tuning» (sottotitolo «Fermarsi per uno strumento»): stessi chip; l'etichetta del programma (deterministico) è blu */
 .reveal .fp-h.det { fill: var(--accent-2); }
-.reveal .tc-sep { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 6; } /* separa il modello con il risultato nel contesto */
+.reveal .tc-back { fill: none; stroke: var(--accent-2); stroke-width: 3; }  /* il risultato del programma torna al modello (blu: viene dal deterministico) */
+.reveal .tc-back-l { fill: var(--accent-2); font-size: 18px; font-weight: 700; }
 .reveal .nx-vec { fill: none; stroke-width: 2; }
 .reveal .nx-vec.p { stroke: var(--accent-2); }
 .reveal .nx-vec.r { stroke: var(--accent); }
@@ -303,6 +328,11 @@
 .reveal .nx-arr { fill: none; stroke: var(--muted); stroke-width: 3; }
 .reveal .nx-fill { fill: var(--muted); }
 .reveal .nx-fill-a { fill: var(--accent); }
+/* «Il token successivo»: le graffe sopra i token, blu «il tuo prompt», arancione «la risposta fin qui» (come la graffa di «interfaccia pubblica») */
+.reveal .nx-br { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.reveal .nx-br.p { stroke: var(--accent-2); } .reveal .nx-br.r { stroke: var(--accent); }
+.reveal .nx-bl { font-size: 19px; font-weight: 700; text-anchor: middle; }
+.reveal .nx-bl.p { fill: var(--accent-2); } .reveal .nx-bl.r { fill: var(--accent); }
 /* «Imparare è un ciclo»: il ciclo di addestramento (modello, previsione contro atteso, costo, ottimizzatore),
    ripreso dalla slide di TensorFlow dell'autore; il costo scende da 100 a 0 */
 .reveal svg.lc { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; }
@@ -312,9 +342,9 @@
 .reveal .lc-h.model { fill: var(--accent); font-size: 36px; font-weight: 700; }
 .reveal .lc-s { fill: var(--muted); font-size: 24px; text-anchor: middle; }
 .reveal .lc-s.model { fill: var(--accent); }
-.reveal .lc-in { fill: var(--text); font-size: 28px; font-style: italic; text-anchor: middle; }
+.reveal .lc-in { fill: var(--ok); font-size: 28px; font-weight: 700; font-style: italic; text-anchor: middle; }  /* la frase da continuare: verde e grassetto, per staccarla dai titoli dei riquadri */
 .reveal .lc-l { fill: var(--muted); font-size: 20px; text-anchor: middle; }
-.reveal .lc-tok { fill: var(--text); font-family: monospace; font-size: 28px; text-anchor: middle; }
+.reveal .lc-tok { fill: var(--ok); font-family: monospace; font-size: 28px; font-weight: 700; text-anchor: middle; }  /* le due continuazioni della frase (commit, test): verdi come la frase */
 .reveal .lc-x { fill: var(--accent); font-size: 30px; font-weight: 700; text-anchor: middle; }
 .reveal .lc-n { fill: var(--muted); font-size: 18px; text-anchor: middle; }
 .reveal .lc-curve { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linejoin: round; }
@@ -469,6 +499,7 @@
 .reveal .rel-note { margin: 0.8em 0 0; font-size: 0.65em; color: var(--accent-2); } /* «Affidabilità»: la nota con l'asterisco sul fuso orario */
 /* «I rischi di un sistema inaffidabile», la matrice: caselle dal bianco all'arancione secondo probabilità + impatto */
 .reveal .rm-q { font-size: 0.95em; color: var(--muted); margin: 0.1em 0 0.3em; }
+.reveal .rm-q.ok { color: var(--ok); font-weight: 600; }  /* sottotitolo verde sotto «Fine tuning»: «La fine del prompt», «Fermarsi per uno strumento» */
 /* «Codice e documentazione»: il codice a sinistra, la documentazione generata a destra, che dice un'altra cosa (classi dv-*) */
 .reveal .cols.dv { align-items: flex-start; margin-top: 0.4em; padding: 0 1.5em; }
 .reveal .cols.dv pre { margin: 0; font-size: 0.7em; }
@@ -529,6 +560,8 @@
 .reveal .myth-line { font-size: 0.95em; padding: 0.35em 0; border-bottom: 2px solid color-mix(in srgb, var(--muted) 30%, transparent); }
 .reveal .myth-end { border-bottom: 0; padding-top: 0.6em; font-weight: 700; }
 .reveal .myth-so { color: var(--accent); margin-right: 0.3em; }
+/* myth-err: la sottolineatura ondulata rossa da errore sotto la conclusione che non segue (le premesse portano solo a «chiunque può scrivere codice») */
+.reveal .myth-err { text-decoration: underline wavy var(--mark); text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
 .reveal .myth-pic { position: relative; }
 
 /* Voce di vocabolario (stile enciclopedia): serif, parola in grassetto, pronuncia, sensi numerati */
@@ -555,9 +588,8 @@
 .reveal .ex-corner { position: absolute; top: 0; right: 0; width: 170px; height: 170px; overflow: hidden; pointer-events: none; z-index: 5; }
 .reveal .ex-corner.meta span { background: var(--meta); } /* «Metafora»: stessa fascia, verde-acqua */
 .reveal .ex-corner span { position: absolute; top: 38px; right: -62px; width: 250px; padding: 6px 0; transform: rotate(45deg); background: var(--accent-2); color: var(--bg); font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; }
-/* Serie «Casuale, probabilistico, stocastico»: etichetta in basso a sinistra, nell'angolo della slide (le slide che la usano hanno la classe corner) */
+/* «Casuale», «Probabilistico» e le due «Stocastico»: classe corner, contenuto centrato in verticale su tutta l'altezza della slide */
 .reveal .slides section.corner { top: 0 !important; height: 100% !important; display: flex !important; flex-direction: column; justify-content: center; }
-.reveal .series { position: absolute; left: 1.5vw; bottom: 1.5vw; margin: 0; font-size: 0.75em; font-weight: 700; color: var(--muted); }
 .reveal img.dado-carta { display: block; width: 800px; margin: 0.4em auto; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 .reveal .txt-img { display: flex; align-items: center; gap: 1em; text-align: left; }
 .reveal .txt-img > div { flex: 1; }
@@ -636,15 +668,25 @@
 .reveal .langsel a.cur { color: var(--accent); cursor: default; }
 /* colore di ogni flag, globale: si cambia qui (`t-NOME`); un flag non elencato prende --accent-2 */
 .reveal .slidetags .t-all { color: var(--text); font-weight: 700; }
-.reveal .slidetags .t-internal { color: var(--accent); font-weight: 700; }
-/* «La definizione»: tre parti, ognuna con un'icona sopra l'etichetta (rete per l'LLM, chiave inglese per gli strumenti, anello con la freccia per il ciclo), testo più piccolo e arioso */
-.reveal .cols.def3 { font-size: 0.66em; gap: 2.2em; margin-top: 0.6em; line-height: 1.45; }
-.reveal .cols.def3 .tag { display: table; margin: 0 auto 0.55em; } /* centrata sotto l'icona */
-.reveal .def-ico { display: block; width: 60px; height: 60px; margin: 0 auto 0.45em; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* la definizione («Un agente è un sistema software», senza titolo): la frase in grande al posto del titolo, poi tre carte LLM + Ciclo di controllo + Strumenti (arancione l'LLM, verde il ciclo, blu gli strumenti); in ogni carta l'etichetta, l'icona (rete, anello con la freccia, chiave inglese) e il testo formale centrato */
+.reveal .def-lead { font-size: 1.5em; font-weight: 700; margin: 0 0 0.6em; color: var(--text); }
+.reveal .def-lead b { color: var(--accent); }
+.reveal .cols.def3 { font-size: 0.62em; gap: 0.7em; margin-top: 0.4em; padding: 0 2.5em; line-height: 1.4; align-items: stretch; }
+.reveal .def-card { flex: 1 1 0; min-width: 0; padding: 0.9em 1em; border: 3px solid var(--accent-2); border-radius: 16px; background: var(--accent-2-soft); text-align: center; }
+.reveal .def-card.sto { border-color: var(--accent); background: var(--accent-soft); }
+/* il ciclo di controllo in verde (--ok), per distinguerlo dagli strumenti deterministici blu che chiama */
+.reveal .def-card.loop { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, var(--bg)); }
+.reveal .def-ico.loop { stroke: var(--ok); }
+.reveal .cols .tag.loop { background: var(--ok); border-color: var(--ok); color: var(--bg); font-weight: 700; }
+.reveal .def-card p { margin: 0; }
+.reveal .cols.def3 > .def-plus { flex: none; align-self: center; font-size: 2.4em; font-weight: 700; color: var(--muted); }
+.reveal .cols.def3 .tag { display: table; margin: 0 auto 0.6em; } /* in cima alla carta, centrata sopra l'icona */
+.reveal .def-ico { display: block; width: 96px; height: 96px; margin: 0 auto 0.5em; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .reveal .def-ico circle { fill: var(--bg); }
 .reveal .def-ico.sto { stroke: var(--accent); }
 .reveal .def-ico.det { stroke: var(--accent-2); }
-.reveal .def-ico .head { fill: var(--accent-2); stroke: none; } /* la punta della freccia dell'anello */
+.reveal .def-ico .head { fill: var(--accent-2); stroke: none; }
+.reveal .def-ico.loop .head { fill: var(--ok); } /* la punta della freccia dell'anello */
 .reveal .cols .tag.both { background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); border-color: transparent; color: var(--bg); font-weight: 700; } /* usa sia il testo per il genio sia il codice */
 
 /* Chi sono: passaporto come sfondo (img/passaporto.jpg, 1200x900); foto e righe posizionate in % sul riquadro e sulle tre righe dell'immagine (righe a y 43%, 49.7%, 56.3%, x da 54.3% a 83.5%) */
@@ -661,7 +703,8 @@
 .reveal .passport .pp-co { top: 49.2%; font-size: 0.5em; color: var(--accent); font-weight: 700; }
 .reveal .passport .pp-lbl { font-weight: 400; font-style: normal; color: var(--muted); } /* Surname:, Job:, Company:, Notes: */
 .reveal .passport .pp-motto { top: 56%; font-size: 0.46em; line-height: 1.25; white-space: normal; font-style: italic; color: var(--muted); }
-.reveal img.safe-img { display: block; width: 700px; margin: 0.3em auto 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 86%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 86%, transparent 100%); }
+/* «Aprire la black box»: il Jack in the Box, verticale, misurato in altezza */
+.reveal img.jack-img { display: block; height: 470px; width: auto; margin: 0.3em auto 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
 
 /* Git flow: develop evidenziato (arancione, focus), gli altri branch blu */
 .reveal .gf-svg { display: block; width: 860px; max-width: 100%; margin: 0.2em auto; overflow: visible; }
@@ -803,3 +846,69 @@
 .reveal pre.skill .gone { color: var(--mark); text-decoration: line-through; }
 .reveal pre.skill .cross { color: var(--mark); font-weight: 800; }
 .reveal .lg-label b i.ai { color: var(--accent); font-style: normal; }
+/* «Con agency»: il ciclo con quattro attori, ognuno del suo colore: utente (testo), agente LLM (arancione), script deterministico (blu), output finale (verde, esito giusto) */
+.reveal .ag-box { stroke-width: 3; }
+.reveal .ag-box.u { fill: var(--node); stroke: var(--text); }
+.reveal .ag-box.a { fill: var(--accent-soft); stroke: var(--accent); }
+.reveal .ag-box.d { fill: var(--accent-2-soft); stroke: var(--accent-2); }
+.reveal .ag-t { font-size: 26px; font-weight: 700; text-anchor: middle; }
+.reveal .ag-t.u { fill: var(--text); }
+.reveal .ag-t.a { fill: var(--accent); }
+.reveal .ag-t.d { fill: var(--accent-2); }
+/* «Con agency»: l'utente è un'immagine (img/utente.jpg, persona al portatile nello stile del deck); il riquadro dell'agente ha il fondo bianco e due passi numerati (1 capisce, 2 decide: arancione come la freccia «decisione») */
+.reveal .ag-img { mix-blend-mode: multiply; }
+.reveal .ag-box.a.w { fill: var(--bg); }
+.reveal .ag-n1 { fill: var(--text); } .reveal .ag-n2 { fill: var(--accent); }
+.reveal .ag-nt { fill: var(--bg); font-size: 19px; font-weight: 700; text-anchor: middle; }
+.reveal .ag-s { fill: var(--text); font-size: 22px; }
+.reveal .ag-v { font-weight: 700; } .reveal .ag-v.dec { fill: var(--accent); }
+.reveal .ag-m { fill: var(--text); font-family: ui-monospace, monospace; font-size: 17px; text-anchor: middle; }
+.reveal .ag-c { font-size: 16px; text-anchor: middle; }
+.reveal .ag-a { fill: none; stroke-width: 4; }
+.reveal .ag-m.a, .reveal .ag-c.a { fill: var(--accent); }
+.reveal .ag-m.d, .reveal .ag-c.d { fill: var(--accent-2); }
+.reveal .ag-m.o, .reveal .ag-c.o { fill: var(--ok); font-weight: 700; }
+.reveal .ag-c.u { fill: var(--muted); }
+.reveal .ag-a.u { stroke: var(--muted); }  .reveal .ag-f.u { fill: var(--muted); }
+.reveal .ag-a.a { stroke: var(--accent); } .reveal .ag-f.a { fill: var(--accent); }
+.reveal .ag-a.d { stroke: var(--accent-2); } .reveal .ag-f.d { fill: var(--accent-2); }
+.reveal .ag-a.o { stroke: var(--ok); }     .reveal .ag-f.o { fill: var(--ok); }
+/* «Senza agency»: stessi riquadri; prompt e risposta in monospazio grande, giusto verde, sbagliato rosso */
+.reveal .ag-m.big { font-size: 24px; }
+.reveal .ag-v { font-size: 22px; font-weight: 700; }
+.reveal .ag-v.ok { fill: var(--ok); }
+.reveal .ag-v.ko { fill: var(--mark); }
+.reveal .ag-n { fill: var(--muted); font-size: 18px; }
+/* «Le parti di un agente»: una catena Contesto → Modello → Controllo → Azioni, con il risultato che torna nel contesto (freccia blu come «torna al modello») e lo Stato in una fascia sotto. Colori come la definizione: arancione contesto e modello, verde il controllo, blu azioni e stato; la skill a due colori */
+.reveal .pt-svg { display: block; width: 1100px; max-width: 100%; margin: 0.3em auto 0; overflow: visible; }
+.reveal .pt-box { stroke-width: 3; fill: var(--accent-2-soft); stroke: var(--accent-2); }
+.reveal .pt-box.sto { fill: var(--accent-soft); stroke: var(--accent); }
+.reveal .pt-box.ctl { fill: color-mix(in srgb, var(--ok) 9%, var(--bg)); stroke: var(--ok); }
+.reveal .pt-tag { fill: var(--accent-2); } .reveal .pt-tag.sto { fill: var(--accent); } .reveal .pt-tag.ctl { fill: var(--ok); }
+.reveal .pt-tag-t { fill: var(--bg); font-size: 22px; font-weight: 700; text-anchor: middle; }
+.reveal .pt-d { fill: var(--text); font-size: 27px; font-weight: 600; text-anchor: middle; }
+.reveal .pt-e { fill: var(--muted); font-size: 20px; text-anchor: middle; }
+.reveal .pt-code { font-family: ui-monospace, monospace; fill: var(--accent); }  /* CLAUDE.md è harness: arancione */
+.reveal .pt-cmd { font-family: ui-monospace, monospace; font-weight: 700; fill: var(--accent); }  /* --continue arancione come i comandi di «interfaccia pubblica» */
+.reveal .pt-sep { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.reveal .pt-res { fill: var(--accent-2); font-size: 20px; font-weight: 700; text-anchor: middle; }  /* i risultati arrivano dalla freccia blu: separati da prompt e CLAUDE.md */
+.reveal .pt-g1 { stop-color: var(--accent); } .reveal .pt-g2 { stop-color: var(--accent-2); }
+.reveal .pt-skill { fill: var(--bg); font-size: 18px; font-weight: 700; text-anchor: middle; }
+.reveal .pt-c { text-anchor: middle; }
+/* «Agency, harness, jailing»: tre carte come «Documentazione tecnica e funzionale», con l'immagine in alto (img/agency.jpg, harness.jpg, jailing.jpg, ritagliate sul soggetto) e le etichette nei colori di jailing (blu), harness (arancione) e agency (entrambi, come la skill) */
+.reveal .agent-tools.aj3 > div { gap: 0.4em; padding: 0.6em 0.8em; font-size: 0.58em; }
+.reveal .aj-pic { width: 100%; height: 165px; display: flex; align-items: center; justify-content: center; }
+.reveal .aj-pic img { height: 100%; width: auto; max-width: 100%; object-fit: contain; margin: 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
+.reveal .agent-tools.aj3 .tag.sto { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.reveal .agent-tools.aj3 .tag.det { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+.reveal .agent-tools.aj3 .tag.both { background: linear-gradient(90deg, var(--accent) 50%, var(--accent-2) 50%); border-color: transparent; color: var(--bg); }
+.reveal .agent-tools.aj3 .dc-t { font-size: 1.15em; font-weight: 700; }
+.reveal .aj-d { color: var(--muted); }
+.reveal .agent-tools.aj3 code { white-space: nowrap; }
+/* la chiusura della sezione 1, senza titolo: il pioniere anonimo (img/pioniere.jpg) e, a destra, il suo fumetto in HTML (testo tradotto, nitido) con la punta verso di lui */
+.reveal .pio { display: flex; align-items: center; justify-content: center; gap: 1.2em; }
+.reveal .pio img { height: 560px; width: auto; margin: 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }
+.reveal .pio-say { position: relative; align-self: flex-start; margin-top: 1.2em; max-width: 11em; padding: 0.8em 1em; border: 4px solid var(--accent); border-radius: 28px; background: var(--bg); font-size: 0.95em; font-weight: 400; line-height: 1.35; color: var(--text); text-align: left; }
+.reveal .pio-say b { font-weight: 800; color: var(--accent); }
+.reveal .pio-say::before { content: ""; position: absolute; left: -34px; top: 26px; border-width: 16px 34px 16px 0; border-style: solid; border-color: transparent var(--accent) transparent transparent; }
+.reveal .pio-say::after { content: ""; position: absolute; left: -26px; top: 30px; border-width: 12px 28px 12px 0; border-style: solid; border-color: transparent var(--bg) transparent transparent; }

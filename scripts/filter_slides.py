@@ -6,7 +6,7 @@ Uso: scripts/filter_slides.py TAG DEST [LANG]
   LANG  `it` (default, `slides/slides.md`) o `en` (`slides-en/slides.md`); immagini, stile e
         script sono sempre quelli di `slides/`: l'inglese ha solo il testo delle slide
 
-Il flag si scrive in un commento HTML dentro la slide: <!-- tags: internal -->
+Il flag si scrive in un commento HTML dentro la slide: <!-- tags: all -->
 Una slide senza commento ha solo il flag implicito `all`.
 """
 from __future__ import annotations

@@ -12,7 +12,7 @@ Quattro sezioni, in quest'ordine: 1 Che cos'è un agente, 2 Come funziona, 3 Gov
 
 La parte deterministica sostiene il mondo stocastico dell'agente. Non lo imprigiona.
 
-Le due pagine del genio («Il genio della lampada», «Il genio della gabbia», con la fascia «Metafora») aprono la sezione 3 Governance, subito dopo la copertina: introducono jailing, harness e la governance in generale, che servono da lì in poi (la sezione 2 non li usa).
+Le due pagine del genio («Il genio della lampada», «Il genio della gabbia», con la fascia «Metafora») aprono la sezione 3 Governance, subito dopo la copertina: introducono jailing, harness e la governance in generale, che servono da lì in poi (la sezione 2 non li usa). Subito dopo, «Agency, harness, jailing» li distingue dall'agency (la capacità di agire, introdotta in sezione 1 con «Senza agency» e «Con agency»): l'agency dice che l'agente può agire, harness e jailing come e fino a dove.
 
 - **Genio** = il modello (nuvola stocastica). **Gabbia** o **lampada** = i mezzi deterministici.
 - **Jailing** (blu): la parte deterministica, cioè CLI, script, librerie, permessi, hook.
@@ -42,10 +42,10 @@ Esempio reale di riferimento: la skill `azdo` con lo script `azdo.py`. I dati de
 
 ## Flag delle slide e filtro
 
-- Ogni slide ha un commento HTML con i suoi flag, in fondo alla slide: `<!-- tags: all, internal -->`. Il commento non si vede. Ogni nuova slide va creata con `all, internal`.
-- Flag in uso: `all` (tutte le slide) e `internal`. Altri flag verranno definiti dall'autore.
-- Per vedere solo le slide con un flag: `make serve-tag TAG=internal` (`TAG=all` per tutte). Lo script `scripts/filter_slides.py` copia `slides/` in `.tmp-slides/` (non in git) tenendo le slide con il flag.
+- Ogni slide ha un commento HTML con i suoi flag, in fondo alla slide: `<!-- tags: all -->`. Il commento non si vede. Ogni nuova slide va creata con `all`.
+- Flag in uso: solo `all` (tutte le slide); `internal` è stato tolto l'11/12. Altri flag verranno definiti dall'autore.
+- Per vedere solo le slide con un flag: `make serve-tag TAG=nome` (`TAG=all` per tutte). Lo script `scripts/filter_slides.py` copia `slides/` in `.tmp-slides/` (non in git) tenendo le slide con il flag.
 - Nel sottoinsieme le pagine `#/N` ripartono da 1, quindi l'etichetta in alto e gli intervalli del navigator non corrispondono a quelli della presentazione completa. Dopo una modifica a `slides/slides.md` bisogna rilanciare `make serve-tag`; l'inglese (:8001) si ricopia da solo a ogni modifica di `slides-en/slides.md` e di `slides/`. I flag sono gli stessi nelle due lingue, quindi il filtro tiene le stesse slide.
-- In basso a sinistra di ogni slide un'etichetta mostra i flag, nella forma `all>internal` (`slides/pagenum.js`, stile `.slidetags` in `theme.css`, come l'etichetta della pagina in alto).
-- Il colore dei flag è globale, non sta nel commento: si cambia in `slides/theme.css` (`.slidetags .t-all`, `.slidetags .t-internal`); ora `all` è in grassetto con il colore del testo (`--text`, il «nero» della palette) e `internal` in grassetto arancione (`--accent`); il separatore `>` è `--muted`.
+- In basso a sinistra di ogni slide un'etichetta mostra i flag, nella forma `all` (con più flag `all>nome`) (`slides/pagenum.js`, stile `.slidetags` in `theme.css`, come l'etichetta della pagina in alto).
+- Il colore dei flag è globale, non sta nel commento: si cambia in `slides/theme.css` (`.slidetags .t-all`); ora `all` è in grassetto con il colore del testo (`--text`, il «nero» della palette); il separatore `>`, con più flag, è `--muted`.
 - **Regola:** aggiungere un flag obbliga ad aggiungere il suo colore in `theme.css`; `tests/test_slide_tags.py` lo verifica.
