@@ -6,10 +6,11 @@ Cosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `
 
 ## Formato
 
-- Brown bag: una sessione breve e informale, con domande.
-- Durata: da definire.
-- Pubblico: da definire.
-- 15 domande che tutti pensano di sapere, ma a cui quasi nessuno sa rispondere bene. Ogni domanda prende 1 slide, o 2 se serve un esempio.
+- Brown bag: una sessione informale, con domande.
+- Durata: 2 ore (la durata abituale dei brown bag).
+- Pubblico: sviluppatori senior che lavorano anche come consulenti; hanno usato Claude e degli agenti, hanno un minimo di esperienza di ML e qualche conoscenza degli LLM.
+- Una serie di domande (oggi 15 in scaletta; ne resteranno 5, 10 o più, a seconda del materiale e dell'impatto su chi ascolta: si decide strada facendo) che tutti pensano di sapere, ma a cui quasi nessuno sa rispondere bene. Nessun vincolo sul numero di slide per domanda: dipende dalla domanda e dal tempo che l'autore ci passa.
+- Esempi concreti dove possibile, con `claude -p` (finestre live) o con altri strumenti.
 
 ## Scaletta
 

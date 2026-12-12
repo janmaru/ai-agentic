@@ -7,4 +7,6 @@ paths:
 
 Si aggiungono a `.claude/rules/slides.md`, che vale per tutti i deck. Qui vanno solo le regole di questo deck (contenuto, significato dei colori, i due colori delle immagini generate). Cosa contiene il deck: `decks/ai-afraid-to-ask/README.md`.
 
-- **Immagini generate: i due colori del deck** da definire con l'autore. La palette è quella comune (nessun `deck.css`): finché non cambia, i colori disponibili sono quelli di `shared/theme.css`.
+- **Palette: Viola e ottanio** (`decks/ai-afraid-to-ask/deck.css`): testo viola scuro, accento viola (`--accent`), secondo colore ottanio (`--accent-2`), grigi e superfici nella famiglia del viola. La fascia «Metafora» (`--meta`) è ambra (#B45309), per staccarla dall'ottanio. Valgono le regole comuni sulla palette: solo queste variabili, mai colori a mano.
+- **Significato dei colori: il mito e il meccanismo.** Il deck fa debunking: l'accento viola (`--accent`) è il mito, ciò che si crede o che appare; l'ottanio (`--accent-2`) è il meccanismo reale, come funziona davvero.
+- **Immagini generate: i due colori del deck** (la seconda parte del prompt, vedi `.claude/rules/slides.md`): viola (`--accent`, #7C3AED) per il mito e le figure di ciò che si crede; ottanio scuro (`--accent-2`, #0E7490) per il meccanismo reale, gli oggetti rigidi e deterministici.

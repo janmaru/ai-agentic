@@ -9,7 +9,7 @@ Da aggiornare quando cambia il motore (struttura, script, Makefile, regole e ski
 | Deck | Cartella | Note |
 |---|---|---|
 | Agentic AI | `decks/agentic-ai/` | il deck di default (`DECK ?=` nel `Makefile`); unico con le demo live (`demo/`) |
-| Tutto quello che avreste voluto sapere sull'AI | `decks/ai-afraid-to-ask/` | brown bag, 15 domande; dal 12/12, solo copertina e scaletta nel `README.md` |
+| Tutto quello che avreste voluto sapere sull'AI | `decks/ai-afraid-to-ask/` | brown bag, domande di debunking; palette propria (`deck.css`, Viola e ottanio); dal 12/12, solo copertina e scaletta nel `README.md` |
 
 ## Struttura (dal 12/12)
 
@@ -30,7 +30,9 @@ Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.y
 
 **README dei deck (12/12):** ogni deck ha un `README.md` con cosa contiene (titolo, formato, scaletta); per un deck nuovo è la bozza da cui si scrivono le slide. `make new-deck` lo crea; quello di Agentic AI è ricavato dall'agenda. Non conta per la revisione delle slide (l'hook guarda solo `it.md`, `en.md`, `deck.*`, `img/` e `shared/`).
 
-**Decorazioni per deck (12/12):** gli sprite (`creature.jpg`, `narvalo.jpg`, `conchiglie.jpg`, `nautili-wireframe.jpg`) sono passati da `shared/img/sprite/` a `decks/agentic-ai/img/sprite/`, e i ritagli da `shared/decor.js` a `decks/agentic-ai/img/sprite/decor.json` (stesso ordine: le decorazioni di Agentic AI sono identiche, verificato con gli screenshot delle pag. 1, 37 e 66). `decor.js` legge `decor.json` all'avvio (plugin con `init` asincrono): senza, il deck non ha decorazioni. `ai-afraid-to-ask` per ora non ne ha.
+**Decorazioni per deck (12/12):** gli sprite (`creature.jpg`, `narvalo.jpg`, `conchiglie.jpg`, `nautili-wireframe.jpg`) sono passati da `shared/img/sprite/` a `decks/agentic-ai/img/sprite/`, e i ritagli da `shared/decor.js` a `decks/agentic-ai/img/sprite/decor.json` (stesso ordine: le decorazioni di Agentic AI sono identiche, verificato con gli screenshot delle pag. 1, 37 e 66). `decor.js` legge `decor.json` all'avvio (plugin con `init` asincrono): senza, il deck non ha decorazioni. `ai-afraid-to-ask` ha le sue, a tema spaziale; per i suoi pezzi d'angolo `cut` accetta anche `tr` e `bl`.
+
+**Decorazioni adattate al contenuto (12/12):** `shared/decor.js` misura il contenuto della slide corrente (rettangoli stretti del testo, immagini, SVG, codice, tabelle, riquadri con bordo, fondo od ombra, fragment compresi) e rimpicciolisce ogni disegno d'angolo quanto basta per restarne a 12 px; sotto il 40% il disegno non compare. Si ricalcola al cambio di slide, al ridimensionamento, al caricamento di font e immagini e dopo 250 ms. Motivo: in `ai-afraid-to-ask` il pianeta della copertina finiva sotto il sottotitolo, e in Agentic AI serviva `no-decor-bottom` a mano. Confronto prima/dopo su Agentic AI (pag. 2, 6, 10, 15, 31, 36, 60, 66, 100): cambiano solo i disegni che toccavano il contenuto (per esempio pag. 6, 15, 36), più piccoli; il resto è uguale.
 
 ## Aperti
 

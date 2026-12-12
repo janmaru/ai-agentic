@@ -1,0 +1,18 @@
+{
+  "_": "Decorazioni del deck (shared/decor.js). Ogni disegno: immagine di questa cartella, sue dimensioni, zona [x, y, larghezza, altezza] del disegno e, per i pezzi tagliati dal bordo dell'immagine, l'angolo da cui vengono (tl, tr, bl, br). cover: gli indici dei due disegni della copertina. L'ordine conta: il mescolamento ha un seme fisso. Ritagli calcolati dai pixel delle immagini.",
+  "sprites": [
+    { "name": "astronauta", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [78, 34, 309, 328] },
+    { "name": "robot", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [576, 30, 225, 336] },
+    { "name": "modulo lunare", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [964, 33, 314, 330] },
+    { "name": "razzo", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [137, 396, 215, 336] },
+    { "name": "caccia stellare", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [490, 436, 364, 260] },
+    { "name": "satellite", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [942, 451, 354, 229] },
+    { "name": "spada laser", "file": "spazio-2.jpg", "w": 1344, "h": 756, "box": [133, 63, 72, 632] },
+    { "name": "casco", "file": "spazio-2.jpg", "w": 1344, "h": 756, "box": [309, 215, 281, 326] },
+    { "name": "rover lunare", "file": "spazio-2.jpg", "w": 1344, "h": 756, "box": [621, 220, 363, 318] },
+    { "name": "stazione spaziale", "file": "spazio-2.jpg", "w": 1344, "h": 756, "box": [1007, 213, 297, 331] },
+    { "name": "luna in alto", "file": "spazio-copertina.jpg", "w": 1344, "h": 756, "box": [1120, 0, 224, 215], "cut": "tr" },
+    { "name": "pianeta in basso", "file": "spazio-copertina.jpg", "w": 1344, "h": 756, "box": [0, 535, 267, 221], "cut": "bl" }
+  ],
+  "cover": { "top-right": 10, "bottom-left": 11 }
+}

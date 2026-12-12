@@ -1,13 +1,15 @@
 /* Decorazioni delle slide: sulla copertina due disegni grandi; su ogni slide successiva due disegni in fil di ferro
    (uno in alto a destra, uno in basso a sinistra, lontano dalle frecce), ricolorati con una tinta blu della palette.
    Stessa dimensione per tutti; abbinamenti mescolati ma fissi tra un caricamento e l'altro.
+   Ogni disegno si rimpicciolisce quanto basta per non toccare il contenuto della slide (testo, immagini,
+   riquadri), con un margine; se lo spazio è troppo poco non compare. Vale per ogni deck e ogni slide.
    I disegni sono del deck: immagini e ritagli in img/sprite/decor.json (decks/NOME/img/sprite/).
    Un deck senza decor.json non ha decorazioni. */
 window.Decor = {
   id: 'decor',
   async init(deck) {
     // Ritagli del deck: immagine, dimensioni dell'immagine, zona [x, y, larghezza, altezza] del disegno
-    // e, per i pezzi tagliati dal bordo dell'immagine, l'angolo da cui vengono ('tl' / 'br').
+    // e, per i pezzi tagliati dal bordo dell'immagine, l'angolo da cui vengono ('tl', 'tr', 'bl', 'br').
     // reveal.js aspetta questa promessa prima di 'ready'.
     let conf;
     try {
@@ -21,11 +23,14 @@ window.Decor = {
     const COVER_TR = conf.cover['top-right'], COVER_BR = conf.cover['bottom-left'];
     // Un pezzo tagliato in alto va solo in alto, uno tagliato in basso solo in basso.
     const POOL = {
-      'top-right': SPRITES.map((sp, i) => i).filter((i) => SPRITES[i].cut !== 'br'),
-      'bottom-left': SPRITES.map((sp, i) => i).filter((i) => SPRITES[i].cut !== 'tl'),
+      'top-right': SPRITES.map((sp, i) => i).filter((i) => !SPRITES[i].cut || SPRITES[i].cut[0] === 't'),
+      'bottom-left': SPRITES.map((sp, i) => i).filter((i) => !SPRITES[i].cut || SPRITES[i].cut[0] === 'b'),
     };
-    // Stessa area per tutti i disegni (in vw²), così nessuno risulta più piccolo degli altri.
+    // Stessa area per tutti i disegni (in vw²), così nessuno risulta più piccolo degli altri: è la grandezza massima,
+    // ridotta poi sulla slide se il disegno toccherebbe il contenuto.
     const AREA = 160, MAX_SIDE = 15;
+    // Distanza minima dal contenuto (in px dello schermo) e riduzione massima: sotto MIN_FIT il disegno non compare.
+    const GAP = 12, MIN_FIT = 0.4;
 
     // Tinte lette dalla palette in theme.css (testo, accento tecnico, grigio-blu).
     const css = getComputedStyle(document.documentElement);
@@ -70,9 +75,11 @@ window.Decor = {
       width *= fit * scale;
       height *= fit * scale;
       // Il bordo tagliato del pezzo deve combaciare con il bordo della slide: un pezzo
-      // dall'angolo sinistro dell'immagine va riflesso quando sta a destra, e viceversa.
-      const mirror = (place === 'top-right' && sprite.cut === 'tl') || (place === 'bottom-left' && sprite.cut === 'br');
+      // dal lato sinistro dell'immagine va riflesso quando sta a destra, e viceversa.
+      const side = sprite.cut ? sprite.cut[1] : null;
+      const mirror = (place === 'top-right' && side === 'l') || (place === 'bottom-left' && side === 'r');
       const svg = svgEl('svg', { class: `decor decor-${place}`, viewBox: `${x} ${y} ${w} ${h}`,
+                                 'data-w': width.toFixed(2), 'data-h': height.toFixed(2),
                                  preserveAspectRatio: 'none', 'aria-hidden': 'true',
                                  style: `width:${width.toFixed(2)}vw;height:${height.toFixed(2)}vw;`
                                    + (mirror ? 'transform:scaleX(-1);' : '')
@@ -115,6 +122,97 @@ window.Decor = {
           content.append(corner(SPRITES[bottom], bottomTint, 'bottom-left'));
         }
       });
+      fitSoon();
     });
+
+    // Rettangoli occupati dal contenuto della slide: il testo con i suoi rettangoli stretti (un titolo centrato
+    // non occupa tutta la riga), immagini, SVG, codice, tabelle e i riquadri con bordo, fondo od ombra.
+    // I fragment ancora nascosti contano: il disegno non deve toccare la slide completa.
+    const ATOMIC = 'img, svg, pre, table, canvas, video, iframe, .live';
+    const obstacles = (slide) => {
+      const rects = [];
+      const add = (r) => { if (r.width > 0 && r.height > 0) rects.push(r); };
+      slide.querySelectorAll(ATOMIC).forEach((el) => {
+        if (!el.closest('aside.notes') && !el.parentElement.closest(ATOMIC)) add(el.getBoundingClientRect());
+      });
+      slide.querySelectorAll('*').forEach((el) => {
+        if (el.closest('aside.notes') || el.closest(ATOMIC)) return;
+        const st = getComputedStyle(el);
+        const boxed = parseFloat(st.borderTopWidth) > 0 || parseFloat(st.borderLeftWidth) > 0
+          || (st.backgroundColor !== 'rgba(0, 0, 0, 0)' && st.backgroundColor !== 'transparent') || st.boxShadow !== 'none';
+        if (boxed) add(el.getBoundingClientRect());
+      });
+      const walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent.trim() || node.parentElement.closest('aside.notes') || node.parentElement.closest(ATOMIC)) continue;
+        range.selectNodeContents(node);
+        [...range.getClientRects()].forEach(add);
+      }
+      return rects;
+    };
+
+    // Il fattore (fino a 1) per cui il disegno, ancorato al suo angolo, non tocca nessun rettangolo del contenuto.
+    const fitFactor = (svg, rects) => {
+      const top = svg.classList.contains('decor-top-right');
+      const b = svg.getBoundingClientRect();
+      const w = b.width, h = b.height;
+      if (!w || !h) return 1;
+      let f = 1;
+      rects.forEach((r) => {
+        const o = { left: r.left - GAP, right: r.right + GAP, top: r.top - GAP, bottom: r.bottom + GAP };
+        let fx, fy;
+        if (top) {  // angolo fisso: in alto a destra
+          if (o.left >= b.right || o.bottom <= b.top) return;
+          fx = (b.right - o.right) / w;
+          fy = (o.top - b.top) / h;
+        } else {    // angolo fisso: in basso a sinistra
+          if (o.right <= b.left || o.top >= b.bottom) return;
+          fx = (o.left - b.left) / w;
+          fy = (b.bottom - o.bottom) / h;
+        }
+        f = Math.min(f, Math.max(fx, fy, 0));
+      });
+      return f;
+    };
+
+    // Adatta i disegni della slide corrente: si riparte sempre dalla grandezza massima, così un disegno
+    // ricresce se il contenuto si sposta (immagini caricate, diagrammi disegnati, finestra ridimensionata).
+    const fit = () => {
+      const i = deck.getIndices().h;
+      const bg = document.querySelectorAll('.reveal .backgrounds > .slide-background')[i];
+      const slide = deck.getCurrentSlide();
+      if (!bg || !slide) return;
+      const svgs = [...bg.querySelectorAll('svg.decor')];
+      svgs.forEach((svg) => {
+        svg.style.width = `${svg.dataset.w}vw`;
+        svg.style.height = `${svg.dataset.h}vw`;
+        svg.style.visibility = '';
+      });
+      const rects = obstacles(slide);
+      svgs.forEach((svg) => {
+        const f = fitFactor(svg, rects);
+        if (f < MIN_FIT) {
+          svg.style.visibility = 'hidden';
+          return;
+        }
+        svg.style.width = `${(svg.dataset.w * f).toFixed(2)}vw`;
+        svg.style.height = `${(svg.dataset.h * f).toFixed(2)}vw`;
+      });
+    };
+    // Subito, al fotogramma dopo e poco più tardi: font, immagini e diagrammi possono spostare il contenuto.
+    // A metà transizione la misura è provvisoria; 'slidetransitionend' la rifà a slide ferma.
+    const fitSoon = () => {
+      fit();
+      requestAnimationFrame(fit);
+      setTimeout(fit, 250);
+    };
+    deck.on('slidechanged', fitSoon);
+    // Durante la transizione la slide scorre (transform): la misura giusta è quella a slide ferma.
+    deck.on('slidetransitionend', fitSoon);
+    deck.on('resize', fitSoon);
+    deck.on('fragmentshown', fit);
+    window.addEventListener('load', fitSoon);
+    if (document.fonts) document.fonts.ready.then(fitSoon);
   },
 };

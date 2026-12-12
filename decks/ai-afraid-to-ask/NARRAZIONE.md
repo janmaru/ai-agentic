@@ -4,9 +4,11 @@ Contesto che non si ricava dal codice. Cosa contiene il deck (la scaletta): `REA
 
 ## Pubblico e obiettivo
 
-Un brown bag: sessione breve e informale. Durata e pubblico da definire con l'autore.
+Un brown bag: sessione informale, con domande, di 2 ore.
 
-Obiettivo: rispondere bene a 15 domande sull'AI e sugli agenti che tutti pensano di sapere, ma a cui quasi nessuno sa rispondere con precisione.
+Il pubblico sono sviluppatori senior, che l'autore vede soprattutto come consulenti: hanno usato Claude e degli agenti, hanno un minimo di esperienza di ML e qualche conoscenza degli LLM. Le basi non vanno spiegate da zero.
+
+Obiettivo: un debunking. Le domande sono quelle tipiche di LinkedIn e dei social: si danno per scontate, oppure circolano risposte sbagliate o senza un perché. Per ognuna si dà la risposta corretta e il motivo, così chi ascolta ha strumenti e direzioni per approfondire da solo un tema specifico, anche con i propri clienti.
 
 ## Idea centrale
 

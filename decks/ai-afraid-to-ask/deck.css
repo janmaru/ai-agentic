@@ -1,4 +1,18 @@
 /* Override dello stile per questo deck, caricato dopo shared/theme.css.
-   Di norma si ridefiniscono solo le variabili della palette, per esempio:
-   :root { --accent: #7C3AED; }
-   I diagrammi Mermaid le seguono da soli (scripts/deck.py). */
+   Palette del deck: Viola e ottanio (testo viola scuro, accento viola). Sfondo bianco, testo, grigi e
+   superfici nella famiglia del viola; contrasti sul bianco tra parentesi.
+   I diagrammi Mermaid la seguono da soli (scripts/deck.py, dopo un nuovo make serve). */
+:root {
+  --text: #2E1065;        /* viola scuro (15.2) */
+  --accent: #7C3AED;      /* viola (5.7) */
+  --accent-soft: rgba(124, 58, 237, 0.10);
+  --accent-2: #0E7490;    /* ottanio (5.4) */
+  --accent-2-soft: rgba(14, 116, 144, 0.10);
+  --muted: #5B5470;       /* grigio-viola (7.1) */
+  --surface: #F3F0FA;     /* viola chiarissimo: codice e prompt */
+  --node: #F8F6FD;        /* riquadri dei diagrammi */
+  --ok: #15803D;          /* verde (5.0) */
+  --ok-soft: rgba(21, 128, 61, 0.10);
+  --meta: #B45309;        /* ambra, per la fascia «Metafora» (5.0) */
+  --mark: #DC2626;        /* rosso (4.8) */
+}
