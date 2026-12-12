@@ -701,7 +701,7 @@
 .reveal .passport .pp-name { top: 36.5%; font-weight: 800; font-size: 0.5em; }
 .reveal .passport .pp-role { top: 43.1%; font-size: 0.46em; font-weight: 700; }
 .reveal .passport .pp-co { top: 49.2%; font-size: 0.5em; color: var(--accent); font-weight: 700; }
-.reveal .passport .pp-lbl { font-weight: 400; font-style: normal; color: var(--muted); } /* Surname:, Job:, Company:, Notes: */
+.reveal .passport .pp-lbl { font-weight: 400; font-style: normal; color: var(--muted); } /* Surname:, Job:, Destination:, Notes: */
 .reveal .passport .pp-motto { top: 56%; font-size: 0.46em; line-height: 1.25; white-space: normal; font-style: italic; color: var(--muted); }
 /* «Aprire la black box»: il Jack in the Box, verticale, misurato in altezza */
 .reveal img.jack-img { display: block; height: 470px; width: auto; margin: 0.3em auto 0; border: 0; box-shadow: none; background: transparent; mix-blend-mode: multiply; }

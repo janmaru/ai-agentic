@@ -17,7 +17,7 @@ Note: Obiettivo: capire cos'è un agente, come funziona dentro, quali trappole h
   <div class="pp-line pp-name"><span class="pp-lbl">Surname:</span> Mauro Ghiani</div>
   <div class="pp-line pp-role"><span class="pp-lbl">Job:</span> Senior Software Developer</div>
   <div class="pp-line pp-motto"><span class="pp-lbl">Notes:</span><br>I used to write code.<br>Now I read context.</div>
-  <div class="pp-line pp-co"><span class="pp-lbl">Company:</span> Blexin</div>
+  <div class="pp-line pp-co"><span class="pp-lbl">Destination:</span> Unknown</div>
 </div>
 
 <!-- tags: all -->
