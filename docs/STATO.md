@@ -38,6 +38,10 @@ Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.y
 
 **Sezioni da `data-section` (12/12):** `shared/pagenum.js` legge la sezione anche da `<!-- .slide: data-section="N · Titolo" -->` (valida fino alla slide con `data-section-end`), per i deck senza indice come `ai-afraid-to-ask`; il titolo lungo si taglia con i puntini (32 caratteri); la regola delle copertine «# N. Titolo» ora accetta più di una cifra. Agentic AI invariato.
 
+**Disegno in alto e elementi fissati allo sfondo (12/12):** `shared/decor.js` accetta la classe di slide `no-decor-top` (come `no-decor-bottom`, toglie il disegno in alto a destra; il disegno si estrae comunque, così le decorazioni delle slide dopo non cambiano) e sposta nello sfondo della slide un elemento con la classe `pin-bg` (la posizione la dà il CSS del deck): resta nello stesso punto in ogni pagina, mentre il contenuto si centra in verticale (`position: fixed` non basta: la slide fa da riferimento). Primo uso: la mappa «sei qui» delle ellissi in `ai-afraid-to-ask`, in alto a sinistra (con i disegni in alto a destra rimessi: `no-decor-top` per ora non è usato). Agentic AI invariato.
+
+**Scala dei disegni per deck (12/12):** `decor.json` accetta `"scale"` (es. 0.5 = metà grandezza, in copertina e nelle pagine), letto da `shared/decor.js`; senza, 1: Agentic AI invariato. `ai-afraid-to-ask` usa 0.5 e, nel suo `deck.css`, opacità 0,30 invece dello 0,35 comune.
+
 ## Aperti
 
 - Un deck nuovo usa tutti i plugin di `shared/mkslides.yml`, anche `LiveDemo` (innocuo senza finestre live): per spegnerne uno, `deck.yml` deve riscrivere tutta la lista `plugins`.

@@ -1,5 +1,6 @@
 {
-  "_": "Decorazioni del deck (shared/decor.js). Ogni disegno: immagine di questa cartella, sue dimensioni, zona [x, y, larghezza, altezza] del disegno e, per i pezzi tagliati dal bordo dell'immagine, l'angolo da cui vengono (tl, tr, bl, br). cover: gli indici dei due disegni della copertina. L'ordine conta: il mescolamento ha un seme fisso. Ritagli calcolati dai pixel delle immagini.",
+  "_": "Decorazioni del deck (shared/decor.js). scale: 0.5, disegni grandi la metà (scelta dell'autore: distraevano dal contenuto). Ogni disegno: immagine di questa cartella, sue dimensioni, zona [x, y, larghezza, altezza] del disegno e, per i pezzi tagliati dal bordo dell'immagine, l'angolo da cui vengono (tl, tr, bl, br). cover: gli indici dei due disegni della copertina. L'ordine conta: il mescolamento ha un seme fisso. Ritagli calcolati dai pixel delle immagini.",
+  "scale": 0.5,
   "sprites": [
     { "name": "astronauta", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [78, 34, 309, 328] },
     { "name": "robot", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [576, 30, 225, 336] },

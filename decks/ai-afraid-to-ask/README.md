@@ -9,7 +9,7 @@ Cosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `
 - Brown bag: una sessione informale, con domande.
 - Durata: 2 ore (la durata abituale dei brown bag).
 - Pubblico: sviluppatori senior che lavorano anche come consulenti; hanno usato Claude e degli agenti, hanno un minimo di esperienza di ML e qualche conoscenza degli LLM.
-- Una serie di domande (oggi 13 in scaletta; ne resteranno 5, 10 o più, a seconda del materiale e dell'impatto su chi ascolta: si decide strada facendo) che tutti pensano di sapere, ma a cui quasi nessuno sa rispondere bene. Nessun vincolo sul numero di slide per domanda: dipende dalla domanda e dal tempo che l'autore ci passa.
+- Una serie di domande (oggi 14 in scaletta; ne resteranno 5, 10 o più, a seconda del materiale e dell'impatto su chi ascolta: si decide strada facendo) che tutti pensano di sapere, ma a cui quasi nessuno sa rispondere bene. Nessun vincolo sul numero di slide per domanda: dipende dalla domanda e dal tempo che l'autore ci passa.
 - Esempi concreti dove possibile, con `claude -p` (finestre live) o con altri strumenti.
 
 ## Scaletta
@@ -17,32 +17,40 @@ Cosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `
 Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrare.
 
 1. **Che cos'è, davvero, un LLM?**
-   AI, machine learning, deep learning, transformer e LLM stanno uno dentro l'altro, non sono sinonimi. Un LLM fa una cosa sola: prevede il token successivo, un giro alla volta. Quello che sa sta nei pesi, non in un database: non cerca, ricostruisce, e si ferma al cutoff.
-   Mostrare: gli insiemi annidati; due AI che giocano a scacchi, Deep Blue (cerca) e AlphaZero (impara); le probabilità del token successivo; quanto testo ha letto Llama 3 e quanto pesa.
-2. **In che lingua pensa un LLM?**
+   AI, machine learning, deep learning, transformer e LLM stanno uno dentro l'altro, non sono sinonimi. Un LLM fa una cosa sola: prevede il token successivo, un giro alla volta; per sceglierlo, i vettori dei token (dal training) passano per l'attenzione, che si ricalcola a ogni token.
+   Mostrare: gli insiemi annidati; due AI che giocano a scacchi, Deep Blue (cerca) e AlphaZero (impara); poi dentro le ellissi, una pagina per livello: machine learning (programmazione classica contro regole trovate negli esempi), deep learning, transformer (matrice di attenzione, Query, Key, Value), LLM; le probabilità del token successivo; l'LLM in una slide (vettori, attenzione, probabilità).
+   Spunto: «È un database / una biblioteca» fa credere che recuperi fatti archiviati; in realtà comprime pattern statistici nei pesi e genera testo probabile.
+2. **Come fa un LLM a rispondere a una domanda?**
+   Da fuori è una scatola nera: una domanda entra, una risposta esce, e l'interfaccia (chat, app, API) definisce come viene gestita la domanda. In realtà non risponde: continua il testo un token alla volta; il fine tuning gli insegna dove finisce il prompt, quando fermarsi e quando fermarsi per chiedere uno strumento (la ricerca la fa il software intorno).
+   Mostrare: la scatola nera; il testo che continua; i due fine tuning (la fine del prompt, fermarsi per uno strumento). Slide fatte: pag. 12-17.
+   Spunto: «È come Google» fa credere che cerchi risposte su fonti reali; in realtà predice token, e la ricerca web è uno strumento esterno agganciato dopo.
+3. **In che lingua pensa un LLM?**
    Non traduce un output inglese: genera direttamente token italiani. L'addestramento però è fatto per lo più su testo inglese, e l'italiano costa più token per frase. Le ricerche di interpretabilità trovano concetti in parte comuni a tutte le lingue, e in alcuni modelli gli strati intermedi sono «vicini all'inglese»: la risposta giusta è sfumata. Copre anche cos'è un token (byte, UTF-8, vocabolario).
    Mostrare: la stessa frase in italiano e in inglese tokenizzata, con il numero di token.
-3. **Perché non sa quante «r» ci sono in «strawberry»?**
-   Non vede le lettere, vede i token (subito dopo la domanda 2, che li ha spiegati).
-4. **Perché la stessa domanda dà risposte diverse?**
+4. **Perché non sa quante «r» ci sono in «strawberry»?**
+   Non vede le lettere, vede i token (subito dopo la domanda 3, che li ha spiegati).
+5. **Perché la stessa domanda dà risposte diverse?**
    Sceglie ogni token a sorte tra i più probabili: campionamento e temperatura.
-5. **Perché inventa, e con tanta sicurezza?**
+6. **Perché inventa, e con tanta sicurezza?**
    Le allucinazioni: genera il testo più plausibile, non quello vero. Mito d'apertura: i prompt che chiedono al modello di «non sbagliare» (cambiano lo stile, non la verità).
-6. **Si ricorda di me? Impara da quello che gli scrivo?**
+7. **Si ricorda di me? Impara da quello che gli scrivo?**
    No: ogni chiamata parte da zero e la «memoria» è il contesto che il software gli rimanda a ogni messaggio; mentre lo usi i pesi sono fissi, impara solo in un nuovo addestramento.
-7. **Più contesto è sempre meglio?**
+   Spunto: «Impara parlando con te» fa credere che aggiorni il proprio cervello in chat; in realtà è stateless: la memoria è contesto rimandato a ogni messaggio o uno storage esterno.
+8. **Più contesto è sempre meglio?**
    No: costa di più (si paga a token, e a ogni messaggio si ripaga tutto il contesto) e il modello guarda meno quello che sta in mezzo («lost in the middle»).
-8. **LLM e agente sono la stessa cosa?**
+9. **LLM e agente sono la stessa cosa?**
    No: un agente è un LLM più un ciclo di controllo e degli strumenti.
-9. **L'agente esegue il codice?**
+   Spunto: «Un agente è un collega» fa credere che abbia autonomia e giudizio; in realtà è un ciclo orchestrato tra un modello probabilistico e strumenti deterministici.
+10. **L'agente esegue il codice?**
    Il modello no: chiede, e lo esegue il software intorno.
-10. **Più parametri vuol dire più intelligente?**
-11. **«Per favore» serve? Il prompt è meglio in inglese?**
-12. **Quando «pensa», pensa davvero?**
-    Reasoning e thinking: altri token generati prima della risposta.
-13. **Dove finiscono i miei dati?**
+11. **Più parametri vuol dire più intelligente?**
+12. **«Per favore» serve? Il prompt è meglio in inglese?**
+13. **Quando «pensa», pensa davvero?**
+    Reasoning e thinking: altri token generati prima della risposta. Qui anche il mito del «pappagallo stocastico» (Bender et al., 2021, spesso attribuito a Chomsky), tolto dalla domanda 1: è legato a «questi sistemi sono intelligenti?».
+    Spunti: «È solo autocomplete» fa credere che non possa astrarre o pianificare, ma per predire bene costruisce rappresentazioni interne complesse; «Pensa e capisce» fa credere che abbia intenzioni e coscienza, ma simula coerenza linguistica senza esperienza né comprensione umana.
+14. **Dove finiscono i miei dati?**
     Addestramento, conservazione, modelli in locale.
 
-Riordinata il 12/12 con l'autore: prima che cos'è un LLM (assorbe «Il modello sa le cose?»), poi lingua e token, poi le domande che ne dipendono. «Cos'è un token, e perché si paga a token?» non è più una domanda a sé: il token è nella domanda 2, il costo nella 7.
+Riordinata il 12/12 con l'autore: prima che cos'è un LLM (assorbe «Il modello sa le cose?»), poi lingua e token, poi le domande che ne dipendono. «Cos'è un token, e perché si paga a token?» non è più una domanda a sé: il token è nella domanda 3, il costo nella 8. Il 12/12 aggiunta la domanda 2, «Come fa un LLM a rispondere a una domanda?». Gli «Spunti» vengono da una tabella «luogo comune / cosa fa credere / cosa succede davvero» data dall'autore: tracce per la scaletta, non slide.
 
-I punti 1-7 toccano argomenti anche del deck «Agentic AI» (token, temperatura, allucinazioni): cosa riprendere e cosa raccontare in modo diverso si decide slide per slide, mentre si scrivono. Le soluzioni grafiche si riusano (regola sulla coerenza grafica).
+I punti 1-8 toccano argomenti anche del deck «Agentic AI» (token, temperatura, allucinazioni): cosa riprendere e cosa raccontare in modo diverso si decide slide per slide, mentre si scrivono. Le soluzioni grafiche si riusano (regola sulla coerenza grafica).

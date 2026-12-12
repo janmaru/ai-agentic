@@ -154,30 +154,11 @@
 .reveal .nest-n { font: 800 26px var(--r-main-font); fill: var(--text); }
 .reveal .nest-d { font: 500 19px var(--r-main-font); fill: var(--muted); }
 .reveal .nest-n.hot, .reveal .nest-d.hot { fill: var(--bg); }
-/* «Un token alla volta»: il testo fin qui e le probabilità del token successivo; il più probabile pieno */
-.reveal svg.nxt { display: block; width: 100%; max-width: 1120px; margin: 0.5em auto 0; }
-.reveal .nxt-ctx { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
-.reveal .nxt-t { font: 700 28px var(--r-main-font); fill: var(--text); }
-.reveal .nxt-ln { stroke: var(--accent-2); stroke-width: 3; }
-.reveal .nxt-ah { fill: var(--accent-2); }
-.reveal .nxt-tok { font: 700 26px var(--r-main-font); fill: var(--text); }
-.reveal .nxt-bar { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2; }
-.reveal .nxt-bar.hot { fill: var(--accent-2); }
-.reveal .nxt-p { font: 700 24px var(--r-main-font); fill: var(--accent-2); }
-/* «Pesi, non un database»: quanto ha letto → quanto pesa; i pesi (il messaggio) ottanio pieni */
-.reveal .wvs { display: flex; align-items: center; justify-content: center; gap: 1em; margin: 1em auto 0.6em; }
-.reveal .wv { display: flex; flex-direction: column; align-items: center; gap: 0.15em; min-width: 8.5em; padding: 0.6em 1em; border: 2px solid var(--muted); border-radius: 14px; background: var(--bg); font-size: 0.8em; }
-.reveal .wv b { font: 800 1.5em var(--r-heading-font); }
-.reveal .wv.hot { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
-.reveal .wv.hot .key { color: var(--bg); }
-.reveal .wv-arrow { display: flex; flex-direction: column; align-items: center; color: var(--accent-2); font-size: 1.6em; font-weight: 700; }
-.reveal .wv-arrow span { font-size: 0.4em; text-transform: uppercase; letter-spacing: 0.06em; }
-/* «Che cos'è, davvero, un LLM?», apertura: quattro frasi che circolano, come citazioni piene. Quattro toni di viola per
+/* «Che cos'è, davvero, un LLM?», apertura: tre frasi che circolano, come citazioni piene. Tre toni di viola per
    distinguerle (scelta dell'autore): restano il mito. Mescolati dalle variabili della palette, nessun colore a mano */
 .reveal .quotes { display: flex; justify-content: center; gap: 0.6em; margin: 0.8em auto 0; max-width: 1180px; }
 .reveal .quotes .qt { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0.7em 0.8em; border-radius: 14px; background: var(--accent); color: var(--bg); font: 700 0.85em var(--r-main-font); }
 .reveal .quotes .qt.c0 { background: color-mix(in srgb, var(--accent) 70%, var(--bg)); }
-.reveal .quotes .qt.c1 { background: color-mix(in srgb, var(--accent) 85%, var(--bg)); }
 .reveal .quotes .qt.c3 { background: color-mix(in srgb, var(--accent) 72%, var(--text)); }
 /* «AI» (Deep Blue e AlphaZero): le due immagini affiancate con la didascalia comune di «Stocastico» (coin-row), più grandi */
 .reveal .coin-row.chess { gap: 2em; }
@@ -192,3 +173,166 @@
 /* «AI»: nome e anno di ogni programma in verticale, accanto al lato sinistro dell'immagine (si legge dal basso) */
 .reveal .coin-row.chess figure { position: relative; }
 .reveal .coin-row.chess .vlab { position: absolute; left: -0.2em; top: 150px; transform: translate(-100%, -50%) rotate(180deg); writing-mode: vertical-rl; font-size: 0.6em; font-weight: 700; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }
+/* «Machine learning»: programmazione classica e machine learning affiancate, separate da una linea verticale; in
+   ognuna lo schema di «Sistemi deterministici» / «Sistemi stocastici» di Agentic AI (ml, ml-box), più piccolo;
+   il cuore di ognuna, il programma e il modello, ottanio pieno */
+.reveal .mlv { display: grid; grid-template-columns: auto auto; justify-content: center; max-width: 1260px; margin: 1.2em auto 0.5em; }
+.reveal .mlv-col { padding: 0.4em 0.7em; }
+.reveal .mlv-col + .mlv-col { border-left: 3px solid var(--muted); }
+.reveal .mlv-lab { margin-bottom: 0.6em; font-size: 0.75em; font-weight: 700; color: var(--text); }
+.reveal .mlv .ml { margin: 0.3em auto; gap: 0.4em; }
+.reveal .mlv .ml-col { gap: 0.6em; }
+.reveal .mlv .ml-box { padding: 0.35em 0.5em; font-size: 0.6em; }
+.reveal .mlv .agent-arrow { font-size: 1.1em; }
+.reveal .mlv .ml-box.focus.det { background: var(--accent-2); color: var(--bg); }
+/* «Deep learning»: la rete di «Una rete e i suoi pesi» di Agentic AI (nn-*), con tre layer nascosti; qui i nodi e
+   i pesi sono ottanio (meccanismo), non viola (mito); l'uscita più probabile piena */
+.reveal svg.nn-svg.dl { width: 1120px; max-width: 100%; margin: 0.3em auto 0; }
+.reveal .nn-svg.dl .nn-node { fill: var(--accent-2-soft); stroke: var(--accent-2); }
+.reveal .nn-svg.dl .nn-node.edge { fill: var(--bg); stroke: var(--muted); }  /* ingresso e uscita neutri: il messaggio sono i layer nascosti */
+.reveal .nn-svg.dl .nn-node.out { fill: var(--accent-2); }
+.reveal .nn-svg.dl .nn-node.out { stroke: var(--accent-2); }
+.reveal .nn-svg.dl .nn-edge.hot { stroke: var(--accent-2); }
+.reveal .nn-svg.dl .nn-w { fill: var(--accent-2); }
+.reveal .nn-svg.dl .nn-tok { font-family: var(--r-main-font); }
+.reveal .nn-svg.dl .nn-tok.key { font-weight: 700; }
+.reveal .nn-h { fill: var(--text); font-size: 24px; font-weight: 700; }
+.reveal .nn-hs { fill: var(--muted); font-size: 21px; }
+.reveal .fn b { color: var(--text); }  /* parole chiave nelle note con asterisco */
+/* «Deep learning»: il gatto a pixel all'ingresso e la freccia verso i nodi */
+.reveal .nn-svg.dl .dl-in { stroke: var(--muted); stroke-width: 2.5; }
+.reveal .nn-svg.dl .dl-ah { fill: var(--muted); }
+/* «Deep learning»: un pixel del gatto ingrandito con un cono, come nei libri: il suo colore e i tre numeri che la
+   rete riceve (R 124, G 58, B 237 sono i valori di --accent, il colore con cui è disegnato il gatto) */
+.reveal .nn-svg.dl .dl-cone { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 1.5; }
+.reveal .nn-svg.dl .dl-px { fill: none; stroke: var(--accent-2); stroke-width: 2; }
+.reveal .nn-svg.dl .dl-pxbig { fill: var(--accent); stroke: var(--accent-2); stroke-width: 2; }
+.reveal .nn-svg.dl .dl-rgb { fill: var(--text); font-size: 18px; font-weight: 700; font-family: ui-monospace, monospace; }
+/* «Transformer»: l'attenzione di «Il gatto non salta perché è stanco» (l'esempio di «Attention: un esempio» di Agentic AI).
+   In alto la query «stanco» con una linea verso ogni parola, spessa quanto il peso; le parole fanno da intestazione
+   alle colonne della matrice sotto, con i pesi in %: celle ottanio più scure dove il peso è alto, la riga di «stanco»
+   con il bordo; sopra la diagonale un punto (le parole dopo non si vedono) */
+.reveal svg.att { display: block; width: 100%; max-width: 960px; margin: 0 auto; }
+.reveal .att-q { stroke: var(--accent-2); stroke-linecap: round; }
+.reveal .att-qbox { fill: var(--accent-2); }
+.reveal .att-qt { fill: var(--bg); font-size: 22px; font-weight: 700; }
+.reveal .att-tok { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
+.reveal .att-cell { fill: var(--accent-2); }
+.reveal .att-row { fill: none; stroke: var(--text); stroke-width: 3; }
+.reveal .att-v { fill: var(--text); font-size: 17px; font-weight: 600; }
+.reveal .att-v.in { fill: var(--bg); font-weight: 800; }
+.reveal .att-dot { fill: var(--muted); font-size: 20px; }
+.reveal .att-c, .reveal .att-r { fill: var(--text); font-size: 21px; }
+.reveal .att-c.key, .reveal .att-r.key { font-weight: 800; }
+.reveal .att-ax { fill: var(--muted); font-size: 18px; font-weight: 700; }
+.reveal .att-side { fill: var(--muted); font-size: 18px; }
+/* «Query, Key, Value»: da dove viene la matrice di «Transformer»; ingresso e uscita neutri, Q/K/V ottanio tenue,
+   punteggi e softmax (la matrice, il messaggio) ottanio pieni; come in «Query, Key, Value» di Agentic AI, in disegno */
+.reveal svg.qkv { display: block; width: 100%; max-width: 930px; margin: 0.2em auto 0; }
+.reveal .qkv-n { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.reveal .qkv-p { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2.5; }
+.reveal .qkv-h { fill: var(--accent-2); }
+.reveal .qkv-t { fill: var(--text); font-size: 25px; font-weight: 700; }
+.reveal .qkv-s { fill: var(--muted); font-size: 19px; }
+.reveal .qkv-t.in, .reveal .qkv-s.in { fill: var(--bg); }
+.reveal .qkv-ln { stroke: var(--muted); stroke-width: 2.5; }
+.reveal .qkv-ah { fill: var(--muted); }
+.reveal .qkv-w { fill: var(--muted); font-size: 18px; font-style: italic; }
+/* più aria tra la formula e la spiegazione dentro i riquadri */
+.reveal .qkv-t { transform: translateY(-5px); }
+.reveal .qkv-s { transform: translateY(6px); }
+.reveal .var-foot.sm { font-size: 0.6em; }  /* «Query, Key, Value»: la frase della biblioteca, più piccola, stesso colore */
+/* «LLM»: la parola successiva (sul modello dato dall'autore): l'input con lo spazio vuoto, le candidate con barra e
+   percentuale; la prima ottanio piena, le altre tenui. Un solo esempio (one), più grande; la barra più lunga è la prima */
+.reveal .nwp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; max-width: 1200px; margin: 0.6em auto 0.4em; text-align: left; }
+.reveal .nw { padding: 0.5em 0.7em; border-radius: 12px; background: var(--node); }
+.reveal .nw-lab { margin: 0.3em 0 0.15em; font-size: 0.42em; color: var(--muted); }
+.reveal .nw-in { margin-bottom: 0.4em; font-size: 0.56em; color: var(--text); white-space: nowrap; }
+.reveal .nw-gap { display: inline-block; width: 2em; border-bottom: 2px solid var(--text); }
+.reveal .nw-row { display: grid; grid-template-columns: 5.4em 1fr 2.6em; align-items: center; gap: 0.4em; margin: 0.12em 0; font-size: 0.48em; }
+.reveal .nw-row code { font-family: ui-monospace, monospace; color: var(--muted); background: none; padding: 0; font-size: 1em; }
+.reveal .nw-row.top code { color: var(--text); font-weight: 700; }
+.reveal .nw-bar { height: 0.7em; width: calc(var(--p) * 1%); min-width: 4px; border-radius: 6px; background: var(--accent-2-soft); }
+.reveal .nw-row.top .nw-bar { background: var(--accent-2); }
+.reveal .nw-row b { text-align: right; font-weight: 600; color: var(--muted); }
+.reveal .nw-row.top b { color: var(--text); font-weight: 700; }
+.reveal .nwp.one { grid-template-columns: 1fr; max-width: 820px; }
+.reveal .nwp.one .nw { padding: 0.8em 1.4em 1.1em; }
+.reveal .nwp.one .nw-lab { font-size: 0.5em; }
+.reveal .nwp.one .nw-in { font-size: 0.95em; margin-bottom: 0.6em; }
+.reveal .nwp.one .nw-row { grid-template-columns: 5em 1fr 3em; font-size: 0.72em; margin: 0.5em 0; }
+.reveal .nwp.one .nw-bar { height: 0.8em; }
+
+/* Discesa dentro le ellissi («AI» … «LLM»): in alto a sinistra, sotto l'etichetta della sezione, le ellissi di
+   «Non sono sinonimi» in piccolo, con i nomi (AI, ML, DL, TR, LLM) e il livello della pagina pieno in ottanio: «sei qui».
+   Sta nello sfondo della slide (pin-bg, shared/decor.js), stesso punto in ogni pagina */
+.reveal svg.where { position: absolute; top: 56px; left: 18px; width: 132px; height: auto; margin: 0; }
+.reveal .where-e { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.reveal .where-e.on { fill: var(--accent-2); stroke: var(--accent-2); }
+.reveal .where-t { fill: var(--text); font: 700 26px var(--r-main-font); }
+.reveal .where-t.on { fill: var(--bg); }
+/* Disegni decorativi più leggeri (opacità comune 0,35 in theme.css): con l'ottanio e i disegni spaziali, fitti di
+   linee, sembravano più forti che in Agentic AI. La dimensione dimezzata è in img/sprite/decor.json (scale) */
+.reveal .backgrounds .decor { opacity: 0.30; }
+
+/* «Continua il testo» e le due «Fine tuning»: le slide di Agentic AI («Il token successivo», «Fine tuning») con i colori
+   di questo deck: prompt neutro, risposta del modello ottanio tenue, il token nuovo e la risposta finale ottanio pieni,
+   i token speciali nel colore del testo (struttura), il programma tratteggiato (non è il modello) */
+.reveal svg.lx { display: block; width: 100%; max-width: 1180px; margin: 0.6em auto 0.2em; overflow: visible; }
+.reveal .lx-chip { stroke-width: 2.5; }
+.reveal .lx-chip.p { fill: var(--bg); stroke: var(--muted); }
+.reveal .lx-chip.r { fill: var(--accent-2-soft); stroke: var(--accent-2); }
+.reveal .lx-chip.out { fill: var(--accent-2); stroke: var(--accent-2); }
+.reveal .lx-chip.base { fill: var(--bg); stroke: var(--muted); stroke-dasharray: 6 4; }
+.reveal .lx-chip.sp { fill: var(--text); stroke: var(--text); }
+.reveal .lx-chip.prog { fill: var(--surface); stroke: var(--muted); stroke-dasharray: 6 4; }
+.reveal .lx-tok { fill: var(--text); font-family: ui-monospace, monospace; font-size: 21px; text-anchor: middle; }
+.reveal .lx-tok.out, .reveal .lx-tok.sp { fill: var(--bg); font-weight: 700; }
+.reveal .lx-tok.base { fill: var(--muted); }
+.reveal .lx-br { fill: none; stroke: var(--muted); stroke-width: 2.5; }
+.reveal .lx-br.r { stroke: var(--accent-2); }
+.reveal .lx-bl { fill: var(--muted); font-size: 19px; font-weight: 700; text-anchor: middle; }
+.reveal .lx-bl.r { fill: var(--accent-2); }
+.reveal .lx-arr { fill: none; stroke: var(--muted); stroke-width: 3; }
+.reveal .lx-fill { fill: var(--muted); }
+.reveal .lx-fill-h { fill: var(--accent-2); }
+.reveal .lx-arc { fill: none; stroke: var(--accent-2); stroke-width: 3; }
+.reveal .lx-s { fill: var(--accent-2); font-size: 18px; font-weight: 700; }
+.reveal .lx-h { fill: var(--accent-2); font-size: 20px; font-weight: 700; }
+.reveal .lx-h.prog { fill: var(--muted); }
+.reveal .lx-n { fill: var(--muted); font-size: 18px; }
+.reveal .lx-id { fill: var(--muted); font-family: ui-monospace, monospace; font-size: 15px; text-anchor: middle; }
+.reveal .lx-back { fill: none; stroke: var(--muted); stroke-width: 3; stroke-dasharray: 6 4; }
+.reveal .lx-back-l { fill: var(--muted); font-size: 18px; font-weight: 700; }
+.reveal .lx-loop { margin: 0.2em 0 0.3em; font-size: 0.65em; font-weight: 700; color: var(--accent-2); }
+/* «Come fa un LLM a rispondere a una domanda?»: la «Black box» di Agentic AI (cli-frame, agent-core black iface,
+   seg-row): da fuori si vedono solo domanda, risposta e interfaccia; più spazio sotto per l'interfaccia */
+.reveal .cli-frame.bb { margin-bottom: 4.2em; }
+.reveal .cli-frame.bb .agent-io.wide { width: 9.5em; font-size: 0.75em; }
+/* «L'LLM in una slide»: i token del testo; sotto, il vettore di ognuno (4 numeri di esempio, grigio: fissati dal
+   training); sotto ancora la riga dell'attenzione dell'ultimo token (ottanio, più scura dove il peso è alto, come la
+   matrice di «Transformer»: si ricalcola a ogni token nuovo); a destra le probabilità del token successivo */
+.reveal svg.tx { display: block; width: 100%; max-width: 1100px; margin: 0.2em auto 0; overflow: visible; }
+.reveal .tx-h { fill: var(--accent-2); font-size: 20px; font-weight: 700; }
+.reveal .tx-chip { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.reveal .tx-chip.q { stroke: var(--accent-2); stroke-width: 3.5; }
+.reveal .tx-tok { fill: var(--text); font-family: ui-monospace, monospace; font-size: 21px; text-anchor: middle; }
+.reveal .tx-tok.q { font-weight: 700; }
+.reveal .tx-w { fill: var(--text); font-size: 19px; font-weight: 700; text-anchor: middle; }
+.reveal .tx-w.in { fill: var(--bg); }
+.reveal .tx-a { fill: var(--accent-2); }
+.reveal .tx-l { fill: var(--text); font-size: 20px; font-weight: 700; text-anchor: end; }
+.reveal .tx-ls { fill: var(--muted); font-size: 17px; text-anchor: end; }
+.reveal .tx-l.at, .reveal .tx-ls.at { fill: var(--accent-2); }
+.reveal .tx-v { fill: var(--muted); }
+.reveal .tx-arr { fill: none; stroke: var(--muted); stroke-width: 3; }
+.reveal .tx-fm { fill: var(--muted); }
+.reveal .tx-c { fill: var(--muted); font-family: ui-monospace, monospace; font-size: 19px; }
+.reveal .tx-c.hi { fill: var(--text); font-weight: 700; }
+.reveal .tx-bar { fill: var(--accent-2-soft); }
+.reveal .tx-bar.hi { fill: var(--accent-2); }
+.reveal .tx-pp { fill: var(--muted); font-size: 16px; font-weight: 600; }
+.reveal .tx-pp.hi { fill: var(--text); font-weight: 800; }
+/* Chiusura con una domanda lunga («Come fa un LLM a rispondere a una domanda?»): titolo più piccolo, per non finire
+   sotto la fascia «Risposta N» */
+.reveal section.closing.long h2 { font-size: 1.4em; padding-right: 2.2em; }

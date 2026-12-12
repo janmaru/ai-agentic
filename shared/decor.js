@@ -29,6 +29,8 @@ window.Decor = {
     // Stessa area per tutti i disegni (in vw²), così nessuno risulta più piccolo degli altri: è la grandezza massima,
     // ridotta poi sulla slide se il disegno toccherebbe il contenuto.
     const AREA = 160, MAX_SIDE = 15;
+    // Scala del deck (decor.json, "scale"): 0.5 = disegni grandi la metà, in copertina e nelle pagine. Senza, 1.
+    const SCALE = typeof conf.scale === 'number' ? conf.scale : 1;
     // Distanza minima dal contenuto (in px dello schermo) e riduzione massima: sotto MIN_FIT il disegno non compare.
     const GAP = 12, MIN_FIT = 0.4;
 
@@ -72,8 +74,8 @@ window.Decor = {
       const [x, y, w, h] = sprite.box;
       let width = Math.sqrt(AREA * w / h), height = Math.sqrt(AREA * h / w);
       const fit = Math.min(1, MAX_SIDE / Math.max(width, height));
-      width *= fit * scale;
-      height *= fit * scale;
+      width *= fit * scale * SCALE;
+      height *= fit * scale * SCALE;
       // Il bordo tagliato del pezzo deve combaciare con il bordo della slide: un pezzo
       // dal lato sinistro dell'immagine va riflesso quando sta a destra, e viceversa.
       const side = sprite.cut ? sprite.cut[1] : null;
@@ -115,7 +117,17 @@ window.Decor = {
         // quindi saltarne una sposterebbe le decorazioni di tutte le slide successive.
         const topTint = Math.floor(rand() * TINTS.length);
         const bottomTint = Math.floor(rand() * TINTS.length);
-        content.append(corner(SPRITES[top], topTint, 'top-right'));
+        // Una slide con la classe no-decor-top (<!-- .slide: class="no-decor-top" -->) non ha il disegno in alto a
+        // destra: serve quando lì c'è altro (oggi nessun deck la usa). Il disegno si estrae comunque, così le
+        // decorazioni delle slide successive non cambiano.
+        if (!slides[i] || !slides[i].classList.contains('no-decor-top')) {
+          content.append(corner(SPRITES[top], topTint, 'top-right'));
+        }
+        // Un elemento con la classe pin-bg passa dalla slide al suo sfondo: resta nello stesso punto in ogni pagina
+        // (la posizione la dà il CSS del deck), mentre il contenuto della slide si centra in verticale
+        // (in ai-afraid-to-ask, la mappa «sei qui» delle ellissi, in alto a sinistra).
+        const pin = slides[i] && slides[i].querySelector('.pin-bg');
+        if (pin) content.append(pin);
         // Una slide con la classe no-decor-bottom (<!-- .slide: class="no-decor-bottom" -->) non ha il disegno
         // in basso a sinistra: serve quando il contenuto arriva fin lì.
         if (!slides[i] || !slides[i].classList.contains('no-decor-bottom')) {

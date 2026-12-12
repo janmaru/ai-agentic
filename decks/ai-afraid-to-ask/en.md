@@ -17,12 +17,11 @@
 
 <div class="quotes">
   <div class="qt c0">“It's artificial intelligence.”</div>
-  <div class="qt c1">“It's just an algorithm.”</div>
-  <div class="qt c2">“It's a stochastic parrot.”</div>
+  <div class="qt c2">“It's just an algorithm.”</div>
   <div class="qt c3">“It's a search engine.”</div>
 </div>
 
-Note: Four phrases that go around on LinkedIn and in comments, each one taken apart by one of the following pages. “It's artificial intelligence”: LLM used as a synonym for AI, machine learning and deep learning; “It's just an algorithm”: as if someone had written the rules. Both are answered by the next page, “Not synonyms”. “Stochastic parrot”: the phrase is by Bender, Gebru, McMillan-Major and Mitchell (2021), often attributed to Chomsky, who in 2023 in the New York Times (with Roberts and Watumull) called it “a lumbering statistical engine for pattern matching”; it is half true, and it is the page on the next token. “It's a search engine”: in 11,429 real programming conversations (WildChat) several users expect web access, code execution and memory across sessions; it is the page on weights. Ask the audience: which of the four have you heard, or said, to a client?
+Note: Three phrases that go around on LinkedIn and in comments, each one taken apart by one of the following pages. “It's artificial intelligence”: LLM used as a synonym for AI, machine learning and deep learning; “It's just an algorithm”: as if someone had written the rules. Both are answered by the next page, “Not synonyms”. “It's a search engine”: in 11,429 real programming conversations (WildChat) several users expect web access, code execution and memory across sessions; it falls with the definition of LLM (the pages “LLM” and “The LLM in one slide”). Ask the audience: which of the three have you heard, or said, to a client?
 
 <!-- tags: all -->
 
@@ -60,6 +59,19 @@ Note: They are not synonyms: each term sits inside the previous one. AI is the w
 <!-- .slide: class="real" -->
 ## AI
 
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: AI, in the ellipses of “Not synonyms”">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e on"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
+<text x="200" y="34" text-anchor="middle" class="where-t on">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
+</svg>
+
 <p class="rm-q">Two ways to play chess.</p>
 
 <div class="coin-row chess">
@@ -67,52 +79,503 @@ Note: They are not synonyms: each term sits inside the previous one. AI is the w
 <figure><span class="vlab">AlphaZero, 2017</span><img src="img/alphazero.jpg" alt="Hundreds of small chessboards flow into a layered neural network, which points to a move on a large chessboard"><figcaption><b class="emp">Learns</b>Millions of games against itself,<br><b>60,000 positions per second</b></figcaption></figure>
 </div>
 
-<p class="var-foot">One calculates, the other has learned: both are AI.*</p>
-
-<p class="fn">* Under the European AI Act (recital 12) a system with only rules written by people is not an “AI system”.</p>
+<p class="var-foot">One calculates, the other has learned: both are AI.</p>
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## One token at a time
+## Machine learning
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: machine learning, in the ellipses of “Not synonyms”">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e on"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t on">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
+</svg>
+
+<p class="rm-q">Nobody writes the rules: the machine finds them in the examples.</p>
+
+<div class="mlv">
+  <div class="mlv-col">
+    <div class="mlv-lab">Classic programming*</div>
+    <div class="ml pair">
+      <div class="ml-col">
+        <div class="ml-box">Rules</div>
+        <div class="ml-box">Data</div>
+      </div>
+      <div class="agent-arrow">→</div>
+      <div class="ml-box focus det">Program</div>
+      <div class="agent-arrow">→</div>
+      <div class="ml-box">Answers</div>
+    </div>
+  </div>
+  <div class="mlv-col">
+    <div class="mlv-lab">Machine learning</div>
+    <div class="ml pair">
+      <div class="ml-col">
+        <div class="ml-box">Data</div>
+        <div class="ml-box">Answers</div>
+      </div>
+      <div class="agent-arrow">→</div>
+      <div class="ml-box">Training</div>
+      <div class="agent-arrow">→</div>
+      <div class="ml-box focus det">Rules: the model</div>
+    </div>
+  </div>
+</div>
+
+<p class="fn">* European AI Act, <b>art. 3(1)</b> (definition of “AI system”) and <b>recital 12</b>: a system with <b>only rules written by people</b> is not an “AI system”.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Deep learning
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: deep learning, in the ellipses of “Not synonyms”">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e on"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t on">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
+</svg>
+
+<p class="rm-q">Multilayer neural networks: from pixels to cat, one layer at a time.</p>
+
+<svg class="nn-svg dl" viewBox="-230 0 1410 440" role="img" aria-label="Neural network with three hidden layers: pixels as input, then edges, shapes and parts, as output cat with probability 0.94 and dog 0.05; some connections show their weight">
+<defs><marker id="dl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dl-ah"/></marker></defs>
+<image href="img/gatto-pixel.jpg" x="-225" y="125" width="190" height="200"><title>A sitting cat covered by a pixel grid</title></image>
+<line x1="-25" y1="225" x2="130" y2="225" class="dl-in" marker-end="url(#dl-a)"/>
+<polygon points="-140,239.4 -135.1,239.4 -159,355 -215,355" class="dl-cone"/>
+<rect x="-140.05" y="234.8" width="4.9" height="4.6" class="dl-px"/>
+<rect x="-215" y="355" width="56" height="56" rx="4" class="dl-pxbig"/>
+<text x="-148" y="373" class="dl-rgb">R 124</text>
+<text x="-148" y="393" class="dl-rgb">G 58</text>
+<text x="-148" y="413" class="dl-rgb">B 237</text>
+<line x1="170" y1="110" x2="400" y2="95" class="nn-edge"/>
+<line x1="170" y1="110" x2="400" y2="160" class="nn-edge hot"/>
+<line x1="170" y1="110" x2="400" y2="225" class="nn-edge"/>
+<line x1="170" y1="110" x2="400" y2="290" class="nn-edge"/>
+<line x1="170" y1="110" x2="400" y2="355" class="nn-edge"/>
+<line x1="170" y1="187" x2="400" y2="95" class="nn-edge"/>
+<line x1="170" y1="187" x2="400" y2="160" class="nn-edge"/>
+<line x1="170" y1="187" x2="400" y2="225" class="nn-edge"/>
+<line x1="170" y1="187" x2="400" y2="290" class="nn-edge"/>
+<line x1="170" y1="187" x2="400" y2="355" class="nn-edge"/>
+<line x1="170" y1="263" x2="400" y2="95" class="nn-edge"/>
+<line x1="170" y1="263" x2="400" y2="160" class="nn-edge"/>
+<line x1="170" y1="263" x2="400" y2="225" class="nn-edge"/>
+<line x1="170" y1="263" x2="400" y2="290" class="nn-edge"/>
+<line x1="170" y1="263" x2="400" y2="355" class="nn-edge"/>
+<line x1="170" y1="340" x2="400" y2="95" class="nn-edge"/>
+<line x1="170" y1="340" x2="400" y2="160" class="nn-edge"/>
+<line x1="170" y1="340" x2="400" y2="225" class="nn-edge"/>
+<line x1="170" y1="340" x2="400" y2="290" class="nn-edge"/>
+<line x1="170" y1="340" x2="400" y2="355" class="nn-edge"/>
+<line x1="400" y1="95" x2="590" y2="95" class="nn-edge"/>
+<line x1="400" y1="95" x2="590" y2="160" class="nn-edge"/>
+<line x1="400" y1="95" x2="590" y2="225" class="nn-edge"/>
+<line x1="400" y1="95" x2="590" y2="290" class="nn-edge"/>
+<line x1="400" y1="95" x2="590" y2="355" class="nn-edge"/>
+<line x1="400" y1="160" x2="590" y2="95" class="nn-edge"/>
+<line x1="400" y1="160" x2="590" y2="160" class="nn-edge"/>
+<line x1="400" y1="160" x2="590" y2="225" class="nn-edge"/>
+<line x1="400" y1="160" x2="590" y2="290" class="nn-edge"/>
+<line x1="400" y1="160" x2="590" y2="355" class="nn-edge"/>
+<line x1="400" y1="225" x2="590" y2="95" class="nn-edge"/>
+<line x1="400" y1="225" x2="590" y2="160" class="nn-edge"/>
+<line x1="400" y1="225" x2="590" y2="225" class="nn-edge hot"/>
+<line x1="400" y1="225" x2="590" y2="290" class="nn-edge"/>
+<line x1="400" y1="225" x2="590" y2="355" class="nn-edge"/>
+<line x1="400" y1="290" x2="590" y2="95" class="nn-edge"/>
+<line x1="400" y1="290" x2="590" y2="160" class="nn-edge"/>
+<line x1="400" y1="290" x2="590" y2="225" class="nn-edge"/>
+<line x1="400" y1="290" x2="590" y2="290" class="nn-edge"/>
+<line x1="400" y1="290" x2="590" y2="355" class="nn-edge"/>
+<line x1="400" y1="355" x2="590" y2="95" class="nn-edge"/>
+<line x1="400" y1="355" x2="590" y2="160" class="nn-edge"/>
+<line x1="400" y1="355" x2="590" y2="225" class="nn-edge"/>
+<line x1="400" y1="355" x2="590" y2="290" class="nn-edge"/>
+<line x1="400" y1="355" x2="590" y2="355" class="nn-edge"/>
+<line x1="590" y1="95" x2="780" y2="95" class="nn-edge"/>
+<line x1="590" y1="95" x2="780" y2="160" class="nn-edge"/>
+<line x1="590" y1="95" x2="780" y2="225" class="nn-edge"/>
+<line x1="590" y1="95" x2="780" y2="290" class="nn-edge"/>
+<line x1="590" y1="95" x2="780" y2="355" class="nn-edge"/>
+<line x1="590" y1="160" x2="780" y2="95" class="nn-edge"/>
+<line x1="590" y1="160" x2="780" y2="160" class="nn-edge"/>
+<line x1="590" y1="160" x2="780" y2="225" class="nn-edge"/>
+<line x1="590" y1="160" x2="780" y2="290" class="nn-edge hot"/>
+<line x1="590" y1="160" x2="780" y2="355" class="nn-edge"/>
+<line x1="590" y1="225" x2="780" y2="95" class="nn-edge"/>
+<line x1="590" y1="225" x2="780" y2="160" class="nn-edge"/>
+<line x1="590" y1="225" x2="780" y2="225" class="nn-edge"/>
+<line x1="590" y1="225" x2="780" y2="290" class="nn-edge"/>
+<line x1="590" y1="225" x2="780" y2="355" class="nn-edge"/>
+<line x1="590" y1="290" x2="780" y2="95" class="nn-edge"/>
+<line x1="590" y1="290" x2="780" y2="160" class="nn-edge"/>
+<line x1="590" y1="290" x2="780" y2="225" class="nn-edge"/>
+<line x1="590" y1="290" x2="780" y2="290" class="nn-edge"/>
+<line x1="590" y1="290" x2="780" y2="355" class="nn-edge"/>
+<line x1="590" y1="355" x2="780" y2="95" class="nn-edge"/>
+<line x1="590" y1="355" x2="780" y2="160" class="nn-edge"/>
+<line x1="590" y1="355" x2="780" y2="225" class="nn-edge"/>
+<line x1="590" y1="355" x2="780" y2="290" class="nn-edge"/>
+<line x1="590" y1="355" x2="780" y2="355" class="nn-edge"/>
+<line x1="780" y1="95" x2="980" y2="170" class="nn-edge"/>
+<line x1="780" y1="95" x2="980" y2="280" class="nn-edge"/>
+<line x1="780" y1="160" x2="980" y2="170" class="nn-edge"/>
+<line x1="780" y1="160" x2="980" y2="280" class="nn-edge"/>
+<line x1="780" y1="225" x2="980" y2="170" class="nn-edge"/>
+<line x1="780" y1="225" x2="980" y2="280" class="nn-edge"/>
+<line x1="780" y1="290" x2="980" y2="170" class="nn-edge hot"/>
+<line x1="780" y1="290" x2="980" y2="280" class="nn-edge"/>
+<line x1="780" y1="355" x2="980" y2="170" class="nn-edge"/>
+<line x1="780" y1="355" x2="980" y2="280" class="nn-edge"/>
+<text x="285" y="125" class="nn-w">0.8</text>
+<text x="495" y="215" class="nn-w">−0.3</text>
+<text x="685" y="215" class="nn-w">1.2</text>
+<text x="880" y="220" class="nn-w">−0.7</text>
+<text x="170" y="30" class="nn-h" text-anchor="middle">input</text>
+<text x="170" y="58" class="nn-hs" text-anchor="middle">pixels</text>
+<circle cx="170" cy="110" r="20" class="nn-bg"/><circle cx="170" cy="110" r="20" class="nn-node edge"/>
+<circle cx="170" cy="187" r="20" class="nn-bg"/><circle cx="170" cy="187" r="20" class="nn-node edge"/>
+<circle cx="170" cy="263" r="20" class="nn-bg"/><circle cx="170" cy="263" r="20" class="nn-node edge"/>
+<circle cx="170" cy="340" r="20" class="nn-bg"/><circle cx="170" cy="340" r="20" class="nn-node edge"/>
+<text x="400" y="30" class="nn-h" text-anchor="middle">layer 1</text>
+<text x="400" y="58" class="nn-hs" text-anchor="middle">edges</text>
+<circle cx="400" cy="95" r="20" class="nn-bg"/><circle cx="400" cy="95" r="20" class="nn-node"/>
+<circle cx="400" cy="160" r="20" class="nn-bg"/><circle cx="400" cy="160" r="20" class="nn-node"/>
+<circle cx="400" cy="225" r="20" class="nn-bg"/><circle cx="400" cy="225" r="20" class="nn-node"/>
+<circle cx="400" cy="290" r="20" class="nn-bg"/><circle cx="400" cy="290" r="20" class="nn-node"/>
+<circle cx="400" cy="355" r="20" class="nn-bg"/><circle cx="400" cy="355" r="20" class="nn-node"/>
+<text x="590" y="30" class="nn-h" text-anchor="middle">layer 2</text>
+<text x="590" y="58" class="nn-hs" text-anchor="middle">shapes</text>
+<circle cx="590" cy="95" r="20" class="nn-bg"/><circle cx="590" cy="95" r="20" class="nn-node"/>
+<circle cx="590" cy="160" r="20" class="nn-bg"/><circle cx="590" cy="160" r="20" class="nn-node"/>
+<circle cx="590" cy="225" r="20" class="nn-bg"/><circle cx="590" cy="225" r="20" class="nn-node"/>
+<circle cx="590" cy="290" r="20" class="nn-bg"/><circle cx="590" cy="290" r="20" class="nn-node"/>
+<circle cx="590" cy="355" r="20" class="nn-bg"/><circle cx="590" cy="355" r="20" class="nn-node"/>
+<text x="780" y="30" class="nn-h" text-anchor="middle">layer 3</text>
+<text x="780" y="58" class="nn-hs" text-anchor="middle">parts</text>
+<circle cx="780" cy="95" r="20" class="nn-bg"/><circle cx="780" cy="95" r="20" class="nn-node"/>
+<circle cx="780" cy="160" r="20" class="nn-bg"/><circle cx="780" cy="160" r="20" class="nn-node"/>
+<circle cx="780" cy="225" r="20" class="nn-bg"/><circle cx="780" cy="225" r="20" class="nn-node"/>
+<circle cx="780" cy="290" r="20" class="nn-bg"/><circle cx="780" cy="290" r="20" class="nn-node"/>
+<circle cx="780" cy="355" r="20" class="nn-bg"/><circle cx="780" cy="355" r="20" class="nn-node"/>
+<text x="980" y="30" class="nn-h" text-anchor="middle">output</text>
+<circle cx="980" cy="170" r="20" class="nn-bg"/><circle cx="980" cy="170" r="20" class="nn-node out"/>
+<circle cx="980" cy="280" r="20" class="nn-bg"/><circle cx="980" cy="280" r="20" class="nn-node edge"/>
+<text x="1016" y="179" class="nn-tok key">cat 0.94</text>
+<text x="1016" y="289" class="nn-tok">dog 0.05</text>
+<path d="M380 385 V398 H800 V385" class="nn-brace"/>
+<text x="590" y="432" class="nn-hs" text-anchor="middle">hidden layers: “deep” means many</text>
+</svg>
+
+<p class="var-foot">Each connection is a weight, a number: learning means finding the right ones.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Transformer
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: transformer, in the ellipses of “Not synonyms”">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e on"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t on">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
+</svg>
+
+<p class="rm-q">Attention: each word weighs all the ones before it.</p>
+
+<svg class="att" viewBox="0 0 1100 500" role="img" aria-label="Attention matrix of “The cat doesn't jump because it's tired”: from the query “tired” lines go to every word, thicker where the weight is high (52% to “cat”); below, the matrix with the weights in percent of each word towards the ones before it">
+<text x="917.0" y="18" class="att-ax" text-anchor="middle">query</text>
+<line x1="917.0" y1="66" x2="209.0" y2="150" class="att-q" stroke-width="1.4" stroke-opacity="0.40"/>
+<line x1="917.0" y1="66" x2="327.0" y2="150" class="att-q" stroke-width="7.2" stroke-opacity="1.00"/>
+<line x1="917.0" y1="66" x2="445.0" y2="150" class="att-q" stroke-width="1.6" stroke-opacity="0.43"/>
+<line x1="917.0" y1="66" x2="563.0" y2="150" class="att-q" stroke-width="2.4" stroke-opacity="0.55"/>
+<line x1="917.0" y1="66" x2="681.0" y2="150" class="att-q" stroke-width="1.7" stroke-opacity="0.45"/>
+<line x1="917.0" y1="66" x2="799.0" y2="150" class="att-q" stroke-width="2.7" stroke-opacity="0.58"/>
+<line x1="917.0" y1="66" x2="917.0" y2="150" class="att-q" stroke-width="2.0" stroke-opacity="0.48"/>
+<rect x="859.0" y="26" width="116" height="40" rx="10" class="att-qbox"/><text x="917.0" y="54" class="att-qt" text-anchor="middle">tired</text>
+<text x="150" y="88" class="att-side">thickness = attention weight</text>
+<rect x="156" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="209.0" y="178" class="att-c" text-anchor="middle">The</text>
+<rect x="274" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="327.0" y="178" class="att-c key" text-anchor="middle">cat</text>
+<rect x="392" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="445.0" y="178" class="att-c" text-anchor="middle">doesn't</text>
+<rect x="510" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="563.0" y="178" class="att-c" text-anchor="middle">jump</text>
+<rect x="628" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="681.0" y="178" class="att-c" text-anchor="middle">because</text>
+<rect x="746" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="799.0" y="178" class="att-c" text-anchor="middle">it's</text>
+<rect x="864" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="917.0" y="178" class="att-c" text-anchor="middle">tired</text>
+<text x="138" y="254.5" class="att-r" text-anchor="end">The</text>
+<rect x="152" y="234" width="114" height="27" rx="4" class="att-cell" fill-opacity="1.00"/>
+<text x="209.0" y="253.5" class="att-v in" text-anchor="middle">100</text>
+<text x="327.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
+<text x="445.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
+<text x="563.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
+<text x="681.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
+<text x="799.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
+<text x="917.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
+<text x="138" y="285.5" class="att-r" text-anchor="end">cat</text>
+<rect x="152" y="265" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.48"/>
+<text x="209.0" y="284.5" class="att-v" text-anchor="middle">30</text>
+<rect x="270" y="265" width="114" height="27" rx="4" class="att-cell" fill-opacity="1.00"/>
+<text x="327.0" y="284.5" class="att-v in" text-anchor="middle">70</text>
+<text x="445.0" y="284.5" class="att-dot" text-anchor="middle">·</text>
+<text x="563.0" y="284.5" class="att-dot" text-anchor="middle">·</text>
+<text x="681.0" y="284.5" class="att-dot" text-anchor="middle">·</text>
+<text x="799.0" y="284.5" class="att-dot" text-anchor="middle">·</text>
+<text x="917.0" y="284.5" class="att-dot" text-anchor="middle">·</text>
+<text x="138" y="316.5" class="att-r" text-anchor="end">doesn't</text>
+<rect x="152" y="296" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.21"/>
+<text x="209.0" y="315.5" class="att-v" text-anchor="middle">10</text>
+<rect x="270" y="296" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.81"/>
+<text x="327.0" y="315.5" class="att-v in" text-anchor="middle">55</text>
+<rect x="388" y="296" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.55"/>
+<text x="445.0" y="315.5" class="att-v" text-anchor="middle">35</text>
+<text x="563.0" y="315.5" class="att-dot" text-anchor="middle">·</text>
+<text x="681.0" y="315.5" class="att-dot" text-anchor="middle">·</text>
+<text x="799.0" y="315.5" class="att-dot" text-anchor="middle">·</text>
+<text x="917.0" y="315.5" class="att-dot" text-anchor="middle">·</text>
+<text x="138" y="347.5" class="att-r" text-anchor="end">jump</text>
+<rect x="152" y="327" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.19"/>
+<text x="209.0" y="346.5" class="att-v" text-anchor="middle">8</text>
+<rect x="270" y="327" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.61"/>
+<text x="327.0" y="346.5" class="att-v in" text-anchor="middle">40</text>
+<rect x="388" y="327" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.24"/>
+<text x="445.0" y="346.5" class="att-v" text-anchor="middle">12</text>
+<rect x="506" y="327" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.61"/>
+<text x="563.0" y="346.5" class="att-v in" text-anchor="middle">40</text>
+<text x="681.0" y="346.5" class="att-dot" text-anchor="middle">·</text>
+<text x="799.0" y="346.5" class="att-dot" text-anchor="middle">·</text>
+<text x="917.0" y="346.5" class="att-dot" text-anchor="middle">·</text>
+<text x="138" y="378.5" class="att-r" text-anchor="end">because</text>
+<rect x="152" y="358" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.15"/>
+<text x="209.0" y="377.5" class="att-v" text-anchor="middle">5</text>
+<rect x="270" y="358" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.35"/>
+<text x="327.0" y="377.5" class="att-v" text-anchor="middle">20</text>
+<rect x="388" y="358" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.21"/>
+<text x="445.0" y="377.5" class="att-v" text-anchor="middle">10</text>
+<rect x="506" y="358" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.55"/>
+<text x="563.0" y="377.5" class="att-v" text-anchor="middle">35</text>
+<rect x="624" y="358" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.48"/>
+<text x="681.0" y="377.5" class="att-v" text-anchor="middle">30</text>
+<text x="799.0" y="377.5" class="att-dot" text-anchor="middle">·</text>
+<text x="917.0" y="377.5" class="att-dot" text-anchor="middle">·</text>
+<text x="138" y="409.5" class="att-r" text-anchor="end">it's</text>
+<rect x="152" y="389" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.12"/>
+<text x="209.0" y="408.5" class="att-v" text-anchor="middle">3</text>
+<rect x="270" y="389" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.72"/>
+<text x="327.0" y="408.5" class="att-v in" text-anchor="middle">48</text>
+<rect x="388" y="389" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.21"/>
+<text x="445.0" y="408.5" class="att-v" text-anchor="middle">10</text>
+<rect x="506" y="389" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.27"/>
+<text x="563.0" y="408.5" class="att-v" text-anchor="middle">14</text>
+<rect x="624" y="389" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.28"/>
+<text x="681.0" y="408.5" class="att-v" text-anchor="middle">15</text>
+<rect x="742" y="389" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.21"/>
+<text x="799.0" y="408.5" class="att-v" text-anchor="middle">10</text>
+<text x="917.0" y="408.5" class="att-dot" text-anchor="middle">·</text>
+<text x="138" y="440.5" class="att-r key" text-anchor="end">tired</text>
+<rect x="152" y="420" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.12"/>
+<text x="209.0" y="439.5" class="att-v" text-anchor="middle">3</text>
+<rect x="270" y="420" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.77"/>
+<text x="327.0" y="439.5" class="att-v in" text-anchor="middle">52</text>
+<rect x="388" y="420" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.15"/>
+<text x="445.0" y="439.5" class="att-v" text-anchor="middle">5</text>
+<rect x="506" y="420" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.24"/>
+<text x="563.0" y="439.5" class="att-v" text-anchor="middle">12</text>
+<rect x="624" y="420" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.16"/>
+<text x="681.0" y="439.5" class="att-v" text-anchor="middle">6</text>
+<rect x="742" y="420" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.27"/>
+<text x="799.0" y="439.5" class="att-v" text-anchor="middle">14</text>
+<rect x="860" y="420" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.19"/>
+<text x="917.0" y="439.5" class="att-v" text-anchor="middle">8</text>
+<rect x="150" y="418" width="826" height="31" rx="5" class="att-row"/>
+<text x="150" y="479" class="att-side">each row sums to 100 · nothing above the diagonal: a word cannot see the ones after it</text>
+</svg>
+
+<p class="var-foot">The attention matrix is recomputed for every text, in every layer.*</p>
+
+<p class="fn">* Example values; in real models the rows are tokens and there are many matrices, one per attention “head”.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Query, Key, Value
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: transformer, in the ellipses of “Not synonyms”">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e on"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t on">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
+</svg>
+
+<p class="rm-q">Where the matrix comes from: three readings of the same text.</p>
+
+<svg class="qkv" viewBox="0 0 1000 470" role="img" aria-label="Attention diagram: from the input text X three multiplications by learned weights give Query, Key and Value; Query times Key transposed gives the score matrix, the softmax per row turns it into the weights of the previous page, and the output is the weighted sum of the Values">
+<defs><marker id="qkv-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="qkv-ah"/></marker></defs>
+<line x1="500" y1="80" x2="175" y2="118" class="qkv-ln" marker-end="url(#qkv-a)"/>
+<line x1="500" y1="80" x2="500" y2="118" class="qkv-ln" marker-end="url(#qkv-a)"/>
+<line x1="500" y1="80" x2="825" y2="118" class="qkv-ln" marker-end="url(#qkv-a)"/>
+<line x1="175" y1="198" x2="300" y2="244" class="qkv-ln" marker-end="url(#qkv-a)"/>
+<line x1="500" y1="198" x2="380" y2="244" class="qkv-ln" marker-end="url(#qkv-a)"/>
+<line x1="340" y1="324" x2="340" y2="348" class="qkv-ln" marker-end="url(#qkv-a)"/>
+<path d="M340 428 V448 H600" class="qkv-ln" marker-end="url(#qkv-a)" fill="none"/>
+<line x1="825" y1="198" x2="825" y2="385" class="qkv-ln" marker-end="url(#qkv-a)"/>
+<rect x="380" y="0" width="240" height="80" rx="12" class="qkv-n"/><text x="500.0" y="41.0" class="qkv-t" text-anchor="middle">Input text X</text><text x="500.0" y="67.0" class="qkv-s" text-anchor="middle">n tokens × d numbers</text>
+<rect x="25" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="175.0" y="155.0" class="qkv-t" text-anchor="middle">Q = X · W<tspan baseline-shift="sub" font-size="70%">Q</tspan></text><text x="175.0" y="183.0" class="qkv-s" text-anchor="middle">question: what do I look for?</text>
+<rect x="355" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="500.0" y="155.0" class="qkv-t" text-anchor="middle">K = X · W<tspan baseline-shift="sub" font-size="70%">K</tspan></text><text x="500.0" y="183.0" class="qkv-s" text-anchor="middle">label: what do I offer?</text>
+<rect x="685" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="825.0" y="155.0" class="qkv-t" text-anchor="middle">V = X · W<tspan baseline-shift="sub" font-size="70%">V</tspan></text><text x="825.0" y="183.0" class="qkv-s" text-anchor="middle">content: what do I pass on?</text>
+<rect x="180" y="246" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="281.0" class="qkv-t in" text-anchor="middle">Scores = Q · Kᵀ</text><text x="340.0" y="309.0" class="qkv-s in" text-anchor="middle">n × n matrix</text>
+<rect x="180" y="350" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="385.0" class="qkv-t in" text-anchor="middle">Softmax per row</text><text x="340.0" y="413.0" class="qkv-s in" text-anchor="middle">the matrix of the previous page</text>
+<rect x="605" y="388" width="280" height="78" rx="12" class="qkv-n"/><text x="745.0" y="423.0" class="qkv-t" text-anchor="middle">Output</text><text x="745.0" y="451.0" class="qkv-s" text-anchor="middle">weighted sum of V</text>
+<text x="0" y="466" class="qkv-w">W: weights learned in training</text>
+</svg>
+
+<p class="var-foot sm">Like in a library: match the question to the labels and take the content of the best books.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## LLM
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: LLM, in the ellipses of “Not synonyms”">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
 
 <p class="rm-q">A single task: predict the next token. Then repeat.</p>
 
-<svg class="nxt" viewBox="0 0 1120 300" role="img" aria-label="The text “The cat climbed onto the” and the probabilities of the next token: roof, sofa, bed, table">
-<defs><marker id="nxt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="nxt-ah"/></marker></defs>
-<rect x="0" y="115" width="380" height="70" rx="12" class="nxt-ctx"/>
-<text x="190" y="160" text-anchor="middle" class="nxt-t">The cat climbed onto the</text>
-<line x1="390" y1="150" x2="490" y2="150" class="nxt-ln" marker-end="url(#nxt-a)"/>
-<text x="510" y="58" class="nxt-tok">roof</text><rect x="660" y="26" width="380" height="44" rx="8" class="nxt-bar hot"/><text x="1052" y="58" class="nxt-p">42%</text>
-<text x="510" y="128" class="nxt-tok">sofa</text><rect x="660" y="96" width="190" height="44" rx="8" class="nxt-bar"/><text x="862" y="128" class="nxt-p">21%</text>
-<text x="510" y="198" class="nxt-tok">bed</text><rect x="660" y="166" width="109" height="44" rx="8" class="nxt-bar"/><text x="781" y="198" class="nxt-p">12%</text>
-<text x="510" y="268" class="nxt-tok">table</text><rect x="660" y="236" width="72" height="44" rx="8" class="nxt-bar"/><text x="744" y="268" class="nxt-p">8%</text>
-</svg>
+<div class="nwp one">
+  <div class="nw">
+    <div class="nw-lab">Input</div>
+    <div class="nw-in">The cat doesn't jump because it's <span class="nw-gap"></span></div>
+    <div class="nw-lab">Probability of the next word</div>
+    <div class="nw-row top"><code>tired</code><span class="nw-bar" style="--p:100"></span><b>42%</b></div>
+    <div class="nw-row"><code>lazy</code><span class="nw-bar" style="--p:50"></span><b>21%</b></div>
+    <div class="nw-row"><code>hurt</code><span class="nw-bar" style="--p:28"></span><b>12%</b></div>
+    <div class="nw-row"><code>old</code><span class="nw-bar" style="--p:19"></span><b>8%</b></div>
+  </div>
+</div>
 
-<p class="var-foot">The chosen token is appended to the text, and it starts again.</p>
+<p class="var-foot sm">The model picks (almost always) the word at the top, appends it to the input and starts over from scratch.*</p>
 
-Note: That is all an LLM does: given the text so far, it computes a probability for each of the roughly 200,000 tokens in the vocabulary, picks one, appends it to the text and starts again. A 500-token answer is 500 turns of this loop. The percentages here are an example, not measured. Which token it picks, the most likely one or one at random among the most likely, is question 4 (“Why does the same question get different answers?”). Saying “it predicts the next word” does not mean “it is trivial”: to predict it well the model had to learn grammar, facts, styles, reasoning.
+<p class="fn">* Example percentages; in reality the choice is among about 200,000 tokens.</p>
+
+Note: That is all an LLM does: given the text so far, it computes a probability for each of the roughly 200,000 tokens in the vocabulary, picks one, appends it to the text and starts again. A 500-token answer is 500 turns of this loop. The percentages here are an example, not measured. Saying “it predicts the next word” does not mean “it is trivial”: to predict it well the model had to learn grammar, facts, styles, reasoning.
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## Weights, not a database
+## The LLM in one slide
 
-<p class="rm-q">Llama 3 70B (Meta, 2024): how much it read, how much it weighs.</p>
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: LLM, in the ellipses of “Not synonyms”">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
 
-<div class="wvs">
-  <div class="wv"><b>15 trillion</b><span>tokens read</span><span class="key">≈ 60 TB of text</span></div>
-  <div class="wv-arrow">→<span>training</span></div>
-  <div class="wv hot"><b>70 billion</b><span>weights</span><span class="key">≈ 140 GB</span></div>
-</div>
+<p class="rm-q">Vectors from training, attention recomputed at every token.</p>
 
-<p class="var-foot">About 400 times smaller: it does not keep the texts, it reconstructs their meaning.</p>
+<svg class="tx" viewBox="0 0 1200 330" role="img" aria-label="The tokens of “The cat doesn't jump because it's”; below each one its vector, which comes from training; further below the attention of “it's” towards each token, strongest towards “cat” (48%), from which the probabilities of the next token: tired 42%, lazy 21%, hurt 12%">
+<defs><marker id="tx-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tx-fm"/></marker></defs>
+<rect x="230" y="20" width="66" height="44" rx="8" class="tx-chip"/><text x="263.0" y="49" class="tx-tok">The</text>
+<rect x="253.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.57"/>
+<rect x="253.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.64"/>
+<rect x="253.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.90"/>
+<rect x="253.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.58"/>
+<rect x="230" y="228" width="66" height="44" rx="6" class="tx-a" fill-opacity="0.17"/><text x="263.0" y="257" class="tx-w">3%</text>
+<rect x="308" y="20" width="66" height="44" rx="8" class="tx-chip"/><text x="341.0" y="49" class="tx-tok">cat</text>
+<rect x="331.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.61"/>
+<rect x="331.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.66"/>
+<rect x="331.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.38"/>
+<rect x="331.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.61"/>
+<rect x="308" y="228" width="66" height="44" rx="6" class="tx-a" fill-opacity="1.00"/><text x="341.0" y="257" class="tx-w in">48%</text>
+<rect x="386" y="20" width="118" height="44" rx="8" class="tx-chip"/><text x="445.0" y="49" class="tx-tok">doesn't</text>
+<rect x="435.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.69"/>
+<rect x="435.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.81"/>
+<rect x="435.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.32"/>
+<rect x="435.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.46"/>
+<rect x="386" y="228" width="118" height="44" rx="6" class="tx-a" fill-opacity="0.32"/><text x="445.0" y="257" class="tx-w">10%</text>
+<rect x="516" y="20" width="79" height="44" rx="8" class="tx-chip"/><text x="555.5" y="49" class="tx-tok">jump</text>
+<rect x="545.5" y="86" width="20" height="22" class="tx-v" style="opacity:0.31"/>
+<rect x="545.5" y="112" width="20" height="22" class="tx-v" style="opacity:0.82"/>
+<rect x="545.5" y="138" width="20" height="22" class="tx-v" style="opacity:0.74"/>
+<rect x="545.5" y="164" width="20" height="22" class="tx-v" style="opacity:0.28"/>
+<rect x="516" y="228" width="79" height="44" rx="6" class="tx-a" fill-opacity="0.41"/><text x="555.5" y="257" class="tx-w">14%</text>
+<rect x="607" y="20" width="118" height="44" rx="8" class="tx-chip"/><text x="666.0" y="49" class="tx-tok">because</text>
+<rect x="656.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.94"/>
+<rect x="656.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.93"/>
+<rect x="656.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.71"/>
+<rect x="656.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.68"/>
+<rect x="607" y="228" width="118" height="44" rx="6" class="tx-a" fill-opacity="0.43"/><text x="666.0" y="257" class="tx-w">15%</text>
+<rect x="737" y="20" width="79" height="44" rx="8" class="tx-chip q"/><text x="776.5" y="49" class="tx-tok q">it's</text>
+<rect x="766.5" y="86" width="20" height="22" class="tx-v" style="opacity:0.36"/>
+<rect x="766.5" y="112" width="20" height="22" class="tx-v" style="opacity:0.26"/>
+<rect x="766.5" y="138" width="20" height="22" class="tx-v" style="opacity:0.62"/>
+<rect x="766.5" y="164" width="20" height="22" class="tx-v" style="opacity:0.29"/>
+<rect x="737" y="228" width="79" height="44" rx="6" class="tx-a" fill-opacity="0.32"/><text x="776.5" y="257" class="tx-w">10%</text>
+<text x="214" y="130" class="tx-l">vectors*</text><text x="214" y="154" class="tx-ls">from training, fixed</text>
+<text x="214" y="248" class="tx-l at">attention of “it's”</text><text x="214" y="272" class="tx-ls at">recomputed at every token</text>
+<path d="M826 250 H876" class="tx-arr" marker-end="url(#tx-m)"/>
+<text x="886" y="194" class="tx-h">probabilities</text>
+<text x="886" y="228" class="tx-c hi">tired</text><rect x="990" y="214" width="109" height="18" rx="5" class="tx-bar hi"/><text x="1107" y="229" class="tx-pp hi">42%</text>
+<text x="886" y="262" class="tx-c">lazy</text><rect x="990" y="248" width="55" height="18" rx="5" class="tx-bar"/><text x="1053" y="263" class="tx-pp">21%</text>
+<text x="886" y="296" class="tx-c">hurt</text><rect x="990" y="282" width="31" height="18" rx="5" class="tx-bar"/><text x="1029" y="297" class="tx-pp">12%</text>
+</svg>
 
-Note: Public figures for an open model: Llama 3 70B was pretrained on over 15 trillion tokens (Meta, 2024); at about 4 bytes per token that is 60 TB of text. The model is 70 billion numbers (the weights), 140 GB at 16 bits. There is no room to keep the texts: training adjusts the weights so they predict text well, and what remains is a lossy compression (Karpathy: “a lossy zip of the internet”). That is why it does not look things up: it reconstructs, and where it has seen little it reconstructs badly (question 5, making things up). And it only knows what was in the texts up to the collection date, the cutoff: anything else it can only know if we pass it in the context (or with a search tool, which is software around the model).
+<p class="lx-loop">↺ “tired” is appended to the text: attention is recomputed, and it starts again</p>
+
+<p class="fn">* 4-number vectors as an example: in Llama 3 70B they have 8,192. Attention weights and percentages are examples.</p>
 
 <!-- tags: all -->
 
@@ -128,7 +591,7 @@ Note: Public figures for an open model: Llama 3 70B was pretrained on over 15 tr
 <div class="takeaways">
   <div class="tk"><b>1</b><span>AI, machine learning, deep learning, LLM: nested, not synonyms.</span></div>
   <div class="tk"><b>2</b><span>A single task: the next token, one turn at a time.</span></div>
-  <div class="tk"><b>3</b><span>It knows what is in the weights, up to the cutoff: no archive to consult.</span></div>
+  <div class="tk"><b>3</b><span>To choose the next word it looks at all the preceding text and repeats the operation at every word.</span></div>
 </div>
 
 <div class="deep long">
@@ -138,7 +601,6 @@ Note: Public figures for an open model: Llama 3 70B was pretrained on over 15 tr
     <li><a href="https://ai.meta.com/blog/meta-llama-3/" target="_blank">Meta · “Introducing Meta Llama 3” (2024)</a></li>
     <li><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank">Karpathy · “Intro to Large Language Models” (video, 2023)</a></li>
     <li><a href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank">3Blue1Brown · “But what is a GPT?” (video, 2024)</a></li>
-    <li><a href="https://doi.org/10.1145/3442188.3445922" target="_blank">Bender et al. · “On the Dangers of Stochastic Parrots” (2021)</a></li>
     <li><a href="https://arxiv.org/abs/2510.25662" target="_blank">O'Brien et al. · user misconceptions, from WildChat (2025)</a></li>
     <li><a href="https://doi.org/10.1016/S0004-3702(01)00129-1" target="_blank">Campbell, Hoane, Hsu · “Deep Blue” (2002)</a></li>
     <li><a href="https://doi.org/10.1126/science.aar6404" target="_blank">Silver et al. · AlphaZero, “Science” (2018)</a></li>
@@ -151,10 +613,183 @@ Note: The answer to take home, also for a client: an LLM is a special case of de
 
 ---
 
-<!-- .slide: class="example q-open" data-section="2 · What language does an LLM think in?" -->
-## What language does an LLM think in?
+<!-- .slide: class="example q-open" data-section="2 · How does an LLM answer a question?" -->
+## How does an LLM answer a question?
 
 <div class="ex-corner q"><span>Question 2</span></div>
+
+<p class="rm-q">You often hear:</p>
+
+<div class="quotes">
+  <div class="qt c0">“It answers questions.”</div>
+  <div class="qt c3">“It's like Google.”</div>
+</div>
+
+Note: Two phrases that go around: the model “answers” like a person, or “it's like Google” and looks up the answer. The following pages open the box.
+
+<!-- tags: all -->
+
+---
+
+## Seen from outside
+
+<p class="rm-q">A question goes in, an answer comes out.</p>
+
+<div class="cli-frame bb">
+  <div class="agent">
+    <div class="agent-io wide">prompt<br><b>“Why doesn't the cat jump?”</b></div>
+    <div class="agent-arrow">→</div>
+    <div class="agent-core black iface">
+      <div class="black-q">LLM</div>
+      <div class="seg-row">
+        <div class="seg"><span class="seg-dot"></span>chat</div>
+        <div class="seg"><span class="seg-dot"></span>app</div>
+        <div class="seg"><span class="seg-dot"></span><code>API</code></div>
+      </div>
+      <div class="seg-caption">the interface: it defines how the question is handled</div>
+    </div>
+    <div class="agent-arrow">→</div>
+    <div class="agent-io out wide"><b>“Maybe it's tired.”</b></div>
+  </div>
+</div>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## It continues the text
+
+<p class="rm-q">It doesn't answer: it starts over from the prompt and adds a token.</p>
+
+<svg class="lx" viewBox="0 0 1180 250" role="img" aria-label="The prompt “Why doesn't the cat jump?” and the answer written so far, “Maybe it's”, token by token; an arc goes from the first token to the new token, “tired”">
+<defs><marker id="lx1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker><marker id="lx1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
+<rect x="20" y="80" width="62" height="56" rx="8" class="lx-chip p"/><text x="51.0" y="115.0" class="lx-tok p">Why</text>
+<rect x="88" y="80" width="114" height="56" rx="8" class="lx-chip p"/><text x="145.0" y="115.0" class="lx-tok p">doesn't</text>
+<rect x="208" y="80" width="62" height="56" rx="8" class="lx-chip p"/><text x="239.0" y="115.0" class="lx-tok p">the</text>
+<rect x="276" y="80" width="62" height="56" rx="8" class="lx-chip p"/><text x="307.0" y="115.0" class="lx-tok p">cat</text>
+<rect x="344" y="80" width="75" height="56" rx="8" class="lx-chip p"/><text x="381.5" y="115.0" class="lx-tok p">jump</text>
+<rect x="425" y="80" width="35" height="56" rx="8" class="lx-chip p"/><text x="442.5" y="115.0" class="lx-tok p">?</text>
+<rect x="480" y="80" width="88" height="56" rx="8" class="lx-chip r"/><text x="524.0" y="115.0" class="lx-tok r">Maybe</text>
+<rect x="574" y="80" width="75" height="56" rx="8" class="lx-chip r"/><text x="611.5" y="115.0" class="lx-tok r">it's</text>
+<path d="M20 66 V58 H460 V66" class="lx-br"/><text x="240.0" y="46" class="lx-bl">your prompt</text>
+<path d="M480 66 V58 H649 V66" class="lx-br r"/><text x="564.5" y="46" class="lx-bl r">the answer so far</text>
+<path d="M663 108 H709" class="lx-arr" marker-end="url(#lx1)"/>
+<rect x="721" y="80" width="88" height="56" rx="8" class="lx-chip out"/><text x="765.0" y="115.0" class="lx-tok out">tired</text>
+<path d="M50 140 V176 Q50 190 64 190 H751.0 Q765.0 190 765.0 176 V146" class="lx-arc" marker-end="url(#lx1h)"/><text x="70" y="216" class="lx-s">from scratch, from the first token</text>
+</svg>
+
+<p class="lx-loop">↺ “tired” is appended to the answer, and it starts again</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Fine tuning
+
+<p class="rm-q">The end of the prompt</p>
+
+<svg class="lx" viewBox="0 0 1240 280" role="img" aria-label="Two rows. The trained model, after “Why doesn't the cat jump?”, continues the text: “Why doesn't the dog bark? …”. After fine tuning, the prompt ends with the special token &lt;|endofprompt|&gt;, the model answers “Maybe it's tired.” and stops with &lt;|endoftext|&gt;">
+<defs><marker id="lx2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker><marker id="lx2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
+<text x="20" y="36" class="lx-h">trained model</text>
+<rect x="20" y="50" width="62" height="56" rx="8" class="lx-chip p"/><text x="51.0" y="85.0" class="lx-tok p">Why</text>
+<rect x="88" y="50" width="114" height="56" rx="8" class="lx-chip p"/><text x="145.0" y="85.0" class="lx-tok p">doesn't</text>
+<rect x="208" y="50" width="62" height="56" rx="8" class="lx-chip p"/><text x="239.0" y="85.0" class="lx-tok p">the</text>
+<rect x="276" y="50" width="62" height="56" rx="8" class="lx-chip p"/><text x="307.0" y="85.0" class="lx-tok p">cat</text>
+<rect x="344" y="50" width="75" height="56" rx="8" class="lx-chip p"/><text x="381.5" y="85.0" class="lx-tok p">jump</text>
+<rect x="425" y="50" width="35" height="56" rx="8" class="lx-chip p"/><text x="442.5" y="85.0" class="lx-tok p">?</text>
+<path d="M472 78 H512" class="lx-arr" marker-end="url(#lx2)"/>
+<rect x="524" y="50" width="62" height="56" rx="8" class="lx-chip base"/><text x="555.0" y="85.0" class="lx-tok base">Why</text>
+<rect x="592" y="50" width="114" height="56" rx="8" class="lx-chip base"/><text x="649.0" y="85.0" class="lx-tok base">doesn't</text>
+<rect x="712" y="50" width="62" height="56" rx="8" class="lx-chip base"/><text x="743.0" y="85.0" class="lx-tok base">the</text>
+<rect x="780" y="50" width="62" height="56" rx="8" class="lx-chip base"/><text x="811.0" y="85.0" class="lx-tok base">dog</text>
+<rect x="848" y="50" width="75" height="56" rx="8" class="lx-chip base"/><text x="885.5" y="85.0" class="lx-tok base">bark</text>
+<rect x="929" y="50" width="35" height="56" rx="8" class="lx-chip base"/><text x="946.5" y="85.0" class="lx-tok base">?</text>
+<rect x="970" y="50" width="35" height="56" rx="8" class="lx-chip base"/><text x="987.5" y="85.0" class="lx-tok base">…</text>
+<text x="524" y="36" class="lx-n">continues the text</text>
+<text x="20" y="176" class="lx-h">after fine tuning</text>
+<rect x="20" y="190" width="62" height="56" rx="8" class="lx-chip p"/><text x="51.0" y="225.0" class="lx-tok p">Why</text>
+<rect x="88" y="190" width="114" height="56" rx="8" class="lx-chip p"/><text x="145.0" y="225.0" class="lx-tok p">doesn't</text>
+<rect x="208" y="190" width="62" height="56" rx="8" class="lx-chip p"/><text x="239.0" y="225.0" class="lx-tok p">the</text>
+<rect x="276" y="190" width="62" height="56" rx="8" class="lx-chip p"/><text x="307.0" y="225.0" class="lx-tok p">cat</text>
+<rect x="344" y="190" width="75" height="56" rx="8" class="lx-chip p"/><text x="381.5" y="225.0" class="lx-tok p">jump</text>
+<rect x="425" y="190" width="35" height="56" rx="8" class="lx-chip p"/><text x="442.5" y="225.0" class="lx-tok p">?</text>
+<rect x="466" y="190" width="220" height="56" rx="8" class="lx-chip sp"/><text x="576.0" y="225.0" class="lx-tok sp">&lt;|endofprompt|&gt;</text>
+<text x="576.0" y="268" class="lx-id">200018</text>
+<path d="M698 218 H738" class="lx-arr" marker-end="url(#lx2)"/>
+<rect x="750" y="190" width="88" height="56" rx="8" class="lx-chip r"/><text x="794.0" y="225.0" class="lx-tok r">Maybe</text>
+<rect x="844" y="190" width="75" height="56" rx="8" class="lx-chip r"/><text x="881.5" y="225.0" class="lx-tok r">it's</text>
+<rect x="925" y="190" width="88" height="56" rx="8" class="lx-chip r"/><text x="969.0" y="225.0" class="lx-tok r">tired</text>
+<rect x="1019" y="190" width="35" height="56" rx="8" class="lx-chip r"/><text x="1036.5" y="225.0" class="lx-tok r">.</text>
+<rect x="1060" y="190" width="194" height="56" rx="8" class="lx-chip sp"/><text x="1157.0" y="225.0" class="lx-tok sp">&lt;|endoftext|&gt;</text>
+<text x="1157.0" y="268" class="lx-id">199999</text>
+<text x="750" y="176" class="lx-n">and stops</text>
+</svg>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Fine tuning
+
+<p class="rm-q">Stopping for a tool</p>
+
+<svg class="lx" viewBox="0 0 1240 440" role="img" aria-label="Three rows. The model, after “What's the weather in Cagliari?”, writes the call “weather: Cagliari” and stops. The program runs weather(Cagliari) and returns “18 °C, clear”, which goes back to the model. The model, with prompt, call and result in the context, answers “Cagliari: 18 °C, clear.” and stops">
+<defs><marker id="lx3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker><marker id="lx3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
+<text x="20" y="36" class="lx-h">the model</text>
+<rect x="20" y="50" width="431" height="56" rx="8" class="lx-chip p"/><text x="235.5" y="85.0" class="lx-tok p">What's the weather in Cagliari?</text>
+<path d="M463 78 H503" class="lx-arr" marker-end="url(#lx3)"/>
+<rect x="515" y="50" width="246" height="56" rx="8" class="lx-chip r"/><text x="638.0" y="85.0" class="lx-tok r">weather: Cagliari</text>
+<text x="777" y="85" class="lx-n">asks for the tool and stops</text>
+<path d="M638.0 110 V164" class="lx-arr" marker-end="url(#lx3)"/>
+<text x="515" y="184" class="lx-h prog">the program</text>
+<rect x="515" y="198" width="246" height="56" rx="8" class="lx-chip prog"/><text x="638.0" y="233.0" class="lx-tok prog">weather(Cagliari)</text>
+<path d="M773 226 H813" class="lx-arr" marker-end="url(#lx3)"/>
+<rect x="825" y="198" width="180" height="56" rx="8" class="lx-chip prog"/><text x="915.0" y="233.0" class="lx-tok prog">18 °C, clear</text>
+<text x="1021" y="233" class="lx-n">runs it and returns the result</text>
+<text x="20" y="358" class="lx-h">the model, with the result in the context</text>
+<rect x="20" y="372" width="431" height="56" rx="8" class="lx-chip p"/><text x="235.5" y="407.0" class="lx-tok p">What's the weather in Cagliari?</text>
+<rect x="457" y="372" width="246" height="56" rx="8" class="lx-chip r"/><text x="580.0" y="407.0" class="lx-tok r">weather: Cagliari</text>
+<rect x="709" y="372" width="180" height="56" rx="8" class="lx-chip prog"/><text x="799.0" y="407.0" class="lx-tok prog">18 °C, clear</text>
+<path d="M915.0 258 V312 H799.0 V366" class="lx-back" marker-end="url(#lx3h)"/><text x="929.0" y="300" class="lx-back-l">back to the model</text>
+<path d="M901 400 H941" class="lx-arr" marker-end="url(#lx3)"/>
+<rect x="953" y="372" width="326" height="56" rx="8" class="lx-chip out"/><text x="1116.0" y="407.0" class="lx-tok out">Cagliari: 18 °C, clear.</text>
+<text x="953" y="358" class="lx-n">answers and stops</text>
+</svg>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing long" data-section-end="2" -->
+## How does an LLM answer a question?
+
+<div class="ex-corner q"><span>Answer 2</span></div>
+
+<p class="answer">It doesn't answer: it continues the text, and fine tuning teaches it to stop.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>From outside it's a black box: question in, answer out.</span></div>
+  <div class="tk"><b>2</b><span>Inside it continues the text, one token at a time.</span></div>
+  <div class="tk"><b>3</b><span>Fine tuning teaches it where the prompt ends and when to ask for a tool.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Go deeper</span>
+  <ul>
+  </ul>
+</div>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example q-open" data-section="3 · What language does an LLM think in?" -->
+## What language does an LLM think in?
+
+<div class="ex-corner q"><span>Question 3</span></div>
 
 <p class="rm-q">You often hear: “it thinks in English, then translates.”</p>
 
@@ -451,10 +1086,10 @@ Note: The experiment comes from Anthropic's research “Tracing the thoughts of 
 
 ---
 
-<!-- .slide: class="example closing" data-section-end="2" -->
+<!-- .slide: class="example closing" data-section-end="3" -->
 ## What language does an LLM think in?
 
-<div class="ex-corner q"><span>Answer 2</span></div>
+<div class="ex-corner q"><span>Answer 3</span></div>
 
 <p class="answer">In concepts. But it learned mostly in English.*</p>
 
