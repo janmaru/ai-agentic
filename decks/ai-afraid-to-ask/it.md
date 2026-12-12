@@ -498,53 +498,53 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 
 <p class="rm-q">Stesso calcolo; in addestramento i pesi si correggono.</p>
 
-<svg class="tr" viewBox="0 0 1200 400" role="img" aria-label="In alto il calcolo, uguale in addestramento e in uso: il token «è» diventa un vettore di 8.192 numeri, passa per i layer con l'attention, esce come 200.000 punteggi che il softmax trasforma in percentuali, stanco 42%. Sotto due rami. Addestramento: la previsione si confronta con la parola vera, l'errore fa correggere all'ottimizzatore tutti i pesi, ripetuto su 15.000 miliardi di token. In uso: sceglie il token e lo aggiunge al testo, con i pesi fermi">
+<svg class="tr" viewBox="0 0 1200 410" role="img" aria-label="In alto l'addestramento: dato il testo «Il gatto non salta perché è …», il modello prevede «pigro», ma la parola vera è «stanco»; l'errore fa correggere all'ottimizzatore tutti i pesi (embedding, attention, layer), su oltre 15.000 miliardi di token. In basso il calcolo, uguale in addestramento e in uso: il token «è» diventa un vettore di 8.192 numeri, passa per i layer con l'attention, esce come 200.000 punteggi che il softmax trasforma in percentuali, stanco 42%. A destra, in uso: sceglie il token e lo aggiunge al testo, con i pesi fermi">
 <defs><marker id="trm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tr-f"/></marker><marker id="trh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tr-fh"/></marker></defs>
-<rect x="0" y="0" width="1200" height="150" rx="16" class="tr-box"/><text x="20" y="32" class="tr-h">il calcolo, uguale in addestramento e in uso</text>
-<rect x="20" y="62" width="100" height="48" rx="8" class="tr-in"/><text x="70" y="93" class="tr-m s">«è»</text>
-<path d="M126 86 H156" class="tr-l" marker-end="url(#trm)"/>
-<rect x="164" y="70" width="14" height="32" class="tr-v" style="opacity:0.69"/>
-<rect x="181" y="70" width="14" height="32" class="tr-v" style="opacity:0.77"/>
-<rect x="198" y="70" width="14" height="32" class="tr-v" style="opacity:0.81"/>
-<rect x="215" y="70" width="14" height="32" class="tr-v" style="opacity:0.91"/>
-<rect x="232" y="70" width="14" height="32" class="tr-v" style="opacity:0.77"/>
-<rect x="249" y="70" width="14" height="32" class="tr-v" style="opacity:0.90"/>
-<rect x="266" y="70" width="14" height="32" class="tr-v" style="opacity:0.27"/>
-<rect x="283" y="70" width="14" height="32" class="tr-v" style="opacity:0.58"/>
-<text x="232" y="124" class="tr-n" text-anchor="middle">8.192 numeri*</text>
-<path d="M304 86 H334" class="tr-l" marker-end="url(#trm)"/>
-<rect x="342" y="62" width="230" height="48" rx="10" class="tr-lay"/><text x="457" y="93" class="tr-t s in">layer · attention</text>
-<path d="M578 86 H608" class="tr-l" marker-end="url(#trm)"/>
-<rect x="616" y="77" width="8" height="27" class="tr-sc"/>
-<rect x="628" y="84" width="8" height="20" class="tr-sc"/>
-<rect x="640" y="78" width="8" height="26" class="tr-sc"/>
-<rect x="652" y="96" width="8" height="8" class="tr-sc"/>
-<rect x="664" y="88" width="8" height="16" class="tr-sc"/>
-<rect x="676" y="93" width="8" height="11" class="tr-sc"/>
-<rect x="688" y="68" width="8" height="36" class="tr-sc hi"/>
-<rect x="700" y="86" width="8" height="18" class="tr-sc"/>
-<rect x="712" y="85" width="8" height="19" class="tr-sc"/>
-<rect x="724" y="98" width="8" height="6" class="tr-sc"/>
-<rect x="736" y="93" width="8" height="11" class="tr-sc"/>
-<rect x="748" y="92" width="8" height="12" class="tr-sc"/>
-<rect x="760" y="78" width="8" height="26" class="tr-sc"/>
-<rect x="772" y="81" width="8" height="23" class="tr-sc"/>
-<rect x="784" y="94" width="8" height="10" class="tr-sc"/>
-<rect x="796" y="80" width="8" height="24" class="tr-sc"/>
-<rect x="808" y="95" width="8" height="9" class="tr-sc"/>
-<rect x="820" y="84" width="8" height="20" class="tr-sc"/>
-<text x="722" y="124" class="tr-n" text-anchor="middle">200.000 punteggi*</text>
-<path d="M836 86 H866" class="tr-l" marker-end="url(#trm)"/><text x="851" y="124" class="tr-n" text-anchor="middle">softmax</text>
-<rect x="874" y="62" width="190" height="48" rx="10" class="tr-win"/><text x="969" y="93" class="tr-t s in">stanco 42%</text>
-<path d="M969 156 V180 H300 V200" class="tr-l" marker-end="url(#trm)"/><path d="M969 180 H900 V200" class="tr-l" marker-end="url(#trm)"/>
-<rect x="0" y="206" width="740" height="190" rx="16" class="tr-box a"/><text x="20" y="238" class="tr-h">addestramento</text>
-<text x="40" y="276" class="tr-n">prevede</text><rect x="40" y="284" width="110" height="40" rx="8" class="tr-bad"/><text x="95" y="311" class="tr-m s">pigro</text>
-<text x="170" y="276" class="tr-n">vero</text><rect x="170" y="284" width="110" height="40" rx="8" class="tr-ok"/><text x="225" y="311" class="tr-m s">stanco</text>
-<path d="M286 304 H320" class="tr-l" marker-end="url(#trm)"/><rect x="328" y="284" width="120" height="40" rx="10" class="tr-err"/><text x="388" y="311" class="tr-t s in">errore</text>
-<path d="M454 304 H488" class="tr-l h" marker-end="url(#trh)"/><text x="496" y="288" class="tr-n h fx">l'ottimizzatore corregge</text><text x="496" y="310" class="tr-n h fx">tutti i pesi: embedding,</text><text x="496" y="332" class="tr-n h fx">attention, layer</text>
-<text x="40" y="372" class="tr-rep" text-anchor="start">↺ su 15.000 miliardi di token*</text>
-<rect x="760" y="206" width="440" height="190" rx="16" class="tr-box"/><text x="780" y="238" class="tr-h">in uso</text>
-<text x="784" y="290" class="tr-u">sceglie il token e lo aggiunge al testo</text><text x="784" y="330" class="tr-u">pesi fermi: si rifà solo il calcolo</text>
+<rect x="0" y="0" width="1200" height="180" rx="16" class="tr-box a"/><text x="20" y="32" class="tr-h">addestramento</text>
+<rect x="20" y="66" width="390" height="48" rx="10" class="tr-in"/><text x="215" y="96" class="tr-m xs">Il gatto non salta perché è …</text>
+<path d="M416 90 H446" class="tr-l" marker-end="url(#trm)"/>
+<text x="514" y="138" class="tr-n" text-anchor="middle">il modello prevede</text><rect x="454" y="66" width="120" height="48" rx="8" class="tr-bad"/><text x="514" y="97" class="tr-m s">pigro</text>
+<text x="672" y="138" class="tr-n" text-anchor="middle">la parola vera è</text><rect x="612" y="66" width="120" height="48" rx="8" class="tr-ok"/><text x="672" y="97" class="tr-m s">stanco</text>
+<path d="M736 90 H756" class="tr-l" marker-end="url(#trm)"/>
+<rect x="760" y="66" width="120" height="48" rx="10" class="tr-err"/><text x="820" y="97" class="tr-t s in">errore</text>
+<path d="M886 90 H916" class="tr-l h" marker-end="url(#trh)"/>
+<text x="924" y="72" class="tr-n h fx">l'ottimizzatore corregge</text><text x="924" y="94" class="tr-n h fx">tutti i pesi: embedding,</text><text x="924" y="116" class="tr-n h fx">attention, layer</text>
+<text x="20" y="160" class="tr-rep">↺ su oltre 15.000 miliardi di token*</text>
+<path d="M400 184 V222" class="tr-l h" marker-end="url(#trh)"/><text x="412" y="208" class="tr-n h fx">i pesi corretti</text>
+<rect x="0" y="230" width="860" height="180" rx="16" class="tr-box"/><text x="20" y="262" class="tr-h">il calcolo, uguale in addestramento e in uso</text>
+<rect x="20" y="300" width="90" height="48" rx="8" class="tr-in"/><text x="65" y="331" class="tr-m s">«è»</text>
+<path d="M114 324 H136" class="tr-l" marker-end="url(#trm)"/>
+<rect x="142" y="308" width="12" height="32" class="tr-v" style="opacity:0.69"/>
+<rect x="157" y="308" width="12" height="32" class="tr-v" style="opacity:0.77"/>
+<rect x="172" y="308" width="12" height="32" class="tr-v" style="opacity:0.81"/>
+<rect x="187" y="308" width="12" height="32" class="tr-v" style="opacity:0.91"/>
+<rect x="202" y="308" width="12" height="32" class="tr-v" style="opacity:0.77"/>
+<rect x="217" y="308" width="12" height="32" class="tr-v" style="opacity:0.90"/>
+<rect x="232" y="308" width="12" height="32" class="tr-v" style="opacity:0.27"/>
+<text x="194" y="370" class="tr-n" text-anchor="middle">8.192 numeri*</text>
+<path d="M252 324 H274" class="tr-l" marker-end="url(#trm)"/>
+<rect x="280" y="300" width="190" height="48" rx="10" class="tr-lay"/><text x="375" y="331" class="tr-t s in">layer · attention</text>
+<path d="M474 324 H496" class="tr-l" marker-end="url(#trm)"/>
+<rect x="502" y="326" width="7" height="16" class="tr-sc"/>
+<rect x="513" y="315" width="7" height="27" class="tr-sc"/>
+<rect x="524" y="322" width="7" height="20" class="tr-sc"/>
+<rect x="535" y="316" width="7" height="26" class="tr-sc"/>
+<rect x="546" y="334" width="7" height="8" class="tr-sc"/>
+<rect x="557" y="306" width="7" height="36" class="tr-sc hi"/>
+<rect x="568" y="326" width="7" height="16" class="tr-sc"/>
+<rect x="579" y="331" width="7" height="11" class="tr-sc"/>
+<rect x="590" y="324" width="7" height="18" class="tr-sc"/>
+<rect x="601" y="323" width="7" height="19" class="tr-sc"/>
+<rect x="612" y="336" width="7" height="6" class="tr-sc"/>
+<rect x="623" y="331" width="7" height="11" class="tr-sc"/>
+<rect x="634" y="330" width="7" height="12" class="tr-sc"/>
+<rect x="645" y="316" width="7" height="26" class="tr-sc"/>
+<text x="578" y="370" class="tr-n" text-anchor="middle">200.000 punteggi*</text>
+<path d="M660 324 H684" class="tr-l" marker-end="url(#trm)"/><text x="765" y="370" class="tr-n" text-anchor="middle">softmax</text>
+<rect x="690" y="300" width="150" height="48" rx="10" class="tr-win"/><text x="765" y="331" class="tr-t s in">stanco 42%</text>
+<path d="M864 324 H894" class="tr-l" marker-end="url(#trm)"/>
+<rect x="900" y="230" width="300" height="180" rx="16" class="tr-box"/><text x="920" y="262" class="tr-h">in uso</text>
+<text x="920" y="300" class="tr-u">sceglie il token</text><text x="920" y="326" class="tr-u">e lo aggiunge al testo;</text><text x="920" y="352" class="tr-u">pesi fermi: si rifà</text><text x="920" y="378" class="tr-u">solo il calcolo</text>
 </svg>
 
 <p class="fn">* Llama 3 70B: 8.192 numeri per token, oltre 15.000 miliardi di token di addestramento (Meta, 2024). Vocabolario di circa 200.000 token: o200k_base di OpenAI.</p>

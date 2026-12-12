@@ -418,6 +418,7 @@
 .reveal .tr-lay, .reveal .tr-win { fill: var(--accent-2); }
 .reveal .tr-m { fill: var(--text); font-family: ui-monospace, monospace; font-size: 21px; text-anchor: middle; }
 .reveal .tr-m.s { font-size: 19px; }
+.reveal .tr-m.xs { font-size: 16px; }
 .reveal .tr-t { fill: var(--accent-2); font-size: 24px; font-weight: 800; text-anchor: middle; }
 .reveal .tr-t.s { font-size: 20px; }
 .reveal .tr-err + .tr-t, .reveal .tr-t.in { fill: var(--bg); }
