@@ -87,8 +87,10 @@ def main(fmt: str, lang: str = "it") -> None:
 
     out_dir = ROOT / "export"
     out_dir.mkdir(exist_ok=True)
-    # Il browser installato come snap scrive solo nella home: i file temporanei stanno lì.
-    work = Path(tempfile.mkdtemp(prefix="slide-export-", dir=Path.home()))
+    # I file temporanei (snapshot e profili del browser) stanno in export/, sullo stesso disco del repo:
+    # il disco di sistema, dove sta la home, è piccolo. Un browser installato come snap scrive solo nella home:
+    # in quel caso si sposta il repo, o si usa BROWSER_BIN con un browser non snap.
+    work = Path(tempfile.mkdtemp(prefix=".work-", dir=out_dir))
     server, port = serve(ROOT / "site")
     # controls e progress dall'URL (reveal.js legge la configurazione dalla query): niente frecce né barra
     base = f"http://127.0.0.1:{port}/{'en/' if lang == 'en' else ''}?controls=false&progress=false&v={int(time.time())}"
