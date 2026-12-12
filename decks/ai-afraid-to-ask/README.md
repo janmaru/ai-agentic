@@ -20,16 +20,16 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
 
 1. **Che cos'è, davvero, un LLM?**
    AI, machine learning, deep learning, transformer e LLM stanno uno dentro l'altro, non sono sinonimi. Un LLM fa una cosa sola: prevede il token successivo, un giro alla volta; per sceglierlo, i vettori dei token (dal training) passano per l'attenzione, che si ricalcola a ogni token.
-   Mostrare: gli insiemi annidati; due AI che giocano a scacchi, Deep Blue (cerca) e AlphaZero (impara); poi dentro le ellissi, una pagina per livello: machine learning (programmazione classica contro regole trovate negli esempi), deep learning, transformer (matrice di attenzione, Query, Key, Value), LLM; le probabilità del token successivo; l'LLM in una slide (vettori, attenzione, probabilità).
+   Mostrare: gli insiemi annidati; due AI che giocano a scacchi, Deep Blue (cerca) e AlphaZero (impara); poi dentro le ellissi, una pagina per livello: machine learning (programmazione classica contro regole trovate negli esempi), deep learning, transformer (matrice di attenzione, Query, Key, Value), LLM; l'addestramento (il ciclo di previsione ed errore; vettori di 8.192 numeri, 200.000 punteggi, percentuali); le probabilità del token successivo; l'LLM in una slide (vettori, attenzione, probabilità).
    Spunto: «È un database / una biblioteca» fa credere che recuperi fatti archiviati; in realtà comprime pattern statistici nei pesi e genera testo probabile.
 2. **Un LLM risponde alle domande?**
    Da fuori è una scatola nera: una domanda entra, una risposta esce, e l'interfaccia (chat, app, API) definisce come viene gestita la domanda. In realtà non risponde: continua il testo un token alla volta; il fine tuning gli insegna dove finisce il prompt, e quando fermarsi.
-   Mostrare: la scatola nera; il testo che continua; il fine tuning (la fine del prompt); come si fa il fine tuning (pre-addestramento, esempi, preferenze). Slide fatte: pag. 13-18.
+   Mostrare: la scatola nera; il testo che continua; il fine tuning (la fine del prompt); come si fa il fine tuning (pre-addestramento, esempi, preferenze). Slide fatte: pag. 14-19.
    Spunto: «È come Google» fa credere che cerchi risposte su fonti reali; in realtà predice token, e la ricerca web è uno strumento esterno agganciato dopo.
 3. **Un LLM sa fare una moltiplicazione?**
    Da solo no: stima il numero più plausibile (2 + 2 sì, 48731 × 9267 no). Con uno strumento sì: il fine tuning gli insegna a fermarsi e chiederlo, un programma calcola. Un agente è LLM + ciclo di controllo + strumenti. Assorbe «LLM e agente sono la stessa cosa?» e «L'agente esegue il codice?».
    Spunto: «Un agente è un collega» fa credere che abbia autonomia e giudizio; in realtà è un ciclo orchestrato tra un modello probabilistico e strumenti deterministici.
-   Slide fatte: pag. 19-24.
+   Slide fatte: pag. 20-25.
 4. **In che lingua pensa un LLM?**
    Non traduce un output inglese: genera direttamente token italiani. L'addestramento però è fatto per lo più su testo inglese, e l'italiano costa più token per frase. Le ricerche di interpretabilità trovano concetti in parte comuni a tutte le lingue, e in alcuni modelli gli strati intermedi sono «vicini all'inglese»: la risposta giusta è sfumata. Copre anche cos'è un token (byte, UTF-8, vocabolario).
    Mostrare: la stessa frase in italiano e in inglese tokenizzata, con il numero di token.

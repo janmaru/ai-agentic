@@ -481,6 +481,79 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 ---
 
 <!-- .slide: class="real" -->
+## Addestramento
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Non sono sinonimi»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
+
+<p class="rm-q">Stesso calcolo; in addestramento i pesi si correggono.</p>
+
+<svg class="tr" viewBox="0 0 1200 400" role="img" aria-label="In alto il calcolo, uguale in addestramento e in uso: il token «è» diventa un vettore di 8.192 numeri, passa per i layer con l'attention, esce come 200.000 punteggi che il softmax trasforma in percentuali, stanco 42%. Sotto due rami. Addestramento: la previsione si confronta con la parola vera, l'errore fa correggere all'ottimizzatore tutti i pesi, ripetuto su 15.000 miliardi di token. In uso: sceglie il token e lo aggiunge al testo, con i pesi fermi">
+<defs><marker id="trm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tr-f"/></marker><marker id="trh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tr-fh"/></marker></defs>
+<rect x="0" y="0" width="1200" height="150" rx="16" class="tr-box"/><text x="20" y="32" class="tr-h">il calcolo, uguale in addestramento e in uso</text>
+<rect x="20" y="62" width="100" height="48" rx="8" class="tr-in"/><text x="70" y="93" class="tr-m s">«è»</text>
+<path d="M126 86 H156" class="tr-l" marker-end="url(#trm)"/>
+<rect x="164" y="70" width="14" height="32" class="tr-v" style="opacity:0.69"/>
+<rect x="181" y="70" width="14" height="32" class="tr-v" style="opacity:0.77"/>
+<rect x="198" y="70" width="14" height="32" class="tr-v" style="opacity:0.81"/>
+<rect x="215" y="70" width="14" height="32" class="tr-v" style="opacity:0.91"/>
+<rect x="232" y="70" width="14" height="32" class="tr-v" style="opacity:0.77"/>
+<rect x="249" y="70" width="14" height="32" class="tr-v" style="opacity:0.90"/>
+<rect x="266" y="70" width="14" height="32" class="tr-v" style="opacity:0.27"/>
+<rect x="283" y="70" width="14" height="32" class="tr-v" style="opacity:0.58"/>
+<text x="232" y="124" class="tr-n" text-anchor="middle">8.192 numeri*</text>
+<path d="M304 86 H334" class="tr-l" marker-end="url(#trm)"/>
+<rect x="342" y="62" width="230" height="48" rx="10" class="tr-lay"/><text x="457" y="93" class="tr-t s in">layer · attention</text>
+<path d="M578 86 H608" class="tr-l" marker-end="url(#trm)"/>
+<rect x="616" y="77" width="8" height="27" class="tr-sc"/>
+<rect x="628" y="84" width="8" height="20" class="tr-sc"/>
+<rect x="640" y="78" width="8" height="26" class="tr-sc"/>
+<rect x="652" y="96" width="8" height="8" class="tr-sc"/>
+<rect x="664" y="88" width="8" height="16" class="tr-sc"/>
+<rect x="676" y="93" width="8" height="11" class="tr-sc"/>
+<rect x="688" y="68" width="8" height="36" class="tr-sc hi"/>
+<rect x="700" y="86" width="8" height="18" class="tr-sc"/>
+<rect x="712" y="85" width="8" height="19" class="tr-sc"/>
+<rect x="724" y="98" width="8" height="6" class="tr-sc"/>
+<rect x="736" y="93" width="8" height="11" class="tr-sc"/>
+<rect x="748" y="92" width="8" height="12" class="tr-sc"/>
+<rect x="760" y="78" width="8" height="26" class="tr-sc"/>
+<rect x="772" y="81" width="8" height="23" class="tr-sc"/>
+<rect x="784" y="94" width="8" height="10" class="tr-sc"/>
+<rect x="796" y="80" width="8" height="24" class="tr-sc"/>
+<rect x="808" y="95" width="8" height="9" class="tr-sc"/>
+<rect x="820" y="84" width="8" height="20" class="tr-sc"/>
+<text x="722" y="124" class="tr-n" text-anchor="middle">200.000 punteggi*</text>
+<path d="M836 86 H866" class="tr-l" marker-end="url(#trm)"/><text x="851" y="124" class="tr-n" text-anchor="middle">softmax</text>
+<rect x="874" y="62" width="190" height="48" rx="10" class="tr-win"/><text x="969" y="93" class="tr-t s in">stanco 42%</text>
+<path d="M969 156 V180 H300 V200" class="tr-l" marker-end="url(#trm)"/><path d="M969 180 H900 V200" class="tr-l" marker-end="url(#trm)"/>
+<rect x="0" y="206" width="740" height="190" rx="16" class="tr-box a"/><text x="20" y="238" class="tr-h">addestramento</text>
+<text x="40" y="276" class="tr-n">prevede</text><rect x="40" y="284" width="110" height="40" rx="8" class="tr-bad"/><text x="95" y="311" class="tr-m s">pigro</text>
+<text x="170" y="276" class="tr-n">vero</text><rect x="170" y="284" width="110" height="40" rx="8" class="tr-ok"/><text x="225" y="311" class="tr-m s">stanco</text>
+<path d="M286 304 H320" class="tr-l" marker-end="url(#trm)"/><rect x="328" y="284" width="120" height="40" rx="10" class="tr-err"/><text x="388" y="311" class="tr-t s in">errore</text>
+<path d="M454 304 H488" class="tr-l h" marker-end="url(#trh)"/><text x="496" y="288" class="tr-n h fx">l'ottimizzatore corregge</text><text x="496" y="310" class="tr-n h fx">tutti i pesi: embedding,</text><text x="496" y="332" class="tr-n h fx">attention, layer</text>
+<text x="40" y="372" class="tr-rep" text-anchor="start">↺ su 15.000 miliardi di token*</text>
+<rect x="760" y="206" width="440" height="190" rx="16" class="tr-box"/><text x="780" y="238" class="tr-h">in uso</text>
+<text x="784" y="290" class="tr-u">sceglie il token e lo aggiunge al testo</text><text x="784" y="330" class="tr-u">pesi fermi: si rifà solo il calcolo</text>
+</svg>
+
+<p class="fn">* Llama 3 70B: 8.192 numeri per token, oltre 15.000 miliardi di token di addestramento (Meta, 2024). Vocabolario di circa 200.000 token: o200k_base di OpenAI.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## LLM
 
 <svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Non sono sinonimi»">

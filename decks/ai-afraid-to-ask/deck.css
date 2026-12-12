@@ -404,3 +404,35 @@
    colore del testo, perché è struttura (né mito né meccanismo), i numeri in ottanio come i numeri dei punti nelle chiusure */
 .reveal section.toc h2 { color: var(--text); }
 .reveal section.toc .path.agenda b { color: var(--accent-2); }
+/* «Addestramento»: in alto il calcolo (passaggio in avanti), uguale in addestramento e in uso: token → vettore → layer
+   con l'attention (ottanio pieno) → 200.000 punteggi → softmax → «stanco 42%» (ottanio pieno); sotto due rami:
+   addestramento (previsione sbagliata in rosso, parola vera in verde, errore rosso pieno, l'ottimizzatore corregge tutti
+   i pesi) e uso (pesi fermi) */
+.reveal svg.tr { display: block; width: 100%; max-width: 1150px; margin: 0.2em auto 0; overflow: visible; }
+.reveal .tr-h { fill: var(--accent-2); font-size: 21px; font-weight: 800; }
+.reveal .tr-in { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.reveal .tr-mod { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 3; }
+.reveal .tr-bad { fill: var(--bg); stroke: var(--mark); stroke-width: 2.5; }
+.reveal .tr-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2.5; }
+.reveal .tr-err { fill: var(--mark); }
+.reveal .tr-lay, .reveal .tr-win { fill: var(--accent-2); }
+.reveal .tr-m { fill: var(--text); font-family: ui-monospace, monospace; font-size: 21px; text-anchor: middle; }
+.reveal .tr-m.s { font-size: 19px; }
+.reveal .tr-t { fill: var(--accent-2); font-size: 24px; font-weight: 800; text-anchor: middle; }
+.reveal .tr-t.s { font-size: 20px; }
+.reveal .tr-err + .tr-t, .reveal .tr-t.in { fill: var(--bg); }
+.reveal .tr-n { fill: var(--muted); font-size: 16px; font-weight: 600; }
+.reveal .tr-n.h { fill: var(--accent-2); font-weight: 700; }
+.reveal .tr-rep { fill: var(--accent-2); font-size: 19px; font-weight: 800; }
+.reveal .tr-l { fill: none; stroke: var(--muted); stroke-width: 2.5; }
+.reveal .tr-l.h { stroke: var(--accent-2); stroke-width: 3; }
+.reveal .tr-f { fill: var(--muted); } .reveal .tr-fh { fill: var(--accent-2); }
+.reveal .tr-v { fill: var(--muted); }
+.reveal .tr-sc { fill: var(--accent-2-soft); }
+.reveal .tr-sc.hi { fill: var(--accent-2); }
+.reveal .tr-dots { fill: var(--muted); font-size: 22px; font-weight: 700; }
+.reveal .tr-sep { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 6; }
+.reveal .tr-box { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 5; }
+.reveal .tr-box.a { stroke: var(--accent-2); stroke-dasharray: none; }
+.reveal .tr-u { fill: var(--text); font-size: 19px; font-weight: 600; }
+.reveal .tr-n.fx { font-size: 17px; }
