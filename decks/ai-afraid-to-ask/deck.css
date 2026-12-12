@@ -166,10 +166,6 @@
 .reveal .coin-row.chess figcaption { font-size: 0.5em; }
 .reveal .coin-row.chess figcaption b.emp { margin-bottom: 0.4em; color: var(--accent-2); }
 .reveal .coin-row.chess figcaption b:not(.emp) { color: var(--text); }
-/* Box «Approfondisci» con molte fonti (otto link in «Che cos'è, davvero, un LLM?»): testo più piccolo e righe più strette,
-   per stare nella pagina senza toccare l'etichetta in alto e le frecce in basso */
-.reveal .deep.long { margin-top: 1em; padding-top: 0.7em; padding-bottom: 0.45em; }
-.reveal .deep.long ul { font-size: 0.5em; line-height: 1.4; }
 /* «AI»: nome e anno di ogni programma in verticale, accanto al lato sinistro dell'immagine (si legge dal basso) */
 .reveal .coin-row.chess figure { position: relative; }
 .reveal .coin-row.chess .vlab { position: absolute; left: -0.2em; top: 150px; transform: translate(-100%, -50%) rotate(180deg); writing-mode: vertical-rl; font-size: 0.6em; font-weight: 700; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }
@@ -333,6 +329,78 @@
 .reveal .tx-bar.hi { fill: var(--accent-2); }
 .reveal .tx-pp { fill: var(--muted); font-size: 16px; font-weight: 600; }
 .reveal .tx-pp.hi { fill: var(--text); font-weight: 800; }
-/* Chiusura con una domanda lunga («Come fa un LLM a rispondere a una domanda?»): titolo più piccolo, per non finire
-   sotto la fascia «Risposta N» */
-.reveal section.closing.long h2 { font-size: 1.4em; padding-right: 2.2em; }
+/* «Come si fa il fine tuning»: tre fasi (pre-addestramento, esempi, preferenze), la seconda ottanio piena (il messaggio
+   della pagina); sotto un esempio della fase 2 con i chip di «Fine tuning» (lx-*), l'errore contato solo sulla risposta */
+.reveal svg.lx.ft { max-width: 1160px; }
+.reveal .ft-st { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.reveal .ft-st.hot { fill: var(--accent-2); stroke: var(--accent-2); }
+.reveal .ft-st.soft { fill: var(--accent-2-soft); stroke: var(--accent-2); }  /* le preferenze: dopo gli esempi, ottanio tenue per staccarle dal pre-addestramento */
+.reveal .ft-h { fill: var(--text); font-size: 23px; font-weight: 800; text-anchor: middle; }
+.reveal .ft-d { fill: var(--text); font-size: 21px; font-weight: 700; text-anchor: middle; }
+.reveal .ft-s { fill: var(--muted); font-size: 19px; text-anchor: middle; }
+.reveal .ft-r { fill: var(--accent-2); font-size: 20px; font-weight: 700; text-anchor: middle; }
+.reveal .ft-h.in, .reveal .ft-d.in, .reveal .ft-s.in, .reveal .ft-r.in { fill: var(--bg); }
+.reveal .ft-link { stroke: var(--accent-2); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.reveal svg.lx.cx { max-width: 880px; }  /* «Continua il testo»: viewBox stretto sul disegno, così è centrato */
+/* «Fine tuning» (la fine del prompt): il modello base che non si ferma finisce nel chip «∞», rosso (--mark: l'errore);
+   sotto i token speciali la loro funzione («qui finisce la domanda», «qui si ferma») */
+.reveal .lx-chip.inf { fill: var(--mark); stroke: var(--mark); }
+.reveal .lx-tok.inf { fill: var(--bg); font-weight: 800; font-size: 28px; }
+.reveal .lx-n.bad { fill: var(--mark); font-weight: 700; }
+.reveal .lx-lab { fill: var(--text); font-size: 17px; font-weight: 700; text-anchor: middle; }
+/* Chiusura di ogni domanda, stessa struttura per tutte (su indicazione dell'autore): il titolo, poi una colonna di
+   larghezza fissa, centrata, con dentro la risposta (dimensione fissa, può andare a capo), i punti numerati (il numero
+   sotto la prima lettera della risposta, il testo non oltre la sua fine), la nota con l'asterisco e il box
+   «Approfondisci», lungo quanto la colonna */
+.reveal section.closing .answer, .reveal section.closing .takeaways, .reveal section.closing .deep, .reveal section.closing p.fn {
+  width: 1040px; max-width: none; margin-left: auto; margin-right: auto; box-sizing: border-box; text-align: left !important; }
+.reveal section.closing .answer { margin-top: 0.1em; margin-bottom: 0.35em; font-size: 0.95em; line-height: 1.2; }
+.reveal section.closing .takeaways { font-size: 0.66em; gap: 0.15em; margin-bottom: 0.4em; }
+.reveal section.closing p.fn { margin-top: 0; margin-bottom: 0.2em; padding-left: 0; }
+.reveal section.closing .deep { margin-top: 1.1em; padding-top: 0.7em; padding-bottom: 0.45em; }
+.reveal section.closing .deep ul { font-size: 0.5em; line-height: 1.4; }  /* stessa grandezza dei link in tutte le chiusure */
+.reveal .ftw { width: fit-content; margin: 0 auto; }  /* «Come si fa il fine tuning»: la frase in fondo centrata; la nota sotto */
+.reveal .ftw p.fn { width: 0; min-width: 100%; margin: 0.2em 0 0; text-align: left; }  /* inizia sotto «Il modello» e va a capo dove finisce la frase */
+/* «Un LLM sa fare una moltiplicazione?»: «Senza agency» e «Con agency» di Agentic AI, con i colori di questo deck:
+   l'LLM ottanio tenue, il programma tratteggiato (non è il modello), giusto/sbagliato in verde/rosso (regola comune),
+   la risposta finale ottanio */
+.reveal svg.ma { display: block; width: 100%; max-width: 1100px; margin: 0.6em auto 0.2em; overflow: visible; }
+.reveal .ma-in { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.reveal .ma-llm { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 3; }
+.reveal .ma-out { fill: var(--bg); stroke: var(--accent-2); stroke-width: 2.5; }
+.reveal .ma-prog { fill: var(--surface); stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.reveal .ma-t { fill: var(--accent-2); font-size: 26px; font-weight: 800; text-anchor: middle; }
+.reveal .ma-t.u { fill: var(--text); }
+.reveal .ma-m { fill: var(--text); font-family: ui-monospace, monospace; font-size: 24px; text-anchor: middle; }
+.reveal .ma-m.s { font-size: 18px; }
+.reveal .ma-m.hot { fill: var(--accent-2); font-weight: 800; }
+.reveal .ma-v { font-size: 22px; font-weight: 700; }
+.reveal .ma-v.ok { fill: var(--ok); }
+.reveal .ma-v.ko { fill: var(--mark); }
+.reveal .ma-n { fill: var(--muted); font-size: 18px; }
+.reveal .ma-n.c { text-anchor: middle; font-size: 16px; }
+.reveal .ma-s { fill: var(--text); font-size: 21px; }
+.reveal .ma-n1 { fill: var(--accent-2); }
+.reveal .ma-nt { fill: var(--bg); font-size: 18px; font-weight: 700; text-anchor: middle; }
+.reveal .ma-l { fill: none; stroke: var(--muted); stroke-width: 3; }
+.reveal .ma-l.h { stroke: var(--accent-2); }
+.reveal .ma-f { fill: var(--muted); }
+.reveal .ma-fh { fill: var(--accent-2); }
+/* «Da LLM ad agente»: la definizione di Agentic AI (LLM + ciclo di controllo + strumenti) in tre carte; l'LLM ottanio
+   pieno, le altre neutre */
+.reveal .ad { display: flex; align-items: stretch; gap: 0.5em; max-width: 1150px; margin: 0.8em auto 0; font-size: 0.66em; line-height: 1.35; }
+.reveal .ad-card { flex: 1; display: flex; flex-direction: column; gap: 0.5em; padding: 0.9em 1em; border: 3px solid var(--muted); border-radius: 16px; background: var(--bg); text-align: center; }
+.reveal .ad-card b { font-size: 1.15em; color: var(--accent-2); }
+.reveal .ad-card.hot { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+.reveal .ad-card.hot b { color: var(--bg); }
+.reveal .ad-card.loop { background: var(--ok-soft); border-color: var(--ok); }  /* il ciclo: il terzo colore della palette (regola comune) */
+.reveal .ad-card.loop b { color: var(--ok); }
+.reveal .ad-card.tools { background: var(--surface); border-style: dashed; }  /* gli strumenti: come il programma di «Agency», tratteggiati */
+.reveal .ad-card.tools b { color: var(--text); }
+.reveal .ad-plus { align-self: center; font-size: 2.2em; font-weight: 700; color: var(--muted); }
+.reveal .ma-img { mix-blend-mode: multiply; }  /* «Agency»: l'utente generato con Gemini, fondo bianco che sparisce */
+.reveal .ma-t.sm { font-size: 21px; }
+/* «Di che cosa parleremo»: l'elenco delle domande (path agenda di Agentic AI), senza intervalli di pagina; il titolo nel
+   colore del testo, perché è struttura (né mito né meccanismo), i numeri in ottanio come i numeri dei punti nelle chiusure */
+.reveal section.toc h2 { color: var(--text); }
+.reveal section.toc .path.agenda b { color: var(--accent-2); }

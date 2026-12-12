@@ -6,12 +6,26 @@
 
 ---
 
+<!-- .slide: class="toc" -->
+## Di che cosa parleremo
+
+<div class="path agenda">
+  <div><b>01</b>Che cos'è un LLM?</div>
+  <div><b>02</b>Risponde alle domande?</div>
+  <div><b>03</b>Sa fare una moltiplicazione?</div>
+  <div><b>04</b>In che lingua pensa?</div>
+</div>
+
+<!-- tags: all -->
+
+---
+
 <!-- .slide: class="example q-open" data-section="1 · Che cos'è, davvero, un LLM?" -->
 ## Che cos'è, davvero, un LLM?
 
 <div class="ex-corner q"><span>Domanda 1</span></div>
 
-<p class="rm-q">Si sente dire:</p>
+<p class="rm-q">Le risposte più comuni:</p>
 
 <div class="quotes">
   <div class="qt c0">«È&nbsp;intelligenza artificiale.»</div>
@@ -584,15 +598,18 @@ Note: È tutto quello che fa un LLM: dato il testo fin qui, calcola una probabil
 
 <div class="ex-corner q"><span>Risposta 1</span></div>
 
-<p class="answer">Prevede il token successivo. Non cerca: ricostruisce.</p>
+<p class="answer">Un modello addestrato su enormi quantità di testo per prevedere la parola successiva.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>AI, machine learning, deep learning, LLM: uno dentro l'altro, non sinonimi.</span></div>
-  <div class="tk"><b>2</b><span>Un solo compito: il token successivo, un giro alla volta.</span></div>
-  <div class="tk"><b>3</b><span>Per scegliere la parola successiva osserva tutto il testo pregresso e ripete l'operazione ad ogni parola.</span></div>
+  <div class="tk"><b>1</b><span>È una rete neurale.</span></div>
+  <div class="tk"><b>2</b><span>Impara da enormi quantità di testo: web pubblico, libri, codice.*</span></div>
+  <div class="tk"><b>3</b><span>Un solo compito: il token successivo, un giro alla volta.</span></div>
+  <div class="tk"><b>4</b><span>Per scegliere la parola successiva osserva tutto il testo pregresso e ripete l'operazione ad ogni parola.</span></div>
 </div>
 
-<div class="deep long">
+<p class="fn">* Llama 3: oltre 15.000 miliardi di token da fonti pubbliche (Meta, 2024).</p>
+
+<div class="deep">
   <span class="deep-tab">Approfondisci</span>
   <ul>
     <li><a href="https://arxiv.org/abs/1706.03762" target="_blank">Vaswani et al. · «Attention Is All You Need» (2017)</a></li>
@@ -611,12 +628,12 @@ Note: La risposta da portare a casa, anche per un cliente: un LLM è un caso par
 
 ---
 
-<!-- .slide: class="example q-open" data-section="2 · Come fa un LLM a rispondere a una domanda?" -->
-## Come fa un LLM a rispondere a una domanda?
+<!-- .slide: class="example q-open" data-section="2 · Un LLM risponde alle domande?" -->
+## Un LLM risponde alle domande?
 
 <div class="ex-corner q"><span>Domanda 2</span></div>
 
-<p class="rm-q">Si sente dire:</p>
+<p class="rm-q">Le risposte più comuni:</p>
 
 <div class="quotes">
   <div class="qt c0">«Risponde alle domande.»</div>
@@ -629,7 +646,7 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 
 ---
 
-## Visto da fuori
+## Black box
 
 <p class="rm-q">Una domanda entra, una risposta esce.</p>
 
@@ -660,7 +677,7 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 
 <p class="rm-q">Non risponde: riparte dal prompt e aggiunge un token.</p>
 
-<svg class="lx" viewBox="0 0 1180 250" role="img" aria-label="Il prompt «Perché il gatto non salta?» e la risposta scritta fin lì, «Forse è», token per token; un arco parte dal primo token e arriva al token nuovo, «stanco»">
+<svg class="lx cx" viewBox="0 0 814 250" role="img" aria-label="Il prompt «Perché il gatto non salta?» e la risposta scritta fin lì, «Forse è», token per token; un arco parte dal primo token e arriva al token nuovo, «stanco»">
 <defs><marker id="lx1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker><marker id="lx1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
 <rect x="20" y="80" width="101" height="56" rx="8" class="lx-chip p"/><text x="70.5" y="115.0" class="lx-tok p">Perché</text>
 <rect x="127" y="80" width="48" height="56" rx="8" class="lx-chip p"/><text x="151.0" y="115.0" class="lx-tok p">il</text>
@@ -686,44 +703,160 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 <!-- .slide: class="real" -->
 ## Fine tuning
 
-<p class="rm-q">La fine del prompt</p>
+<p class="rm-q">Senza un segnale di fine, continuerebbe all'infinito.</p>
 
-<svg class="lx" viewBox="0 0 1240 280" role="img" aria-label="Due righe. Il modello addestrato, dopo «Perché il gatto non salta?», continua il testo: «Perché il cane non abbaia? …». Dopo il fine tuning, il prompt finisce con il token speciale &lt;|endofprompt|&gt;, il modello risponde «Forse è stanco.» e si ferma con &lt;|endoftext|&gt;">
-<defs><marker id="lx2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker><marker id="lx2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
-<text x="20" y="36" class="lx-h">modello addestrato</text>
-<rect x="20" y="50" width="101" height="56" rx="8" class="lx-chip p"/><text x="70.5" y="85.0" class="lx-tok p">Perché</text>
-<rect x="127" y="50" width="48" height="56" rx="8" class="lx-chip p"/><text x="151.0" y="85.0" class="lx-tok p">il</text>
-<rect x="181" y="50" width="88" height="56" rx="8" class="lx-chip p"/><text x="225.0" y="85.0" class="lx-tok p">gatto</text>
-<rect x="275" y="50" width="62" height="56" rx="8" class="lx-chip p"/><text x="306.0" y="85.0" class="lx-tok p">non</text>
-<rect x="343" y="50" width="88" height="56" rx="8" class="lx-chip p"/><text x="387.0" y="85.0" class="lx-tok p">salta</text>
-<rect x="437" y="50" width="35" height="56" rx="8" class="lx-chip p"/><text x="454.5" y="85.0" class="lx-tok p">?</text>
-<path d="M484 78 H524" class="lx-arr" marker-end="url(#lx2)"/>
-<rect x="536" y="50" width="101" height="56" rx="8" class="lx-chip base"/><text x="586.5" y="85.0" class="lx-tok base">Perché</text>
-<rect x="643" y="50" width="48" height="56" rx="8" class="lx-chip base"/><text x="667.0" y="85.0" class="lx-tok base">il</text>
-<rect x="697" y="50" width="75" height="56" rx="8" class="lx-chip base"/><text x="734.5" y="85.0" class="lx-tok base">cane</text>
-<rect x="778" y="50" width="62" height="56" rx="8" class="lx-chip base"/><text x="809.0" y="85.0" class="lx-tok base">non</text>
-<rect x="846" y="50" width="101" height="56" rx="8" class="lx-chip base"/><text x="896.5" y="85.0" class="lx-tok base">abbaia</text>
-<rect x="953" y="50" width="35" height="56" rx="8" class="lx-chip base"/><text x="970.5" y="85.0" class="lx-tok base">?</text>
-<rect x="994" y="50" width="35" height="56" rx="8" class="lx-chip base"/><text x="1011.5" y="85.0" class="lx-tok base">…</text>
-<text x="536" y="36" class="lx-n">continua il testo</text>
-<text x="20" y="176" class="lx-h">dopo il fine tuning</text>
-<rect x="20" y="190" width="101" height="56" rx="8" class="lx-chip p"/><text x="70.5" y="225.0" class="lx-tok p">Perché</text>
-<rect x="127" y="190" width="48" height="56" rx="8" class="lx-chip p"/><text x="151.0" y="225.0" class="lx-tok p">il</text>
-<rect x="181" y="190" width="88" height="56" rx="8" class="lx-chip p"/><text x="225.0" y="225.0" class="lx-tok p">gatto</text>
-<rect x="275" y="190" width="62" height="56" rx="8" class="lx-chip p"/><text x="306.0" y="225.0" class="lx-tok p">non</text>
-<rect x="343" y="190" width="88" height="56" rx="8" class="lx-chip p"/><text x="387.0" y="225.0" class="lx-tok p">salta</text>
-<rect x="437" y="190" width="35" height="56" rx="8" class="lx-chip p"/><text x="454.5" y="225.0" class="lx-tok p">?</text>
-<rect x="478" y="190" width="220" height="56" rx="8" class="lx-chip sp"/><text x="588.0" y="225.0" class="lx-tok sp">&lt;|endofprompt|&gt;</text>
-<text x="588.0" y="268" class="lx-id">200018</text>
-<path d="M710 218 H750" class="lx-arr" marker-end="url(#lx2)"/>
-<rect x="762" y="190" width="88" height="56" rx="8" class="lx-chip r"/><text x="806.0" y="225.0" class="lx-tok r">Forse</text>
-<rect x="856" y="190" width="35" height="56" rx="8" class="lx-chip r"/><text x="873.5" y="225.0" class="lx-tok r">è</text>
-<rect x="897" y="190" width="101" height="56" rx="8" class="lx-chip r"/><text x="947.5" y="225.0" class="lx-tok r">stanco</text>
-<rect x="1004" y="190" width="35" height="56" rx="8" class="lx-chip r"/><text x="1021.5" y="225.0" class="lx-tok r">.</text>
-<rect x="1045" y="190" width="194" height="56" rx="8" class="lx-chip sp"/><text x="1142.0" y="225.0" class="lx-tok sp">&lt;|endoftext|&gt;</text>
-<text x="1142.0" y="268" class="lx-id">199999</text>
-<text x="762" y="176" class="lx-n">e si ferma</text>
+<svg class="lx" viewBox="0 0 1240 300" role="img" aria-label="Due righe. Il modello addestrato, dopo «Perché il gatto non salta?», continua con altre domande, «Perché il cane non abbaia? Perché…», senza fermarsi mai. Dopo il fine tuning il prompt finisce con il token speciale &lt;|endofprompt|&gt;, qui finisce la domanda; il modello risponde «Forse è stanco.» e si ferma con &lt;|endoftext|&gt;">
+<defs><marker id="lx2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker></defs>
+<text x="20" y="30" class="lx-h">modello addestrato</text>
+<rect x="20" y="44" width="101" height="52" rx="8" class="lx-chip p"/><text x="70.5" y="77.0" class="lx-tok p">Perché</text>
+<rect x="127" y="44" width="48" height="52" rx="8" class="lx-chip p"/><text x="151.0" y="77.0" class="lx-tok p">il</text>
+<rect x="181" y="44" width="88" height="52" rx="8" class="lx-chip p"/><text x="225.0" y="77.0" class="lx-tok p">gatto</text>
+<rect x="275" y="44" width="62" height="52" rx="8" class="lx-chip p"/><text x="306.0" y="77.0" class="lx-tok p">non</text>
+<rect x="343" y="44" width="88" height="52" rx="8" class="lx-chip p"/><text x="387.0" y="77.0" class="lx-tok p">salta</text>
+<rect x="437" y="44" width="35" height="52" rx="8" class="lx-chip p"/><text x="454.5" y="77.0" class="lx-tok p">?</text>
+<path d="M482 70 H518" class="lx-arr" marker-end="url(#lx2)"/>
+<rect x="530" y="44" width="101" height="52" rx="8" class="lx-chip base"/><text x="580.5" y="77.0" class="lx-tok base">Perché</text><rect x="637" y="44" width="48" height="52" rx="8" class="lx-chip base"/><text x="661.0" y="77.0" class="lx-tok base">il</text><rect x="691" y="44" width="75" height="52" rx="8" class="lx-chip base"/><text x="728.5" y="77.0" class="lx-tok base">cane</text><rect x="772" y="44" width="62" height="52" rx="8" class="lx-chip base"/><text x="803.0" y="77.0" class="lx-tok base">non</text><rect x="840" y="44" width="101" height="52" rx="8" class="lx-chip base"/><text x="890.5" y="77.0" class="lx-tok base">abbaia</text><rect x="947" y="44" width="35" height="52" rx="8" class="lx-chip base"/><text x="964.5" y="77.0" class="lx-tok base">?</text><rect x="988" y="44" width="101" height="52" rx="8" class="lx-chip base"/><text x="1038.5" y="77.0" class="lx-tok base">Perché</text><rect x="1095" y="44" width="35" height="52" rx="8" class="lx-chip base"/><text x="1112.5" y="77.0" class="lx-tok base">…</text>
+<rect x="1136" y="44" width="52" height="52" rx="8" class="lx-chip inf"/><text x="1162" y="80" class="lx-tok inf">∞</text>
+<text x="530" y="30" class="lx-n bad">non sa dove finisce la domanda: non si ferma mai</text>
+<text x="20" y="166" class="lx-h">dopo il fine tuning</text>
+<rect x="20" y="180" width="101" height="52" rx="8" class="lx-chip p"/><text x="70.5" y="213.0" class="lx-tok p">Perché</text>
+<rect x="127" y="180" width="48" height="52" rx="8" class="lx-chip p"/><text x="151.0" y="213.0" class="lx-tok p">il</text>
+<rect x="181" y="180" width="88" height="52" rx="8" class="lx-chip p"/><text x="225.0" y="213.0" class="lx-tok p">gatto</text>
+<rect x="275" y="180" width="62" height="52" rx="8" class="lx-chip p"/><text x="306.0" y="213.0" class="lx-tok p">non</text>
+<rect x="343" y="180" width="88" height="52" rx="8" class="lx-chip p"/><text x="387.0" y="213.0" class="lx-tok p">salta</text>
+<rect x="437" y="180" width="35" height="52" rx="8" class="lx-chip p"/><text x="454.5" y="213.0" class="lx-tok p">?</text>
+<rect x="478" y="180" width="220" height="52" rx="8" class="lx-chip sp"/><text x="588.0" y="213.0" class="lx-tok sp">&lt;|endofprompt|&gt;</text>
+<text x="588.0" y="256" class="lx-lab">qui finisce la domanda</text><text x="588.0" y="278" class="lx-id">200018</text>
+<path d="M708 206 H744" class="lx-arr" marker-end="url(#lx2)"/>
+<rect x="756" y="180" width="88" height="52" rx="8" class="lx-chip r"/><text x="800.0" y="213.0" class="lx-tok r">Forse</text>
+<rect x="850" y="180" width="35" height="52" rx="8" class="lx-chip r"/><text x="867.5" y="213.0" class="lx-tok r">è</text>
+<rect x="891" y="180" width="101" height="52" rx="8" class="lx-chip r"/><text x="941.5" y="213.0" class="lx-tok r">stanco</text>
+<rect x="998" y="180" width="35" height="52" rx="8" class="lx-chip r"/><text x="1015.5" y="213.0" class="lx-tok r">.</text>
+<rect x="1039" y="180" width="194" height="52" rx="8" class="lx-chip sp"/><text x="1136.0" y="213.0" class="lx-tok sp">&lt;|endoftext|&gt;</text>
+<text x="1136.0" y="256" class="lx-lab">qui si ferma</text><text x="1136.0" y="278" class="lx-id">199999</text>
 </svg>
+
+<p class="lx-loop">Il fine tuning gli insegna due token: dove finisce la domanda e dove finisce la risposta.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Come si fa il fine tuning
+
+<p class="rm-q">Stesso addestramento, altri dati: pochi, scelti, scritti da persone.</p>
+
+<svg class="lx ft" viewBox="0 0 1200 400" role="img" aria-label="Tre fasi: pre-addestramento su migliaia di miliardi di token, il modello base continua il testo; esempi, decine di migliaia di dialoghi scritti da persone, il modello risponde e si ferma; preferenze, decine di migliaia di confronti tra due risposte. Sotto, un esempio della fase 2: il prompt con il token speciale di fine prompt e la risposta «Forse è stanco.» con il token di fine testo; l'errore si conta solo sulla risposta">
+<defs><marker id="ftm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker></defs>
+<rect x="0" y="0" width="360" height="170" rx="14" class="ft-st"/>
+<text x="180.0" y="38" class="ft-h">1 · Pre-addestramento</text>
+<text x="180.0" y="78" class="ft-d">migliaia di miliardi di token</text>
+<text x="180.0" y="106" class="ft-s">web, libri, codice</text>
+<text x="180.0" y="150" class="ft-r">→ modello base: continua il testo</text>
+<path d="M368 85 H412" class="lx-arr" marker-end="url(#ftm)"/>
+<rect x="420" y="0" width="360" height="170" rx="14" class="ft-st hot"/>
+<text x="600.0" y="38" class="ft-h in">2 · Esempi</text>
+<text x="600.0" y="78" class="ft-d in">decine di migliaia di dialoghi</text>
+<text x="600.0" y="106" class="ft-s in">scritti da persone</text>
+<text x="600.0" y="150" class="ft-r in">→ risponde e si ferma</text>
+<path d="M788 85 H832" class="lx-arr" marker-end="url(#ftm)"/>
+<rect x="840" y="0" width="360" height="170" rx="14" class="ft-st soft"/>
+<text x="1020.0" y="38" class="ft-h">3 · Preferenze</text>
+<text x="1020.0" y="78" class="ft-d">decine di migliaia di confronti</text>
+<text x="1020.0" y="106" class="ft-s">«meglio A o B?»</text>
+<text x="1020.0" y="150" class="ft-r">→ risposte più utili</text>
+<g class="fragment">
+<path d="M600.0 172 V214" class="ft-link"/>
+<g transform="translate(63 0)">
+<text x="0" y="246" class="lx-n">un esempio del punto 2</text>
+<rect x="0" y="262" width="365" height="46" rx="8" class="lx-chip p"/><text x="182.5" y="292" class="lx-tok p">Perché il gatto non salta?</text>
+<rect x="371" y="262" width="220" height="46" rx="8" class="lx-chip sp"/><text x="481.0" y="292" class="lx-tok sp">&lt;|endofprompt|&gt;</text>
+<rect x="597" y="262" width="88" height="46" rx="8" class="lx-chip r"/><text x="641.0" y="292" class="lx-tok r">Forse</text>
+<rect x="691" y="262" width="35" height="46" rx="8" class="lx-chip r"/><text x="708.5" y="292" class="lx-tok r">è</text>
+<rect x="732" y="262" width="101" height="46" rx="8" class="lx-chip r"/><text x="782.5" y="292" class="lx-tok r">stanco</text>
+<rect x="839" y="262" width="35" height="46" rx="8" class="lx-chip r"/><text x="856.5" y="292" class="lx-tok r">.</text>
+<rect x="880" y="262" width="194" height="46" rx="8" class="lx-chip sp"/><text x="977.0" y="292" class="lx-tok sp">&lt;|endoftext|&gt;</text>
+<path d="M597 322 V332 H1074 V322" class="lx-br r"/><text x="835.5" y="358" class="lx-bl r">l'errore si conta solo qui</text>
+</g>
+</g>
+</svg>
+
+<div class="ftw">
+<p class="var-foot sm">Il modello impara ancora a prevedere il token successivo: cambia il testo che vede.*</p>
+<p class="fn">* InstructGPT (OpenAI, 2022): circa 13.000 esempi scritti e 33.000 prompt con risposte messe in ordine dalle persone. RLHF e DPO sono due modi di usare i confronti.</p>
+</div>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="2" -->
+## Un LLM risponde alle domande?
+
+<div class="ex-corner q"><span>Risposta 2</span></div>
+
+<p class="answer">Non risponde: continua il testo, e il fine tuning gli insegna a fermarsi.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>Da fuori è una scatola nera: domanda e risposta.</span></div>
+  <div class="tk"><b>2</b><span>Internamente continua il prompt, un token alla volta.</span></div>
+  <div class="tk"><b>3</b><span>Il fine tuning gli insegna dove finisce il prompt e quando fermarsi.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Approfondisci</span>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2203.02155" target="_blank">Ouyang et al. · InstructGPT, «Training language models to follow instructions with human feedback» (2022)</a></li>
+    <li><a href="https://arxiv.org/abs/2305.18290" target="_blank">Rafailov et al. · «Direct Preference Optimization» (DPO, 2023)</a></li>
+    <li><a href="https://github.com/openai/openai-python/blob/release-v0.28.0/chatml.md" target="_blank">OpenAI · ChatML, i token speciali del formato chat</a></li>
+  </ul>
+</div>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example q-open" data-section="3 · Un LLM sa fare una moltiplicazione?" -->
+## Un LLM sa fare una moltiplicazione?
+
+<div class="ex-corner q"><span>Domanda 3</span></div>
+
+<p class="rm-q">Le risposte più comuni:</p>
+
+<div class="quotes">
+  <div class="qt c0">«È un computer: i conti li sa&nbsp;fare.»</div>
+  <div class="qt c3">«Ha una calcolatrice dentro.»</div>
+</div>
+
+Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa contare; o ha una calcolatrice integrata. Chiedere al pubblico di provare 48731 × 9267 a mente: il modello fa più o meno lo stesso.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Senza strumenti
+
+<p class="rm-q">Da solo, il modello genera testo: i conti li stima.</p>
+
+<svg class="ma" viewBox="0 0 1160 250" role="img" aria-label="Due righe. «2 + 2 = ?» entra nell'LLM, che risponde 4: giusto, l'ha visto infinite volte nell'addestramento. «48731 × 9267 = ?» entra nell'LLM, che risponde 451.583.977: sbagliato, non l'ha mai visto e lo stima">
+<defs><marker id="ma1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ma-f"/></marker></defs>
+<rect x="20" y="20" width="290" height="80" rx="14" class="ma-in"/><text x="165" y="68" class="ma-m">2 + 2 = ?</text>
+<path d="M318 60 H372" class="ma-l" marker-end="url(#ma1)"/>
+<rect x="380" y="20" width="150" height="80" rx="14" class="ma-llm"/><text x="455" y="69" class="ma-t">LLM</text>
+<path d="M538 60 H592" class="ma-l" marker-end="url(#ma1)"/>
+<rect x="600" y="20" width="210" height="80" rx="14" class="ma-out"/><text x="705" y="68" class="ma-m">4</text>
+<text x="835" y="54" class="ma-v ok">✓ giusto</text><text x="835" y="82" class="ma-n">visto infinite volte nell'addestramento</text>
+<rect x="20" y="150" width="290" height="80" rx="14" class="ma-in"/><text x="165" y="198" class="ma-m">48731 × 9267 = ?</text>
+<path d="M318 190 H372" class="ma-l" marker-end="url(#ma1)"/>
+<rect x="380" y="150" width="150" height="80" rx="14" class="ma-llm"/><text x="455" y="199" class="ma-t">LLM</text>
+<path d="M538 190 H592" class="ma-l" marker-end="url(#ma1)"/>
+<rect x="600" y="150" width="210" height="80" rx="14" class="ma-out"/><text x="705" y="198" class="ma-m">451.583.977*</text>
+<text x="835" y="184" class="ma-v ko">✗ sbagliato</text><text x="835" y="212" class="ma-n">mai visto: lo stima, cifra per cifra</text>
+</svg>
+
+<p class="fn">* Risposta sbagliata di esempio. Quella giusta è 451.590.177.</p>
 
 <!-- tags: all -->
 
@@ -732,51 +865,91 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 <!-- .slide: class="real" -->
 ## Fine tuning
 
-<p class="rm-q">Fermarsi per uno strumento</p>
+<p class="rm-q">Fermarsi per uno strumento*</p>
 
-<svg class="lx" viewBox="0 0 1240 440" role="img" aria-label="Tre righe. Il modello, dopo «Che tempo fa a Cagliari?», scrive la chiamata «meteo: Cagliari» e si ferma. Il programma esegue meteo(Cagliari) e restituisce «18 °C, sereno», che torna al modello. Il modello, con prompt, chiamata e risultato nel contesto, risponde «A Cagliari: 18 °C, sereno.» e si ferma">
+<svg class="lx" viewBox="0 0 1240 440" role="img" aria-label="Tre righe. Il modello, dopo «48731 × 9267 = ?», genera il token speciale &lt;|python_tag|&gt;, la chiamata calc(48731*9267) e il token &lt;|eom_id|&gt;: si ferma e aspetta lo strumento. Il programma esegue calc(48731*9267) e restituisce 451590177, che torna al modello come messaggio dello strumento. Il modello risponde 451.590.177 e chiude con &lt;|eot_id|&gt;: ha finito">
 <defs><marker id="lx3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker><marker id="lx3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
-<text x="20" y="36" class="lx-h">il modello</text>
-<rect x="20" y="50" width="339" height="56" rx="8" class="lx-chip p"/><text x="189.5" y="85.0" class="lx-tok p">Che tempo fa a Cagliari?</text>
-<path d="M371 78 H411" class="lx-arr" marker-end="url(#lx3)"/>
-<rect x="423" y="50" width="220" height="56" rx="8" class="lx-chip r"/><text x="533.0" y="85.0" class="lx-tok r">meteo: Cagliari</text>
-<text x="659" y="85" class="lx-n">chiede lo strumento e si ferma</text>
-<path d="M533.0 110 V164" class="lx-arr" marker-end="url(#lx3)"/>
-<text x="423" y="184" class="lx-h prog">il programma</text>
-<rect x="423" y="198" width="220" height="56" rx="8" class="lx-chip prog"/><text x="533.0" y="233.0" class="lx-tok prog">meteo(Cagliari)</text>
-<path d="M655 226 H695" class="lx-arr" marker-end="url(#lx3)"/>
-<rect x="707" y="198" width="194" height="56" rx="8" class="lx-chip prog"/><text x="804.0" y="233.0" class="lx-tok prog">18 °C, sereno</text>
-<text x="917" y="233" class="lx-n">esegue e restituisce il risultato</text>
-<text x="20" y="358" class="lx-h">il modello, con il risultato nel contesto</text>
-<rect x="20" y="372" width="339" height="56" rx="8" class="lx-chip p"/><text x="189.5" y="407.0" class="lx-tok p">Che tempo fa a Cagliari?</text>
-<rect x="365" y="372" width="220" height="56" rx="8" class="lx-chip r"/><text x="475.0" y="407.0" class="lx-tok r">meteo: Cagliari</text>
-<rect x="591" y="372" width="194" height="56" rx="8" class="lx-chip prog"/><text x="688.0" y="407.0" class="lx-tok prog">18 °C, sereno</text>
-<path d="M804.0 258 V312 H688.0 V366" class="lx-back" marker-end="url(#lx3h)"/><text x="818.0" y="300" class="lx-back-l">torna al modello</text>
-<path d="M797 400 H837" class="lx-arr" marker-end="url(#lx3)"/>
-<rect x="849" y="372" width="365" height="56" rx="8" class="lx-chip out"/><text x="1031.5" y="407.0" class="lx-tok out">A Cagliari: 18 °C, sereno.</text>
-<text x="849" y="358" class="lx-n">risponde e si ferma</text>
+<text x="168" y="34" class="lx-h">il modello</text>
+<rect x="168" y="48" width="233" height="52" rx="8" class="lx-chip p"/><text x="285.0" y="81.0" class="lx-tok p">48731 × 9267 = ?</text>
+<path d="M412 74 H448" class="lx-arr" marker-end="url(#lx3)"/>
+<rect x="460" y="48" width="207" height="52" rx="8" class="lx-chip sp"/><text x="563.0" y="81.0" class="lx-tok sp">&lt;|python_tag|&gt;</text>
+<rect x="672" y="48" width="233" height="52" rx="8" class="lx-chip r"/><text x="789.0" y="81.0" class="lx-tok r">calc(48731*9267)</text>
+<rect x="912" y="48" width="154" height="52" rx="8" class="lx-chip sp"/><text x="988.5" y="81.0" class="lx-tok sp">&lt;|eom_id|&gt;</text>
+<text x="988" y="124" class="lx-lab">si ferma e aspetta lo strumento</text>
+<path d="M789 102 V166" class="lx-arr" marker-end="url(#lx3)"/>
+<text x="672" y="188" class="lx-h prog">il programma</text>
+<rect x="672" y="200" width="233" height="52" rx="8" class="lx-chip prog"/><text x="789.0" y="233.0" class="lx-tok prog">calc(48731*9267)</text>
+<path d="M916 226 H952" class="lx-arr" marker-end="url(#lx3)"/>
+<rect x="964" y="200" width="141" height="52" rx="8" class="lx-chip prog"/><text x="1034.0" y="233.0" class="lx-tok prog">451590177</text>
+<text x="1034" y="190" class="lx-n" text-anchor="middle">esegue e restituisce il risultato</text>
+<rect x="336" y="366" width="35" height="52" rx="8" class="lx-chip p"/><text x="354.0" y="399.0" class="lx-tok p">…</text>
+<rect x="378" y="366" width="141" height="52" rx="8" class="lx-chip prog"/><text x="448.0" y="399.0" class="lx-tok prog">451590177</text>
+<path d="M1034 254 V306 H448 V360" class="lx-back" marker-end="url(#lx3h)"/><text x="1020" y="296" class="lx-back-l" text-anchor="end">torna al modello come messaggio dello strumento</text>
+<path d="M528 392 H564" class="lx-arr" marker-end="url(#lx3)"/>
+<rect x="576" y="366" width="167" height="52" rx="8" class="lx-chip out"/><text x="660.0" y="399.0" class="lx-tok out">451.590.177</text>
+<text x="576" y="352" class="lx-h">il modello, con il risultato nel contesto</text>
+<rect x="750" y="366" width="154" height="52" rx="8" class="lx-chip sp"/><text x="826.5" y="399.0" class="lx-tok sp">&lt;|eot_id|&gt;</text>
+<text x="826" y="438" class="lx-lab">ha finito</text>
+</svg>
+
+<p class="fn">* Token di Llama 3.1 (Meta): <code>&lt;|python_tag|&gt;</code> apre la chiamata, <code>&lt;|eom_id|&gt;</code> «mi fermo, aspetto il risultato», <code>&lt;|eot_id|&gt;</code> «ho finito». Altri modelli usano tag diversi per la stessa cosa.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Agency
+
+<p class="rm-q">Il modello chiede, un programma calcola, il modello scrive la risposta.</p>
+
+<svg class="ma" viewBox="0 0 1160 300" role="img" aria-label="Un ciclo. L'utente chiede «48731 × 9267 = ?». L'LLM capisce che è un calcolo e chiede lo strumento: calc(48731*9267). Il programma, deterministico, calcola 451590177, che torna al modello. Il modello scrive la risposta all'utente: 451.590.177">
+<defs><marker id="ma2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ma-f"/></marker><marker id="ma2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ma-fh"/></marker></defs>
+<rect x="20" y="70" width="160" height="210" rx="16" class="ma-in"/><image href="img/utente.jpg" x="28" y="78" width="144" height="168" preserveAspectRatio="xMidYMid meet" class="ma-img"/><text x="100" y="268" class="ma-t u sm">utente</text>
+<rect x="380" y="70" width="400" height="210" rx="18" class="ma-llm"/><text x="580" y="118" class="ma-t">LLM</text>
+<circle cx="420" cy="172" r="16" class="ma-n1"/><text x="420" y="179" class="ma-nt">1</text><text x="448" y="179" class="ma-s">capisce che è un calcolo</text>
+<circle cx="420" cy="228" r="16" class="ma-n1"/><text x="420" y="235" class="ma-nt">2</text><text x="448" y="235" class="ma-s">chiede lo strumento</text>
+<rect x="980" y="70" width="160" height="210" rx="16" class="ma-prog"/><text x="1060" y="128" class="ma-t u">programma</text><text x="1060" y="175" class="ma-m">calc()</text><text x="1060" y="222" class="ma-n c">deterministico</text>
+<path d="M188 130 H372" class="ma-l" marker-end="url(#ma2)"/><text x="280" y="108" class="ma-m s">48731 × 9267 = ?</text><text x="280" y="152" class="ma-n c">prompt</text>
+<path d="M788 130 H972" class="ma-l h" marker-end="url(#ma2h)"/><text x="880" y="108" class="ma-m s">calc(48731*9267)</text><text x="880" y="152" class="ma-n c">la richiesta</text>
+<path d="M972 222 H788" class="ma-l" marker-end="url(#ma2)"/><text x="880" y="208" class="ma-m s">451590177</text><text x="880" y="250" class="ma-n c">torna al modello</text>
+<path d="M372 222 H188" class="ma-l h" marker-end="url(#ma2h)"/><text x="280" y="208" class="ma-m s hot">451.590.177</text><text x="280" y="250" class="ma-n c">risposta</text>
 </svg>
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: class="example closing long" data-section-end="2" -->
-## Come fa un LLM a rispondere a una domanda?
+<!-- .slide: class="real" -->
+## Da LLM ad agente
 
-<div class="ex-corner q"><span>Risposta 2</span></div>
+<p class="rm-q">Un agente è un sistema software, non un modello più intelligente.</p>
 
-<p class="answer">Non risponde: continua il testo, e il fine tuning gli insegna a fermarsi.</p>
+<div class="ad"><div class="ad-card hot"><b>LLM</b><span>genera un token alla volta e, grazie al fine tuning, sa chiedere uno strumento</span></div><div class="ad-plus">+</div><div class="ad-card loop"><b>Ciclo di controllo</b><span>esegue le richieste del modello e gli rimanda il risultato, finché non risponde</span></div><div class="ad-plus">+</div><div class="ad-card tools"><b>Strumenti</b><span>programmi deterministici: calcolatrice, ricerca web, codice</span></div></div>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="3" -->
+## Un LLM sa fare una moltiplicazione?
+
+<div class="ex-corner q"><span>Risposta 3</span></div>
+
+<p class="answer">Da solo no: stima. Con uno strumento sì: lo chiede, e un programma calcola.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>Da fuori è una scatola nera: domanda dentro, risposta fuori.</span></div>
-  <div class="tk"><b>2</b><span>Dentro continua il testo, un token alla volta.</span></div>
-  <div class="tk"><b>3</b><span>Il fine tuning gli insegna dove finisce il prompt e quando chiedere uno strumento.</span></div>
+  <div class="tk"><b>1</b><span>Il modello non calcola: genera il numero più plausibile.</span></div>
+  <div class="tk"><b>2</b><span>Il fine tuning gli insegna a fermarsi e chiedere uno strumento.</span></div>
+  <div class="tk"><b>3</b><span>LLM + ciclo + strumenti = un agente.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Approfondisci</span>
   <ul>
+    <li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">Anthropic · «Building effective agents» (2024)</a></li>
+    <li><a href="https://arxiv.org/abs/2302.04761" target="_blank">Schick et al. · «Toolformer» (2023)</a></li>
+    <li><a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview" target="_blank">Anthropic · documentazione «Tool use»</a></li>
   </ul>
 </div>
 
@@ -784,12 +957,27 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 
 ---
 
-<!-- .slide: class="example q-open" data-section="3 · In che lingua pensa un LLM?" -->
+<!-- .slide: class="example q-open" data-section="4 · In che lingua pensa un LLM?" -->
 ## In che lingua pensa un LLM?
 
-<div class="ex-corner q"><span>Domanda 3</span></div>
+<div class="ex-corner q"><span>Domanda 4</span></div>
 
-<p class="rm-q">Si sente dire: «pensa in inglese, poi traduce».</p>
+<p class="rm-q">Le risposte più comuni:</p>
+
+<div class="quotes">
+  <div class="qt c0">«Pensa in inglese, poi traduce.»</div>
+  <div class="qt c3">«In italiano risponde peggio.»</div>
+</div>
+
+Note: Due risposte che circolano su LinkedIn: il modello pensa in inglese e traduce, e quindi in italiano rende meno. Chiedere al pubblico: chi lo pensa? Nelle pagine che seguono le smontiamo.
+
+<!-- tags: all -->
+
+---
+
+## Il mito della traduzione
+
+<p class="rm-q">Come lo immaginano in molti:</p>
 
 <div class="pipe wide">
   <div class="pipe-step">Prompt<br><span class="key">in italiano</span></div>
@@ -1084,10 +1272,10 @@ Note: L'esperimento è della ricerca di Anthropic «Tracing the thoughts of a la
 
 ---
 
-<!-- .slide: class="example closing" data-section-end="3" -->
+<!-- .slide: class="example closing" data-section-end="4" -->
 ## In che lingua pensa un LLM?
 
-<div class="ex-corner q"><span>Risposta 3</span></div>
+<div class="ex-corner q"><span>Risposta 4</span></div>
 
 <p class="answer">Per concetti. Ma ha imparato soprattutto in inglese.*</p>
 
@@ -1096,6 +1284,8 @@ Note: L'esperimento è della ricerca di Anthropic «Tracing the thoughts of a la
   <div class="tk"><b>2</b><span>Concetti condivisi, la lingua ai bordi.</span></div>
   <div class="tk"><b>3</b><span>L'inglese domina i dati ed è più sintetico: l'italiano costa il 15% in più.</span></div>
 </div>
+
+<p class="fn">* Misurato su modelli addestrati in inglese (Llama 2). Nei modelli giapponesi e cinesi compare anche la loro lingua.</p>
 
 <div class="deep">
   <span class="deep-tab">Approfondisci</span>
@@ -1106,8 +1296,6 @@ Note: L'esperimento è della ricerca di Anthropic «Tracing the thoughts of a la
     <li><a href="https://doi.org/10.1006/jmla.1994.1008" target="_blank">Kroll e Stewart · modello gerarchico rivisto (1994)</a></li>
   </ul>
 </div>
-
-<p class="fn">* Misurato su modelli addestrati in inglese (Llama 2). Nei modelli giapponesi e cinesi compare anche la loro lingua.</p>
 
 Note: La risposta da portare a casa, anche per un cliente: il modello non traduce, lavora su concetti in gran parte condivisi tra le lingue; ma è addestrato soprattutto in inglese, quindi ha visto più esempi in inglese, e l'inglese è anche più sintetico (l'italiano costa circa il 15% di token in più). L'asterisco: la «lingua interna» inglese è misurata su modelli addestrati soprattutto in inglese, come Llama 2; nei modelli giapponesi (Swallow, LLM-jp) dentro compaiono sia il giapponese sia l'inglese (Zhong et al., ACL 2025), e in Qwen1.5 negli strati intermedi l'inglese non compare (Getting More from Less, EMNLP 2024). Conta la lingua su cui il modello ha imparato di più. Se la qualità in italiano conta, va misurata sul caso d'uso. Nel box le fonti da cui partire: la ricerca di Anthropic sui concetti condivisi, lo studio sugli strati intermedi di Llama 2, il modello gerarchico rivisto di Kroll e Stewart sui bilingui.
 
