@@ -24,8 +24,9 @@ build:            ## static HTML into ./site (it) and ./site/en (en)
 	$(PY) scripts/filter_slides.py all .tmp-slides-en en
 	$(PY) scripts/mkslides_v.py build .tmp-slides-en -f mkslides.yml -d site/en
 
-export:           ## export the deck: make export FORMAT=pdf|zip [LINGUA=it|en] into ./export (pdf = one file, zip = numbered PNG snapshots)
-	$(PY) scripts/export.py $(FORMAT) $(or $(LINGUA),it)
+export:           ## export the deck: make export FORMAT=pdf|zip DEST=folder [LINGUA=it|en] (pdf = one file, zip = numbered PNG snapshots)
+	@test -n "$(DEST)" || { echo "Manca DEST: la cartella dove scrivere l'export (es. make export FORMAT=pdf DEST=../export)" >&2; exit 1; }
+	$(PY) scripts/export.py $(FORMAT) "$(DEST)" $(or $(LINGUA),it)
 
 test:             ## offline tests: demo tools + slide build
 	$(PY) -m pytest -q tests

@@ -19,10 +19,15 @@ browser="${BROWSER_BIN:-$(command -v x-www-browser || true)}"
 # Un browser installato come snap può scrivere solo nella home: si passa da lì.
 tmp="$HOME/slide-shots"
 mkdir -p "$tmp"
+# Profilo e cache del browser in una cartella temporanea, cancellata all'uscita anche se qualcosa fallisce:
+# senza, Chrome headless lascia in ~/.cache/google-chrome-headless ~12 MB a ogni avvio (regola: la cache si cancella).
+profile="$(mktemp -d "$tmp/profile-XXXXXX")"
+trap 'rm -rf "$profile"' EXIT
+export XDG_CACHE_HOME="$profile/cache"
 # Il browser lanciato due volte di fila a volte produce un'immagine bianca (pochi KB): si riprova.
 for _ in 1 2 3; do
   rm -f "$tmp/review-$n$suffix.png"
-  timeout 60 "$browser" --headless=new --window-size=1280,720 --virtual-time-budget=10000 \
+  timeout 60 "$browser" --headless=new --user-data-dir="$profile" --window-size=1280,720 --virtual-time-budget=10000 \
     --screenshot="$tmp/review-$n$suffix.png" "http://localhost:$port/?v=$(date +%s)#/$n" >/dev/null 2>&1 || true
   [ "$(stat -c %s "$tmp/review-$n$suffix.png" 2>/dev/null || echo 0)" -gt 10000 ] && break
   sleep 2

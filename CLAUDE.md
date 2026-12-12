@@ -5,6 +5,7 @@ Regole di dettaglio in `.claude/rules/` (slide e demo).
 
 - `make build` e `make test` devono passare prima di ogni commit.
 - `.env` non va mai committato.
+- **Cache e file temporanei si cancellano sempre.** Ogni script che crea cache o file temporanei (browser headless, screenshot, export) li mette in una cartella sua e la cancella alla fine, anche se qualcosa fallisce. Mai lasciarli nella home o nella cartella temporanea di sistema: la cache di Chrome headless (~12 MB per avvio) ha già riempito il disco una volta.
 - Dopo ogni modifica alle slide, delega a `slide-reviewer` (`.claude/agents/`) prima del commit: un hook blocca `git commit` finché la revisione non è passata.
 
 ## Contesto

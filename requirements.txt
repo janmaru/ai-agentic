@@ -7,7 +7,8 @@ python-dotenv==1.2.4
 rich==15.0.0
 tiktoken==0.14.0
 
-# Export (scripts/export.py: PDF from the snapshots)
+# Export (scripts/export.py): Playwright drives the system Chrome (no `playwright install`), Pillow builds the PDF
+playwright==1.66.0
 pillow==13.0.0
 
 # Tests

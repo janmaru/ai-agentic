@@ -3,7 +3,8 @@
 A talk on agentic AI: what an agent is, how the agent loop works, design patterns,
 risks — plus three live demos built on Claude.
 
-- **Slides (in Italian):** Markdown rendered with reveal.js via [MkSlides](https://github.com/MartenBE/mkslides), diagrams in Mermaid.
+- **Slides (Italian and English):** Markdown rendered with reveal.js via [MkSlides](https://github.com/MartenBE/mkslides), diagrams in Mermaid.
+  Every slide exists in both languages, at the same position; an IT | EN switch sits in the top right corner.
 - **Demos:** run Claude Code headless (`claude -p`) with your Claude Code login — no API credit needed.
   The same demos also exist on the [`anthropic`](https://github.com/anthropics/anthropic-sdk-python) Python SDK.
 
@@ -13,7 +14,8 @@ risks — plus three live demos built on Claude.
 - [Claude Code](https://code.claude.com) installed and logged in (`claude` on the PATH) for the live demos
 - Optional: an Anthropic API key with credit, only for the `api-demo*` variants
 - Internet access while presenting (the Mermaid plugin loads from a CDN)
-- Any Chromium-based browser (Chrome, Edge, Opera...) to present and export PDF
+- Any Chromium-based browser (Chrome, Edge, Opera...) to present; for screenshots and export, a Chromium-based browser
+  on the PATH as `x-www-browser`, or set `BROWSER_BIN` to its executable
 
 ## Setup
 
@@ -33,8 +35,9 @@ ANTHROPIC_WORKSPACE_ID=      # only if the key is not scoped to a workspace
 ## Slides
 
 ```bash
-make serve                 # live-reload at http://localhost:8000 + live demo server on :8765
-make build                 # static HTML in ./site (open site/index.html)
+make serve                 # live-reload: Italian at http://localhost:8000, English at :8001, live demo server on :8765
+make serve-tag TAG=name    # only the slides with a tag (TAG=all for every slide)
+make build                 # static HTML: Italian in ./site, English in ./site/en
 ```
 
 | Key | Action |
@@ -44,10 +47,29 @@ make build                 # static HTML in ./site (open site/index.html)
 | `F` | Fullscreen |
 | `Esc` | Slide overview |
 
-- **Content:** `slides/slides.md` — `---` separates slides, `Note:` starts speaker notes.
+- **Content:** `slides/slides.md` (Italian) and `slides-en/slides.md` (English) — `---` with a blank line above
+  and below separates slides, `Note:` starts speaker notes. Images, styles and scripts are shared, in `slides/`.
+- **Pages:** URLs count from 1 like the label in the top left corner: `#/6` is page 6.
+- **Tags:** each slide ends with `<!-- tags: all -->`; `make serve-tag` filters on them.
 - **Diagrams:** fenced ```` ```mermaid ```` blocks.
 - **Styling:** `slides/theme.css` on top of the reveal.js `white` theme; deck settings in `mkslides.yml`.
-- **PDF export:** open the deck with `?print-pdf` at the end of the URL and print to PDF from the browser.
+- **Screenshot of one page:** `scripts/snap.sh N [it|en]` (needs `make serve`), saved in `.claude/review/shots/`.
+
+## Export
+
+```bash
+make export FORMAT=pdf DEST=folder               # one PDF, one page per slide (Italian)
+make export FORMAT=zip DEST=folder LINGUA=en     # one numbered PNG per page (pag-001.png, ...), English
+```
+
+- `DEST` is required: there is no fixed output path, since it changes from machine to machine.
+- `LINGUA` is `it` (default) or `en` (not `LANG`, which `make` takes from the system locale).
+- `scripts/export.py` builds the site, serves it locally and drives one headless Chrome through
+  [Playwright](https://playwright.dev/python/) with four tabs in parallel: each page is captured at 1280×720
+  with all its fragments shown, without controls, progress bar or transitions. About 40 seconds per language.
+- Temporary files and the browser cache live inside `DEST` and are deleted at the end.
+- The live demo windows are empty in the export: they need the demo server and `claude -p`.
+- PPTX and a packaged static site are not available yet.
 
 ## Live demos
 
@@ -90,6 +112,9 @@ Runs offline, with no API key and no cost:
 - the `claude -p` stream renderer, with a fake CLI process
 - the live demo server (streaming, origin check, saving the report), with the same fake process
 - a full build of the slides
+- the two decks match (slide count, tags, covers, images, live windows, fragments)
+- the page ranges in the navigator and section covers match the real sections
+- every slide tag has its colour
 
 The Claude calls themselves are not tested automatically — they need a key, cost money and
 their answers change between runs. Do a manual run of the demos before presenting.
@@ -98,9 +123,20 @@ their answers change between runs. Do a manual run of the demos before presentin
 
 ```
 ├── slides/
-│   ├── slides.md          deck content and speaker notes
+│   ├── slides.md          Italian deck: content and speaker notes
 │   ├── theme.css          style overrides
-│   └── live.js            live demo windows in the slides
+│   ├── img/               images, shared by both languages
+│   ├── live.js            live demo windows in the slides
+│   ├── lang.js            IT | EN switch
+│   ├── pagenum.js         section and page label, top left
+│   ├── decor.js           corner drawings
+│   └── codecolors.js      IDE-like code colours
+├── slides-en/slides.md    English deck, same structure as the Italian one
+├── scripts/
+│   ├── export.py          PDF / PNG zip export (make export)
+│   ├── snap.sh            screenshot of one page
+│   ├── filter_slides.py   slides with a tag (make serve-tag)
+│   └── serve_lang.py, mkslides_v.py, review-*.sh
 ├── demo/
 │   ├── claude_cli.py      runs `claude -p` and renders the agent loop live
 │   ├── live_server.py     server behind the live demo windows
@@ -110,7 +146,20 @@ their answers change between runs. Do a manual run of the demos before presentin
 │   ├── store/             orders.json for demo 2
 │   └── workspace/         files the demo-3 agent works on
 ├── tests/                 offline tests (pytest)
+├── docs/                  STATO.md (where the deck stands), NARRAZIONE.md (audience, story, way of working)
+├── .claude/               rules for slides and demos, the slide-reviewer agent, skills, the pre-commit hook
+├── CLAUDE.md              project rules for Claude Code
 ├── mkslides.yml           reveal.js + plugin settings
 ├── Makefile
 └── requirements.txt
 ```
+
+## Project rules
+
+The detailed rules live next to the code and apply to anyone (or any agent) working on the deck:
+
+- `CLAUDE.md` — build and tests before every commit, review before every commit, docs updated in the same commit,
+  caches and temporary files always deleted.
+- `.claude/rules/slides.md` — writing, bilingual decks, palette and colour meanings, images, fragments, page ranges, export.
+- `.claude/rules/demo.md` — the live demos.
+- `.claude/agents/slide-reviewer.md` — the review of changed slides; a hook blocks `git commit` until it passes.
