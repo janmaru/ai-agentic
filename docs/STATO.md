@@ -34,6 +34,8 @@ Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.y
 
 **Decorazioni adattate al contenuto (12/12):** `shared/decor.js` misura il contenuto della slide corrente (rettangoli stretti del testo, immagini, SVG, codice, tabelle, riquadri con bordo, fondo od ombra, fragment compresi) e rimpicciolisce ogni disegno d'angolo quanto basta per restarne a 12 px; sotto il 40% il disegno non compare. Si ricalcola al cambio di slide, al ridimensionamento, al caricamento di font e immagini e dopo 250 ms. Motivo: in `ai-afraid-to-ask` il pianeta della copertina finiva sotto il sottotitolo, e in Agentic AI serviva `no-decor-bottom` a mano. Confronto prima/dopo su Agentic AI (pag. 2, 6, 10, 15, 31, 36, 60, 66, 100): cambiano solo i disegni che toccavano il contenuto (per esempio pag. 6, 15, 36), più piccoli; il resto è uguale.
 
+**Regole di leggibilità (12/12):** in `.claude/rules/slides.md` tre regole nuove per tutti i deck: gerarchia nei diagrammi (l'elemento del messaggio pieno, il contorno neutro), l'informazione chiave non in grigio (classe `key`, nuova in `shared/theme.css`), i fondi `-soft` che si distinguono dai riquadri chiari. Nate sulla pag. 2 di `ai-afraid-to-ask`; Agentic AI non è stato toccato (si applicano alle slide nuove o modificate).
+
 ## Aperti
 
 - Un deck nuovo usa tutti i plugin di `shared/mkslides.yml`, anche `LiveDemo` (innocuo senza finestre live): per spegnerne uno, `deck.yml` deve riscrivere tutta la lista `plugins`.

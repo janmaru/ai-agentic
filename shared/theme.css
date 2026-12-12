@@ -116,6 +116,8 @@
 .reveal .card.solo .tok-pair b { font-size: 1em; }
 /* Testo sotto la card (below): più piccolo */
 .reveal .below { font-size: 0.7em; }
+/* Informazione chiave (regola «L'informazione chiave non va in grigio»): colore del testo, grassetto */
+.reveal .key { color: var(--text); font-weight: 700; }
 .reveal .card-title.sep { margin-top: 0.5em; padding-top: 0.4em; border-top: 1px solid var(--node); }
 /* Card a una colonna (card solo): righe più compatte */
 .reveal .card.solo .tok-pair { margin: 0.12em 0; }

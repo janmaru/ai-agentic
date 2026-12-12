@@ -12,14 +12,16 @@
 
 <p class="rm-q">You often hear: “it thinks in English, then translates.”</p>
 
-<div class="pipe">
-  <div class="pipe-step">Question<br><span class="muted">in Italian</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step belief">Thinks<br><span class="muted">in English</span></div>
+<div class="pipe wide">
+  <div class="pipe-step">Prompt<br><span class="key">in Italian</span></div>
   <div class="pipe-arrow">→</div>
   <div class="pipe-step belief">Translates</div>
   <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Answer<br><span class="muted">in Italian</span></div>
+  <div class="pipe-step belief">Thinks<br><span class="key">in English</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Translates</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Answer<br><span class="key">in Italian</span></div>
 </div>
 
 Note: The myth, as it goes around on LinkedIn. Ask the audience: who believes it? Then we take it apart in three steps: how the model is built, how much Italian costs, what research says.
@@ -28,17 +30,103 @@ Note: The myth, as it goes around on LinkedIn. Ask the audience: who believes it
 
 ---
 
-## No translation step
+## Where the myth comes from
 
-<p class="rm-q">One model, trained on text in many languages (mostly English), with a single vocabulary.</p>
+<p class="rm-q">People learning a new language start from their own and translate.</p>
 
-<div class="card solo tok-cmp">
-  <div class="card-title">The same answer, token by token <span class="muted">· o200k_base, example</span></div>
-  <div class="tok-pair"><span class="tok-who">Italian</span><div class="tok-chips tok-ids"><span><b>E</b><i>36</i></span><span><b>cco</b><i>48819</i></span><span><b> la</b><i>557</i></span><span><b> funzione</b><i>164999</i></span><span><b> in</b><i>306</i></span><span><b> Python</b><i>26534</i></span><span><b>.</b><i>13</i></span></div><b>7</b></div>
-  <div class="tok-pair"><span class="tok-who">English</span><div class="tok-chips tok-ids"><span><b>Here</b><i>12253</i></span><span><b> is</b><i>382</i></span><span><b> the</b><i>290</i></span><span><b> function</b><i>1114</i></span><span><b> in</b><i>306</i></span><span><b> Python</b><i>26534</i></span><span><b>.</b><i>13</i></span></div><b>7</b></div>
+<div class="pipe">
+  <div class="pipe-step">Idea<br><span class="key">in Italian</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Translates<br><span class="key">word by word</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Sentence<br><span class="key">not fluent</span></div>
 </div>
 
-<p class="below">Each token is picked from the whole vocabulary, every language included: Italian comes out directly.<br><span class="muted"><code>in</code>, <code>Python</code> and <code>.</code> are the same tokens in both languages.</span></p>
+<div class="card solo">
+  <div class="card-title">«Ho una fame da lupi.»</div>
+  <div class="tok-pair"><span class="tok-who">Beginner</span><span class="muted">I have a hunger of wolves.</span></div>
+  <div class="tok-pair"><span class="tok-who">Fluent</span><b>I'm starving.</b></div>
+</div>
+
+<p class="below">We assume the model does the same.</p>
+
+Note: The myth comes from a real experience, our own. When we learn a language and have no experience in it yet, we have the idea clear in Italian and translate it: the result is language that is not fluent. Fluent speakers don't translate, they think and speak directly in the language. The myth attributes the beginner's pattern to the model.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Experience in every language
+
+<p class="rm-q">The same concept, lived in several languages.</p>
+
+<svg class="xp" viewBox="0 0 1190 330" role="img" aria-label="Several experiences in different languages lead to the same concept, for the fluent speaker and for the LLM">
+<defs><marker id="xp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="xp-ah"/></marker></defs>
+<text x="0" y="26" class="xp-tag">fluent speaker</text>
+<rect x="0" y="101" width="300" height="64" rx="12" class="xp-chip"/>
+<text x="20" y="129" class="xp-main">«Ho una fame da lupi»</text>
+<text x="20" y="153" class="xp-sub">at dinner, in Italy</text>
+<line x1="300" y1="133" x2="392" y2="165" class="xp-ln" marker-end="url(#xp-a)"/>
+<rect x="0" y="215" width="300" height="64" rx="12" class="xp-chip"/>
+<text x="20" y="243" class="xp-main">«I'm starving»</text>
+<text x="20" y="267" class="xp-sub">after work, in London</text>
+<line x1="300" y1="247" x2="392" y2="165" class="xp-ln" marker-end="url(#xp-a)"/>
+<rect x="398" y="125" width="180" height="80" rx="14" class="xp-c"/>
+<text x="488" y="174" class="xp-ct" text-anchor="middle">the concept</text>
+<text x="600" y="26" class="xp-tag">LLM</text>
+<rect x="600" y="50" width="300" height="64" rx="12" class="xp-chip"/>
+<text x="620" y="78" class="xp-main">«Ho fame»</text>
+<text x="620" y="102" class="xp-sub">text in Italian</text>
+<line x1="900" y1="82" x2="992" y2="160" class="xp-ln" marker-end="url(#xp-a)"/>
+<rect x="600" y="128" width="300" height="64" rx="12" class="xp-chip"/>
+<text x="620" y="156" class="xp-main">«I'm hungry»</text>
+<text x="620" y="180" class="xp-sub">text in English</text>
+<line x1="900" y1="160" x2="992" y2="160" class="xp-ln" marker-end="url(#xp-a)"/>
+<rect x="600" y="206" width="300" height="64" rx="12" class="xp-chip"/>
+<text x="620" y="234" class="xp-main">«我饿了»</text>
+<text x="620" y="258" class="xp-sub">text in Chinese</text>
+<line x1="900" y1="238" x2="992" y2="160" class="xp-ln" marker-end="url(#xp-a)"/>
+<rect x="998" y="120" width="180" height="80" rx="14" class="xp-c"/>
+<text x="1088" y="169" class="xp-ct" text-anchor="middle">the concept</text>
+</svg>
+
+<p class="var-foot">It looks redundant. It is what makes you fluent.</p>
+
+Note: The underlying idea: you always reach the concept, but with a duplication of experience. People who speak a second language well have lived in it (abroad, with friends, with a partner): they have sensory and relational experiences in that language that they don't have in their mother tongue, and they go from the word straight to the concept without translating (revised hierarchical model, Kroll and Stewart, 1994). The LLM is the same: it is trained on the same concepts written in Italian, English, Chinese. It looks like waste, translating would be enough; instead it is exactly this redundancy that makes people and the model fluent.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Memories and training
+
+<div class="cmp">
+  <div><span class="tag det">person</span></div><div></div><div><span class="tag det">LLM</span></div>
+  <div>memories in every language</div><div class="cmp-eq">↔</div><div>training in every language</div>
+  <div>one brain</div><div class="cmp-eq">↔</div><div>one model</div>
+  <div>shared concepts</div><div class="cmp-eq">↔</div><div>shared concepts</div>
+</div>
+
+<p class="var-foot">What is duplicated is the experience, not the brain.</p>
+
+Note: It reconciles with the previous page: the same concept, reached from each language through its own experiences. For people these are memories: they come back more easily in the language they were lived in (Marian and Neisser, 2000), swear words hit harder in the mother tongue (Harris, Ayçiçeği and Gleason, 2003), some lived words don't translate (Pavlenko, 2005). But there is one network: at high proficiency languages largely use the same network (Perani and Abutalebi, 2005). For the LLM it is training: one model, trained on text in every language, with largely shared concepts (Anthropic, 2025).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## One vocabulary
+
+<div class="card solo tok-cmp big">
+  <div class="card-title">The same answer, token by token <span class="muted">· o200k_base, example</span></div>
+  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-it.svg" alt="">Italian</span><div class="tok-chips tok-ids"><span><b>E</b><i>36</i></span><span><b>cco</b><i>48819</i></span><span><b> la</b><i>557</i></span><span><b> funzione</b><i>164999</i></span><span class="same"><b> in</b><i>306</i></span><span class="same"><b> Python</b><i>26534</i></span><span class="same"><b>.</b><i>13</i></span></div><b>7</b></div>
+  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-gb.svg" alt="">English</span><div class="tok-chips tok-ids"><span><b>Here</b><i>12253</i></span><span><b> is</b><i>382</i></span><span><b> the</b><i>290</i></span><span><b> function</b><i>1114</i></span><span class="same"><b> in</b><i>306</i></span><span class="same"><b> Python</b><i>26534</i></span><span class="same"><b>.</b><i>13</i></span></div><b>7</b></div>
+</div>
+
+<p class="below">About 200,000 tokens for every language: same piece, same number.</p>
 
 Note: There is no model per language and no translator at the end: one training run on mixed text, one token vocabulary. At each step the model picks the next token among all of them, in any language: if the context is Italian, the most likely ones are Italian. OpenAI's open o200k_base tokenizer, as an example: Claude's is not public. For Llama 2, about 90% of the training data was English.
 
@@ -46,55 +134,201 @@ Note: There is no model per language and no translator at the end: one training 
 
 ---
 
+<!-- .slide: class="real" -->
+## From characters to bytes
+
+<p class="rm-q">A byte goes from 0 to 255 (00-FF): UTF-8 uses a single one only up to 127, then 2, 3 or 4.</p>
+
+<div class="utf8">
+
+| Character | Unicode number | UTF-8 bytes (hex) |
+|:---:|:---:|:---|
+| a | 97 | <span class="bt">61</span> |
+| è | 232 | <span class="bt">C3</span> <span class="bt">A8</span> |
+| 我 | 25105 | <span class="bt">E6</span> <span class="bt">88</span> <span class="bt">91</span> |
+| 饿 | 39295 | <span class="bt">E9</span> <span class="bt">A5</span> <span class="bt">BF</span> |
+
+</div>
+
+<p class="below">The tokenizer doesn't see characters: it only sees bytes.</p>
+
+Note: Before talking about tokens: how a text is written in a computer. Unicode gives a number to every character in every language (a = 97, è = 232, 我 = 25105, 饿 = 39295). The file, though, is made of bytes, and a byte goes from 0 to 255. UTF-8, the encoding used almost everywhere, uses a single byte only for numbers from 0 to 127 (English letters, digits, punctuation); for the others it uses 2, 3 or 4 bytes, because part of each byte says how many bytes make up the character: 2 for accented letters (è = 232 → C3 A8), 3 for Chinese characters. The tokenizer works on these bytes, not on characters.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## One dictionary for every language
+
+<div class="card solo tok-cmp langs">
+  <div class="card-title">o200k_base: piece and number</div>
+  <div class="tok-pair"><span class="tok-who">Italian</span><div class="tok-chips tok-ids"><span><b>per</b><i>543</i></span><span><b>ché</b><i>27299</i></span><span><b> è</b><i>6272</i></span><span><b> già</b><i>56554</i></span><span><b> così</b><i>59440</i></span></div></div>
+  <div class="tok-pair"><span class="tok-who">Hindi</span><div class="tok-chips tok-ids"><span><b>म</b><i>1637</i></span><span><b>ुझे</b><i>45001</i></span><span><b> भू</b><i>124274</i></span><span><b>ख</b><i>6087</i></span><span><b> लगी</b><i>101063</i></span><span><b> है</b><i>2487</i></span></div></div>
+  <div class="tok-pair"><span class="tok-who">Urdu</span><div class="tok-chips tok-ids"><span><b>مج</b><i>95524</i></span><span><b>ھے</b><i>68133</i></span><span><b> بھ</b><i>42082</i></span><span><b>وک</b><i>78831</i></span><span><b> ل</b><i>1358</i></span><span><b>گی</b><i>15685</i></span><span><b> ہے</b><i>6825</i></span></div></div>
+  <div class="tok-pair callout-row"><span class="tok-who">Chinese</span><div class="tok-chips tok-ids"><span><b>我</b><i>7522</i></span><span class="byte"><b>E9</b><i>165</i></span><span class="byte hl"><b>A5 BF</b><i>12297</i><em class="callout">↑ as in 西 (“west”): frequent, one token</em></span><span><b>了</b><i>4531</i></span></div></div>
+  <div class="tok-pair callout-row"><span class="tok-who">鱻 (rare)</span><div class="tok-chips tok-ids"><div class="grp"><span class="byte"><b>E9</b><i>165</i></span><span class="byte"><b>B1</b><i>109</i></span><span class="byte"><b>BB</b><i>119</i></span><em class="callout">↑ one character, three tokens: no frequent pair</em></div></div></div>
+</div>
+
+Note: The same vocabulary of 200,019 tokens for every script: accented letters, Devanagari (Hindi: “mujhe bhookh lagi hai”, I'm hungry), Arabic script (Urdu, the same sentence), Chinese characters (我饿了, I'm hungry). In a computer every character is written as a sequence of bytes (UTF-8: a Chinese character uses 3 bytes). What is frequent in the training text has its own piece; what is rare is split into its bytes: 饿 (hungry) becomes E9 + A5 BF, the very rare 鱻 becomes E9 + B1 + BB. Byte E9 has the same number, 165, in both. This way the vocabulary can write any text; less represented languages split into more pieces and cost more tokens. Why A5 BF is a single token: the vocabulary is built (BPE) starting from the 256 bytes and merging, step by step, the most frequent pairs in the training text. A5 BF is the tail of several Chinese characters (䥿 奿 楿 祿 西 饿), including 西, “west”, very common: the pair was merged (12297). 饿 has no token of its own and uses E9 + A5 BF. In 鱻 no pair is frequent (B1 BB is not a token): the three base bytes remain. Frequent characters have a whole token: 好 = E5 A5 BD = 8061.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Does Italian cost more?
 
-<p class="rm-q">Yes, but less and less: it depends on the tokenizer.</p>
-
-<div class="card solo tok-cmp cost">
-  <div class="card-title">Scrivi una funzione che calcola la media.</div>
-  <div class="tok-pair"><span class="tok-who">GPT-2 · 2019</span><div class="tok-chips mech"><span>Sc</span><span>ri</span><span>vi</span><span> un</span><span>a</span><span> fun</span><span>z</span><span>ione</span><span> che</span><span> cal</span><span>col</span><span>a</span><span> la</span><span> media</span><span>.</span></div><b>15</b></div>
-  <div class="tok-pair"><span class="tok-who">o200k · 2024</span><div class="tok-chips mech"><span>Scr</span><span>ivi</span><span> una</span><span> funzione</span><span> che</span><span> cal</span><span>cola</span><span> la</span><span> media</span><span>.</span></div><b>10</b></div>
-  <div class="tok-pair"><span class="tok-who">English · o200k</span><div class="tok-chips mech"><span>Write</span><span> a</span><span> function</span><span> that</span><span> computes</span><span> the</span><span> average</span><span>.</span></div><b>8</b></div>
-  <div class="card-title sep">Italian, 4 samples: <b>+47%</b> with GPT-2, <b>+30%</b> with cl100k, <b>+15%</b> with o200k</div>
+<div class="card solo tok-cmp big c9">
+  <div class="card-title">Controlla che l'autenticazione funzioni correttamente.</div>
+  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-it.svg" alt=""><span>Italian<br><small class="yr">2024</small></span></span><div class="tok-chips mech"><span>Cont</span><span>roll</span><span>a</span><span> che</span><span> l</span><span>'aut</span><span>entic</span><span>azione</span><span> fun</span><span>zioni</span><span> corre</span><span>tt</span><span>amente</span><span>.</span></div><b>14</b></div>
+  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-gb.svg" alt=""><span>English<br><small class="yr">2024</small></span></span><div class="tok-chips mech"><span>Check</span><span> that</span><span> authentication</span><span> works</span><span> correctly</span><span>.</span></div><b>6</b></div>
+  <div class="card-title sep">An extreme example: on average, over 4 sentences, Italian costs <b>15% more</b></div>
 </div>
 
-<p class="below muted">Open tokenizers, as examples: Claude's is not public.</p>
+<p class="below muted">Open tokenizer (o200k_base), as an example: Claude's is not public.</p>
 
-Note: Same sentence, three tokenizers. In 2019 Italian broke into syllables; recent vocabularies, larger and trained on more languages, have whole Italian pieces (funzione, media). Measured with tiktoken on 4 sample sentences: Italian totals 50, 43 and 38 tokens, English 34, 33 and 33. More tokens means more cost and more of the context window used.
+Note: Same sentence, same 2024 tokenizer (o200k_base): 14 tokens in Italian, 6 in English. Long, inflected Italian words split into pieces (autenticazione, correttamente), the English ones are one token each. It is an example picked to show this: on average, over 4 sample sentences measured with tiktoken, Italian costs 15% more (38 tokens against 33); with older tokenizers the gap was larger (+30% with cl100k in 2023, +47% with GPT-2 in 2019). More tokens means more cost and more of the context window used.
 
 <!-- tags: all -->
 
 ---
 
+<!-- .slide: class="real" -->
 ## Inside the model
 
-<p class="rm-q">Concepts shared across languages; language matters at the input and the output.</p>
+<p class="rm-q">Anthropic's experiment (2025): “the opposite of small” in three languages.</p>
 
-<div class="pipe">
-  <div class="pipe-step">Input<br><span class="muted">small · piccolo · 小</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step mech">Shared concept<br><span class="muted">the opposite of “small”</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Output<br><span class="muted">large · grande · 大</span></div>
-</div>
+<svg class="nn2" viewBox="0 0 1120 380" role="img" aria-label="Neural network: three words in three languages go in, the same nodes for the concept light up in the middle, three words in the language of the question come out">
+<text x="150" y="28" text-anchor="middle" class="nn2-h">input layer</text>
+<text x="560" y="28" text-anchor="middle" class="nn2-h">inner layers</text>
+<text x="970" y="28" text-anchor="middle" class="nn2-h">output layer</text>
+<line x1="240" y1="95" x2="470" y2="80" class="nn2-l"/>
+<line x1="240" y1="95" x2="470" y2="130" class="nn2-l"/>
+<line x1="240" y1="95" x2="470" y2="180" class="nn2-l"/>
+<line x1="240" y1="95" x2="470" y2="230" class="nn2-l"/>
+<line x1="240" y1="95" x2="470" y2="280" class="nn2-l"/>
+<line x1="240" y1="95" x2="470" y2="330" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="80" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="130" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="180" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="230" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="280" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="330" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="80" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="130" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="180" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="230" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="280" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="330" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="330" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="330" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="330" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="330" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="330" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="330" class="nn2-l"/>
+<line x1="650" y1="80" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="80" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="80" x2="880" y2="285" class="nn2-l"/>
+<line x1="650" y1="130" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="130" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="130" x2="880" y2="285" class="nn2-l"/>
+<line x1="650" y1="180" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="180" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="180" x2="880" y2="285" class="nn2-l"/>
+<line x1="650" y1="230" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="230" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="230" x2="880" y2="285" class="nn2-l"/>
+<line x1="650" y1="280" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="280" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="280" x2="880" y2="285" class="nn2-l"/>
+<line x1="650" y1="330" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="330" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="330" x2="880" y2="285" class="nn2-l"/>
+<rect x="440" y="150" width="240" height="110" rx="18" class="nn2-cb"/><rect x="440" y="150" width="240" height="110" rx="18" class="nn2-c"/>
+<circle cx="470" cy="80" r="13" class="nn2-n"/>
+<circle cx="470" cy="130" r="13" class="nn2-n"/>
+<circle cx="470" cy="180" r="13" class="nn2-n hot"/>
+<circle cx="470" cy="230" r="13" class="nn2-n hot"/>
+<circle cx="470" cy="280" r="13" class="nn2-n"/>
+<circle cx="470" cy="330" r="13" class="nn2-n"/>
+<circle cx="650" cy="80" r="13" class="nn2-n"/>
+<circle cx="650" cy="130" r="13" class="nn2-n"/>
+<circle cx="650" cy="180" r="13" class="nn2-n hot"/>
+<circle cx="650" cy="230" r="13" class="nn2-n hot"/>
+<circle cx="650" cy="280" r="13" class="nn2-n"/>
+<circle cx="650" cy="330" r="13" class="nn2-n"/>
+<text x="560" y="200" text-anchor="middle" class="nn2-ct">small</text><text x="560" y="230" text-anchor="middle" class="nn2-ct">+ opposite</text><text x="560" y="372" text-anchor="middle" class="nn2-cl">shared concept</text>
+<rect x="60" y="69" width="180" height="52" rx="12" class="nn2-w"/><text x="150" y="104" text-anchor="middle" class="nn2-t">small</text>
+<rect x="60" y="164" width="180" height="52" rx="12" class="nn2-w"/><text x="150" y="199" text-anchor="middle" class="nn2-t">piccolo</text>
+<rect x="60" y="259" width="180" height="52" rx="12" class="nn2-w"/><text x="150" y="294" text-anchor="middle" class="nn2-t">小</text>
+<rect x="880" y="69" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="104" text-anchor="middle" class="nn2-t">large</text>
+<rect x="880" y="164" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="199" text-anchor="middle" class="nn2-t">grande</text>
+<rect x="880" y="259" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="294" text-anchor="middle" class="nn2-t">大</text>
+</svg>
 
-<p class="below">Anthropic (2025): the larger the model, the more concepts it shares across languages. In Llama 2 the middle layers lean towards English (Wendler et al., 2024).</p>
+<p class="var-foot">Language matters at the input and the output; inside, the concept is the same.</p>
 
-Note: The example comes from Anthropic's research: asking for the opposite of “small” in English, French and Chinese, the same features for “small” and “opposite” light up inside the model; language comes into play mostly at the beginning and at the end. But the middle is not neutral: in models trained mostly on English, the middle layers lean towards English.
+Note: The experiment comes from Anthropic's research “Tracing the thoughts of a large language model” (2025): Claude is asked for the opposite of “small” in English, French and Chinese (here Italian instead of French) and we look at what lights up inside. In the input layers words are still tied to their language; in the inner layers the same features for “small” and “opposite” light up, whatever the language; in the output layers the concept “large” becomes a word in the language of the question. The larger the model, the more concepts it shares across languages. The middle is not neutral though: in Llama 2 the middle layers lean towards English (Wendler et al., 2024).
 
 <!-- tags: all -->
 
 ---
 
-## Further reading
+<!-- .slide: class="closing" -->
+## What language does an LLM think in?
 
-<p class="rm-q">It doesn't translate, but English carries weight.</p>
+<p class="answer">In concepts. But it learned mostly in English.*</p>
 
-- Anthropic, “Tracing the thoughts of a large language model” (2025): concepts shared across languages.
-- Wendler et al., “Do Llamas Work in English?” (ACL 2024): the language of Llama 2's middle layers.
-- Touvron et al., “Llama 2” (2023): about 90% of the training data in English.
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>No translation: one model, one vocabulary.</span></div>
+  <div class="tk"><b>2</b><span>Shared concepts, language at the edges.</span></div>
+  <div class="tk"><b>3</b><span>English dominates the data and is more compact: Italian costs 15% more.</span></div>
+</div>
 
-Note: The short answer for a client: the model doesn't translate, but it was trained mostly on English, so it has seen more examples in English and spends fewer tokens there. If quality in Italian matters, measure it on the use case.
+<div class="deep">
+  <span class="deep-tab">Go deeper</span>
+  <ul>
+    <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank">Anthropic · “Tracing the thoughts of a large language model” (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/2402.10588" target="_blank">Wendler et al. · “Do Llamas Work in English?” (ACL 2024)</a></li>
+    <li><a href="https://aclanthology.org/2025.findings-acl.1350" target="_blank">Zhong et al. · the inner language of non-English models (2025)</a></li>
+    <li><a href="https://doi.org/10.1006/jmla.1994.1008" target="_blank">Kroll and Stewart · revised hierarchical model (1994)</a></li>
+  </ul>
+</div>
+
+<p class="fn">* Measured on models trained in English (Llama 2). In Japanese and Chinese models their own language shows up too.</p>
+
+Note: The answer to take home, also for a client: the model doesn't translate, it works on concepts largely shared across languages; but it was trained mostly on English, so it has seen more examples in English, and English is also more compact (Italian costs about 15% more tokens). The asterisk: the English “inner language” is measured on models trained mostly in English, such as Llama 2; in Japanese models (Swallow, LLM-jp) both Japanese and English show up inside (Zhong et al., ACL 2025), and in Qwen1.5 English does not show up in the middle layers (Getting More from Less, EMNLP 2024). What matters is the language the model learned most from. If quality in Italian matters, measure it on the use case. The box lists where to start: Anthropic's research on shared concepts, the study on Llama 2's middle layers, Kroll and Stewart's revised hierarchical model of bilinguals.
 
 <!-- tags: all -->
 
