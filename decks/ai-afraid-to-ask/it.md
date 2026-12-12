@@ -6,10 +6,153 @@
 
 ---
 
-<!-- .slide: class="example q-open" data-section="1 · In che lingua pensa un LLM?" -->
-## In che lingua pensa un LLM?
+<!-- .slide: class="example q-open" data-section="1 · Che cos'è, davvero, un LLM?" -->
+## Che cos'è, davvero, un LLM?
 
 <div class="ex-corner q"><span>Domanda 1</span></div>
+
+<p class="rm-q">Si sente dire:</p>
+
+<div class="quotes">
+  <div class="qt c0">«È&nbsp;intelligenza artificiale.»</div>
+  <div class="qt c1">«È solo un algoritmo.»</div>
+  <div class="qt c2">«È un pappagallo stocastico.»</div>
+  <div class="qt c3">«È un motore di ricerca.»</div>
+</div>
+
+Note: Quattro frasi che circolano su LinkedIn e nei commenti, ognuna smontata da una delle pagine che seguono. «È intelligenza artificiale»: LLM usato come sinonimo di AI, machine learning e deep learning; «È solo un algoritmo»: come se qualcuno avesse scritto le regole. Rispondono tutte e due alla pagina dopo, «Non sono sinonimi». «Pappagallo stocastico»: l'espressione è di Bender, Gebru, McMillan-Major e Mitchell (2021), spesso attribuita a Chomsky, che nel 2023 sul New York Times (con Roberts e Watumull) l'ha definito «un goffo motore statistico di pattern matching»; è vera a metà, ed è la pagina sul token successivo. «È un motore di ricerca»: in 11.429 conversazioni reali di programmazione (WildChat) diversi utenti si aspettano accesso al web, esecuzione di codice e memoria tra sessioni; è la pagina sui pesi. Chiedere al pubblico: quale delle quattro avete sentito, o detto, a un cliente?
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Non sono sinonimi
+
+<svg class="nest" viewBox="0 0 1120 480" role="img" aria-label="Insiemi uno dentro l'altro: AI, machine learning, deep learning, transformer, LLM">
+<ellipse cx="560" cy="242" rx="556" ry="232" class="nest-b"/>
+<text x="560" y="48" text-anchor="middle" class="nest-n">AI</text>
+<text x="560" y="74" text-anchor="middle" class="nest-d">sistemi che apprendono, ragionano o decidono</text>
+<ellipse cx="560" cy="286" rx="480" ry="188" class="nest-b"/>
+<text x="560" y="136" text-anchor="middle" class="nest-n">Machine learning</text>
+<text x="560" y="162" text-anchor="middle" class="nest-d">modelli che apprendono dai dati</text>
+<ellipse cx="560" cy="330" rx="400" ry="144" class="nest-b"/>
+<text x="560" y="224" text-anchor="middle" class="nest-n">Deep learning</text>
+<text x="560" y="250" text-anchor="middle" class="nest-d">reti neurali multilayer</text>
+<ellipse cx="560" cy="374" rx="320" ry="100" class="nest-b"/>
+<text x="560" y="312" text-anchor="middle" class="nest-n">Transformer*</text>
+<text x="560" y="338" text-anchor="middle" class="nest-d">attention: ogni token pesa tutti gli altri</text>
+<ellipse cx="560" cy="418" rx="240" ry="56" class="nest-hot"/>
+<text x="560" y="410" text-anchor="middle" class="nest-n hot">LLM</text>
+<text x="560" y="440" text-anchor="middle" class="nest-d hot">prevede il token successivo</text>
+</svg>
+
+<p class="fn">* 2017, Vaswani et al. · «Attention Is All You Need»: l'articolo che ha introdotto il transformer.</p>
+
+Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo intero, compresi i sistemi a regole scritte a mano (i sistemi esperti, i motori degli scacchi classici). Machine learning: il programma ricava le regole dagli esempi invece di riceverle. Deep learning: machine learning con reti neurali di molti layer. Transformer: l'architettura proposta da Google nel 2017 («Attention Is All You Need»), alla base di GPT, Claude, Gemini, Llama; il suo cuore è il meccanismo di attenzione: per ogni token il modello calcola quanto pesa ciascuno degli altri token del contesto (la matrice di attenzione), così «sul» in «Il gatto è salito sul» guarda soprattutto «gatto» e «salito». LLM: un transformer molto grande, addestrato su moltissimo testo con un solo compito, prevedere il token successivo. Un modello di computer vision è deep learning ma non è un LLM; un filtro antispam classico è machine learning ma non deep learning.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## AI
+
+<p class="rm-q">Due modi di giocare a scacchi.</p>
+
+<div class="coin-row chess">
+<figure><span class="vlab">Deep Blue, 1997</span><img src="img/deep-blue.jpg" alt="Un grande maestro con la testa tra le mani davanti alla scacchiera; di fronte un operatore muove i pezzi per il computer, con un monitor e due armadi di calcolo"><figcaption><b class="emp">Cerca</b><b>200 milioni di posizioni al secondo</b>,<br>con parametri tarati su migliaia di partite di maestri</figcaption></figure>
+<figure><span class="vlab">AlphaZero, 2017</span><img src="img/alphazero.jpg" alt="Centinaia di piccole scacchiere entrano in una rete neurale a strati, che indica una mossa su una scacchiera grande"><figcaption><b class="emp">Impara</b>Milioni di partite contro sé stesso,<br><b>60.000 posizioni al secondo</b></figcaption></figure>
+</div>
+
+<p class="var-foot">Uno calcola, l'altro ha imparato: tutti e due sono AI.*</p>
+
+<p class="fn">* Per l'AI Act europeo (considerando 12) un sistema con sole regole scritte da persone non è un «sistema di AI».</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Un token alla volta
+
+<p class="rm-q">Un solo compito: prevedere il token successivo. Poi ripetere.</p>
+
+<svg class="nxt" viewBox="0 0 1120 300" role="img" aria-label="Il testo «Il gatto è salito sul» e le probabilità del token successivo: tetto, divano, letto, tavolo">
+<defs><marker id="nxt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="nxt-ah"/></marker></defs>
+<rect x="0" y="115" width="380" height="70" rx="12" class="nxt-ctx"/>
+<text x="190" y="160" text-anchor="middle" class="nxt-t">Il gatto è salito sul</text>
+<line x1="390" y1="150" x2="490" y2="150" class="nxt-ln" marker-end="url(#nxt-a)"/>
+<text x="510" y="58" class="nxt-tok">tetto</text><rect x="660" y="26" width="380" height="44" rx="8" class="nxt-bar hot"/><text x="1052" y="58" class="nxt-p">42%</text>
+<text x="510" y="128" class="nxt-tok">divano</text><rect x="660" y="96" width="190" height="44" rx="8" class="nxt-bar"/><text x="862" y="128" class="nxt-p">21%</text>
+<text x="510" y="198" class="nxt-tok">letto</text><rect x="660" y="166" width="109" height="44" rx="8" class="nxt-bar"/><text x="781" y="198" class="nxt-p">12%</text>
+<text x="510" y="268" class="nxt-tok">tavolo</text><rect x="660" y="236" width="72" height="44" rx="8" class="nxt-bar"/><text x="744" y="268" class="nxt-p">8%</text>
+</svg>
+
+<p class="var-foot">Il token scelto si aggiunge al testo, e si ricomincia.</p>
+
+Note: È tutto quello che fa un LLM: dato il testo fin qui, calcola una probabilità per ognuno dei circa 200.000 token del vocabolario, ne sceglie uno, lo aggiunge al testo e ricomincia. Una risposta di 500 token sono 500 giri di questo ciclo. Le percentuali qui sono un esempio, non misurate. Quale token sceglie, il più probabile o uno a sorte tra i più probabili, è la domanda 4 («Perché la stessa domanda dà risposte diverse?»). Dire «prevede la parola successiva» non vuol dire «è banale»: per prevederla bene il modello ha dovuto imparare grammatica, fatti, stili, ragionamenti.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Pesi, non un database
+
+<p class="rm-q">Llama 3 70B (Meta, 2024): quanto ha letto, quanto pesa.</p>
+
+<div class="wvs">
+  <div class="wv"><b>15.000 miliardi</b><span>di token letti</span><span class="key">≈ 60 TB di testo</span></div>
+  <div class="wv-arrow">→<span>addestramento</span></div>
+  <div class="wv hot"><b>70 miliardi</b><span>di pesi</span><span class="key">≈ 140 GB</span></div>
+</div>
+
+<p class="var-foot">Circa 400 volte più piccolo: non conserva i testi, ne ricostruisce il senso.</p>
+
+Note: Misure pubbliche di un modello aperto: Llama 3 70B è stato preaddestrato su oltre 15.000 miliardi di token (Meta, 2024); a circa 4 byte per token sono 60 TB di testo. Il modello sono 70 miliardi di numeri (i pesi), 140 GB a 16 bit. Non c'è spazio per tenere i testi: l'addestramento regola i pesi in modo che prevedano bene il testo, e quello che resta è una compressione con perdita (Karpathy: «uno zip di internet, con perdita»). Per questo non cerca: ricostruisce, e dove ha visto poco ricostruisce male (domanda 5, le invenzioni). E sa solo ciò che stava nei testi fino alla data di raccolta, il cutoff: il resto lo può sapere solo se glielo passiamo nel contesto (o con uno strumento di ricerca, che è software intorno al modello).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="1" -->
+## Che cos'è, davvero, un LLM?
+
+<div class="ex-corner q"><span>Risposta 1</span></div>
+
+<p class="answer">Prevede il token successivo. Non cerca: ricostruisce.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>AI, machine learning, deep learning, LLM: uno dentro l'altro, non sinonimi.</span></div>
+  <div class="tk"><b>2</b><span>Un solo compito: il token successivo, un giro alla volta.</span></div>
+  <div class="tk"><b>3</b><span>Sa ciò che sta nei pesi, fino al cutoff: niente archivio da consultare.</span></div>
+</div>
+
+<div class="deep long">
+  <span class="deep-tab">Approfondisci</span>
+  <ul>
+    <li><a href="https://arxiv.org/abs/1706.03762" target="_blank">Vaswani et al. · «Attention Is All You Need» (2017)</a></li>
+    <li><a href="https://ai.meta.com/blog/meta-llama-3/" target="_blank">Meta · «Introducing Meta Llama 3» (2024)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank">Karpathy · «Intro to Large Language Models» (video, 2023)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank">3Blue1Brown · «But what is a GPT?» (video, 2024)</a></li>
+    <li><a href="https://doi.org/10.1145/3442188.3445922" target="_blank">Bender et al. · «On the Dangers of Stochastic Parrots» (2021)</a></li>
+    <li><a href="https://arxiv.org/abs/2510.25662" target="_blank">O'Brien et al. · i fraintendimenti degli utenti, da WildChat (2025)</a></li>
+    <li><a href="https://doi.org/10.1016/S0004-3702(01)00129-1" target="_blank">Campbell, Hoane, Hsu · «Deep Blue» (2002)</a></li>
+    <li><a href="https://doi.org/10.1126/science.aar6404" target="_blank">Silver et al. · AlphaZero, «Science» (2018)</a></li>
+  </ul>
+</div>
+
+Note: La risposta da portare a casa, anche per un cliente: un LLM è un caso particolare di deep learning, quindi di machine learning, quindi di AI; fa una cosa sola, prevedere il token successivo, e la ripete fino alla fine della risposta. Quello che sa sta nei pesi, compresso con perdita, e si ferma al cutoff: per i fatti recenti o precisi serve dargli i documenti nel contesto. Nel box: l'articolo del transformer, i numeri di Llama 3, e due video che lo spiegano bene a chi sviluppa.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example q-open" data-section="2 · In che lingua pensa un LLM?" -->
+## In che lingua pensa un LLM?
+
+<div class="ex-corner q"><span>Domanda 2</span></div>
 
 <p class="rm-q">Si sente dire: «pensa in inglese, poi traduce».</p>
 
@@ -306,10 +449,10 @@ Note: L'esperimento è della ricerca di Anthropic «Tracing the thoughts of a la
 
 ---
 
-<!-- .slide: class="example closing" data-section-end="1" -->
+<!-- .slide: class="example closing" data-section-end="2" -->
 ## In che lingua pensa un LLM?
 
-<div class="ex-corner q"><span>Risposta 1</span></div>
+<div class="ex-corner q"><span>Risposta 2</span></div>
 
 <p class="answer">Per concetti. Ma ha imparato soprattutto in inglese.*</p>
 

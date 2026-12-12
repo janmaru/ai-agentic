@@ -146,3 +146,49 @@
 /* Barra di avanzamento più evidente (presentazione di 2 ore: serve sapere quanto manca). Colore del testo, come
    le fasce di struttura (non viola: è il mito); il binario chiaro mostra anche la parte che resta */
 .reveal .progress { height: 10px; background: var(--surface); color: var(--text); }
+/* «Non sono sinonimi»: ellissi annidate AI ⊃ machine learning ⊃ deep learning ⊃ transformer ⊃ LLM, con il fondo
+   in comune e nome e descrizione nella fascia in alto di ognuna; i contenitori neutri, l'LLM (il messaggio) ottanio pieno */
+.reveal svg.nest { display: block; width: 100%; max-width: 1120px; margin: 0.3em auto 0; }
+.reveal .nest-b { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
+.reveal .nest-hot { fill: var(--accent-2); }
+.reveal .nest-n { font: 800 26px var(--r-main-font); fill: var(--text); }
+.reveal .nest-d { font: 500 19px var(--r-main-font); fill: var(--muted); }
+.reveal .nest-n.hot, .reveal .nest-d.hot { fill: var(--bg); }
+/* «Un token alla volta»: il testo fin qui e le probabilità del token successivo; il più probabile pieno */
+.reveal svg.nxt { display: block; width: 100%; max-width: 1120px; margin: 0.5em auto 0; }
+.reveal .nxt-ctx { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
+.reveal .nxt-t { font: 700 28px var(--r-main-font); fill: var(--text); }
+.reveal .nxt-ln { stroke: var(--accent-2); stroke-width: 3; }
+.reveal .nxt-ah { fill: var(--accent-2); }
+.reveal .nxt-tok { font: 700 26px var(--r-main-font); fill: var(--text); }
+.reveal .nxt-bar { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2; }
+.reveal .nxt-bar.hot { fill: var(--accent-2); }
+.reveal .nxt-p { font: 700 24px var(--r-main-font); fill: var(--accent-2); }
+/* «Pesi, non un database»: quanto ha letto → quanto pesa; i pesi (il messaggio) ottanio pieni */
+.reveal .wvs { display: flex; align-items: center; justify-content: center; gap: 1em; margin: 1em auto 0.6em; }
+.reveal .wv { display: flex; flex-direction: column; align-items: center; gap: 0.15em; min-width: 8.5em; padding: 0.6em 1em; border: 2px solid var(--muted); border-radius: 14px; background: var(--bg); font-size: 0.8em; }
+.reveal .wv b { font: 800 1.5em var(--r-heading-font); }
+.reveal .wv.hot { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+.reveal .wv.hot .key { color: var(--bg); }
+.reveal .wv-arrow { display: flex; flex-direction: column; align-items: center; color: var(--accent-2); font-size: 1.6em; font-weight: 700; }
+.reveal .wv-arrow span { font-size: 0.4em; text-transform: uppercase; letter-spacing: 0.06em; }
+/* «Che cos'è, davvero, un LLM?», apertura: quattro frasi che circolano, come citazioni piene. Quattro toni di viola per
+   distinguerle (scelta dell'autore): restano il mito. Mescolati dalle variabili della palette, nessun colore a mano */
+.reveal .quotes { display: flex; justify-content: center; gap: 0.6em; margin: 0.8em auto 0; max-width: 1180px; }
+.reveal .quotes .qt { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0.7em 0.8em; border-radius: 14px; background: var(--accent); color: var(--bg); font: 700 0.85em var(--r-main-font); }
+.reveal .quotes .qt.c0 { background: color-mix(in srgb, var(--accent) 70%, var(--bg)); }
+.reveal .quotes .qt.c1 { background: color-mix(in srgb, var(--accent) 85%, var(--bg)); }
+.reveal .quotes .qt.c3 { background: color-mix(in srgb, var(--accent) 72%, var(--text)); }
+/* «AI» (Deep Blue e AlphaZero): le due immagini affiancate con la didascalia comune di «Stocastico» (coin-row), più grandi */
+.reveal .coin-row.chess { gap: 2em; }
+.reveal .coin-row.chess img { height: 300px; }
+.reveal .coin-row.chess figcaption { font-size: 0.5em; }
+.reveal .coin-row.chess figcaption b.emp { margin-bottom: 0.4em; color: var(--accent-2); }
+.reveal .coin-row.chess figcaption b:not(.emp) { color: var(--text); }
+/* Box «Approfondisci» con molte fonti (otto link in «Che cos'è, davvero, un LLM?»): testo più piccolo e righe più strette,
+   per stare nella pagina senza toccare l'etichetta in alto e le frecce in basso */
+.reveal .deep.long { margin-top: 1em; padding-top: 0.7em; padding-bottom: 0.45em; }
+.reveal .deep.long ul { font-size: 0.5em; line-height: 1.4; }
+/* «AI»: nome e anno di ogni programma in verticale, accanto al lato sinistro dell'immagine (si legge dal basso) */
+.reveal .coin-row.chess figure { position: relative; }
+.reveal .coin-row.chess .vlab { position: absolute; left: -0.2em; top: 150px; transform: translate(-100%, -50%) rotate(180deg); writing-mode: vertical-rl; font-size: 0.6em; font-weight: 700; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }

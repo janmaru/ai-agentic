@@ -9,40 +9,40 @@ Cosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `
 - Brown bag: una sessione informale, con domande.
 - Durata: 2 ore (la durata abituale dei brown bag).
 - Pubblico: sviluppatori senior che lavorano anche come consulenti; hanno usato Claude e degli agenti, hanno un minimo di esperienza di ML e qualche conoscenza degli LLM.
-- Una serie di domande (oggi 15 in scaletta; ne resteranno 5, 10 o più, a seconda del materiale e dell'impatto su chi ascolta: si decide strada facendo) che tutti pensano di sapere, ma a cui quasi nessuno sa rispondere bene. Nessun vincolo sul numero di slide per domanda: dipende dalla domanda e dal tempo che l'autore ci passa.
+- Una serie di domande (oggi 13 in scaletta; ne resteranno 5, 10 o più, a seconda del materiale e dell'impatto su chi ascolta: si decide strada facendo) che tutti pensano di sapere, ma a cui quasi nessuno sa rispondere bene. Nessun vincolo sul numero di slide per domanda: dipende dalla domanda e dal tempo che l'autore ci passa.
 - Esempi concreti dove possibile, con `claude -p` (finestre live) o con altri strumenti.
 
 ## Scaletta
 
 Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrare.
 
-1. **In che lingua pensa un LLM?**
-   Non traduce un output inglese: genera direttamente token italiani. L'addestramento però è fatto per lo più su testo inglese, e l'italiano costa più token per frase. Le ricerche di interpretabilità trovano concetti in parte comuni a tutte le lingue, e in alcuni modelli gli strati intermedi sono «vicini all'inglese»: la risposta giusta è sfumata.
+1. **Che cos'è, davvero, un LLM?**
+   AI, machine learning, deep learning, transformer e LLM stanno uno dentro l'altro, non sono sinonimi. Un LLM fa una cosa sola: prevede il token successivo, un giro alla volta. Quello che sa sta nei pesi, non in un database: non cerca, ricostruisce, e si ferma al cutoff.
+   Mostrare: gli insiemi annidati; due AI che giocano a scacchi, Deep Blue (cerca) e AlphaZero (impara); le probabilità del token successivo; quanto testo ha letto Llama 3 e quanto pesa.
+2. **In che lingua pensa un LLM?**
+   Non traduce un output inglese: genera direttamente token italiani. L'addestramento però è fatto per lo più su testo inglese, e l'italiano costa più token per frase. Le ricerche di interpretabilità trovano concetti in parte comuni a tutte le lingue, e in alcuni modelli gli strati intermedi sono «vicini all'inglese»: la risposta giusta è sfumata. Copre anche cos'è un token (byte, UTF-8, vocabolario).
    Mostrare: la stessa frase in italiano e in inglese tokenizzata, con il numero di token.
-2. **Il modello sa le cose?**
-   Ha dei pesi, non un database: non cerca, ricostruisce. C'è una data oltre la quale non sa niente (cutoff).
-3. **Si ricorda di me?**
-   No: ogni chiamata parte da zero. La «memoria» è il contesto che il software gli rimanda a ogni messaggio.
-4. **Impara da quello che gli scrivo?**
-   No: mentre lo usi i pesi sono fissi. Impara solo in un nuovo addestramento.
-5. **Perché la stessa domanda dà risposte diverse?**
+3. **Perché non sa quante «r» ci sono in «strawberry»?**
+   Non vede le lettere, vede i token (subito dopo la domanda 2, che li ha spiegati).
+4. **Perché la stessa domanda dà risposte diverse?**
    Sceglie ogni token a sorte tra i più probabili: campionamento e temperatura.
-6. **Perché non sa quante «r» ci sono in «strawberry»?**
-   Non vede le lettere, vede i token.
-7. **Perché inventa, e con tanta sicurezza?**
-   Le allucinazioni: genera il testo più plausibile, non quello vero.
-8. **Cos'è un token, e perché si paga a token?**
-9. **Più contesto è sempre meglio?**
-   No: costa di più e il modello guarda meno quello che sta in mezzo («lost in the middle»).
-10. **LLM e agente sono la stessa cosa?**
-    No: un agente è un LLM più un ciclo di controllo e degli strumenti.
-11. **L'agente esegue il codice?**
-    Il modello no: chiede, e lo esegue il software intorno.
-12. **Più parametri vuol dire più intelligente?**
-13. **«Per favore» serve? Il prompt è meglio in inglese?**
-14. **Quando «pensa», pensa davvero?**
+5. **Perché inventa, e con tanta sicurezza?**
+   Le allucinazioni: genera il testo più plausibile, non quello vero. Mito d'apertura: i prompt che chiedono al modello di «non sbagliare» (cambiano lo stile, non la verità).
+6. **Si ricorda di me? Impara da quello che gli scrivo?**
+   No: ogni chiamata parte da zero e la «memoria» è il contesto che il software gli rimanda a ogni messaggio; mentre lo usi i pesi sono fissi, impara solo in un nuovo addestramento.
+7. **Più contesto è sempre meglio?**
+   No: costa di più (si paga a token, e a ogni messaggio si ripaga tutto il contesto) e il modello guarda meno quello che sta in mezzo («lost in the middle»).
+8. **LLM e agente sono la stessa cosa?**
+   No: un agente è un LLM più un ciclo di controllo e degli strumenti.
+9. **L'agente esegue il codice?**
+   Il modello no: chiede, e lo esegue il software intorno.
+10. **Più parametri vuol dire più intelligente?**
+11. **«Per favore» serve? Il prompt è meglio in inglese?**
+12. **Quando «pensa», pensa davvero?**
     Reasoning e thinking: altri token generati prima della risposta.
-15. **Dove finiscono i miei dati?**
+13. **Dove finiscono i miei dati?**
     Addestramento, conservazione, modelli in locale.
 
-I punti 2-8 toccano argomenti anche del deck «Agentic AI» (token, temperatura, allucinazioni): cosa riprendere e cosa raccontare in modo diverso si decide slide per slide, mentre si scrivono. Le soluzioni grafiche si riusano (regola sulla coerenza grafica).
+Riordinata il 12/12 con l'autore: prima che cos'è un LLM (assorbe «Il modello sa le cose?»), poi lingua e token, poi le domande che ne dipendono. «Cos'è un token, e perché si paga a token?» non è più una domanda a sé: il token è nella domanda 2, il costo nella 7.
+
+I punti 1-7 toccano argomenti anche del deck «Agentic AI» (token, temperatura, allucinazioni): cosa riprendere e cosa raccontare in modo diverso si decide slide per slide, mentre si scrivono. Le soluzioni grafiche si riusano (regola sulla coerenza grafica).
