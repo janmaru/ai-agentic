@@ -7,12 +7,11 @@
     { "name": "razzo", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [137, 396, 215, 336] },
     { "name": "caccia stellare", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [490, 436, 364, 260] },
     { "name": "satellite", "file": "spazio-1.jpg", "w": 1344, "h": 756, "box": [942, 451, 354, 229] },
-    { "name": "spada laser", "file": "spazio-2.jpg", "w": 1344, "h": 756, "box": [133, 63, 72, 632] },
     { "name": "casco", "file": "spazio-2.jpg", "w": 1344, "h": 756, "box": [309, 215, 281, 326] },
     { "name": "rover lunare", "file": "spazio-2.jpg", "w": 1344, "h": 756, "box": [621, 220, 363, 318] },
     { "name": "stazione spaziale", "file": "spazio-2.jpg", "w": 1344, "h": 756, "box": [1007, 213, 297, 331] },
     { "name": "luna in alto", "file": "spazio-copertina.jpg", "w": 1344, "h": 756, "box": [1120, 0, 224, 215], "cut": "tr" },
     { "name": "pianeta in basso", "file": "spazio-copertina.jpg", "w": 1344, "h": 756, "box": [0, 535, 267, 221], "cut": "bl" }
   ],
-  "cover": { "top-right": 10, "bottom-left": 11 }
+  "cover": { "top-right": 9, "bottom-left": 10 }
 }

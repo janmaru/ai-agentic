@@ -45,4 +45,4 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
 15. **Dove finiscono i miei dati?**
     Addestramento, conservazione, modelli in locale.
 
-I punti 2-8 toccano argomenti anche del deck «Agentic AI» (token, temperatura, allucinazioni): le slide sono di questo deck, ma le soluzioni grafiche si riusano (regola sulla coerenza grafica).
+I punti 2-8 toccano argomenti anche del deck «Agentic AI» (token, temperatura, allucinazioni): cosa riprendere e cosa raccontare in modo diverso si decide slide per slide, mentre si scrivono. Le soluzioni grafiche si riusano (regola sulla coerenza grafica).

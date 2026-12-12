@@ -16,3 +16,26 @@
   --meta: #B45309;        /* ambra, per la fascia «Metafora» (5.0) */
   --mark: #DC2626;        /* rosso (4.8) */
 }
+
+/* «In che lingua pensa un LLM?» e le pagine dopo: in questo deck l'accento viola è il mito e l'ottanio
+   il meccanismo reale, quindi i passi del mito sono viola e i chip dei token e i passi del meccanismo ottanio
+   (le classi comuni pipe-step e tok-chips usano l'accento). */
+.reveal .pipe-step.belief { border-color: var(--accent); background: var(--accent-soft); }  /* non .myth: è già una classe del tema comune («Il sillogismo») */
+.reveal .pipe-step.mech { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.reveal .tok-chips.mech span { background: var(--accent-2-soft); border-color: var(--accent-2); }
+/* Confronti di token («Nessun passo di traduzione», «L'italiano costa di più?»): più chip di quelli che la card
+   comune tiene su una riga, quindi card più larga, chip più piccoli e a capo se serve. */
+.reveal .card.solo.tok-cmp { max-width: 1120px; }
+.reveal .card.solo.tok-cmp .card-title { font-size: 0.78em; }
+.reveal .card.solo.tok-cmp .tok-chips { flex-wrap: wrap; }
+.reveal .card.solo.tok-cmp .tok-pair .tok-chips span { font-size: 0.6em; }
+.reveal .card.solo.tok-cmp .tok-pair b { font-size: 0.85em; }
+/* «L'italiano costa di più?»: la riga di GPT-2 ha 15 chip, su una riga sola; etichette più larghe;
+   la riga con le percentuali è un dato misurato, quindi meccanismo: ottanio, non viola */
+.reveal .card.solo.tok-cmp.cost .tok-chips { flex-wrap: nowrap; }
+.reveal .card.solo.tok-cmp.cost .tok-pair .tok-chips span { font-size: 0.48em; padding: 0.15em 0.3em; }
+.reveal .card.solo.tok-cmp.cost { max-width: 1180px; }
+.reveal .card.solo.tok-cmp.cost .tok-who { width: 7.4em; }
+.reveal .card.solo.tok-cmp.cost .card-title.sep { color: var(--accent-2); font-size: 0.7em; }
+/* Titoli delle card di confronto: un esempio, non un mito, quindi nel colore del testo e non viola */
+.reveal .card.solo.tok-cmp .card-title { color: var(--text); }
