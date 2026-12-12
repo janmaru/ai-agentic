@@ -127,11 +127,11 @@
 .reveal .nn2-cl { font: 700 21px var(--r-main-font); fill: var(--accent-2); text-transform: uppercase; letter-spacing: 0.05em; }
 /* Pagina di chiusura di ogni domanda: la risposta in grande, tre punti numerati, il box «Approfondisci»
    come i riquadri a margine dei libri (etichetta a linguetta in alto) */
-.reveal .answer { margin: 0.2em 0 0.5em; font: 800 1.35em var(--r-heading-font); color: var(--accent-2); }
-.reveal .takeaways { display: grid; gap: 0.35em; max-width: 1100px; margin: 0 auto 1.6em; text-align: left; font-size: 0.78em; }
+.reveal .answer { margin: 0.1em 0 0.4em; font: 800 1.35em var(--r-heading-font); color: var(--accent-2); }
+.reveal .takeaways { display: grid; gap: 0.3em; max-width: 1100px; margin: 0 auto 1.2em; text-align: left; font-size: 0.78em; }
 .reveal .tk { display: grid; grid-template-columns: 1.6em 1fr; gap: 0.6em; align-items: center; }
 .reveal .tk b { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--accent-2); color: var(--bg); font-size: 0.85em; }
-.reveal .deep { position: relative; width: 62%; margin: 1.8em 4% 0 auto; padding: 0.9em 1.2em 0.6em; border: 2px solid var(--accent-2); border-radius: 0 12px 12px 12px; text-align: left; }  /* a destra, in basso, 2/3 della larghezza: una linguetta, non un blocco */
+.reveal .deep { position: relative; width: 62%; margin: 1.3em 4% 0 auto; padding: 0.9em 1.2em 0.6em; border: 2px solid var(--accent-2); border-radius: 0 12px 12px 12px; text-align: left; }  /* a destra, in basso, 2/3 della larghezza: una linguetta, non un blocco */
 .reveal .deep-tab { position: absolute; top: -1.35em; left: -2px; padding: 0.15em 0.9em; background: var(--accent-2); color: var(--bg); border-radius: 8px 8px 0 0; font-size: 0.5em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
 .reveal .deep ul { margin: 0; padding-left: 1.1em; font-size: 0.58em; line-height: 1.55; }
 .reveal .deep a { color: var(--accent-2); text-decoration: none; border-bottom: 1px solid var(--accent-2-soft); }
@@ -140,3 +140,9 @@
 .reveal section.closing h2 { color: var(--accent); }
 /* nota con l'asterisco, in fondo alla pagina di chiusura */
 .reveal .fn { margin: 0.7em 4% 0; font-size: 0.48em; color: var(--muted); text-align: left; }
+/* Inizio e fine di una domanda: la fascia a 45° comune («Esempio», «Metafora») con «Domanda N» / «Risposta N».
+   È un segnale di struttura, non di significato: colore del testo, né viola (mito) né ottanio (realtà) */
+.reveal .ex-corner.q span { background: var(--text); }
+/* Barra di avanzamento più evidente (presentazione di 2 ore: serve sapere quanto manca). Colore del testo, come
+   le fasce di struttura (non viola: è il mito); il binario chiaro mostra anche la parte che resta */
+.reveal .progress { height: 10px; background: var(--surface); color: var(--text); }

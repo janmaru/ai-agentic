@@ -128,6 +128,7 @@ Runs offline, with no API key and no cost:
 - for every deck: the two languages match (slide count, tags, covers, images, live windows, fragments)
 - for every deck with a navigator: the page ranges in the navigator and section covers match the real sections
 - for every deck: each slide tag has its colour (in `shared/theme.css` or the deck's `deck.css`)
+- for every deck that uses `data-section`: every question opens and closes, with the right "Question N" / "Answer N" bands
 
 The Claude calls themselves are not tested automatically — they need a key, cost money and
 their answers change between runs. Do a manual run of the demos before presenting.

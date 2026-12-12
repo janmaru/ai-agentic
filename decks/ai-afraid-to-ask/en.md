@@ -8,7 +8,10 @@
 
 ---
 
+<!-- .slide: class="example q-open" data-section="1 · What language does an LLM think in?" -->
 ## What language does an LLM think in?
+
+<div class="ex-corner q"><span>Question 1</span></div>
 
 <p class="rm-q">You often hear: “it thinks in English, then translates.”</p>
 
@@ -305,8 +308,10 @@ Note: The experiment comes from Anthropic's research “Tracing the thoughts of 
 
 ---
 
-<!-- .slide: class="closing" -->
+<!-- .slide: class="example closing" data-section-end="1" -->
 ## What language does an LLM think in?
+
+<div class="ex-corner q"><span>Answer 1</span></div>
 
 <p class="answer">In concepts. But it learned mostly in English.*</p>
 

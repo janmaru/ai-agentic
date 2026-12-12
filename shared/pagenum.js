@@ -1,7 +1,9 @@
 /* Etichetta in alto a sinistra: sezione e numero di pagina della slide.
    Numerazione unica da 1 per tutto il deck, uguale all'URL (hashOneBasedIndex in shared/mkslides.yml):
    la copertina è «pag. 1» e #/1. La sezione è quella della copertina «N. Titolo» più vicina prima della
-   slide; copertina, «Chi sono», agenda e slide finale mostrano solo la pagina. */
+   slide, oppure quella di una slide con data-section="N · Titolo" (<!-- .slide: data-section="…" -->), che vale
+   fino alla slide con data-section-end compresa; un titolo lungo si taglia con i puntini.
+   Copertina, «Chi sono», agenda e slide finale mostrano solo la pagina. */
 window.PageNum = {
   id: 'pagenum',
   init(deck) {
@@ -12,12 +14,22 @@ window.PageNum = {
     // Testi della lingua del deck (window.I18N e window.DECK_LANG li fornisce lang.js, caricato prima)
     const text = () => window.I18N[window.DECK_LANG || 'it'];
 
+    // Incipit: al massimo MAX caratteri, tagliato all'ultima parola intera, con i puntini
+    const MAX = 32;
+    const short = (t) => {
+      if (t.length <= MAX) return t;
+      const cut = t.slice(0, MAX);
+      return cut.slice(0, cut.lastIndexOf(' ') > MAX / 2 ? cut.lastIndexOf(' ') : MAX).replace(/[\s,.;:]+$/, '') + '…';
+    };
     const sectionOf = (slides, index) => {
       for (let i = index; i >= 0; i--) {
+        const ds = slides[i].dataset;
+        if (ds.sectionEnd !== undefined && i < index) return null;   // dopo la chiusura di una sezione
+        if (ds.section) return short(ds.section);
         const h1 = slides[i].querySelector('h1');
         const t = h1 ? h1.textContent.trim() : '';
         if (text().thanks.test(t) && i === index) return null;
-        const m = t.match(/^(\d)\.\s*(.+)$/);
+        const m = t.match(/^(\d+)\.\s*(.+)$/);
         if (m) return `${m[1]} · ${m[2]}`;
       }
       return null;   // slide prima della prima sezione: solo la pagina

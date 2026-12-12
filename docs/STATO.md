@@ -36,6 +36,8 @@ Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.y
 
 **Regole di leggibilità (12/12):** in `.claude/rules/slides.md` tre regole nuove per tutti i deck: gerarchia nei diagrammi (l'elemento del messaggio pieno, il contorno neutro), l'informazione chiave non in grigio (classe `key`, nuova in `shared/theme.css`), i fondi `-soft` che si distinguono dai riquadri chiari. Nate sulla pag. 2 di `ai-afraid-to-ask`; Agentic AI non è stato toccato (si applicano alle slide nuove o modificate).
 
+**Sezioni da `data-section` (12/12):** `shared/pagenum.js` legge la sezione anche da `<!-- .slide: data-section="N · Titolo" -->` (valida fino alla slide con `data-section-end`), per i deck senza indice come `ai-afraid-to-ask`; il titolo lungo si taglia con i puntini (32 caratteri); la regola delle copertine «# N. Titolo» ora accetta più di una cifra. Agentic AI invariato.
+
 ## Aperti
 
 - Un deck nuovo usa tutti i plugin di `shared/mkslides.yml`, anche `LiveDemo` (innocuo senza finestre live): per spegnerne uno, `deck.yml` deve riscrivere tutta la lista `plugins`.

@@ -28,6 +28,15 @@ Da aggiornare a fine di ogni sessione di lavoro. Cosa contiene: `README.md`; nar
 
 **Gerarchia e leggibilità (12/12):** la pag. 2 non si leggeva (fondi quasi tutti uguali, le lingue in grigio). Ora i passi del mito sono viola pieni con testo bianco, il «Concetto condiviso» di «Dentro il modello» ottanio pieno (oggi ridisegnata come rete neurale), gli altri passi su fondo bianco; le etichette dei passi («in italiano», «parola per parola», «small · piccolo · 小», …) hanno la classe `key` (colore del testo, grassetto); i fondi `-soft` sono al 18% invece del 10%; «Dentro il modello» aveva il flusso largo (`pipe wide`), poi sostituito dalla rete neurale. Regole nuove in `.claude/rules/slides.md` (gerarchia, informazione chiave, fondi tenui) e in quelle del deck.
 
+**Inizio e fine delle domande (12/12):** niente indice (le domande saranno 10-15). La pag. 2 ha la fascia a 45° «Domanda 1» nell'angolo in alto a destra (la stessa di «Esempio» e «Metafora», `ex-corner q`, nel colore del testo; un primo tentativo con un'etichetta nuova sopra il titolo è stato scartato dall'autore: si riusa la soluzione esistente) e `data-section="1 · In che lingua pensa un LLM?"`; la pag. 11 ha la fascia «Risposta 1» e `data-section-end`; in mezzo l'etichetta in alto a sinistra mostra «1 · In che lingua pensa un LLM? · pag. N» (in inglese, più lungo, tagliato: «1 · What language does an LLM… · p. N»).
+
+**Test delle domande (12/12):** nuovo `tests/test_question_sections.py`: ogni `data-section` ha la sua `data-section-end`, con le fasce «Domanda N» / «Risposta N» («Question N» / «Answer N») e il numero giusto, domande da 1 in ordine; provato con una fascia sbagliata (fallisce) e poi ripristinato.
+
+**Barra di avanzamento (12/12):** più evidente per seguire il ritmo delle 2 ore: alta 10 px, piena nel colore del testo su un binario `--surface` (`deck.css`, `.reveal .progress`); prima 3 px nel viola dei link.
+
 ## Aperti
+
+- Ritmo delle 2 ore, rimandato dall'autore: (1) timer di anticipo/ritardo nella vista del relatore (`totalTime: 7200` nel `deck.yml`; si vede solo se su Teams si condivide la finestra delle slide, non lo schermo intero); (2) «Domanda N di M» nell'etichetta in alto a sinistra, al posto o accanto all'incipit. La barra di avanzamento più evidente è già fatta.
+- Prossima domanda: la 2, «Il modello sa le cose?» (scaletta in `README.md`).
 
 - Raffinare la scaletta con l'autore, poi scrivere le slide una domanda alla volta.

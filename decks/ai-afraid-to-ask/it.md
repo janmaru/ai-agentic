@@ -6,7 +6,10 @@
 
 ---
 
+<!-- .slide: class="example q-open" data-section="1 · In che lingua pensa un LLM?" -->
 ## In che lingua pensa un LLM?
+
+<div class="ex-corner q"><span>Domanda 1</span></div>
 
 <p class="rm-q">Si sente dire: «pensa in inglese, poi traduce».</p>
 
@@ -303,8 +306,10 @@ Note: L'esperimento è della ricerca di Anthropic «Tracing the thoughts of a la
 
 ---
 
-<!-- .slide: class="closing" -->
+<!-- .slide: class="example closing" data-section-end="1" -->
 ## In che lingua pensa un LLM?
+
+<div class="ex-corner q"><span>Risposta 1</span></div>
 
 <p class="answer">Per concetti. Ma ha imparato soprattutto in inglese.*</p>
 
