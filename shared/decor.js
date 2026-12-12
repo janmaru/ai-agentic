@@ -1,27 +1,24 @@
-/* Decorazioni delle slide: sulla copertina due nautili grandi; su ogni slide successiva due disegni in fil di ferro
-   (uno in alto a destra, uno in basso a sinistra, lontano dalle frecce), presi da img/sprite/
-   e ricolorati con una tinta blu della palette. Stessa dimensione per tutti; abbinamenti
-   mescolati ma fissi tra un caricamento e l'altro. */
+/* Decorazioni delle slide: sulla copertina due disegni grandi; su ogni slide successiva due disegni in fil di ferro
+   (uno in alto a destra, uno in basso a sinistra, lontano dalle frecce), ricolorati con una tinta blu della palette.
+   Stessa dimensione per tutti; abbinamenti mescolati ma fissi tra un caricamento e l'altro.
+   I disegni sono del deck: immagini e ritagli in img/sprite/decor.json (decks/NOME/img/sprite/).
+   Un deck senza decor.json non ha decorazioni. */
 window.Decor = {
   id: 'decor',
-  init(deck) {
-    // Ritagli: immagine, dimensioni dell'immagine, zona [x, y, larghezza, altezza] del disegno
+  async init(deck) {
+    // Ritagli del deck: immagine, dimensioni dell'immagine, zona [x, y, larghezza, altezza] del disegno
     // e, per i pezzi tagliati dal bordo dell'immagine, l'angolo da cui vengono ('tl' / 'br').
-    const S = (file, w, h, box, cut = null) => ({ src: `img/sprite/${file}`, w, h, box, cut });
-    const SPRITES = [
-      S('creature.jpg', 1408, 768, [90, 85, 370, 250]),      // balena
-      S('creature.jpg', 1408, 768, [520, 80, 380, 260]),     // calamaro
-      S('creature.jpg', 1408, 768, [975, 95, 345, 220]),     // tartaruga
-      S('creature.jpg', 1408, 768, [175, 415, 140, 290]),    // cavalluccio
-      S('creature.jpg', 1408, 768, [535, 460, 345, 195]),    // tonni
-      S('creature.jpg', 1408, 768, [1055, 425, 200, 270]),   // medusa
-      S('narvalo.jpg', 1408, 768, [250, 210, 945, 345]),     // narvalo
-      S('conchiglie.jpg', 1376, 768, [0, 0, 450, 390], 'tl'),
-      S('conchiglie.jpg', 1376, 768, [900, 370, 476, 398], 'br'),
-      S('nautili-wireframe.jpg', 1376, 768, [0, 0, 450, 390], 'tl'),
-      S('nautili-wireframe.jpg', 1376, 768, [900, 370, 476, 398], 'br'),
-    ];
-    const NAUTILUS_TL = 9, NAUTILUS_BR = 10;
+    // reveal.js aspetta questa promessa prima di 'ready'.
+    let conf;
+    try {
+      const res = await fetch(`img/sprite/decor.json?v=${Date.now()}`);
+      if (!res.ok) return;  // il deck non ha decorazioni
+      conf = await res.json();
+    } catch (e) {
+      return;
+    }
+    const SPRITES = conf.sprites.map((sp) => ({ ...sp, src: `img/sprite/${sp.file}`, cut: sp.cut || null }));
+    const COVER_TR = conf.cover['top-right'], COVER_BR = conf.cover['bottom-left'];
     // Un pezzo tagliato in alto va solo in alto, uno tagliato in basso solo in basso.
     const POOL = {
       'top-right': SPRITES.map((sp, i) => i).filter((i) => SPRITES[i].cut !== 'br'),
@@ -100,9 +97,9 @@ window.Decor = {
       backgrounds.forEach((bg, i) => {
         const content = bg.querySelector('.slide-background-content') || bg;
         if (i === 0) {
-          // Copertina: i due nautili in fil di ferro, più grandi, nella tinta del testo.
-          content.append(corner(SPRITES[NAUTILUS_TL], 0, 'top-right', 1.7),
-                         corner(SPRITES[NAUTILUS_BR], 0, 'bottom-left', 1.7));
+          // Copertina: i due disegni scelti in decor.json, più grandi, nella tinta del testo.
+          content.append(corner(SPRITES[COVER_TR], 0, 'top-right', 1.7),
+                         corner(SPRITES[COVER_BR], 0, 'bottom-left', 1.7));
           return;
         }
         const top = next('top-right', -1);

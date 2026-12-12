@@ -1,0 +1,4 @@
+/* Override dello stile per questo deck, caricato dopo shared/theme.css.
+   Di norma si ridefiniscono solo le variabili della palette, per esempio:
+   :root { --accent: #7C3AED; }
+   I diagrammi Mermaid le seguono da soli (scripts/deck.py). */

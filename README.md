@@ -41,10 +41,10 @@ ANTHROPIC_WORKSPACE_ID=      # only if the key is not scoped to a workspace
 make serve [DECK=name]             # live-reload one deck: Italian at http://localhost:8000, English at :8001, live demo server on :8765
 make serve-tag [DECK=name] TAG=tag # only the deck's slides with a tag (TAG=all for every slide)
 make build [DECK=name]             # static HTML: Italian in ./site/NAME, English in ./site/NAME/en (every deck without DECK)
-make new-deck NAME=name            # a new empty bilingual deck in decks/NAME/, plus its rules file
+make new-deck NAME=name            # a new empty bilingual deck in decks/NAME/ (README.md as draft), plus its rules file
 ```
 
-`DECK` defaults to `agentic-ai`. One deck is served at a time.
+`DECK` defaults to `agentic-ai`. One deck is served at a time, always on the same ports: a new `make serve` stops the previous one.
 
 | Key | Action |
 |---|---|
@@ -139,17 +139,16 @@ their answers change between runs. Do a manual run of the demos before presentin
 │   └── agentic-ai/
 │       ├── it.md          Italian slides: content and speaker notes
 │       ├── en.md          English slides, same structure as the Italian ones
-│       ├── img/           the deck's images, shared by both languages
+│       ├── img/           the deck's images, shared by both languages; img/sprite/ + decor.json: its corner drawings
 │       ├── deck.yml       overrides of shared/mkslides.yml (title); deck.css for the palette, optional
-│       └── STATO.md, NARRAZIONE.md   where the deck stands; audience and story
+│       └── README.md, STATO.md, NARRAZIONE.md   what the deck contains; where it stands; audience and story
 ├── shared/
 │   ├── theme.css          style for every deck
 │   ├── mkslides.yml       reveal.js + plugin settings for every deck
-│   ├── img/sprite/        corner drawings
 │   ├── live.js            live demo windows in the slides
 │   ├── lang.js            IT | EN switch
 │   ├── pagenum.js         section and page label, top left
-│   ├── decor.js           corner drawings
+│   ├── decor.js           corner drawings (each deck lists its own; none without decor.json)
 │   └── codecolors.js      IDE-like code colours
 ├── scripts/
 │   ├── deck.py            assemble, serve, build and create decks (make serve, build, new-deck)

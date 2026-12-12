@@ -1,0 +1,17 @@
+{
+  "_": "Decorazioni del deck (shared/decor.js). Ogni disegno: immagine di questa cartella, sue dimensioni, zona [x, y, larghezza, altezza] del disegno e, per i pezzi tagliati dal bordo dell'immagine, l'angolo da cui vengono (tl / br). cover: gli indici dei due disegni della copertina. L'ordine conta: il mescolamento ha un seme fisso.",
+  "sprites": [
+    { "name": "balena", "file": "creature.jpg", "w": 1408, "h": 768, "box": [90, 85, 370, 250] },
+    { "name": "calamaro", "file": "creature.jpg", "w": 1408, "h": 768, "box": [520, 80, 380, 260] },
+    { "name": "tartaruga", "file": "creature.jpg", "w": 1408, "h": 768, "box": [975, 95, 345, 220] },
+    { "name": "cavalluccio", "file": "creature.jpg", "w": 1408, "h": 768, "box": [175, 415, 140, 290] },
+    { "name": "tonni", "file": "creature.jpg", "w": 1408, "h": 768, "box": [535, 460, 345, 195] },
+    { "name": "medusa", "file": "creature.jpg", "w": 1408, "h": 768, "box": [1055, 425, 200, 270] },
+    { "name": "narvalo", "file": "narvalo.jpg", "w": 1408, "h": 768, "box": [250, 210, 945, 345] },
+    { "name": "conchiglie in alto", "file": "conchiglie.jpg", "w": 1376, "h": 768, "box": [0, 0, 450, 390], "cut": "tl" },
+    { "name": "conchiglie in basso", "file": "conchiglie.jpg", "w": 1376, "h": 768, "box": [900, 370, 476, 398], "cut": "br" },
+    { "name": "nautili in alto", "file": "nautili-wireframe.jpg", "w": 1376, "h": 768, "box": [0, 0, 450, 390], "cut": "tl" },
+    { "name": "nautili in basso", "file": "nautili-wireframe.jpg", "w": 1376, "h": 768, "box": [900, 370, 476, 398], "cut": "br" }
+  ],
+  "cover": { "top-right": 9, "bottom-left": 10 }
+}

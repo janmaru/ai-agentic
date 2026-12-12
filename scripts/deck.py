@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Mette insieme un deck (`decks/NOME/`) con il motore comune (`shared/`) e lo serve, lo genera o lo crea.
 
-Uso: scripts/deck.py serve DECK [TAG]        italiano su :8000 e inglese su :8001, con live reload
+Uso: scripts/deck.py serve DECK [TAG]        italiano su :8000 e inglese su :8001, con live reload, e le demo live su
+                                             :8765; ferma il serve precedente (un deck alla volta)
      scripts/deck.py build DECK [DEST]       HTML statico in DEST (default site/DECK), inglese in DEST/en
      scripts/deck.py new DECK                crea un deck vuoto, bilingue
      scripts/deck.py list                    i deck esistenti
 
-Un deck è `decks/NOME/`: `it.md` e `en.md` (le slide, obbligatorie tutte e due), `img/`, e facoltativi
+Un deck è `decks/NOME/`: `it.md` e `en.md` (le slide, obbligatorie tutte e due), `img/`, `README.md` (cosa
+contiene: la scaletta, anche come bozza), `STATO.md`, `NARRAZIONE.md`, e facoltativi
 `deck.css` (override dello stile, caricato dopo `shared/theme.css`) e `deck.yml` (override di
 `shared/mkslides.yml`: stesse chiavi, vince il deck, le liste si sostituiscono intere).
-mkslides vuole una cartella con un solo `.md`: per ogni lingua se ne compone una con `shared/` (tema, script,
-`img/sprite/`), `img/` del deck, `deck.css` e il testo della lingua, tenendo solo le slide con il flag TAG
+mkslides vuole una cartella con un solo `.md`: per ogni lingua se ne compone una con `shared/` (tema, script),
+`img/` del deck (con `img/sprite/` e `decor.json`, le sue decorazioni), `deck.css` e il testo della lingua, tenendo solo le slide con il flag TAG
 (`all` = tutte). Nella configurazione ogni valore `var(--nome)` diventa il colore della palette del deck,
 così i diagrammi Mermaid seguono gli override di `deck.css`.
 Le cartelle di lavoro stanno in `.tmp-decks/` (non in git) e si cancellano alla fine, anche se qualcosa fallisce.
@@ -18,9 +20,11 @@ Il flag di una slide si scrive in un commento HTML dentro la slide: <!-- tags: a
 """
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -36,6 +40,9 @@ SHARED = ROOT / "shared"
 WORK = ROOT / ".tmp-decks"
 LANGS = ("it", "en")
 PORTS = {"it": 8000, "en": 8001}
+DEMO_PORT = 8765  # demo/live_server.py
+SERVING = WORK / "serving"  # il deck servito ora (lo legge scripts/snap.sh)
+PIDFILE = WORK / "serve.pid"  # il processo `serve` attivo: un nuovo `serve` lo ferma
 SEP = re.compile(r"(\r?\n\r?\n---\r?\n\r?\n)")  # uguale a `separator` di shared/mkslides.yml
 TAGS = re.compile(r"<!--\s*tags:\s*([^>]*?)\s*-->")
 NAME = re.compile(r"[a-z0-9][a-z0-9-]*")
@@ -173,20 +180,58 @@ def build(deck: str, dest: str | None = None) -> None:
         shutil.rmtree(work, ignore_errors=True)
 
 
+def _alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def stop_previous() -> None:
+    """Ferma il `serve` già attivo (registrato in .tmp-decks/serve.pid), che a sua volta pulisce la sua cartella."""
+    try:
+        pid = int(PIDFILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    if pid != os.getpid() and _alive(pid):
+        print(f"Fermo il server precedente (pid {pid}, deck {SERVING.read_text(encoding='utf-8') if SERVING.exists() else '?'})")
+        os.kill(pid, signal.SIGTERM)
+        for _ in range(100):
+            if not _alive(pid):
+                break
+            time.sleep(0.1)
+
+
+def _port_free(port: int) -> bool:
+    with socket.socket() as sock:
+        return sock.connect_ex(("127.0.0.1", port)) != 0
+
+
 def serve(deck: str, tag: str = "all") -> None:
     deck_dir(deck)
     WORK.mkdir(exist_ok=True)
+    # Un deck alla volta: un nuovo `make serve` sostituisce quello di prima, anche se gira fuori da questo terminale
+    stop_previous()
+    busy = [p for p in (*PORTS.values(), DEMO_PORT) if not _port_free(p)]
+    if busy:
+        sys.exit(f"Porte occupate da un altro processo: {', '.join(map(str, busy))} (ps -eo pid,args | grep mkslides)")
     work = Path(tempfile.mkdtemp(prefix=f"serve-{deck}-", dir=WORK))
-    # `kill 0` di make (o Ctrl+C) manda SIGTERM: diventa un'uscita normale, così la cartella di lavoro si cancella
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    # `kill`, Ctrl+C o la chiusura del terminale diventano un'uscita normale, così la cartella di lavoro si cancella
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, lambda *_: sys.exit(0))
     procs: list[subprocess.Popen] = []
+    mine = str(os.getpid())
     try:
+        PIDFILE.write_text(mine, encoding="utf-8")
+        SERVING.write_text(deck, encoding="utf-8")
         conf = work / "mkslides.yml"
         conf.write_text(config(deck), encoding="utf-8")
         for lang in LANGS:
             kept, total = sync(deck, lang, tag, work / lang)
             print(f"{deck}: {kept} slide con il flag «{tag}» su {total} ({lang}) su http://localhost:{PORTS[lang]}")
-        (WORK / "serving").write_text(deck, encoding="utf-8")
 
         def watch() -> None:  # ogni secondo ricopia ciò che cambia: mkslides ricarica la pagina da solo
             while True:
@@ -198,11 +243,13 @@ def serve(deck: str, tag: str = "all") -> None:
                         print(f"sync {deck} {lang}: {e}", file=sys.stderr)
 
         threading.Thread(target=watch, daemon=True).start()
+        # Il server delle finestre live (demo/live_server.py, :8765) parte con ogni deck e si ferma con lui
+        procs.append(subprocess.Popen([sys.executable, str(ROOT / "demo" / "live_server.py")], cwd=ROOT))
         for lang in LANGS:
             procs.append(subprocess.Popen(
                 _mkslides("serve", str(work / lang), "-f", str(conf), "-a", f"localhost:{PORTS[lang]}"), cwd=ROOT))
-        for p in procs:
-            p.wait()
+        while all(p.poll() is None for p in procs):
+            time.sleep(0.5)
     except ValueError as e:
         sys.exit(str(e))
     finally:
@@ -214,7 +261,10 @@ def serve(deck: str, tag: str = "all") -> None:
             except subprocess.TimeoutExpired:
                 p.kill()
         shutil.rmtree(work, ignore_errors=True)
-        (WORK / "serving").unlink(missing_ok=True)
+        # Solo se sono ancora nostri: un server nuovo potrebbe averli già riscritti
+        if PIDFILE.exists() and PIDFILE.read_text(encoding="utf-8") == mine:
+            PIDFILE.unlink(missing_ok=True)
+            SERVING.unlink(missing_ok=True)
 
 
 NEW_SLIDES = {
@@ -227,6 +277,9 @@ NEW_FILES = {
                  "   Di norma si ridefiniscono solo le variabili della palette, per esempio:\n"
                  "   :root {{ --accent: #7C3AED; }}\n"
                  "   I diagrammi Mermaid le seguono da soli (scripts/deck.py). */\n"),
+    "README.md": ("# {title}\n\nCosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `en.md`).\n"
+                  "Come si racconta: `NARRAZIONE.md`; a che punto siamo: `STATO.md`.\n\n"
+                  "## Formato\n\n- Durata: da definire\n- Pubblico: da definire\n\n## Scaletta\n\nDa scrivere.\n"),
     "STATO.md": "# Stato del deck «{title}»\n\nDa aggiornare a fine di ogni sessione di lavoro. Narrazione e criteri: `NARRAZIONE.md`.\n\n## Aperti\n\n- Scrivere `NARRAZIONE.md` e le regole del deck in `.claude/rules/decks/{deck}.md`.\n",
     "NARRAZIONE.md": "# Narrazione e criteri del deck «{title}»\n\nContesto che non si ricava dal codice. Lo stato corrente è in `STATO.md`.\n\n## Pubblico e obiettivo\n\nDa scrivere.\n",
     "img/.gitkeep": "",

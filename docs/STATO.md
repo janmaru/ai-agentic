@@ -9,14 +9,15 @@ Da aggiornare quando cambia il motore (struttura, script, Makefile, regole e ski
 | Deck | Cartella | Note |
 |---|---|---|
 | Agentic AI | `decks/agentic-ai/` | il deck di default (`DECK ?=` nel `Makefile`); unico con le demo live (`demo/`) |
+| Tutto quello che avreste voluto sapere sull'AI | `decks/ai-afraid-to-ask/` | brown bag, 15 domande; dal 12/12, solo copertina e scaletta nel `README.md` |
 
 ## Struttura (dal 12/12)
 
 Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.yml`, `docs/STATO.md`, `docs/NARRAZIONE.md`); ora ogni deck ha la sua cartella e il motore è comune. File spostati con `git mv`, la storia resta:
 
-- `decks/agentic-ai/`: `it.md` (era `slides/slides.md`), `en.md` (era `slides-en/slides.md`), `img/` (era `slides/img/`, tranne gli sprite), `deck.yml` (il titolo), `STATO.md` e `NARRAZIONE.md` (erano in `docs/`; la parte comune della narrazione è ora in `docs/NARRAZIONE.md`).
-- `shared/`: `theme.css`, `lang.js`, `pagenum.js`, `decor.js`, `live.js`, `codecolors.js`, `img/sprite/` (disegni decorativi, comuni), `mkslides.yml`.
-- `scripts/deck.py` sostituisce `filter_slides.py` e `serve_lang.py`: per ogni lingua compone in `.tmp-decks/` una cartella con `shared/`, `img/` del deck, `deck.css` (vuoto se manca) e il testo con le slide del flag scelto, la tiene allineata ogni secondo mentre serve, e la cancella all'uscita (anche con il `kill 0` di `make serve`: SIGTERM diventa un'uscita normale). Unisce `shared/mkslides.yml` e `deck.yml` e sostituisce i `var(--nome)` con i colori del deck. `.tmp-decks/serving` dice quale deck è servito; `scripts/snap.sh` lo stampa.
+- `decks/agentic-ai/`: `it.md` (era `slides/slides.md`), `en.md` (era `slides-en/slides.md`), `img/` (era `slides/img/`), `deck.yml` (il titolo), `STATO.md` e `NARRAZIONE.md` (erano in `docs/`; la parte comune della narrazione è ora in `docs/NARRAZIONE.md`).
+- `shared/`: `theme.css`, `lang.js`, `pagenum.js`, `decor.js`, `live.js`, `codecolors.js`, `mkslides.yml` (gli sprite delle decorazioni, prima qui, sono ora del deck: vedi «Decorazioni per deck»).
+- `scripts/deck.py` sostituisce `filter_slides.py` e `serve_lang.py`: per ogni lingua compone in `.tmp-decks/` una cartella con `shared/`, `img/` del deck, `deck.css` (vuoto se manca) e il testo con le slide del flag scelto, la tiene allineata ogni secondo mentre serve, e la cancella all'uscita (SIGTERM e SIGHUP diventano un'uscita normale). Unisce `shared/mkslides.yml` e `deck.yml` e sostituisce i `var(--nome)` con i colori del deck. `.tmp-decks/serving` dice quale deck è servito; `scripts/snap.sh` lo stampa.
 - Makefile: `DECK ?= agentic-ai`; `make serve`, `serve-tag`, `export` prendono `DECK=`; `make build` genera tutti i deck in `site/NOME/` (inglese in `site/NOME/en/`), o solo `DECK=nome`; nuovo `make new-deck NAME=nome`.
 - Export: il file si chiama `NOME-LINGUA.pdf|zip`.
 - Palette unica: i colori di Mermaid in `shared/mkslides.yml` sono `var(--bg)`, `var(--accent)`, … e vengono dalle variabili CSS del deck; prima erano scritti due volte (CSS e YAML). Risolti, sono identici a prima.
@@ -25,6 +26,11 @@ Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.y
 - Immagini generate: il prompt ha tre parti, lo stile comune, i due colori dalla palette del deck, il soggetto e l'azione; funziona bene con Gemini ma vale per qualsiasi AI generativa di immagini.
 - Hook di revisione: il filtro `if` di `settings.json` non bastava (l'hook partiva su ogni comando Bash e, con le slide cambiate, li bloccava tutti); ora lo script controlla da sé che il comando sia un `git commit`. Guarda `decks/*/it.md`, `en.md`, `deck.*`, `img/` e `shared/`, non `STATO.md` e `NARRAZIONE.md`.
 - Il vecchio `make serve` lanciato da un'altra sessione il 08/12 (fuori da tmux) è stato fermato: ora gira nella sessione tmux `deck`.
+- **Un deck alla volta, cambio automatico (12/12):** `tmux kill-session` non fermava il server (i processi restavano senza terminale, come già il 08/12), e un nuovo `make serve` trovava le porte occupate. Ora `scripts/deck.py serve` registra il suo PID in `.tmp-decks/serve.pid`: un nuovo `make serve DECK=…` ferma il precedente (che cancella la sua cartella) e controlla che :8000, :8001 e :8765 siano libere prima di partire. Il server delle demo (`demo/live_server.py`) lo lancia e lo ferma `deck.py`, non più il `Makefile` (niente più `trap 'kill 0'`).
+
+**README dei deck (12/12):** ogni deck ha un `README.md` con cosa contiene (titolo, formato, scaletta); per un deck nuovo è la bozza da cui si scrivono le slide. `make new-deck` lo crea; quello di Agentic AI è ricavato dall'agenda. Non conta per la revisione delle slide (l'hook guarda solo `it.md`, `en.md`, `deck.*`, `img/` e `shared/`).
+
+**Decorazioni per deck (12/12):** gli sprite (`creature.jpg`, `narvalo.jpg`, `conchiglie.jpg`, `nautili-wireframe.jpg`) sono passati da `shared/img/sprite/` a `decks/agentic-ai/img/sprite/`, e i ritagli da `shared/decor.js` a `decks/agentic-ai/img/sprite/decor.json` (stesso ordine: le decorazioni di Agentic AI sono identiche, verificato con gli screenshot delle pag. 1, 37 e 66). `decor.js` legge `decor.json` all'avvio (plugin con `init` asincrono): senza, il deck non ha decorazioni. `ai-afraid-to-ask` per ora non ne ha.
 
 ## Aperti
 

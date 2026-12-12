@@ -1,0 +1,3 @@
+# Override di shared/mkslides.yml per questo deck: stesse chiavi, vince il deck.
+slides:
+  title: "Tutto quello che avreste voluto sapere sull'AI"

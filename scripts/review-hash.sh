@@ -10,5 +10,5 @@ if [ "${1:-}" = "--changed" ]; then
   exit 0
 fi
 shopt -s nullglob
-files=(decks/*/it.md decks/*/en.md decks/*/deck.css decks/*/deck.yml shared/theme.css shared/mkslides.yml)
+files=(decks/*/it.md decks/*/en.md decks/*/deck.css decks/*/deck.yml decks/*/img/sprite/decor.json shared/theme.css shared/mkslides.yml shared/decor.js)
 printf '%s\n' "${files[@]}" | sort | xargs cat | sha256sum | cut -d' ' -f1

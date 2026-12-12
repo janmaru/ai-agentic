@@ -2,7 +2,9 @@
 
 Da aggiornare a fine di ogni sessione di lavoro. Narrazione e criteri: `NARRAZIONE.md`, accanto a questo file; il motore comune a tutti i deck: `docs/STATO.md`.
 
-**Percorsi (12/12):** il deck è passato in `decks/agentic-ai/` (più deck nello stesso progetto, vedi `docs/STATO.md`). Nelle note qui sotto, scritte prima, `slides/slides.md` è ora `decks/agentic-ai/it.md`, `slides-en/slides.md` è `en.md`, `slides/img/` è `img/` (gli sprite sono in `shared/img/sprite/`), `slides/theme.css` e gli script `slides/*.js` sono in `shared/`, `mkslides.yml` è `shared/mkslides.yml` più `deck.yml`.
+**Decorazioni (12/12):** i disegni negli angoli sono di questo deck: `img/sprite/` con i ritagli in `img/sprite/decor.json`.
+
+**Percorsi (12/12):** il deck è passato in `decks/agentic-ai/` (più deck nello stesso progetto, vedi `docs/STATO.md`). Nelle note qui sotto, scritte prima, `slides/slides.md` è ora `decks/agentic-ai/it.md`, `slides-en/slides.md` è `en.md`, `slides/img/` è `img/` (con gli sprite in `img/sprite/`), `slides/theme.css` e gli script `slides/*.js` sono in `shared/`, `mkslides.yml` è `shared/mkslides.yml` più `deck.yml`.
 
 **Ultimo aggiornamento:** 2026-12-02, deck reso bilingue (infrastruttura, vedi «Bilingue»); l'ultimo lavoro sul contenuto è del 2026-11-30 sera, commit `24fc6fa` (160 slide): sezione 2 «Governance» ampliata con le slide sulla documentazione, la sincronizzazione, rules e skill, `.claude` reale (`#/30`-`#/65`), poi `75984bb` (intervalli di sezione allineati e test) e `0fc062a` (evidenziazione su DevOps, etichetta legAIcy).
 

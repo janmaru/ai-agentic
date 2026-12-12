@@ -21,5 +21,7 @@ def test_deck_builds(deck, tmp_path):
         assert "lang.js" in text
         assert ("lang: en" in text) == (lang == "en")
         assert not re.search(r'"themeVariables": \{[^}]*var\(--', text), "colori Mermaid non risolti dalla palette del deck"
-        assert (html.parent / "img" / "sprite").is_dir(), "le immagini di shared/ vanno copiate in ogni lingua"
+        decor = ROOT / "decks" / deck / "img" / "sprite" / "decor.json"
+        assert (html.parent / "img" / "sprite" / "decor.json").is_file() == decor.is_file(), \
+            "le decorazioni del deck (img/sprite/) vanno copiate in ogni lingua"
     assert not list((ROOT / ".tmp-decks").glob(f"build-{deck}-*")), "la cartella di lavoro della build va cancellata"

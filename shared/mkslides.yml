@@ -68,7 +68,7 @@ plugins:
   - name: LiveDemo   # finestre demo live (shared/live.js + demo/live_server.py)
     extra_javascript:
       - live.js?v=${deck_version:}
-  - name: Decor   # disegni negli angoli delle slide (shared/decor.js, img/sprite/)
+  - name: Decor   # disegni negli angoli delle slide (shared/decor.js; disegni del deck in img/sprite/decor.json, senza = nessuna decorazione)
     extra_javascript:
       - decor.js?v=${deck_version:}
   - name: Lang   # selettore IT | EN in alto a destra (shared/lang.js); va prima di PageNum, che ne usa i testi

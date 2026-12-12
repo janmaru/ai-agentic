@@ -13,11 +13,11 @@ setup:
 	$(BIN)/pip install -r requirements.txt
 	@test -f .env || cp .env.example .env
 
-serve:            ## live-reload di un deck: make serve [DECK=nome] (italiano :8000, inglese :8001) + server delle demo live su :8765
-	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/deck.py serve $(DECK)
+serve:            ## live-reload di un deck: make serve [DECK=nome] (italiano :8000, inglese :8001) + demo live su :8765; sostituisce il serve precedente
+	$(PY) scripts/deck.py serve $(DECK)
 
 serve-tag:        ## solo le slide con un flag: make serve-tag [DECK=nome] TAG=nome (all = tutte)
-	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/deck.py serve $(DECK) $(TAG)
+	$(PY) scripts/deck.py serve $(DECK) $(TAG)
 
 live:             ## only the live demo server (for slides already served elsewhere)
 	$(PY) demo/live_server.py
