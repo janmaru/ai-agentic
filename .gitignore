@@ -8,3 +8,4 @@ demo/workspace/report.md
 .tmp-slides/
 .tmp-slides-*/
 .cache/
+export/

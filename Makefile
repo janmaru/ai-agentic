@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 BIN := .venv/bin
 
-.PHONY: setup serve serve-tag live build test demo1 demo2 demo3 api-demo1 api-demo2 api-demo3 clean
+.PHONY: setup serve serve-tag live build test export demo1 demo2 demo3 api-demo1 api-demo2 api-demo3 clean
 
 setup:
 	python3 -m venv .venv
@@ -23,6 +23,9 @@ build:            ## static HTML into ./site (it) and ./site/en (en)
 	$(PY) scripts/mkslides_v.py build slides
 	$(PY) scripts/filter_slides.py all .tmp-slides-en en
 	$(PY) scripts/mkslides_v.py build .tmp-slides-en -f mkslides.yml -d site/en
+
+export:           ## export the deck: make export FORMAT=pdf|zip [LINGUA=it|en] into ./export (pdf = one file, zip = numbered PNG snapshots)
+	$(PY) scripts/export.py $(FORMAT) $(or $(LINGUA),it)
 
 test:             ## offline tests: demo tools + slide build
 	$(PY) -m pytest -q tests
