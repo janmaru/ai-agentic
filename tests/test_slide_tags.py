@@ -1,16 +1,19 @@
-"""Ogni flag usato in slides.md e slides-en/slides.md (<!-- tags: ... -->) deve avere il suo colore in theme.css."""
+"""Ogni flag usato nelle slide di un deck (<!-- tags: ... -->) deve avere il suo colore in shared/theme.css o nel deck.css del deck."""
 
 import re
 
 import pytest
 
-from conftest import ROOT
+from conftest import DECKS, ROOT
 
 
-@pytest.mark.parametrize("folder", ["slides", "slides-en"])
-def test_every_tag_has_a_color(folder):
-    md = (ROOT / folder / "slides.md").read_text(encoding="utf-8")
-    css = (ROOT / "slides" / "theme.css").read_text(encoding="utf-8")
+@pytest.mark.parametrize("lang", ["it", "en"])
+@pytest.mark.parametrize("deck", DECKS)
+def test_every_tag_has_a_color(deck, lang):
+    md = (ROOT / "decks" / deck / f"{lang}.md").read_text(encoding="utf-8")
+    css = "".join(
+        p.read_text(encoding="utf-8") for p in (ROOT / "shared" / "theme.css", ROOT / "decks" / deck / "deck.css") if p.is_file()
+    )
     used = {
         t.strip()
         for m in re.finditer(r"<!--\s*tags:\s*([^>]*?)\s*-->", md)
@@ -18,4 +21,4 @@ def test_every_tag_has_a_color(folder):
         if t.strip()
     }
     colored = set(re.findall(r"\.slidetags\s+\.t-([\w-]+)\s*\{[^}]*color:", css))
-    assert used - colored == set(), f"flag senza colore in theme.css: {sorted(used - colored)}"
+    assert used - colored == set(), f"flag senza colore in theme.css o deck.css: {sorted(used - colored)}"

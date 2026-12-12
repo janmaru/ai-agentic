@@ -1,10 +1,13 @@
-# Agentic AI — presentation + live demo
+# Slide decks — presentations + live demo
 
-A talk on agentic AI: what an agent is, how the agent loop works, design patterns,
-risks — plus three live demos built on Claude.
+Several bilingual slide decks sharing one engine. The first deck, **Agentic AI**, is a talk on agentic AI:
+what an agent is, how the agent loop works, design patterns, risks — plus three live demos built on Claude.
 
-- **Slides (Italian and English):** Markdown rendered with reveal.js via [MkSlides](https://github.com/MartenBE/mkslides), diagrams in Mermaid.
-  Every slide exists in both languages, at the same position; an IT | EN switch sits in the top right corner.
+- **Decks (Italian and English):** Markdown rendered with reveal.js via [MkSlides](https://github.com/MartenBE/mkslides), diagrams in Mermaid.
+  Each deck lives in its own folder, `decks/NAME/`; every slide exists in both languages, at the same position
+  (mandatory for every deck); an IT | EN switch sits in the top right corner.
+- **Shared engine:** one style, scripts and configuration in `shared/`; a deck can override the palette
+  (`deck.css`) and the configuration (`deck.yml`).
 - **Demos:** run Claude Code headless (`claude -p`) with your Claude Code login — no API credit needed.
   The same demos also exist on the [`anthropic`](https://github.com/anthropics/anthropic-sdk-python) Python SDK.
 
@@ -35,10 +38,13 @@ ANTHROPIC_WORKSPACE_ID=      # only if the key is not scoped to a workspace
 ## Slides
 
 ```bash
-make serve                 # live-reload: Italian at http://localhost:8000, English at :8001, live demo server on :8765
-make serve-tag TAG=name    # only the slides with a tag (TAG=all for every slide)
-make build                 # static HTML: Italian in ./site, English in ./site/en
+make serve [DECK=name]             # live-reload one deck: Italian at http://localhost:8000, English at :8001, live demo server on :8765
+make serve-tag [DECK=name] TAG=tag # only the deck's slides with a tag (TAG=all for every slide)
+make build [DECK=name]             # static HTML: Italian in ./site/NAME, English in ./site/NAME/en (every deck without DECK)
+make new-deck NAME=name            # a new empty bilingual deck in decks/NAME/, plus its rules file
 ```
+
+`DECK` defaults to `agentic-ai`. One deck is served at a time.
 
 | Key | Action |
 |---|---|
@@ -47,24 +53,31 @@ make build                 # static HTML: Italian in ./site, English in ./site/e
 | `F` | Fullscreen |
 | `Esc` | Slide overview |
 
-- **Content:** `slides/slides.md` (Italian) and `slides-en/slides.md` (English) — `---` with a blank line above
-  and below separates slides, `Note:` starts speaker notes. Images, styles and scripts are shared, in `slides/`.
+- **Content:** `decks/NAME/it.md` (Italian) and `decks/NAME/en.md` (English) — `---` with a blank line above
+  and below separates slides, `Note:` starts speaker notes. The deck's images are in `decks/NAME/img/`,
+  shared by both languages.
 - **Pages:** URLs count from 1 like the label in the top left corner: `#/6` is page 6.
 - **Tags:** each slide ends with `<!-- tags: all -->`; `make serve-tag` filters on them.
 - **Diagrams:** fenced ```` ```mermaid ```` blocks.
-- **Styling:** `slides/theme.css` on top of the reveal.js `white` theme; deck settings in `mkslides.yml`.
-- **Screenshot of one page:** `scripts/snap.sh N [it|en]` (needs `make serve`), saved in `.claude/review/shots/`.
+- **Styling:** `shared/theme.css` on top of the reveal.js `white` theme, for every deck; `decks/NAME/deck.css`
+  (optional, loaded after it) overrides the palette variables for one deck. Settings in `shared/mkslides.yml`,
+  extended by `decks/NAME/deck.yml`; Mermaid colours are written there as `var(--name)` and follow the deck's palette.
+- **How it is assembled:** `scripts/deck.py` composes, for each language, a folder in `.tmp-decks/` with `shared/`,
+  the deck's images and `deck.css` and its slides, keeps it in sync while serving and deletes it on exit.
+- **Screenshot of one page:** `scripts/snap.sh N [it|en]` (needs `make serve`, prints the deck being served),
+  saved in `.claude/review/shots/`.
 
 ## Export
 
 ```bash
-make export FORMAT=pdf DEST=folder               # one PDF, one page per slide (Italian)
-make export FORMAT=zip DEST=folder LINGUA=en     # one numbered PNG per page (pag-001.png, ...), English
+make export FORMAT=pdf DEST=folder                        # one PDF, one page per slide (Italian, default deck)
+make export DECK=name FORMAT=zip DEST=folder LINGUA=en    # one numbered PNG per page (pag-001.png, ...), English
 ```
 
 - `DEST` is required: there is no fixed output path, since it changes from machine to machine.
 - `LINGUA` is `it` (default) or `en` (not `LANG`, which `make` takes from the system locale).
-- `scripts/export.py` builds the site, serves it locally and drives one headless Chrome through
+- The result is `NAME-LANG.pdf` or `NAME-LANG.zip`.
+- `scripts/export.py` builds the deck, serves it locally and drives one headless Chrome through
   [Playwright](https://playwright.dev/python/) with four tabs in parallel: each page is captured at 1280×720
   with all its fragments shown, without controls, progress bar or transitions. About 40 seconds per language.
 - Temporary files and the browser cache live inside `DEST` and are deleted at the end.
@@ -111,10 +124,10 @@ Runs offline, with no API key and no cost:
 - the demo tools (exact CSV totals, sandbox path checks, approval on writes, order lookup)
 - the `claude -p` stream renderer, with a fake CLI process
 - the live demo server (streaming, origin check, saving the report), with the same fake process
-- a full build of the slides
-- the two decks match (slide count, tags, covers, images, live windows, fragments)
-- the page ranges in the navigator and section covers match the real sections
-- every slide tag has its colour
+- for every deck: a full build in both languages, with the Mermaid palette resolved
+- for every deck: the two languages match (slide count, tags, covers, images, live windows, fragments)
+- for every deck with a navigator: the page ranges in the navigator and section covers match the real sections
+- for every deck: each slide tag has its colour (in `shared/theme.css` or the deck's `deck.css`)
 
 The Claude calls themselves are not tested automatically — they need a key, cost money and
 their answers change between runs. Do a manual run of the demos before presenting.
@@ -122,21 +135,27 @@ their answers change between runs. Do a manual run of the demos before presentin
 ## Project structure
 
 ```
-├── slides/
-│   ├── slides.md          Italian deck: content and speaker notes
-│   ├── theme.css          style overrides
-│   ├── img/               images, shared by both languages
+├── decks/
+│   └── agentic-ai/
+│       ├── it.md          Italian slides: content and speaker notes
+│       ├── en.md          English slides, same structure as the Italian ones
+│       ├── img/           the deck's images, shared by both languages
+│       ├── deck.yml       overrides of shared/mkslides.yml (title); deck.css for the palette, optional
+│       └── STATO.md, NARRAZIONE.md   where the deck stands; audience and story
+├── shared/
+│   ├── theme.css          style for every deck
+│   ├── mkslides.yml       reveal.js + plugin settings for every deck
+│   ├── img/sprite/        corner drawings
 │   ├── live.js            live demo windows in the slides
 │   ├── lang.js            IT | EN switch
 │   ├── pagenum.js         section and page label, top left
 │   ├── decor.js           corner drawings
 │   └── codecolors.js      IDE-like code colours
-├── slides-en/slides.md    English deck, same structure as the Italian one
 ├── scripts/
+│   ├── deck.py            assemble, serve, build and create decks (make serve, build, new-deck)
 │   ├── export.py          PDF / PNG zip export (make export)
 │   ├── snap.sh            screenshot of one page
-│   ├── filter_slides.py   slides with a tag (make serve-tag)
-│   └── serve_lang.py, mkslides_v.py, review-*.sh
+│   └── mkslides_v.py, review-*.sh
 ├── demo/
 │   ├── claude_cli.py      runs `claude -p` and renders the agent loop live
 │   ├── live_server.py     server behind the live demo windows
@@ -146,20 +165,20 @@ their answers change between runs. Do a manual run of the demos before presentin
 │   ├── store/             orders.json for demo 2
 │   └── workspace/         files the demo-3 agent works on
 ├── tests/                 offline tests (pytest)
-├── docs/                  STATO.md (where the deck stands), NARRAZIONE.md (audience, story, way of working)
-├── .claude/               rules for slides and demos, the slide-reviewer agent, skills, the pre-commit hook
+├── docs/                  STATO.md (where the shared engine stands), NARRAZIONE.md (way of working on every deck)
+├── .claude/               rules for all decks and per deck, demos, the slide-reviewer agent, skills, the pre-commit hook
 ├── CLAUDE.md              project rules for Claude Code
-├── mkslides.yml           reveal.js + plugin settings
 ├── Makefile
 └── requirements.txt
 ```
 
 ## Project rules
 
-The detailed rules live next to the code and apply to anyone (or any agent) working on the deck:
+The detailed rules live next to the code and apply to anyone (or any agent) working on the decks:
 
 - `CLAUDE.md` — build and tests before every commit, review before every commit, docs updated in the same commit,
   caches and temporary files always deleted.
-- `.claude/rules/slides.md` — writing, bilingual decks, palette and colour meanings, images, fragments, page ranges, export.
+- `.claude/rules/slides.md` — for every deck: decks and engine, style overrides, writing, bilingual decks, palette, generated images, fragments, page ranges, export.
+- `.claude/rules/decks/NAME.md` — one deck's own rules (content, colour meanings, the two colours of its images).
 - `.claude/rules/demo.md` — the live demos.
 - `.claude/agents/slide-reviewer.md` — the review of changed slides; a hook blocks `git commit` until it passes.

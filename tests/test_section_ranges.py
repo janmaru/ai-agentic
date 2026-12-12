@@ -3,14 +3,14 @@
 Gli intervalli sono numeri di pagina, che partono da 1 come l'URL (#/N = pag. N, hashOneBasedIndex).
 Le sezioni iniziano alle copertine «# N. Titolo»;
 l'ultima finisce prima della slide finale «# Grazie» («# Thank you» nel deck inglese).
-Vale per entrambe le lingue. Regola in .claude/rules/slides.md.
+Vale per entrambe le lingue di ogni deck che ha un navigator con gli intervalli. Regola in .claude/rules/slides.md.
 """
 
 import re
 
 import pytest
 
-from conftest import ROOT
+from conftest import DECKS, ROOT
 
 SEPARATOR = re.compile(r"\r?\n\r?\n---\r?\n\r?\n")
 FINAL = re.compile(r"#\s+(Grazie|Thank you)")
@@ -30,12 +30,15 @@ def _real_ranges(slides):
     }
 
 
-@pytest.mark.parametrize("folder", ["slides", "slides-en"])
-def test_section_ranges_match_real_slides(folder):
-    md = (ROOT / folder / "slides.md").read_text(encoding="utf-8")
-    real = _real_ranges(SEPARATOR.split(md))
+@pytest.mark.parametrize("lang", ["it", "en"])
+@pytest.mark.parametrize("deck", DECKS)
+def test_section_ranges_match_real_slides(deck, lang):
+    md = (ROOT / "decks" / deck / f"{lang}.md").read_text(encoding="utf-8")
     written = re.findall(r'<b>(\d+)</b>[^<]*<span class="rng">(\d+)-(\d+)</span>', md)
-    assert written, "nessun intervallo trovato nel navigator"
+    if not written:
+        assert not re.search(r"^#\s+\d+\.\s", md, re.M), "copertine di sezione senza intervalli nel navigator"
+        pytest.skip("deck senza navigator")
+    real = _real_ranges(SEPARATOR.split(md))
     errors = [
         f"sezione {n}: scritto {a}-{b}, reale {real[int(n)][0]}-{real[int(n)][1]}"
         for n, a, b in written

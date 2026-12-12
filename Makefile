@@ -1,7 +1,11 @@
 PY := .venv/bin/python
 BIN := .venv/bin
 
-.PHONY: setup serve serve-tag live build test export demo1 demo2 demo3 api-demo1 api-demo2 api-demo3 clean
+# Deck di default di serve, serve-tag ed export; build senza DECK genera tutti i deck
+DECK ?= agentic-ai
+DECKS = $(shell $(PY) scripts/deck.py list)
+
+.PHONY: setup serve serve-tag live build new-deck test export demo1 demo2 demo3 api-demo1 api-demo2 api-demo3 clean
 
 setup:
 	python3 -m venv .venv
@@ -9,26 +13,27 @@ setup:
 	$(BIN)/pip install -r requirements.txt
 	@test -f .env || cp .env.example .env
 
-serve:            ## live-reload slides at http://localhost:8000 (it) and :8001 (en) + live demo server on :8765
-	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/serve_lang.py en 8001 & $(PY) scripts/mkslides_v.py serve slides
+serve:            ## live-reload di un deck: make serve [DECK=nome] (italiano :8000, inglese :8001) + server delle demo live su :8765
+	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/deck.py serve $(DECK)
 
-serve-tag:        ## solo le slide con un flag: make serve-tag TAG=nome (all = tutte); l'italiano richiede di rilanciare dopo una modifica
-	$(PY) scripts/filter_slides.py $(TAG) .tmp-slides
-	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/serve_lang.py en 8001 $(TAG) & $(PY) scripts/mkslides_v.py serve .tmp-slides -f mkslides.yml
+serve-tag:        ## solo le slide con un flag: make serve-tag [DECK=nome] TAG=nome (all = tutte)
+	trap 'kill 0' EXIT; $(PY) demo/live_server.py & $(PY) scripts/deck.py serve $(DECK) $(TAG)
 
 live:             ## only the live demo server (for slides already served elsewhere)
 	$(PY) demo/live_server.py
 
-build:            ## static HTML into ./site (it) and ./site/en (en)
-	$(PY) scripts/mkslides_v.py build slides
-	$(PY) scripts/filter_slides.py all .tmp-slides-en en
-	$(PY) scripts/mkslides_v.py build .tmp-slides-en -f mkslides.yml -d site/en
+build:            ## HTML statico in site/NOME (italiano) e site/NOME/en (inglese): tutti i deck, o solo DECK=nome
+	@for d in $(if $(filter command line environment,$(origin DECK)),$(DECK),$(DECKS)); do $(PY) scripts/deck.py build $$d || exit 1; done
 
-export:           ## export the deck: make export FORMAT=pdf|zip DEST=folder [LINGUA=it|en] (pdf = one file, zip = numbered PNG snapshots)
+new-deck:         ## crea un deck vuoto e bilingue: make new-deck NAME=nome
+	@test -n "$(NAME)" || { echo "Manca NAME: il nome del deck (es. make new-deck NAME=claude-code-101)" >&2; exit 1; }
+	$(PY) scripts/deck.py new $(NAME)
+
+export:           ## export a deck: make export [DECK=nome] FORMAT=pdf|zip DEST=folder [LINGUA=it|en] (pdf = one file, zip = numbered PNG snapshots)
 	@test -n "$(DEST)" || { echo "Manca DEST: la cartella dove scrivere l'export (es. make export FORMAT=pdf DEST=../export)" >&2; exit 1; }
-	$(PY) scripts/export.py $(FORMAT) "$(DEST)" $(or $(LINGUA),it)
+	$(PY) scripts/export.py $(FORMAT) "$(DEST)" $(or $(LINGUA),it) $(DECK)
 
-test:             ## offline tests: demo tools + slide build
+test:             ## offline tests: demo tools + build e coerenza di tutti i deck
 	$(PY) -m pytest -q tests
 
 # Live demos via Claude Code headless (`claude -p`): uses your Claude Code login
@@ -52,4 +57,4 @@ api-demo3:
 	$(PY) demo/03_agent_loop.py
 
 clean:
-	rm -rf site demo/workspace/report.md
+	rm -rf site .tmp-decks demo/workspace/report.md

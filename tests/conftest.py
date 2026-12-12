@@ -8,6 +8,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMO_DIR = ROOT / "demo"
+# Every deck in decks/ (a folder with it.md): the slide tests run on each of them
+DECKS = sorted(p.name for p in (ROOT / "decks").iterdir() if (p / "it.md").is_file())
 sys.path.insert(0, str(DEMO_DIR))  # demos do `from common import ...`
 
 

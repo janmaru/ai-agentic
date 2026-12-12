@@ -1,20 +1,22 @@
-"""Il deck inglese (slides-en/slides.md) ha le stesse slide dell'italiano, nelle stesse posizioni.
+"""In ogni deck l'inglese (decks/NOME/en.md) ha le stesse slide dell'italiano (it.md), nelle stesse posizioni.
 
-Regola in .claude/rules/slides.md: ogni slide si scrive in entrambe le lingue. Il test controlla la
+Regola in .claude/rules/slides.md: ogni deck è bilingue e ogni slide si scrive in entrambe le lingue. Il test controlla la
 struttura (numero di slide, flag, copertine, immagini, finestre live, fragment), non la traduzione.
 """
 
 import re
 
-from conftest import ROOT
+import pytest
+
+from conftest import DECKS, ROOT
 
 SEPARATOR = re.compile(r"\r?\n\r?\n---\r?\n\r?\n")
 TAGS = re.compile(r"<!--\s*tags:\s*([^>]*?)\s*-->")
 FRAGMENT = re.compile(r'class="[^"]*\bfragment\b')
 
 
-def _slides(folder: str) -> list[str]:
-    return SEPARATOR.split((ROOT / folder / "slides.md").read_text(encoding="utf-8"))
+def _slides(deck: str, lang: str) -> list[str]:
+    return SEPARATOR.split((ROOT / "decks" / deck / f"{lang}.md").read_text(encoding="utf-8"))
 
 
 def _skeleton(slide: str) -> dict:
@@ -28,13 +30,15 @@ def _skeleton(slide: str) -> dict:
     }
 
 
-def test_same_number_of_slides():
-    it, en = _slides("slides"), _slides("slides-en")
+@pytest.mark.parametrize("deck", DECKS)
+def test_same_number_of_slides(deck):
+    it, en = _slides(deck, "it"), _slides(deck, "en")
     assert len(it) == len(en), f"slide italiane {len(it)}, inglesi {len(en)}: vanno scritte in entrambe le lingue"
 
 
-def test_same_structure_slide_by_slide():
-    it, en = _slides("slides"), _slides("slides-en")
+@pytest.mark.parametrize("deck", DECKS)
+def test_same_structure_slide_by_slide(deck):
+    it, en = _slides(deck, "it"), _slides(deck, "en")
     errors = [
         f"#/{i} {key}: it {a[key]!r}, en {b[key]!r}"
         for i, (s_it, s_en) in enumerate(zip(it, en))
@@ -45,6 +49,7 @@ def test_same_structure_slide_by_slide():
     assert not errors, "slide diverse fra le due lingue (stessa posizione, stessa struttura):\n" + "\n".join(errors)
 
 
-def test_english_deck_declares_its_language():
-    assert "<!-- lang: en -->" in _slides("slides-en")[0]
-    assert not re.search(r"<!--\s*lang:", _slides("slides")[0]), "l'italiano è la lingua predefinita: nessun commento lang"
+@pytest.mark.parametrize("deck", DECKS)
+def test_english_deck_declares_its_language(deck):
+    assert "<!-- lang: en -->" in _slides(deck, "en")[0]
+    assert not re.search(r"<!--\s*lang:", _slides(deck, "it")[0]), "l'italiano è la lingua predefinita: nessun commento lang"

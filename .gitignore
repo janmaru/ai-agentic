@@ -5,7 +5,6 @@ __pycache__/
 demo/workspace/report.md
 .pytest_cache/
 .claude/review/
-.tmp-slides/
-.tmp-slides-*/
+.tmp-decks/
 .cache/
 export/

@@ -1,0 +1,82 @@
+# Configurazione comune a tutti i deck. Ogni deck la estende con `decks/NOME/deck.yml` (stesse chiavi,
+# vince il deck; le liste si sostituiscono intere). `scripts/deck.py` unisce i due file e sostituisce
+# ogni valore `var(--nome)` con il colore della palette del deck (shared/theme.css + decks/NOME/deck.css).
+slides:
+  title: Deck
+  theme: white
+  highlight_theme: github
+  # Separatore con righe vuote intorno: il frontmatter YAML (---) nei blocchi di codice non spezza la slide
+  separator: '\r?\n\r?\n---\r?\n\r?\n'
+
+revealjs:
+  history: true
+  slideNumber: false   # il numero è nell'etichetta in alto a sinistra (shared/pagenum.js)
+  hash: true
+  hashOneBasedIndex: true   # l'URL conta da 1 come l'etichetta in alto: #/6 è la pag. 6
+  transition: slide
+  width: 1280
+  height: 720
+  mermaid:
+    theme: base   # solo 'base' accetta themeVariables
+    flowchart:
+      padding: 24   # margine interno dei riquadri: evita etichette tagliate
+    sequence:   # più basso = più grande una volta scalato nella slide
+      mirrorActors: false
+      messageMargin: 28
+      actorMargin: 30
+      actorFontSize: 22
+      messageFontSize: 22
+      noteFontSize: 22
+    themeVariables:
+      fontSize: 24px
+      # Palette: le variabili CSS del deck (shared/theme.css + deck.css), risolte da scripts/deck.py
+      darkMode: false
+      # Font di sistema: Mermaid misura le etichette prima che i web font siano caricati
+      fontFamily: 'Arial, Helvetica, sans-serif'
+      background: 'var(--bg)'
+      primaryColor: 'var(--node)'
+      mainBkg: 'var(--node)'
+      primaryBorderColor: 'var(--accent)'
+      nodeBorder: 'var(--accent)'
+      primaryTextColor: 'var(--text)'
+      textColor: 'var(--text)'
+      secondaryColor: 'var(--surface)'
+      tertiaryColor: 'var(--surface)'
+      clusterBkg: 'var(--surface)'
+      lineColor: 'var(--muted)'
+      edgeLabelBackground: 'var(--bg)'
+      actorBkg: 'var(--node)'
+      actorBorder: 'var(--accent)'
+      actorTextColor: 'var(--text)'
+      actorLineColor: 'var(--muted)'
+      signalColor: 'var(--muted)'
+      signalTextColor: 'var(--text)'
+      labelBoxBkgColor: 'var(--surface)'
+      labelBoxBorderColor: 'var(--muted)'
+      labelTextColor: 'var(--text)'
+      loopTextColor: 'var(--text)'
+      noteBkgColor: 'var(--surface)'
+      noteTextColor: 'var(--text)'
+
+plugins:
+  - name: RevealMermaid
+    extra_javascript:
+      - https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.6.0/plugin/mermaid/mermaid.js
+  - extra_css:
+      - theme.css?v=${deck_version:}   # versione = timestamp della generazione (scripts/mkslides_v.py): il browser non usa la cache
+      - deck.css?v=${deck_version:}    # override del deck (decks/NOME/deck.css, vuoto se manca): dopo il tema
+  - name: LiveDemo   # finestre demo live (shared/live.js + demo/live_server.py)
+    extra_javascript:
+      - live.js?v=${deck_version:}
+  - name: Decor   # disegni negli angoli delle slide (shared/decor.js, img/sprite/)
+    extra_javascript:
+      - decor.js?v=${deck_version:}
+  - name: Lang   # selettore IT | EN in alto a destra (shared/lang.js); va prima di PageNum, che ne usa i testi
+    extra_javascript:
+      - lang.js?v=${deck_version:}
+  - name: PageNum   # sezione e pagina in alto a sinistra (shared/pagenum.js)
+    extra_javascript:
+      - pagenum.js?v=${deck_version:}
+  - name: CodeColors   # separa tipi e funzioni predefinite nel codice (shared/codecolors.js)
+    extra_javascript:
+      - codecolors.js?v=${deck_version:}

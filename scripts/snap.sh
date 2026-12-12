@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Screenshot della pagina N (= #/N, l'URL conta da 1) dal server di `make serve`. Uso: scripts/snap.sh N [it|en]
-# it = :8000 (default), en = :8001. Stampa il percorso del PNG (in .claude/review/shots/, fuori da git).
+# it = :8000 (default), en = :8001, del deck servito da `make serve DECK=…` (scritto in .tmp-decks/serving).
+# Stampa il deck e il percorso del PNG (in .claude/review/shots/, fuori da git).
 set -euo pipefail
 n="${1:?uso: scripts/snap.sh N [it|en]}"
 lang="${2:-it}"
@@ -34,4 +35,5 @@ for _ in 1 2 3; do
 done
 [ -s "$tmp/review-$n$suffix.png" ] || { echo "Screenshot non riuscito per la slide $n ($lang)" >&2; exit 1; }
 mv "$tmp/review-$n$suffix.png" "$out_dir/slide-$n$suffix.png"
+echo "deck: $(cat "$root/.tmp-decks/serving" 2>/dev/null || echo '?')" >&2
 echo "$out_dir/slide-$n$suffix.png"

@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Esporta il deck in un formato da distribuire.
+"""Esporta un deck in un formato da distribuire.
 
-Uso: scripts/export.py FORMATO DESTINAZIONE [LINGUA]
+Uso: scripts/export.py FORMATO DESTINAZIONE [LINGUA] [DECK]
   FORMATO       `pdf` (un unico PDF, una pagina per slide) o `zip` (uno snapshot PNG per pagina, numerato)
   DESTINAZIONE  la cartella dove scrivere il risultato, scelta da chi esporta (nessun percorso fisso:
                 cambia da macchina a macchina); i file temporanei stanno lì dentro e si cancellano alla fine
   LINGUA        `it` (default) o `en`
+  DECK          il nome in `decks/` (default `agentic-ai`)
 
-Genera il sito con `make build`, lo serve in locale e fotografa ogni pagina a 1280×720, con tutte
+Genera il sito con `make build DECK=…`, lo serve in locale e fotografa ogni pagina a 1280×720, con tutte
 le transizioni (fragment) già mostrate. Un solo browser headless (Playwright, con il Chrome di sistema)
 e più schede in parallelo: ogni scheda carica il deck una volta e poi passa di pagina in pagina
 cambiando l'indirizzo (#/N), come con le frecce. Il risultato va in
-DESTINAZIONE: `agentic-ai-LINGUA.pdf` o `agentic-ai-LINGUA.zip` con `pag-001.png`, …
+DESTINAZIONE: `DECK-LINGUA.pdf` o `DECK-LINGUA.zip` con `pag-001.png`, …
 Le finestre live delle demo restano vuote: servono il server delle demo e `claude -p`.
 """
 from __future__ import annotations
@@ -31,8 +32,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCES = {"it": ROOT / "slides" / "slides.md", "en": ROOT / "slides-en" / "slides.md"}
-SEP = re.compile(r"\r?\n\r?\n---\r?\n\r?\n")  # uguale a `separator` di mkslides.yml
+LANGS = ("it", "en")
+SEP = re.compile(r"\r?\n\r?\n---\r?\n\r?\n")  # uguale a `separator` di shared/mkslides.yml
 FORMATS = ("pdf", "zip")
 TABS = 4  # schede in parallelo nello stesso browser: ognuna tiene in memoria un deck intero
 SETTLE_MS = 300  # dopo il cambio di pagina: decorazioni, etichetta della pagina e immagini si assestano
@@ -106,21 +107,24 @@ async def snap_all(bin_: str, base: str, pages: int, work: Path, lang: str) -> N
     print()
 
 
-def main(fmt: str, dest: str, lang: str = "it") -> None:
+def main(fmt: str, dest: str, lang: str = "it", deck: str = "agentic-ai") -> None:
     if fmt not in FORMATS:
         sys.exit(f"Formato sconosciuto «{fmt}»: {', '.join(FORMATS)}")
-    if lang not in SOURCES:
-        sys.exit(f"Lingua sconosciuta «{lang}»: {', '.join(SOURCES)}")
-    pages = len(SEP.split(SOURCES[lang].read_text(encoding="utf-8")))
+    if lang not in LANGS:
+        sys.exit(f"Lingua sconosciuta «{lang}»: {', '.join(LANGS)}")
+    source = ROOT / "decks" / deck / f"{lang}.md"
+    if not source.is_file():
+        sys.exit(f"Deck sconosciuto «{deck}»: manca {source.relative_to(ROOT)}")
+    pages = len(SEP.split(source.read_text(encoding="utf-8")))
     bin_ = browser()
-    subprocess.run(["make", "-s", "build"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+    subprocess.run(["make", "-s", "build", f"DECK={deck}"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
     out_dir = Path(dest).expanduser().resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     # I file temporanei (snapshot, profili e cache del browser) stanno nella destinazione, non nella home
-    # né nella cartella temporanea di sistema, e si cancellano alla fine (regola in .claude/rules/slides.md).
+    # né nella cartella temporanea di sistema, e si cancellano alla fine (regola sulla cache in CLAUDE.md).
     work = Path(tempfile.mkdtemp(prefix=".work-", dir=out_dir))
-    server, port = serve(ROOT / "site")
+    server, port = serve(ROOT / "site" / deck)
     # Dalla query (reveal.js ci legge la configurazione): niente frecce, barra né animazioni tra le slide
     # (backgroundTransition: lo sfondo, dove stanno i disegni degli angoli, ha una sua dissolvenza)
     base = (f"http://127.0.0.1:{port}/{'en/' if lang == 'en' else ''}"
@@ -131,14 +135,14 @@ def main(fmt: str, dest: str, lang: str = "it") -> None:
         asyncio.run(snap_all(bin_, base, pages, work, lang))
         pngs = [work / f"pag-{n:03d}.png" for n in range(1, pages + 1)]
         if fmt == "zip":
-            target = out_dir / f"agentic-ai-{lang}.zip"
+            target = out_dir / f"{deck}-{lang}.zip"
             with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
                 for p in pngs:
                     z.write(p, p.name)
         else:
             from PIL import Image
 
-            target = out_dir / f"agentic-ai-{lang}.pdf"
+            target = out_dir / f"{deck}-{lang}.pdf"
             images = [Image.open(p).convert("RGB") for p in pngs]
             images[0].save(target, save_all=True, append_images=images[1:], resolution=96)
         print(target)
@@ -148,6 +152,6 @@ def main(fmt: str, dest: str, lang: str = "it") -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4):
+    if len(sys.argv) not in (3, 4, 5):
         sys.exit(__doc__)
     main(*sys.argv[1:])

@@ -1,41 +1,25 @@
-"""Both decks (it, en) must build cleanly - catches a broken mkslides.yml or a library upgrade."""
+"""Every deck must build cleanly in both languages - catches a broken shared/mkslides.yml, deck.yml or a library upgrade."""
 
+import re
 import subprocess
 import sys
 
 import pytest
 
-from conftest import ROOT
+from conftest import DECKS, ROOT
 
 
-def _build(source, dest):
-    subprocess.run(
-        [sys.executable, "scripts/mkslides_v.py", "build", source, "-f", "mkslides.yml", "-d", dest],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-    )
-    return (dest / "index.html").read_text(encoding="utf-8")
-
-
-def _check(html):
-    assert "RevealMermaid" in html
-    assert "theme.css?v=" in html, "i file del deck hanno la versione in query string (scripts/mkslides_v.py)"
-    assert "lang.js" in html
-
-
-def test_slides_build(tmp_path):
-    _check(_build("slides", tmp_path / "site"))
-
-
-def test_slides_build_en(tmp_path):
-    subprocess.run(
-        [sys.executable, "scripts/filter_slides.py", "all", str(tmp_path / "en-src"), "en"],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-    )
-    html = _build(str(tmp_path / "en-src"), tmp_path / "site" / "en")
-    _check(html)
-    assert "lang: en" in html
-    assert (tmp_path / "site" / "en" / "img").is_dir(), "le immagini di slides/ vanno copiate anche nel deck inglese"
+@pytest.mark.parametrize("deck", DECKS)
+def test_deck_builds(deck, tmp_path):
+    site = tmp_path / "site"
+    subprocess.run([sys.executable, "scripts/deck.py", "build", deck, str(site)], cwd=ROOT, check=True, capture_output=True)
+    for html, lang in ((site / "index.html", "it"), (site / "en" / "index.html", "en")):
+        text = html.read_text(encoding="utf-8")
+        assert "RevealMermaid" in text
+        assert "theme.css?v=" in text, "i file del deck hanno la versione in query string (scripts/mkslides_v.py)"
+        assert "deck.css?v=" in text, "l'override del deck va caricato dopo il tema"
+        assert "lang.js" in text
+        assert ("lang: en" in text) == (lang == "en")
+        assert not re.search(r'"themeVariables": \{[^}]*var\(--', text), "colori Mermaid non risolti dalla palette del deck"
+        assert (html.parent / "img" / "sprite").is_dir(), "le immagini di shared/ vanno copiate in ogni lingua"
+    assert not list((ROOT / ".tmp-decks").glob(f"build-{deck}-*")), "la cartella di lavoro della build va cancellata"

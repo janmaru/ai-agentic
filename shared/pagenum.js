@@ -1,5 +1,5 @@
 /* Etichetta in alto a sinistra: sezione e numero di pagina della slide.
-   Numerazione unica da 1 per tutto il deck, uguale all'URL (hashOneBasedIndex in mkslides.yml):
+   Numerazione unica da 1 per tutto il deck, uguale all'URL (hashOneBasedIndex in shared/mkslides.yml):
    la copertina è «pag. 1» e #/1. La sezione è quella della copertina «N. Titolo» più vicina prima della
    slide; copertina, «Chi sono», agenda e slide finale mostrano solo la pagina. */
 window.PageNum = {
