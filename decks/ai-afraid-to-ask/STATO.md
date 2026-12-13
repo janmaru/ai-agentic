@@ -134,6 +134,9 @@ Da aggiornare a fine di ogni sessione di lavoro. Cosa contiene: `README.md`; nar
 
 **Barra di avanzamento (12/12):** più evidente per seguire il ritmo delle 2 ore: alta 10 px, piena nel colore del testo su un binario `--surface` (`deck.css`, `.reveal .progress`); prima 3 px nel viola dei link.
 
+
+**Revisione esterna delle domande 1-6 (13/12, documento dell'autore):** accolti sette punti, in italiano e in inglese. Pag. 8: etichette «key» (la riga dei token) e «query» (le righe della matrice). Pag. 9: «Punteggi = Q · Kᵀ / √d» e «Maschera + softmax», sotto «per riga: la matrice di prima». Pag. 17: asterisco su «due token» e nota «Token di o200k_base (OpenAI). Ogni famiglia di modelli ha i suoi nomi e numeri (ChatML, Llama…).». Pag. 18: «RLHF (con un modello di ricompensa) e DPO (direttamente sulle preferenze)…». Pag. 32: «Il tokenizer parte dai byte UTF-8, non dai caratteri, e li raggruppa nei token più frequenti.». Pag. 35: «…dentro, la rappresentazione è in gran parte condivisa.». Pag. 48: «il caso sta nella scelta del token (decoding), non nel modello.». Respinti, con l'accordo dell'autore: la graffa di pag. 18 (copre già tutta la risposta), «stima» di pag. 21 (la ricerca di Anthropic mostra un calcolo parziale), Opus 4.7 di pag. 50 (verificato), «trillion» di pag. 10, il titolo «Sono 2.» (eccezione chiesta dall'autore), il badge «Zoom tecnico» e il rimando alla domanda 7 (c'è già); i refusi segnalati (pag. 2, 22, 31-33, 39, 43, 52) non sono nel sorgente: venivano dalla lettura del PDF, che è fatto di immagini.
+
 ## Aperti
 
 - **Pag. 10 «Addestramento» da rivedere con l'autore** (rimandata al giorno dopo): chiarire il rapporto tra addestramento e attention, e come la pagina si lega alle pag. 9 (Query, Key, Value) e 11 (le percentuali).

@@ -343,6 +343,7 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <rect x="628" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="681.0" y="178" class="att-c" text-anchor="middle">perché</text>
 <rect x="746" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="799.0" y="178" class="att-c" text-anchor="middle">è</text>
 <rect x="864" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="917.0" y="178" class="att-c" text-anchor="middle">stanco</text>
+<text x="138" y="176" class="att-ax" text-anchor="end">key</text><text x="138" y="224" class="att-ax" text-anchor="end">query</text>
 <text x="138" y="254.5" class="att-r" text-anchor="end">Il</text>
 <rect x="152" y="234" width="114" height="27" rx="4" class="att-cell" fill-opacity="1.00"/>
 <text x="209.0" y="253.5" class="att-v in" text-anchor="middle">100</text>
@@ -471,8 +472,8 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <rect x="25" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="175.0" y="155.0" class="qkv-t" text-anchor="middle">Q = X · W<tspan baseline-shift="sub" font-size="70%">Q</tspan></text><text x="175.0" y="183.0" class="qkv-s" text-anchor="middle">domanda: cosa cerco?</text>
 <rect x="355" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="500.0" y="155.0" class="qkv-t" text-anchor="middle">K = X · W<tspan baseline-shift="sub" font-size="70%">K</tspan></text><text x="500.0" y="183.0" class="qkv-s" text-anchor="middle">etichetta: cosa offro?</text>
 <rect x="685" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="825.0" y="155.0" class="qkv-t" text-anchor="middle">V = X · W<tspan baseline-shift="sub" font-size="70%">V</tspan></text><text x="825.0" y="183.0" class="qkv-s" text-anchor="middle">contenuto: cosa passo?</text>
-<rect x="180" y="246" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="281.0" class="qkv-t in" text-anchor="middle">Punteggi = Q · Kᵀ</text><text x="340.0" y="309.0" class="qkv-s in" text-anchor="middle">matrice n × n</text>
-<rect x="180" y="350" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="385.0" class="qkv-t in" text-anchor="middle">Softmax per riga</text><text x="340.0" y="413.0" class="qkv-s in" text-anchor="middle">la matrice della pagina prima</text>
+<rect x="180" y="246" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="281.0" class="qkv-t in" text-anchor="middle">Punteggi = Q · Kᵀ / √d</text><text x="340.0" y="309.0" class="qkv-s in" text-anchor="middle">matrice n × n</text>
+<rect x="180" y="350" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="385.0" class="qkv-t in" text-anchor="middle">Maschera + softmax</text><text x="340.0" y="413.0" class="qkv-s in" text-anchor="middle">per riga: la matrice di prima</text>
 <rect x="605" y="388" width="280" height="78" rx="12" class="qkv-n"/><text x="745.0" y="423.0" class="qkv-t" text-anchor="middle">Uscita</text><text x="745.0" y="451.0" class="qkv-s" text-anchor="middle">somma pesata dei V</text>
 <text x="0" y="466" class="qkv-w">W: pesi imparati nell'addestramento</text>
 </svg>
@@ -812,7 +813,9 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 <text x="1136.0" y="256" class="lx-lab">qui si ferma</text><text x="1136.0" y="278" class="lx-id">199999</text>
 </svg>
 
-<p class="lx-loop">Il fine tuning gli insegna due token: dove finisce la domanda e dove finisce la risposta.</p>
+<p class="lx-loop">Il fine tuning gli insegna due token*: dove finisce la domanda e dove finisce la risposta.</p>
+
+<p class="fn">* Token di o200k_base (OpenAI). Ogni famiglia di modelli ha i suoi nomi e numeri (ChatML, Llama…).</p>
 
 <!-- tags: all -->
 
@@ -860,7 +863,7 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 
 <div class="ftw">
 <p class="var-foot sm">Il modello impara ancora a prevedere il token successivo: cambia il testo che vede.*</p>
-<p class="fn">* InstructGPT (OpenAI, 2022): circa 13.000 esempi scritti e 33.000 prompt con risposte messe in ordine dalle persone. RLHF e DPO sono due modi di usare i confronti.</p>
+<p class="fn">* InstructGPT (OpenAI, 2022): circa 13.000 esempi scritti e 33.000 prompt con risposte messe in ordine dalle persone. RLHF (con un modello di ricompensa) e DPO (direttamente sulle preferenze) sono due modi di usare i confronti.</p>
 </div>
 
 <!-- tags: all -->
@@ -1195,7 +1198,7 @@ Note: Non c'è un modello per lingua né un traduttore in fondo: un solo addestr
 
 </div>
 
-<p class="below utf8-rule">I primi bit fanno da segnale: <b>0</b> = byte solo, restano 7 bit, quindi fino a 127 (<span class="lo">in rosso</span>).<br>Il tokenizer non vede caratteri: vede solo byte.</p>
+<p class="below utf8-rule">I primi bit fanno da segnale: <b>0</b> = byte solo, restano 7 bit, quindi fino a 127 (<span class="lo">in rosso</span>).<br>Il tokenizer parte dai byte UTF-8, non dai caratteri, e li raggruppa nei token più frequenti.</p>
 
 Note: Prima di parlare di token: come si scrive un testo nel computer. Unicode dà un numero a ogni carattere di ogni lingua (a = 97, è = 232, 我 = 25105, 饿 = 39295). Il file però è fatto di byte, e un byte va da 0 a 255. UTF-8, la codifica usata quasi ovunque, usa un byte solo per i numeri da 0 a 127 (le lettere inglesi, i numeri, la punteggiatura); per gli altri usa 2, 3 o 4 byte, perché una parte di ogni byte serve a dire quanti byte compongono il carattere: 2 per le lettere accentate (è = 232 → C3 A8), 3 per i caratteri cinesi. Il tokenizer lavora su questi byte, non sui caratteri.
 
@@ -1342,7 +1345,7 @@ Note: Stessa frase, stesso tokenizer del 2024 (o200k_base): 14 token in italiano
 <rect x="880" y="259" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="294" text-anchor="middle" class="nn2-t">大</text>
 </svg>
 
-<p class="var-foot">La lingua conta all'ingresso e all'uscita; dentro, il concetto è lo stesso.</p>
+<p class="var-foot">La lingua conta all'ingresso e all'uscita; dentro, la rappresentazione è in gran parte condivisa.</p>
 
 Note: L'esperimento è della ricerca di Anthropic «Tracing the thoughts of a large language model» (2025): si chiede a Claude il contrario di «piccolo» in inglese, francese e cinese (qui l'italiano al posto del francese) e si guarda che cosa si accende dentro. Nei layer di ingresso le parole sono ancora legate alla loro lingua; nei layer interni si accendono le stesse caratteristiche per «piccolo» e per «contrario», qualunque sia la lingua; nei layer di uscita il concetto «grande» diventa una parola nella lingua della domanda. Più il modello è grande, più concetti condivide tra le lingue. Il centro però non è neutro: in Llama 2 gli strati intermedi sono più vicini all'inglese (Wendler et al., 2024).
 
@@ -1690,7 +1693,7 @@ Note: A ogni passo il modello dà le stesse probabilità, ma la parola non è se
   </div>
 </div>
 
-<p class="var-foot">Le app di chat scelgono la 2: il caso lo aggiunge il servizio, non il modello.</p>
+<p class="var-foot">Le app di chat scelgono la 2: il caso sta nella scelta del token (decoding), non nel modello.</p>
 
 <p class="fn">* Nomi veri: li ha dati il modello piccolo della demo che vediamo tra poco.</p>
 

@@ -345,6 +345,7 @@ Note: They are not synonyms: each term sits inside the previous one. AI is the w
 <rect x="628" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="681.0" y="178" class="att-c" text-anchor="middle">because</text>
 <rect x="746" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="799.0" y="178" class="att-c" text-anchor="middle">it's</text>
 <rect x="864" y="150" width="106" height="40" rx="10" class="att-tok"/><text x="917.0" y="178" class="att-c" text-anchor="middle">tired</text>
+<text x="138" y="176" class="att-ax" text-anchor="end">key</text><text x="138" y="224" class="att-ax" text-anchor="end">query</text>
 <text x="138" y="254.5" class="att-r" text-anchor="end">The</text>
 <rect x="152" y="234" width="114" height="27" rx="4" class="att-cell" fill-opacity="1.00"/>
 <text x="209.0" y="253.5" class="att-v in" text-anchor="middle">100</text>
@@ -473,8 +474,8 @@ Note: They are not synonyms: each term sits inside the previous one. AI is the w
 <rect x="25" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="175.0" y="155.0" class="qkv-t" text-anchor="middle">Q = X · W<tspan baseline-shift="sub" font-size="70%">Q</tspan></text><text x="175.0" y="183.0" class="qkv-s" text-anchor="middle">question: what do I look for?</text>
 <rect x="355" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="500.0" y="155.0" class="qkv-t" text-anchor="middle">K = X · W<tspan baseline-shift="sub" font-size="70%">K</tspan></text><text x="500.0" y="183.0" class="qkv-s" text-anchor="middle">label: what do I offer?</text>
 <rect x="685" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="825.0" y="155.0" class="qkv-t" text-anchor="middle">V = X · W<tspan baseline-shift="sub" font-size="70%">V</tspan></text><text x="825.0" y="183.0" class="qkv-s" text-anchor="middle">content: what do I pass on?</text>
-<rect x="180" y="246" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="281.0" class="qkv-t in" text-anchor="middle">Scores = Q · Kᵀ</text><text x="340.0" y="309.0" class="qkv-s in" text-anchor="middle">n × n matrix</text>
-<rect x="180" y="350" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="385.0" class="qkv-t in" text-anchor="middle">Softmax per row</text><text x="340.0" y="413.0" class="qkv-s in" text-anchor="middle">the matrix of the previous page</text>
+<rect x="180" y="246" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="281.0" class="qkv-t in" text-anchor="middle">Scores = Q · Kᵀ / √d</text><text x="340.0" y="309.0" class="qkv-s in" text-anchor="middle">n × n matrix</text>
+<rect x="180" y="350" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="385.0" class="qkv-t in" text-anchor="middle">Mask + softmax</text><text x="340.0" y="413.0" class="qkv-s in" text-anchor="middle">per row: the matrix from before</text>
 <rect x="605" y="388" width="280" height="78" rx="12" class="qkv-n"/><text x="745.0" y="423.0" class="qkv-t" text-anchor="middle">Output</text><text x="745.0" y="451.0" class="qkv-s" text-anchor="middle">weighted sum of V</text>
 <text x="0" y="466" class="qkv-w">W: weights learned in training</text>
 </svg>
@@ -822,7 +823,9 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 <text x="1151.0" y="256" class="lx-lab">it stops here</text><text x="1151.0" y="278" class="lx-id">199999</text>
 </svg>
 
-<p class="lx-loop">Fine tuning teaches it two tokens: where the question ends and where the answer ends.</p>
+<p class="lx-loop">Fine tuning teaches it two tokens*: where the question ends and where the answer ends.</p>
+
+<p class="fn">* Tokens of o200k_base (OpenAI). Each model family has its own names and numbers (ChatML, Llama…).</p>
 
 <!-- tags: all -->
 
@@ -870,7 +873,7 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 
 <div class="ftw">
 <p class="var-foot sm">The model still learns to predict the next token: what changes is the text it sees.*</p>
-<p class="fn">* InstructGPT (OpenAI, 2022): about 13,000 written examples and 33,000 prompts with answers ranked by people. RLHF and DPO are two ways of using the comparisons.</p>
+<p class="fn">* InstructGPT (OpenAI, 2022): about 13,000 written examples and 33,000 prompts with answers ranked by people. RLHF (with a reward model) and DPO (directly on the preferences) are two ways of using the comparisons.</p>
 </div>
 
 <!-- tags: all -->
@@ -1205,7 +1208,7 @@ Note: There is no model per language and no translator at the end: one training 
 
 </div>
 
-<p class="below utf8-rule">The first bits are a signal: <b>0</b> = single byte, 7 bits are left, so up to 127 (<span class="lo">in red</span>).<br>The tokenizer doesn't see characters: it only sees bytes.</p>
+<p class="below utf8-rule">The first bits are a signal: <b>0</b> = single byte, 7 bits are left, so up to 127 (<span class="lo">in red</span>).<br>The tokenizer starts from the UTF-8 bytes, not the characters, and groups them into the most frequent tokens.</p>
 
 Note: Before talking about tokens: how a text is written in a computer. Unicode gives a number to every character in every language (a = 97, è = 232, 我 = 25105, 饿 = 39295). The file, though, is made of bytes, and a byte goes from 0 to 255. UTF-8, the encoding used almost everywhere, uses a single byte only for numbers from 0 to 127 (English letters, digits, punctuation); for the others it uses 2, 3 or 4 bytes, because part of each byte says how many bytes make up the character: 2 for accented letters (è = 232 → C3 A8), 3 for Chinese characters. The tokenizer works on these bytes, not on characters.
 
@@ -1352,7 +1355,7 @@ Note: Same sentence, same 2024 tokenizer (o200k_base): 14 tokens in Italian, 6 i
 <rect x="880" y="259" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="294" text-anchor="middle" class="nn2-t">大</text>
 </svg>
 
-<p class="var-foot">Language matters at the input and the output; inside, the concept is the same.</p>
+<p class="var-foot">Language matters at the input and the output; inside, the representation is largely shared.</p>
 
 Note: The experiment comes from Anthropic's research “Tracing the thoughts of a large language model” (2025): Claude is asked for the opposite of “small” in English, French and Chinese (here Italian instead of French) and we look at what lights up inside. In the input layers words are still tied to their language; in the inner layers the same features for “small” and “opposite” light up, whatever the language; in the output layers the concept “large” becomes a word in the language of the question. The larger the model, the more concepts it shares across languages. The middle is not neutral though: in Llama 2 the middle layers lean towards English (Wendler et al., 2024).
 
@@ -1700,7 +1703,7 @@ Note: At each step the model gives the same probabilities, but the word is not a
   </div>
 </div>
 
-<p class="var-foot">Chat apps choose 2: the randomness is added by the service, not by the model.</p>
+<p class="var-foot">Chat apps choose 2: the randomness is in the choice of the token (decoding), not in the model.</p>
 
 <p class="fn">* Real names: they came from the small model in the demo we will see shortly.</p>
 
