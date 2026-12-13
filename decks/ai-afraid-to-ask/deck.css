@@ -666,3 +666,54 @@
 .reveal .t0-o.alt { fill: var(--surface); stroke: var(--muted); }
 /* «La temperatura»: un po' più di spazio per «vecchio» */
 .reveal .nwp.temps .nw-row { grid-template-columns: 4.3em 1fr 2.3em; }
+
+/* Domanda 7. «Regole o esempi»: AI simbolica (regole scritte, viola scuro) e reti neurali (esempi, ottanio) */
+.reveal .cols.ways { max-width: 1140px; margin: 0.4em auto 0.3em; gap: 1em; align-items: stretch; }
+.reveal .ways .wy2 { display: flex; flex-direction: column; gap: 0.4em; padding: 0.7em 1em 0.9em; border-radius: 14px; background: var(--node); border: 3px solid var(--muted); font-size: 0.62em; }
+.reveal .ways .wy2.con { border-color: var(--accent-2); }
+.reveal .ways .wy2-h { font-size: 1.35em; font-weight: 700; color: var(--text); }
+.reveal .ways .wy2.con .wy2-h { color: var(--accent-2); }
+.reveal .ways .wy2-s { font-weight: 700; color: var(--text); }
+.reveal .ways code { font-family: ui-monospace, monospace; padding: 0.3em 0.6em; border-radius: 8px; background: var(--surface); color: var(--text); font-size: 0.9em; }
+.reveal .ways .wy2-ex { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em; }
+.reveal .ways .wy2-ex span { font-family: ui-monospace, monospace; padding: 0.05em 0.45em; border-radius: 6px; border: 2px solid var(--accent-2); background: var(--accent-2-soft); }
+.reveal .ways .wy2-ex b { margin-left: 0.3em; color: var(--accent-2); }
+.reveal .ways .wy2-t { color: var(--text); }
+
+
+/* Domanda 7. «Hinton: capisce»: flusso parole → caratteristiche → rappresentazione (passo pieno ottanio) */
+.reveal .pipe.hin { font-size: 0.85em; margin-top: 0.6em; }
+/* «Chomsky: non capisce»: lingua umana (ottanio) e lingua impossibile inventata (viola scuro tratteggiato) */
+.reveal .cols.imp { max-width: 1120px; margin: 0.5em auto 0.4em; gap: 1em; align-items: stretch; }
+.reveal .imp .im { display: flex; flex-direction: column; gap: 0.4em; padding: 0.7em 1em 0.9em; border-radius: 14px; background: var(--node); border: 3px solid var(--accent-2); font-size: 0.66em; }
+.reveal .imp .im.no { border: 3px dashed var(--text); }
+.reveal .imp .im-h { font-weight: 700; font-size: 1.15em; color: var(--accent-2); }
+.reveal .imp .im.no .im-h { color: var(--text); }
+.reveal .imp .im-s { font-size: 1.3em; color: var(--text); padding: 0.2em 0.5em; border-radius: 8px; background: var(--bg); }
+.reveal .imp .im-s b { color: var(--accent-2); }
+.reveal .imp .im.no .im-s b { color: var(--mark); }
+.reveal .imp .im-t { color: var(--text); }
+/* «Il pappagallo stocastico»: la definizione di Bender et al. come citazione */
+.reveal .parrot { max-width: 980px; margin: 0.6em auto 0.4em; padding: 0.8em 1.4em 1em; border-left: 6px solid var(--text); border-radius: 0 14px 14px 0; background: var(--node); text-align: left; }
+.reveal .parrot .pr-q { font-size: 0.8em; font-style: italic; color: var(--text); line-height: 1.4; }
+.reveal .parrot .pr-w { margin-top: 0.5em; font-size: 0.55em; font-weight: 700; color: var(--muted); }
+/* «Le lingue impossibili, alla prova»: barre indicative della fatica nell'imparare (verde l'inglese, rosso il mescolato) */
+.reveal .kal { max-width: 1000px; margin: 0.5em auto 0.3em; display: flex; flex-direction: column; gap: 0.45em; font-size: 0.62em; }
+.reveal .kal .kl-r { display: grid; grid-template-columns: 13em 1fr 11em; align-items: center; gap: 0.8em; text-align: left; }
+.reveal .kal .kl-l { font-weight: 700; color: var(--text); }
+.reveal .kal .kl-b { height: 0.9em; width: var(--w); border-radius: 6px; background: var(--accent-2); }
+.reveal .kal .kl-b.no { background: var(--mark); }
+.reveal .kal .kl-v { color: var(--text); }
+.reveal .kal .kl-v.ok { color: var(--ok); font-weight: 700; }
+.reveal .kal .kl-v.no { color: var(--mark); font-weight: 700; }
+.reveal .kal .kl-r { grid-template-columns: 15em 1fr 11em; }
+/* «Il pappagallo stocastico»: l'immagine (un pappagallo che legge una pila di libri) accanto alla citazione */
+.reveal .parrot-row { display: flex; align-items: center; justify-content: center; gap: 1em; max-width: 1180px; margin: 0.3em auto 0.2em; }
+.reveal .parrot-row .parrot-img { width: 380px; height: auto; margin: 0; flex: none; }
+.reveal .parrot-row .parrot { margin: 0; flex: 1; }
+/* «Il pappagallo stocastico»: solo la citazione, senza bordo, più grande e con più aria */
+.reveal .parrot-row { margin: 0.8em auto 0.6em; gap: 2em; }
+.reveal .parrot-row .parrot-img { width: 440px; }
+.reveal .parrot-row .parrot { border-left: 0; border-radius: 14px; padding: 1.2em 1.6em 1.3em; }
+.reveal .parrot .pr-q { font-size: 0.9em; line-height: 1.45; }
+.reveal .parrot .pr-w { margin-top: 0.8em; }

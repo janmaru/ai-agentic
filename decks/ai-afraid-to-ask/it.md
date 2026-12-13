@@ -1851,32 +1851,32 @@ Note: La risposta da portare a casa: il modello non ricorda e non decide, estrae
 <p class="rm-q">Le reazioni più comuni:</p>
 
 <div class="quotes">
-  <div class="qt c0">«È solo un autocomplete.»</div>
-  <div class="qt c3">«Pensa e capisce, come&nbsp;noi.»</div>
+  <div class="qt c0">«È un pappagallo stocastico.»</div>
+  <div class="qt c1">«Non è intelligente.»</div>
+  <div class="qt c3">«È solo statistica: non sa cosa dice.»</div>
 </div>
 
-Note: Due reazioni opposte. «È solo un autocomplete» fa credere che non possa fare passaggi o pianificare; «Pensa e capisce» fa credere che dietro il «sto pensando…» ci sia un pensiero come il nostro. Chiedere al pubblico: avete visto Claude o ChatGPT scrivere «sto pensando»? Che cosa succede in quel momento?
+Note: Tre reazioni che negano che ci sia comprensione. «È un pappagallo stocastico» viene da Bender et al. (2021), «È solo statistica: non sa cosa dice» è la posizione di Chomsky, «Non è intelligente» è la conclusione che ne traggono in molti. Hinton, come vedremo, la pensa all'opposto. Chiedere al pubblico: siete d'accordo? Vediamo che cosa vuol dire «pensare» per un LLM, e chi ha ragione.
 
 <!-- tags: all -->
 
 ---
 
 
-## Ci pensa su
+<!-- .slide: class="real" -->
+## Il pappagallo stocastico
 
-<p class="rm-q">Come lo immaginano in molti:</p>
-
-<div class="pipe wide">
-  <div class="pipe-step">Domanda<br><span class="key">difficile</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step belief">Pensa in silenzio,<br>come noi</div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step belief">Capisce<br>il problema</div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Risposta<br><span class="key">giusta</span></div>
+<div class="parrot-row">
+<img class="parrot-img" src="img/pappagallo.jpg" alt="Un pappagallo viola appollaiato su una grande pila di libri aperti, chino a leggere le pagine">
+<div class="parrot">
+  <div class="pr-q">«Un sistema che mette insieme a caso sequenze di forme linguistiche osservate nei suoi enormi dati di addestramento […] senza alcun riferimento al significato.»</div>
+  <div class="pr-w">Bender, Gebru, McMillan-Major, Shmitchell · 2021*</div>
+</div>
 </div>
 
-Note: Il mito: mentre compare «sto pensando…» il modello riflette in silenzio, come una persona, capisce il problema e poi risponde. Nella pagina dopo vediamo che cosa succede davvero.
+<p class="fn">* Bender et al. (2021).</p>
+
+Note: L'espressione «pappagallo stocastico» viene da Bender, Gebru, McMillan-Major e Shmitchell (2021), un articolo sui rischi dei modelli linguistici sempre più grandi: costi ambientali, dati pieni di pregiudizi, testo che sembra coerente ma non ha intenzione comunicativa. «Stocastico» vuol dire proprio quello della domanda 6: le parole escono per estrazione. Viene spesso attribuita a Chomsky, ma è di Bender e colleghe; l'idea è vicina: forma senza significato.
 
 <!-- tags: all -->
 
@@ -1975,6 +1975,102 @@ Note: Qwen3-0.6B, uno dei modelli della domanda 5, è l'unico dei nostri addestr
 
 
 <!-- .slide: class="real" -->
+## Regole o esempi
+
+<p class="rm-q">Due strade per costruire un'AI: scrivere le regole, o farle imparare.</p>
+
+<div class="cols ways">
+  <div class="wy2 sym">
+    <div class="wy2-h">AI simbolica</div>
+    <div class="wy2-s">Le regole le scrive una persona</div>
+    <code>se ha i baffi e le orecchie a punta e miagola → gatto</code>
+    <div class="wy2-t">Ogni eccezione chiede una regola nuova: un gatto senza coda, una foto al buio, una parola con due sensi.</div>
+  </div>
+  <div class="wy2 con">
+    <div class="wy2-h">Reti neurali</div>
+    <div class="wy2-s">Le regole le ricava dagli esempi</div>
+    <div class="wy2-ex"><span>gatto</span><span>gatto</span><span>cane</span><span>gatto</span><span>…</span><b>milioni di esempi → pesi</b></div>
+    <div class="wy2-t">Nessuno scrive le regole: la rete costruisce da sola le sue rappresentazioni.</div>
+  </div>
+</div>
+
+<p class="var-foot">Un LLM è la seconda strada: ha imparato il linguaggio dagli esempi.</p>
+
+Note: La domanda «pensa davvero?» porta a un'altra: pensare vuol dire costruirsi delle strutture mentali, e questo ha a che fare con l'intelligenza. Per decenni l'AI ha seguito due strade. L'AI simbolica scrive le regole a mano: funziona dove le regole sono poche e chiare, ma il mondo e il linguaggio sono pieni di eccezioni, e ognuna chiede una regola nuova. Le reti neurali non ricevono regole: le ricavano dagli esempi, costruendo da sole le loro rappresentazioni interne. È la strada che ha vinto ed è quella degli LLM, come abbiamo visto nella domanda 1 con il machine learning.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: class="real" -->
+## Hinton: capisce
+
+<p class="rm-q">«Intelligenza è imparare dall'esperienza.»*</p>
+
+<div class="pipe wide hin">
+  <div class="pipe-step">Le parole<br><span class="key">diventano vettori</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Le caratteristiche<br><span class="key">interagiscono</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">Una rappresentazione<br><span class="key">del significato</span></div>
+</div>
+
+<p class="var-foot">Per Hinton è lo stesso modo in cui capiamo noi: le regole scritte a mano non ci sono mai riuscite.</p>
+
+<p class="fn">* Geoffrey Hinton, Nobel per la fisica 2024 con John Hopfield, per le reti neurali. Il pensiero, nelle sue interviste dopo il Nobel.</p>
+
+Note: Geoffrey Hinton è uno dei padri delle reti neurali: Nobel per la fisica 2024, insieme a John Hopfield. La sua posizione: intelligenza è imparare dall'esperienza, e gli LLM imparano proprio così. Le parole diventano vettori (gli embedding della domanda 1), le loro caratteristiche interagiscono strato dopo strato (l'attenzione), e ne esce una rappresentazione del significato. Per lui gli LLM capiscono il linguaggio più o meno come noi, e sono il miglior modello che abbiamo di come lo capiamo; l'AI simbolica, con le regole scritte a mano, non ci è mai riuscita.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: class="real" -->
+## Chomsky: non capisce
+
+<p class="rm-q">«Imparano lingue possibili e impossibili con la stessa facilità.»*</p>
+
+<div class="cols imp">
+  <div class="im ok"><div class="im-h">Lingua umana</div><div class="im-s">Il gatto <b>non</b> mangia il pesce.</div><div class="im-t">Le regole seguono la struttura della frase.</div></div>
+  <div class="im no"><div class="im-h">Lingua impossibile, inventata</div><div class="im-s">Il gatto mangia il <b>non</b> pesce.</div><div class="im-t">Regola: «non» va sempre dopo la quarta parola. Nessun bambino impara una lingua così.</div></div>
+</div>
+
+<p class="var-foot">Se la impara come una vera, non ha la nostra grammatica: è statistica, non comprensione.</p>
+
+<p class="fn">* Chomsky, Roberts e Watumull, «The False Promise of ChatGPT», New York Times (2023). L'esempio della quarta parola è nostro.</p>
+
+Note: Noam Chomsky, con Ian Roberts e Jeffrey Watumull sul New York Times del 2023: ChatGPT fa calcolo statistico sulla parola successiva, non comprensione. L'argomento delle lingue impossibili: noi impariamo solo lingue con una certa struttura, la grammatica universale; una lingua con regole che contano le parole, come «non dopo la quarta parola», nessun bambino la imparerebbe. Secondo Chomsky questi sistemi imparano lingue possibili e impossibili con la stessa facilità: quindi non hanno la nostra grammatica, e non capiscono. Se inventassi una lingua senza senso, la «parlerebbero» lo stesso.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: class="real" -->
+## Le lingue impossibili, alla prova
+
+<p class="rm-q">Modelli GPT-2 addestrati su lingue possibili e impossibili.*</p>
+
+<div class="kal">
+  <div class="kl-r"><span class="kl-l">Inglese vero</span><span class="kl-b" style="--w:20%"></span><span class="kl-v ok">impara presto</span></div>
+  <div class="kl-r"><span class="kl-l">Frasi al contrario</span><span class="kl-b" style="--w:38%"></span><span class="kl-v">quasi come l'inglese</span></div>
+  <div class="kl-r"><span class="kl-l">Regole che contano le parole</span><span class="kl-b" style="--w:62%"></span><span class="kl-v">più fatica</span></div>
+  <div class="kl-r"><span class="kl-l">Parole mescolate a caso</span><span class="kl-b no" style="--w:100%"></span><span class="kl-v no">la fatica più grande</span></div>
+</div>
+
+<p class="var-foot">Non le imparano allo stesso modo: preferiscono le lingue umane. Su questo punto, la prova non dà ragione a Chomsky.</p>
+
+<p class="fn">* Kallini et al., «Mission: Impossible Language Models» (ACL 2024): 15 lingue impossibili. Barre indicative: mostrano la fatica nell'imparare, non sono valori del lavoro.</p>
+
+Note: Kallini et al. (ACL 2024) hanno messo alla prova l'argomento di Chomsky. Hanno costruito 15 lingue impossibili a partire dall'inglese: parole mescolate a caso, frasi al contrario, regole che contano le parole (un segno messo sempre a quattro parole dal verbo), e hanno addestrato modelli GPT-2 su ciascuna. Risultato: le lingue impossibili le imparano peggio dell'inglese; le più difficili sono quelle mescolate a caso, mentre le frasi al contrario sono quasi facili come l'inglese. Quindi i modelli non sono indifferenti alla struttura delle lingue umane. Il dibattito però resta aperto: altri lavori successivi discutono questi risultati. Che il modello preferisca le lingue umane non vuol dire, di per sé, che capisca.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Pensa davvero?
 
 <p class="rm-q">Due misure sul ragionamento scritto.*</p>
@@ -2001,12 +2097,12 @@ Note: Due misure. Anthropic (2025) ha nascosto nelle domande un indizio sulla ri
 
 <div class="ex-corner q"><span>Risposta 7</span></div>
 
-<p class="answer">Scrive prima di rispondere: è testo, non pensiero.</p>
+<p class="answer">Scrive prima di rispondere. Se capisca, è aperto.</p>
 
 <div class="takeaways">
   <div class="tk"><b>1</b><span>Il ragionamento sono token scritti prima della risposta: la chain of thought.</span></div>
   <div class="tk"><b>2</b><span>L'effort decide quanti: costa di più, ma non sempre risponde meglio.</span></div>
-  <div class="tk"><b>3</b><span>Il ragionamento scritto non sempre dice che cosa ha guidato la risposta.</span></div>
+  <div class="tk"><b>3</b><span>Ha imparato il linguaggio dagli esempi: per Hinton capisce, per Chomsky no.</span></div>
 </div>
 
 <div class="deep">
@@ -2016,6 +2112,9 @@ Note: Due misure. Anthropic (2025) ha nascosto nelle domande un indizio sulla ri
     <li><a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank">Anthropic · «Effort», documentazione dell'API di Claude</a></li>
     <li><a href="https://www.anthropic.com/research/reasoning-models-dont-say-think" target="_blank">Anthropic · «Reasoning Models Don't Always Say What They Think» (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2412.21187" target="_blank">Chen et al. · «Do NOT Think That Much for 2+3=?» (ICML 2025)</a></li>
+    <li><a href="https://doi.org/10.1145/3442188.3445922" target="_blank">Bender et al. · «On the Dangers of Stochastic Parrots» (FAccT 2021)</a></li>
+    <li><a href="https://www.nobelprize.org/prizes/physics/2024/hinton/interview/" target="_blank">Hinton · intervista per il Nobel per la fisica (2024)</a></li>
+    <li><a href="https://aclanthology.org/2024.acl-long.787" target="_blank">Kallini et al. · «Mission: Impossible Language Models» (ACL 2024)</a></li>
   </ul>
 </div>
 

@@ -42,7 +42,7 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
 7. **Quando «pensa», pensa davvero?**
    Reasoning e thinking: altri token generati prima della risposta. Qui anche il mito del «pappagallo stocastico» (Bender et al., 2021, spesso attribuito a Chomsky), tolto dalla domanda 1: è legato a «questi sistemi sono intelligenti?».
    Spunti: «È solo autocomplete» fa credere che non possa astrarre o pianificare, ma per predire bene costruisce rappresentazioni interne complesse; «Pensa e capisce» fa credere che abbia intenzioni e coscienza, ma simula coerenza linguistica senza esperienza né comprensione umana.
-   Slide fatte: pag. 54-61 (apertura, mito «Ci pensa su», chain of thought, effort, «Cosa cambia con l'effort», demo dell'effort con Qwen3, «Pensa davvero?» con Anthropic 2025 e Chen et al. 2025, chiusura). Il pappagallo stocastico non c'è ancora.
+   Slide fatte: pag. 54-65 (apertura, «Il pappagallo stocastico», chain of thought, effort, «Cosa cambia con l'effort», demo dell'effort con Qwen3, «Regole o esempi», «Hinton: capisce», «Chomsky: non capisce», «Le lingue impossibili, alla prova», «Pensa davvero?», chiusura). Il pappagallo stocastico è tra le reazioni dell'apertura (pag. 54).
 8. **Perché inventa, e con tanta sicurezza?**
    Le allucinazioni: genera il testo più plausibile, non quello vero. Mito d'apertura: i prompt che chiedono al modello di «non sbagliare» (cambiano lo stile, non la verità).
 9. **Si ricorda di me? Impara da quello che gli scrivo?**

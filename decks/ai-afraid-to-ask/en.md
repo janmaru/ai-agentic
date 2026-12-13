@@ -1861,32 +1861,32 @@ Note: The takeaway: the model does not remember and does not decide, it draws. F
 <p class="rm-q">The most common reactions:</p>
 
 <div class="quotes">
-  <div class="qt c0">“It's just autocomplete.”</div>
-  <div class="qt c3">“It thinks and understands, like us.”</div>
+  <div class="qt c0">“It's a stochastic parrot.”</div>
+  <div class="qt c1">“It's not intelligent.”</div>
+  <div class="qt c3">“It's just statistics: it doesn't know what it says.”</div>
 </div>
 
-Note: Two opposite reactions. “It's just autocomplete” makes people believe it cannot take steps or plan; “It thinks and understands” makes people believe that behind the “thinking…” there is a thought like ours. Ask the audience: have you seen Claude or ChatGPT write “thinking”? What happens in that moment?
+Note: Three reactions that deny any understanding. “It's a stochastic parrot” comes from Bender et al. (2021), “It's just statistics: it doesn't know what it says” is Chomsky's position, “It's not intelligent” is the conclusion many draw from them. Hinton, as we will see, thinks the opposite. Ask the audience: do you agree? Let's see what “thinking” means for an LLM, and who is right.
 
 <!-- tags: all -->
 
 ---
 
 
-## It thinks it over
+<!-- .slide: class="real" -->
+## The stochastic parrot
 
-<p class="rm-q">The way many people picture it:</p>
-
-<div class="pipe wide">
-  <div class="pipe-step"><span class="key">A hard</span><br>question</div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step belief">Thinks in silence,<br>like us</div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step belief">Understands<br>the problem</div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step"><span class="key">The right</span><br>answer</div>
+<div class="parrot-row">
+<img class="parrot-img" src="img/pappagallo.jpg" alt="A purple parrot perched on a big pile of open books, bent over reading the pages">
+<div class="parrot">
+  <div class="pr-q">“A system for haphazardly stitching together sequences of linguistic forms it has observed in its vast training data, […] without any reference to meaning.”</div>
+  <div class="pr-w">Bender, Gebru, McMillan-Major, Shmitchell · 2021*</div>
+</div>
 </div>
 
-Note: The myth: while “thinking…” is shown the model reflects in silence, like a person, understands the problem and then answers. On the next page we see what really happens.
+<p class="fn">* Bender et al. (2021).</p>
+
+Note: The expression “stochastic parrot” comes from Bender, Gebru, McMillan-Major and Shmitchell (2021), a paper on the risks of ever larger language models: environmental costs, data full of bias, text that seems coherent but has no communicative intent. “Stochastic” means exactly what we saw in question 6: the words come out by drawing. It is often attributed to Chomsky, but it is by Bender and colleagues; the idea is close: form without meaning.
 
 <!-- tags: all -->
 
@@ -1985,6 +1985,102 @@ Note: Qwen3-0.6B, one of the models of question 5, is the only one of ours train
 
 
 <!-- .slide: class="real" -->
+## Rules or examples
+
+<p class="rm-q">Two paths to build an AI: write the rules, or let it learn them.</p>
+
+<div class="cols ways">
+  <div class="wy2 sym">
+    <div class="wy2-h">Symbolic AI</div>
+    <div class="wy2-s">A person writes the rules</div>
+    <code>if it has whiskers and pointy ears and meows → cat</code>
+    <div class="wy2-t">Every exception needs a new rule: a cat without a tail, a photo in the dark, a word with two meanings.</div>
+  </div>
+  <div class="wy2 con">
+    <div class="wy2-h">Neural networks</div>
+    <div class="wy2-s">It derives the rules from examples</div>
+    <div class="wy2-ex"><span>cat</span><span>cat</span><span>dog</span><span>cat</span><span>…</span><b>millions of examples → weights</b></div>
+    <div class="wy2-t">Nobody writes the rules: the network builds its own representations.</div>
+  </div>
+</div>
+
+<p class="var-foot">An LLM is the second path: it learned language from examples.</p>
+
+Note: The question “does it really think?” leads to another: thinking means building mental structures, and that has to do with intelligence. For decades AI followed two paths. Symbolic AI writes the rules by hand: it works where the rules are few and clear, but the world and language are full of exceptions, and each one needs a new rule. Neural networks receive no rules: they derive them from examples, building their own internal representations. It is the path that won and the one of LLMs, as we saw in question 1 with machine learning.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: class="real" -->
+## Hinton: it understands
+
+<p class="rm-q">“Intelligence is learning from experience.”*</p>
+
+<div class="pipe wide hin">
+  <div class="pipe-step">Words<br><span class="key">become vectors</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">The features<br><span class="key">interact</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">A representation<br><span class="key">of meaning</span></div>
+</div>
+
+<p class="var-foot">For Hinton it is the same way we understand: hand-written rules never managed it.</p>
+
+<p class="fn">* Geoffrey Hinton, Nobel Prize in Physics 2024 with John Hopfield, for neural networks. The idea, in his interviews after the Nobel.</p>
+
+Note: Geoffrey Hinton is one of the fathers of neural networks: Nobel Prize in Physics 2024, together with John Hopfield. His position: intelligence is learning from experience, and LLMs learn exactly that way. Words become vectors (the embeddings of question 1), their features interact layer after layer (attention), and a representation of meaning comes out. For him LLMs understand language more or less as we do, and are the best model we have of how we understand it; symbolic AI, with hand-written rules, never managed it.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: class="real" -->
+## Chomsky: it does not understand
+
+<p class="rm-q">“They learn possible and impossible languages with equal facility.”*</p>
+
+<div class="cols imp">
+  <div class="im ok"><div class="im-h">Human language</div><div class="im-s">The cat does <b>not</b> eat the fish.</div><div class="im-t">The rules follow the structure of the sentence.</div></div>
+  <div class="im no"><div class="im-h">Impossible language, made up</div><div class="im-s">The cat eats the <b>not</b> fish.</div><div class="im-t">Rule: “not” always goes after the fourth word. No child learns a language like this.</div></div>
+</div>
+
+<p class="var-foot">If it learns it like a real one, it lacks our grammar: it is statistics, not understanding.</p>
+
+<p class="fn">* Chomsky, Roberts and Watumull, “The False Promise of ChatGPT”, New York Times (2023). The fourth-word example is ours.</p>
+
+Note: Noam Chomsky, with Ian Roberts and Jeffrey Watumull in the New York Times in 2023: ChatGPT does statistical computation of the next word, not understanding. The impossible-languages argument: we only learn languages with a certain structure, universal grammar; a language with rules that count words, like “not after the fourth word”, no child would learn. According to Chomsky these systems learn possible and impossible languages with the same ease: so they lack our grammar, and do not understand. If you invented a nonsense language, they would “speak” it anyway.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: class="real" -->
+## Impossible languages, put to the test
+
+<p class="rm-q">GPT-2 models trained on possible and impossible languages.*</p>
+
+<div class="kal">
+  <div class="kl-r"><span class="kl-l">Real English</span><span class="kl-b" style="--w:20%"></span><span class="kl-v ok">learns fast</span></div>
+  <div class="kl-r"><span class="kl-l">Reversed sentences</span><span class="kl-b" style="--w:38%"></span><span class="kl-v">almost like English</span></div>
+  <div class="kl-r"><span class="kl-l">Rules that count words</span><span class="kl-b" style="--w:62%"></span><span class="kl-v">more effort</span></div>
+  <div class="kl-r"><span class="kl-l">Words shuffled at random</span><span class="kl-b no" style="--w:100%"></span><span class="kl-v no">the greatest effort</span></div>
+</div>
+
+<p class="var-foot">They do not learn them the same way: they prefer human languages. On this point, the test does not support Chomsky.</p>
+
+<p class="fn">* Kallini et al., “Mission: Impossible Language Models” (ACL 2024): 15 impossible languages. Indicative bars: they show learning effort, not the paper's values.</p>
+
+Note: Kallini et al. (ACL 2024) put Chomsky's argument to the test. They built 15 impossible languages from English: words shuffled at random, reversed sentences, rules that count words (a marker always placed four words from the verb), and trained GPT-2 models on each. Result: they learn the impossible languages worse than English; the hardest are the randomly shuffled ones, while reversed sentences are almost as easy as English. So the models are not indifferent to the structure of human languages. The debate stays open, though: later work discusses these results. That the model prefers human languages does not, by itself, mean that it understands.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Does it really think?
 
 <p class="rm-q">Two measurements of the written reasoning.*</p>
@@ -2011,12 +2107,12 @@ Note: Two measurements. Anthropic (2025) hid a hint about the answer in the ques
 
 <div class="ex-corner q"><span>Answer 7</span></div>
 
-<p class="answer">It writes before answering: it is text, not thought.</p>
+<p class="answer">It writes before answering. Whether it understands is open.</p>
 
 <div class="takeaways">
   <div class="tk"><b>1</b><span>Reasoning is tokens written before the answer: the chain of thought.</span></div>
   <div class="tk"><b>2</b><span>Effort decides how many: it costs more, but does not always answer better.</span></div>
-  <div class="tk"><b>3</b><span>The written reasoning does not always say what guided the answer.</span></div>
+  <div class="tk"><b>3</b><span>It learned language from examples: Hinton says it understands, Chomsky says it doesn't.</span></div>
 </div>
 
 <div class="deep">
@@ -2026,6 +2122,9 @@ Note: Two measurements. Anthropic (2025) hid a hint about the answer in the ques
     <li><a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank">Anthropic · “Effort”, Claude API documentation</a></li>
     <li><a href="https://www.anthropic.com/research/reasoning-models-dont-say-think" target="_blank">Anthropic · “Reasoning Models Don't Always Say What They Think” (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2412.21187" target="_blank">Chen et al. · “Do NOT Think That Much for 2+3=?” (ICML 2025)</a></li>
+    <li><a href="https://doi.org/10.1145/3442188.3445922" target="_blank">Bender et al. · “On the Dangers of Stochastic Parrots” (FAccT 2021)</a></li>
+    <li><a href="https://www.nobelprize.org/prizes/physics/2024/hinton/interview/" target="_blank">Hinton · Nobel Prize in Physics interview (2024)</a></li>
+    <li><a href="https://aclanthology.org/2024.acl-long.787" target="_blank">Kallini et al. · “Mission: Impossible Language Models” (ACL 2024)</a></li>
   </ul>
 </div>
 
