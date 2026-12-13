@@ -36,8 +36,9 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
 5. **Perché non sa quante «r» ci sono in «strawberry»?**
    Non vede le lettere, vede i token (subito dopo la domanda 4, che li ha spiegati).
    Mostrare: il mito (legge le lettere e conta male); la prova dal vivo con un modello piccolo nel browser (Qwen2.5-0.5B risponde 2) e dove resta il modello (la cache del browser); cosa vede il modello (domanda in token di Qwen2.5: « strawberry» = 72600; tabella di tre tokenizer); lettera per lettera (ogni «r» è il token 435); come lo fa oggi Gemini (scrive un programma). Slide fatte: pag. 37-44.
-6. **Perché la stessa domanda dà risposte diverse?**
+6. **Stessa domanda, risposte diverse?**
    Sceglie ogni token a sorte tra i più probabili: campionamento e temperatura.
+   Slide fatte: pag. 45-55, con le pagine su temperatura ed effort in Claude (pag. 50-51), la demo della temperatura (pag. 52) e quella dell'effort (pag. 53) nel browser.
 7. **Perché inventa, e con tanta sicurezza?**
    Le allucinazioni: genera il testo più plausibile, non quello vero. Mito d'apertura: i prompt che chiedono al modello di «non sbagliare» (cambiano lo stile, non la verità).
 8. **Si ricorda di me? Impara da quello che gli scrivo?**

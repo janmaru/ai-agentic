@@ -5,9 +5,16 @@
    pulsanti: «Scarica modello» e, quando il modello è pronto, «Rispondi». Un piccolo LLM gira nel browser
    (Transformers.js, WASM), la risposta compare un token alla volta e un clic su un token mostra i cinque
    candidati più probabili a quel passo.
+   Con data-temp="0.7" sul div compare anche la manopola della temperatura (da 0 a 1,5): a 0 sceglie sempre il
+   token più probabile (stessa risposta a ogni prova), sopra 0 estrae ogni token a sorte, pesato sulle
+   probabilità ricalcolate con quella temperatura; i candidati mostrano le probabilità tra cui si estrae e il
+   token estratto, e il chip di un token che non era il primo ha il bordo ambra.
+   Con data-budget="0,50,150" (per un modello che sa ragionare, come Qwen3) compare invece un selettore del
+   ragionamento: a 0 il ragionamento è spento (enable_thinking false), sopra 0 il modello ragiona e, raggiunto
+   il budget di token, gen.js forza la chiusura del ragionamento (</think>) e il modello passa alla risposta;
+   i token del ragionamento hanno uno stile a parte (span.think). Scelta sempre del token più probabile.
    Il modello si scarica solo col primo pulsante (poi resta nella cache del browser, e all'apertura la finestra
-   se ne accorge): screenshot ed export non lo caricano. Scelta deterministica: sempre il token più probabile,
-   stessa risposta a ogni prova. */
+   se ne accorge): screenshot ed export non lo caricano. */
 window.LocalGen = {
   id: 'local-gen',
   init(deck) {
@@ -24,7 +31,7 @@ window.LocalGen = {
       || (/<!--\s*lang:\s*en\s*-->/.test(document.querySelector('.reveal .slides section')?.innerHTML || '') ? 'en' : 'it')) === 'en';
     const tr = (it, en) => (isEn() ? en : it);
     const show = (piece) => piece.replace(/\n/g, '\\n').replace(/ /g, '␣');  // spazi visibili, come nei chip delle slide
-    const pct = (p) => (p * 100).toLocaleString(isEn() ? 'en' : 'it', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + '%';
+    const pct = (p) => (p < 0.0005 ? '<' + (0.1).toLocaleString(isEn() ? 'en' : 'it') : (p * 100).toLocaleString(isEn() ? 'en' : 'it', { maximumFractionDigits: 1, minimumFractionDigits: 1 })) + '%';  // sotto lo 0,05%: «<0,1%», non «0,0%»
 
     const loaded = {};  // un modello per repo, condiviso tra le finestre
     const ready = {};   // repo già caricati in questa pagina
@@ -58,13 +65,16 @@ window.LocalGen = {
       return loaded[repo];
     };
 
-    // Probabilità dei TOP token più probabili: softmax sui punteggi dell'ultimo passo
-    const topK = (logits) => {
+    // Un passo: probabilità (softmax dei punteggi divisi per la temperatura) dei TOP token più probabili e
+    // token scelto: il più probabile a temperatura 0, altrimenti estratto a sorte con quelle probabilità
+    const step = (logits, temp) => {
       const d = logits.data;
+      const t = temp > 0 ? temp : 1;  // a 0 si mostrano le probabilità a temperatura 1
       let max = -Infinity;
       for (let i = 0; i < d.length; i++) if (d[i] > max) max = d[i];
       let sum = 0;
-      for (let i = 0; i < d.length; i++) sum += Math.exp(d[i] - max);
+      for (let i = 0; i < d.length; i++) sum += Math.exp((d[i] - max) / t);
+      const prob = (i) => Math.exp((d[i] - max) / t) / sum;
       const best = [];
       for (let i = 0; i < d.length; i++) {
         if (best.length < TOP || d[i] > best[best.length - 1][1]) {
@@ -73,7 +83,12 @@ window.LocalGen = {
           if (best.length > TOP) best.pop();
         }
       }
-      return best.map(([id, v]) => [id, Math.exp(v - max) / sum]);
+      let chosen = best[0][0];
+      if (temp > 0) {
+        let r = Math.random() * sum;
+        for (let i = 0; i < d.length; i++) { r -= Math.exp((d[i] - max) / t); if (r <= 0) { chosen = i; break; } }
+      }
+      return { cands: best.map(([id]) => [id, prob(id)]), chosen, p: prob(chosen), top: best[0][0], d };
     };
 
     document.querySelectorAll('.reveal .gen').forEach((box) => {
@@ -101,7 +116,38 @@ window.LocalGen = {
       const run = el('button', 'live-run', tr('▶ Rispondi', '▶ Answer'));
       const status = el('span', 'live-status');
       const actions = el('div', 'live-actions');
-      actions.append(get, run, status);
+      actions.append(get, run);
+      let temp = () => 0;
+      if (box.dataset.temp !== undefined) {
+        const slider = el('input', 'gen-slider');
+        Object.assign(slider, { type: 'range', min: '0', max: '1.5', step: '0.1', value: box.dataset.temp });
+        const val = el('b', 'gen-tv');
+        const num = () => (+slider.value).toLocaleString(isEn() ? 'en' : 'it', { minimumFractionDigits: 1 });
+        const lab = el('label', 'gen-temp', tr('Temperatura', 'Temperature'));
+        lab.append(slider, val);
+        val.textContent = num();
+        slider.addEventListener('input', () => { val.textContent = num(); });
+        slider.addEventListener('keydown', (e) => e.stopPropagation());  // le frecce muovono la manopola, non le slide
+        actions.append(lab);
+        temp = () => +slider.value;
+      }
+      let budget = null;  // budget di ragionamento in token, solo con data-budget
+      if (box.dataset.budget !== undefined) {
+        const lab = el('span', 'gen-temp', tr('Ragionamento', 'Reasoning'));
+        const seg = el('span', 'gen-seg');
+        const vals = box.dataset.budget.split(',').map((v) => +v);
+        let cur = vals[0];
+        vals.forEach((v) => {
+          const b = el('button', v === cur ? 'on' : '', v === 0 ? tr('spento', 'off') : `${v} token`);
+          b.type = 'button';
+          b.addEventListener('click', () => { cur = v; seg.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); });
+          seg.append(b);
+        });
+        lab.append(seg);
+        actions.append(lab);
+        budget = () => cur;
+      }
+      actions.append(status);
       const answer = el('div', 'tok-chips tok-ids gen-out');
       const cands = el('div', 'gen-cands');
       const out = el('div', 'gen-body');
@@ -191,18 +237,21 @@ window.LocalGen = {
         }
       });
 
-      let steps = [];  // per ogni token generato: i candidati [testo, probabilità]
+      let steps = [];  // per ogni token generato: i candidati [testo, probabilità, id], il token scelto, la temperatura
       const select = (k) => {
         answer.querySelectorAll('span').forEach((c, j) => c.classList.toggle('on', j === k));
-        const lines = steps[k].map(([text, p], j) => {
-          const row = el('div', j === 0 ? 'gen-c top' : 'gen-c');
+        const { cands: rowsK, chosen, t } = steps[k];
+        const lines = rowsK.map(([text, p, id]) => {
+          const row = el('div', id === chosen ? 'gen-c top' : 'gen-c');
           const bar = el('span', 'gen-bar');
           bar.style.width = `${Math.max(p * 100, 0.5)}%`;
           row.append(el('code', 'gen-t', show(text)), el('span', 'gen-track'), el('span', 'gen-p', pct(p)));
           row.children[1].append(bar);
           return row;
         });
-        cands.replaceChildren(el('div', 'gen-ch', tr(`Passo ${k + 1}: i candidati`, `Step ${k + 1}: the candidates`)), ...lines);
+        const tv = t.toLocaleString(isEn() ? 'en' : 'it', { minimumFractionDigits: 1 });
+        const head = t > 0 ? tr(`Passo ${k + 1} · temperatura ${tv}`, `Step ${k + 1} · temperature ${tv}`) : tr(`Passo ${k + 1}: i candidati`, `Step ${k + 1}: the candidates`);
+        cands.replaceChildren(el('div', 'gen-ch', head), ...lines);
       };
 
       run.addEventListener('click', async () => {
@@ -218,16 +267,32 @@ window.LocalGen = {
           const { lib, tokenizer, model } = await load(m.repo, m.dtype, () => {});
           const opts = { tokenize: false, add_generation_prompt: true };
           if (m.think !== undefined) opts.enable_thinking = m.think === '1';
+          const b = budget ? budget() : null;
+          if (b !== null) opts.enable_thinking = b > 0;
+          const closeId = b ? tokenizer.encode('</think>', { add_special_tokens: false })[0] : null;
+          let thinking = !!b, used = 0;  // dentro il ragionamento e token già spesi
           const text = tokenizer.apply_chat_template([{ role: 'user', content: input.value.trim() }], opts);
           const enc = tokenizer(text);
           const started = Date.now();
           class Capture extends lib.LogitsProcessor {
             _call(ids, logits) {
-              const best = topK(logits);
-              steps.push(best.map(([id, p]) => [tokenizer.decode([id]), p]));
+              const t = temp();
+              const s = step(logits, t);
+              const cands = s.cands.map(([id, p]) => [tokenizer.decode([id]), p, id]);
+              if (!cands.some((c) => c[2] === s.chosen)) cands.push([tokenizer.decode([s.chosen]), s.p, s.chosen]);  // estratto fuori dai primi cinque
+              steps.push({ cands, chosen: s.chosen, t });
+              const inThink = thinking;
+              if (thinking && used >= b && s.chosen !== closeId) {  // budget finito: si chiude il ragionamento
+                s.chosen = closeId;
+                steps[steps.length - 1].chosen = closeId;
+                if (!cands.some((c) => c[2] === closeId)) cands.push([tokenizer.decode([closeId]), 0, closeId]);
+              }
+              if (thinking) { used++; if (s.chosen === closeId) thinking = false; }
+              if (s.chosen !== s.top) s.d[s.chosen] = s.d[s.top] + 1000;  // il modello prosegue con il token estratto (o forzato)
               const k = steps.length - 1;
-              const chip = el('span', (tokenizer.all_special_ids || []).includes(best[0][0]) ? 'end' : '');  // fine risposta: chip tratteggiato
-              chip.append(el('b', '', show(steps[k][0][0])), el('i', '', String(best[0][0])));
+              const cls = [(tokenizer.all_special_ids || []).includes(s.chosen) ? 'end' : '', s.chosen !== s.top && !inThink ? 'drawn' : '', inThink ? 'think' : ''].join(' ').trim();
+              const chip = el('span', cls);  // end: fine risposta, tratteggiato; drawn: non era il più probabile, bordo ambra
+              chip.append(el('b', '', show(tokenizer.decode([s.chosen]))), el('i', '', String(s.chosen)));
               chip.addEventListener('click', () => select(k));
               answer.append(chip);
               select(k);
@@ -236,7 +301,7 @@ window.LocalGen = {
             }
           }
           await new Promise((r) => setTimeout(r, 30));  // lascia disegnare lo stato prima del calcolo
-          await model.generate({ ...enc, max_new_tokens: MAX_NEW, do_sample: false, logits_processor: [new Capture()] });
+          await model.generate({ ...enc, max_new_tokens: MAX_NEW + (b || 0), do_sample: false, logits_processor: [new Capture()] });
           status.textContent = `${steps.length} token · ${Math.round((Date.now() - started) / 1000)}s · ${tr('clic su un token per i candidati', 'click a token for its candidates')}`;
         } catch (e) {
           status.textContent = `${tr('Errore', 'Error')}: ${e.message || e}`;

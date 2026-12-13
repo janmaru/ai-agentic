@@ -510,3 +510,94 @@
 .reveal .utf8 .bt.bits small u { color: var(--meta); font-weight: 700; text-decoration: none; }
 .reveal p.below.utf8-rule { font-size: 0.56em; line-height: 1.4; margin-top: 0.3em; }
 .reveal p.below.utf8-rule b { color: var(--meta); font-family: ui-monospace, monospace; }
+
+/* Domanda 6. «Un dado truccato»: sotto le probabilità la stessa frase completata tre volte, la seconda con una parola che non era la prima (ambra) */
+.reveal .nwp.dice .nw-draws { margin-top: 0.9em; padding-top: 0.6em; border-top: 2px solid var(--surface); }
+.reveal .nwp.dice .nw-draws .nw-lab { margin: 0 0 0.4em; font-size: 0.55em; font-weight: 700; color: var(--text); }
+.reveal .nwp.dice .dr-row { display: flex; align-items: center; gap: 0.4em; margin: 0.25em 0; font-size: 0.62em; color: var(--text); }
+.reveal .nwp.dice .dr-n { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; margin-right: 0.3em; border-radius: 50%; background: var(--accent-2); color: var(--bg); font-weight: 700; font-size: 0.8em; }
+.reveal .nwp.dice .dr { font-family: ui-monospace, monospace; font-weight: 700; padding: 0.05em 0.5em; border: 2px solid var(--accent-2); border-radius: 8px; background: var(--accent-2-soft); }
+.reveal .nwp.dice .dr.alt { border: 3px solid var(--meta); }
+/* «La temperatura»: le stesse quattro parole a tre temperature, tre colonne */
+.reveal .nwp.temps { max-width: 1160px; }
+.reveal .nwp.temps .nw { padding: 0.6em 0.9em 0.8em; }
+.reveal .nwp.temps .nw-lab { font-size: 0.6em; font-weight: 700; color: var(--accent-2); margin-bottom: 0.4em; }
+.reveal .nwp.temps .nw-row { font-size: 0.6em; margin: 0.35em 0; }
+/* «Anche a temperatura 0»: tre numeri grandi (1.000 prove, 80 risposte diverse in rosso, 1 con i calcoli corretti in verde) */
+.reveal .cols.stat3 { max-width: 1100px; margin: 0.5em auto 0.2em; gap: 1em; }
+.reveal .cols.stat3 .st { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.3em; padding: 0.6em 0.8em 0.8em; border-radius: 14px; background: var(--node); border: 3px solid var(--muted); }
+.reveal .cols.stat3 .st b { font-size: 2.2em; line-height: 1; color: var(--accent-2); }
+.reveal .cols.stat3 .st span { font-size: 0.62em; color: var(--text); }
+.reveal .cols.stat3 .st.hit { border-color: var(--mark); } .reveal .cols.stat3 .st.hit b { color: var(--mark); }
+.reveal .cols.stat3 .st.ok { border-color: var(--ok); } .reveal .cols.stat3 .st.ok b { color: var(--ok); }
+.reveal .nwp.dice { margin-top: 0.3em; }
+.reveal .nwp.one.dice .nw { padding: 0.6em 1.4em 0.8em; }
+.reveal .nwp.one.dice .nw-in { font-size: 0.8em; margin-bottom: 0.3em; }
+.reveal .nwp.one.dice .nw-row { font-size: 0.6em; margin: 0.3em 0; }
+.reveal .nwp.dice .nw-draws { margin-top: 0.5em; padding-top: 0.4em; }
+.reveal .nwp.dice .dr-why { margin-left: 0.4em; color: var(--meta); font-size: 0.85em; font-weight: 700; }
+.reveal .nwp.one.dice { max-width: 1000px; }
+.reveal .nwp.dice .dr-row { white-space: nowrap; }
+
+/* «Perché a sorte?»: le due strade per scegliere il token, sempre il primo (ottanio) e a sorte (ambra, come i token estratti) */
+.reveal .cols.why2 { max-width: 1160px; margin: 0.6em auto 0.5em; gap: 1.2em; align-items: stretch; }
+.reveal .why2 .wy { display: flex; flex-direction: column; gap: 0.6em; padding: 0.9em 1.1em 1.1em; border-radius: 14px; background: var(--node); border: 3px solid var(--accent-2); font-size: 0.7em; }
+.reveal .why2 .wy.smp { border-color: var(--meta); }
+.reveal .why2 .wy-h { display: flex; align-items: center; gap: 0.5em; font-size: 1.3em; font-weight: 700; color: var(--text); }
+.reveal .why2 .wy-h b { display: inline-flex; align-items: center; justify-content: center; width: 1.4em; height: 1.4em; border-radius: 50%; background: var(--accent-2); color: var(--bg); font-size: 0.8em; }
+.reveal .why2 .wy.smp .wy-h b { background: var(--meta); }
+.reveal .why2 .wy-h span { margin-left: auto; font-size: 0.6em; font-weight: 400; color: var(--muted); }
+.reveal .why2 .wy-ex { color: var(--muted); }
+.reveal .why2 .wy-out { display: flex; flex-wrap: wrap; gap: 0.4em; margin-bottom: 0.2em; }
+.reveal .why2 .wy-out code { font-family: ui-monospace, monospace; font-weight: 700; padding: 0.05em 0.5em; border-radius: 8px; border: 2px solid var(--accent-2); background: var(--accent-2-soft); color: var(--text); }
+.reveal .why2 .wy.smp .wy-out code { border-color: var(--meta); background: color-mix(in srgb, var(--meta) 14%, transparent); }
+.reveal .why2 .wy-pro { color: var(--ok); font-weight: 700; }
+.reveal .why2 .wy-con { color: var(--mark); font-weight: 700; }
+.reveal .why2 .wy-out { flex-wrap: nowrap; } .reveal .why2 .wy-out code { font-size: 0.85em; white-space: nowrap; }
+
+/* «Dalla temperatura all'effort»: a sinistra la temperatura, tolta (muted tratteggiato = scartato), a destra l'effort
+   (ottanio) con il ciclo: domanda, token di ragionamento (pochi a low, molti a high), risposta; sotto gli altri modelli */
+.reveal .cols.eff2 { max-width: 1160px; margin: 0.5em auto 0.3em; gap: 1.2em; align-items: stretch; }
+.reveal .eff2 .ef { display: flex; flex-direction: column; gap: 0.5em; padding: 0.8em 1.1em 1em; border-radius: 14px; font-size: 0.62em; }
+.reveal .eff2 .ef.old { flex: 0.8; border: 3px dashed var(--muted); background: var(--bg); }
+.reveal .eff2 .ef.new { flex: 1.2; border: 3px solid var(--accent-2); background: var(--node); }
+.reveal .eff2 .ef-h { display: flex; align-items: baseline; gap: 0.6em; font-size: 1.4em; font-weight: 700; color: var(--text); }
+.reveal .eff2 .ef.new .ef-h { color: var(--accent-2); }
+.reveal .eff2 .ef-h span { margin-left: auto; font-size: 0.55em; font-weight: 400; color: var(--muted); }
+.reveal .eff2 .ef-h code { font-family: ui-monospace, monospace; padding: 0.1em 0.5em; border-radius: 6px; background: var(--surface); color: var(--text); }
+.reveal .eff2 .ef-q { font-weight: 700; font-size: 1.05em; color: var(--text); }
+.reveal .eff2 .ef-t { color: var(--text); }
+.reveal .eff2 .ef-tag { align-self: flex-start; margin-top: auto; padding: 0.1em 0.6em; border-radius: 999px; border: 2px dashed var(--muted); color: var(--muted); font-weight: 700; }
+.reveal .eff2 .ef-loop { display: flex; align-items: center; gap: 0.25em; }
+.reveal .eff2 .ef-lab { width: 2.8em; font-family: ui-monospace, monospace; font-weight: 700; color: var(--accent-2); }
+.reveal .eff2 .ef-d, .reveal .eff2 .ef-a { padding: 0.05em 0.5em; border-radius: 8px; border: 2px solid var(--muted); background: var(--bg); font-size: 0.9em; }
+.reveal .eff2 .ef-a { border-color: var(--accent-2); background: var(--accent-2); color: var(--bg); font-weight: 700; }
+.reveal .eff2 .ef-k { width: 0.9em; height: 1.2em; border-radius: 4px; background: var(--accent-2-soft); border: 2px solid var(--accent-2); }
+.reveal .ef-also { max-width: 1160px; margin: 0.4em auto 0; font-size: 0.55em; color: var(--text); text-align: center; }
+.reveal .ef-also code { font-family: ui-monospace, monospace; padding: 0.05em 0.4em; border-radius: 6px; background: var(--surface); }
+/* «Cosa cambia con l'effort»: sotto il flusso, l'esempio di Qwen3 su una riga */
+.reveal .ef-ex { max-width: 1000px; margin: 0.9em auto 0; padding: 0.5em 1em; border-radius: 10px; background: var(--node); font-size: 0.6em; color: var(--text); }
+.reveal .ef-ex code { font-family: ui-monospace, monospace; padding: 0.05em 0.4em; border-radius: 6px; background: var(--surface); color: var(--accent-2); font-weight: 700; }
+.reveal .pipe.eff-pipe { font-size: 0.82em; }
+.reveal .ef-ex { font-size: 0.56em; max-width: 1100px; }
+
+/* Domanda 6: due colori fissi. Temperatura = ambra (--meta, come i token estratti a sorte); effort = verde (--ok).
+   «La temperatura»: titoli delle colonne e barre in ambra */
+.reveal .nwp.temps .nw-lab { color: var(--meta); }
+.reveal .nwp.temps .nw-bar { background: color-mix(in srgb, var(--meta) 22%, transparent); }
+.reveal .nwp.temps .nw-row.top .nw-bar { background: var(--meta); }
+/* «Dalla temperatura all'effort»: temperatura in ambra (tratteggiata: tolta), effort in verde */
+.reveal .eff2 .ef.old { border-color: var(--meta); }
+.reveal .eff2 .ef.old .ef-h { color: var(--meta); }
+.reveal .eff2 .ef-tag { border-color: var(--meta); color: var(--meta); }
+.reveal .eff2 .ef.new { border-color: var(--ok); background: var(--ok-soft); }
+.reveal .eff2 .ef.new .ef-h, .reveal .eff2 .ef-lab { color: var(--ok); }
+.reveal .eff2 .ef-k { border-color: var(--ok); background: var(--bg); }
+.reveal .eff2 .ef-a { border-color: var(--ok); background: var(--ok); }
+/* «Cosa cambia con l'effort»: il passo centrale pieno in verde, il codice dell'esempio in verde */
+.reveal .pipe.eff-pipe .pipe-step.mech { border-color: var(--ok); background: var(--ok); }
+.reveal .ef-ex code { color: var(--ok); }
+
+/* Indice (pag. 2): ogni voce porta alla copertina della domanda (id="dN" sulla slide, non il numero di pagina) */
+.reveal .path.agenda a { color: inherit; text-decoration: none; }
+.reveal .path.agenda a:hover { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.2em; }

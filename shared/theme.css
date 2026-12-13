@@ -953,3 +953,16 @@
 .reveal .live-actions .live-run:disabled:not(.done) { cursor: not-allowed; }
 .reveal .tok-chips.tok-ids.gen-out span.end { border-style: dashed; }
 .reveal .tok-chips.tok-ids.gen-out span.end:not(.on) { background: var(--bg); }  /* token speciale di fine risposta (<|im_end|>) */
+/* Manopola della temperatura (data-temp) e chip di un token estratto che non era il più probabile */
+.reveal .gen-temp { display: inline-flex; align-items: center; gap: 0.5em; color: var(--text); font-weight: 700; }
+.reveal .gen-slider { width: 9em; accent-color: var(--meta); }  /* temperatura: ambra, come i token estratti */
+.reveal .gen-tv { min-width: 2em; font-variant-numeric: tabular-nums; color: var(--meta); }
+.reveal .tok-chips.tok-ids.gen-out span.drawn { border-color: var(--meta); border-width: 3px; }
+/* Selettore del ragionamento (data-budget) e token del ragionamento: tratteggiati e in corsivo, prima della risposta */
+.reveal .gen-seg { display: inline-flex; border: 2px solid var(--ok); border-radius: 8px; overflow: hidden; }  /* ragionamento (effort): verde */
+.reveal .gen-seg button { font: inherit; font-weight: 700; padding: 0.15em 0.7em; border: 0; background: var(--bg); color: var(--ok); cursor: pointer; }
+.reveal .gen-seg button + button { border-left: 2px solid var(--ok); }
+.reveal .gen-seg button.on { background: var(--ok); color: var(--bg); }
+.reveal .tok-chips.tok-ids.gen-out span.think { border-style: dashed; }
+.reveal .tok-chips.tok-ids.gen-out span.think:not(.on) { background: var(--surface); }
+.reveal .tok-chips.tok-ids.gen-out span.think:not(.on) b { font-style: italic; color: var(--muted); }

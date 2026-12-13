@@ -10,23 +10,24 @@
 ## Di che cosa parleremo
 
 <div class="path agenda">
-  <div><b>01</b>Che cos'è un LLM?</div>
-  <div><b>02</b>Risponde alle domande?</div>
-  <div><b>03</b>Sa fare una moltiplicazione?</div>
-  <div><b>04</b>In che lingua pensa?</div>
-  <div><b>05</b>Quante «r» in strawberry?</div>
+  <div><b>01</b><a href="#/d1">Che cos'è un LLM?</a></div>
+  <div><b>02</b><a href="#/d2">Risponde alle domande?</a></div>
+  <div><b>03</b><a href="#/d3">Sa fare una moltiplicazione?</a></div>
+  <div><b>04</b><a href="#/d4">In che lingua pensa?</a></div>
+  <div><b>05</b><a href="#/d5">Quante «r» in strawberry?</a></div>
+  <div><b>06</b><a href="#/d6">Stessa domanda, risposte diverse?</a></div>
 </div>
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: class="example q-open" data-section="1 · Che cos'è, davvero, un LLM?" -->
+<!-- .slide: id="d1" class="example q-open" data-section="1 · Che cos'è, davvero, un LLM?" -->
 ## Che cos'è, davvero, un LLM?
 
 <div class="ex-corner q"><span>Domanda 1</span></div>
 
-<p class="rm-q">Le risposte più comuni:</p>
+<p class="rm-q">Le reazioni più comuni:</p>
 
 <div class="quotes">
   <div class="qt c0">«È&nbsp;intelligenza artificiale.»</div>
@@ -702,12 +703,12 @@ Note: La risposta da portare a casa, anche per un cliente: un LLM è un caso par
 
 ---
 
-<!-- .slide: class="example q-open" data-section="2 · Un LLM risponde alle domande?" -->
+<!-- .slide: id="d2" class="example q-open" data-section="2 · Un LLM risponde alle domande?" -->
 ## Un LLM risponde alle domande?
 
 <div class="ex-corner q"><span>Domanda 2</span></div>
 
-<p class="rm-q">Le risposte più comuni:</p>
+<p class="rm-q">Le reazioni più comuni:</p>
 
 <div class="quotes">
   <div class="qt c0">«Risponde alle domande.»</div>
@@ -891,12 +892,12 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 
 ---
 
-<!-- .slide: class="example q-open" data-section="3 · Un LLM sa fare una moltiplicazione?" -->
+<!-- .slide: id="d3" class="example q-open" data-section="3 · Un LLM sa fare una moltiplicazione?" -->
 ## Un LLM sa fare una moltiplicazione?
 
 <div class="ex-corner q"><span>Domanda 3</span></div>
 
-<p class="rm-q">Le risposte più comuni:</p>
+<p class="rm-q">Le reazioni più comuni:</p>
 
 <div class="quotes">
   <div class="qt c0">«È un computer: i conti li sa&nbsp;fare.»</div>
@@ -1031,12 +1032,12 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 
 ---
 
-<!-- .slide: class="example q-open" data-section="4 · In che lingua pensa un LLM?" -->
+<!-- .slide: id="d4" class="example q-open" data-section="4 · In che lingua pensa un LLM?" -->
 ## In che lingua pensa un LLM?
 
 <div class="ex-corner q"><span>Domanda 4</span></div>
 
-<p class="rm-q">Le risposte più comuni:</p>
+<p class="rm-q">Le reazioni più comuni:</p>
 
 <div class="quotes">
   <div class="qt c0">«Pensa in inglese, poi traduce.»</div>
@@ -1379,12 +1380,12 @@ Note: La risposta da portare a casa, anche per un cliente: il modello non traduc
 
 ---
 
-<!-- .slide: class="example q-open" data-section="5 · Quante R ci sono in strawberry?" -->
+<!-- .slide: id="d5" class="example q-open" data-section="5 · Quante R ci sono in strawberry?" -->
 ## Quante <span class="r-hl">R</span> ci sono in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y? Sono 2.
 
 <div class="ex-corner q"><span>Domanda 5</span></div>
 
-<p class="rm-q">Le risposte più comuni:*</p>
+<p class="rm-q">Le reazioni più comuni:*</p>
 
 <div class="quotes">
   <div class="qt c0">«Non sa nemmeno contare.»</div>
@@ -1593,6 +1594,290 @@ Note: Gemini non deduce il conteggio dai token: scrive quattro righe di Python c
 </div>
 
 Note: La risposta da portare a casa: non è un difetto di conteggio, è il modo in cui il testo entra nel modello. Qwen, nella demo, riceve « strawberry» come un numero solo, 72600, perché lo spazio fa parte del pezzo; non vede le tre «r» e non le conta: sceglie il numero più probabile, 2, con il 3 al secondo posto. Scritta con le lettere separate, ogni «r» è lo stesso token, 435, e si può contare. Nel lavoro di tutti i giorni: per compiti sulle lettere (contare, invertire, controllare la grafia) far scrivere la parola lettera per lettera o usare codice.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: id="d6" class="example q-open" data-section="6 · Stessa domanda, risposte diverse?" -->
+## Stessa domanda, risposte diverse?
+
+<div class="ex-corner q"><span>Domanda 6</span></div>
+
+<p class="rm-q">Le reazioni più comuni:</p>
+
+<div class="quotes">
+  <div class="qt c0">«È un bug.»</div>
+  <div class="qt c1">«Ha cambiato idea.»</div>
+  <div class="qt c3">«Mi prende in giro.»</div>
+</div>
+
+Note: Tutti l'hanno visto: si rigenera la risposta e ne esce un'altra, a volte con una conclusione opposta. Chiedere al pubblico: secondo voi perché? Le tre risposte immaginano un modello che decide, ricorda o vuole qualcosa.
+
+<!-- tags: all -->
+
+---
+
+## Ci ripensa
+
+<p class="rm-q">Come lo immaginano in molti:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Ripete<br><span class="key">la stessa domanda</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Ricorda la<br>risposta di prima</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Cambia idea</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Risposta<br><span class="key">diversa</span></div>
+</div>
+
+Note: Il mito: il modello ricorda cosa ha risposto, ci ripensa e decide di cambiare. Come una persona. Nella pagina dopo vediamo cosa succede davvero a ogni token.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Un dado truccato
+
+<p class="rm-q">Non prende sempre il primo: estrae a sorte, pesando le probabilità.</p>
+
+<div class="nwp one dice">
+  <div class="nw">
+    <div class="nw-in">Il gatto non salta perché è <span class="nw-gap"></span></div>
+    <div class="nw-row top"><code>stanco</code><span class="nw-bar" style="--p:100"></span><b>42%</b></div>
+    <div class="nw-row"><code>pigro</code><span class="nw-bar" style="--p:50"></span><b>21%</b></div>
+    <div class="nw-row"><code>ferito</code><span class="nw-bar" style="--p:28"></span><b>12%</b></div>
+    <div class="nw-row"><code>vecchio</code><span class="nw-bar" style="--p:19"></span><b>8%</b></div>
+    <div class="nw-draws">
+      <div class="nw-lab">La stessa domanda, tre volte:</div>
+      <div class="dr-row"><span class="dr-n">1</span>Il gatto non salta perché è <span class="dr">stanco</span></div>
+      <div class="dr-row"><span class="dr-n">2</span>Il gatto non salta perché è <span class="dr alt">pigro</span><span class="dr-why">← non era la più probabile</span></div>
+      <div class="dr-row"><span class="dr-n">3</span>Il gatto non salta perché è <span class="dr">stanco</span></div>
+    </div>
+  </div>
+</div>
+
+<p class="fn">* Percentuali di esempio, le stesse della domanda 2.</p>
+
+Note: A ogni passo il modello dà le stesse probabilità, ma la parola non è sempre la prima: viene estratta a sorte, come con un dado truccato dove «stanco» esce 42 volte su 100 e «pigro» 21. Rigenerando, a un certo punto esce un'altra parola, e da lì in poi tutta la frase prende un'altra strada. Il modello non ricorda la risposta di prima e non cambia idea: ripete lo stesso calcolo, con un'estrazione diversa.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Perché a sorte?
+
+<p class="rm-q">Le probabilità sono sempre le stesse: come scegliere lo decide il servizio.</p>
+
+<div class="cols why2">
+  <div class="wy det">
+    <div class="wy-h"><b>1</b>Sempre il primo<span>temperatura 0</span></div>
+    <div class="wy-ex">«Inventa un nome per un gatto»</div>
+    <div class="wy-out"><code>Xiaohua</code><code>Xiaohua</code><code>Xiaohua</code></div>
+    <div class="wy-pro">✓ Stessa domanda, stessa risposta</div>
+    <div class="wy-con">✗ Testi piatti, che tendono a ripetersi in circolo</div>
+  </div>
+  <div class="wy smp">
+    <div class="wy-h"><b>2</b>A sorte<span>temperatura 1</span></div>
+    <div class="wy-ex">«Inventa un nome per un gatto»</div>
+    <div class="wy-out"><code>Nina Escapist</code><code>Eagle Protean</code><code>Xigan…</code></div>
+    <div class="wy-pro">✓ Varietà, testi più naturali</div>
+    <div class="wy-con">✗ Risposte diverse, a volte sbagliate</div>
+  </div>
+</div>
+
+<p class="var-foot">Le app di chat scelgono la 2: il caso lo aggiunge il servizio, non il modello.*</p>
+
+<p class="fn">* Nomi veri: li ha dati il modello piccolo della demo che vediamo tra poco.</p>
+
+Note: Il modello, con i suoi embedding e l'attenzione, è sempre lo stesso: dato lo stesso testo calcola le stesse probabilità. La scelta del token viene dopo, in un pezzo di codice fuori dal modello, e ci sono due strade. La prima prende sempre il token più probabile: risposte sempre uguali, ma testi piatti che tendono a ripetersi (Holtzman et al. lo hanno misurato nel 2020). La seconda estrae a sorte con quelle probabilità: più varietà e testi più naturali, al prezzo di risposte diverse e a volte sbagliate. Le app di chat usano la seconda. E quando a un passo esce un token diverso, da lì in poi cambia il testo su cui lavora l'attenzione, e cambia tutta la risposta.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## La temperatura
+
+<p class="rm-q">Un numero che decide quanto è truccato il dado.</p>
+
+<div class="nwp temps">
+  <div class="nw">
+    <div class="nw-lab">Temperatura 0,5</div>
+    <div class="nw-row top"><code>stanco</code><span class="nw-bar" style="--p:95"></span><b>73%</b></div>
+    <div class="nw-row"><code>pigro</code><span class="nw-bar" style="--p:23"></span><b>18%</b></div>
+    <div class="nw-row"><code>ferito</code><span class="nw-bar" style="--p:8"></span><b>6%</b></div>
+    <div class="nw-row"><code>vecchio</code><span class="nw-bar" style="--p:4"></span><b>3%</b></div>
+  </div>
+  <div class="nw">
+    <div class="nw-lab">Temperatura 1</div>
+    <div class="nw-row top"><code>stanco</code><span class="nw-bar" style="--p:66"></span><b>51%</b></div>
+    <div class="nw-row"><code>pigro</code><span class="nw-bar" style="--p:32"></span><b>25%</b></div>
+    <div class="nw-row"><code>ferito</code><span class="nw-bar" style="--p:18"></span><b>14%</b></div>
+    <div class="nw-row"><code>vecchio</code><span class="nw-bar" style="--p:13"></span><b>10%</b></div>
+  </div>
+  <div class="nw">
+    <div class="nw-lab">Temperatura 1,5</div>
+    <div class="nw-row top"><code>stanco</code><span class="nw-bar" style="--p:55"></span><b>42%</b></div>
+    <div class="nw-row"><code>pigro</code><span class="nw-bar" style="--p:34"></span><b>26%</b></div>
+    <div class="nw-row"><code>ferito</code><span class="nw-bar" style="--p:23"></span><b>18%</b></div>
+    <div class="nw-row"><code>vecchio</code><span class="nw-bar" style="--p:18"></span><b>14%</b></div>
+  </div>
+</div>
+
+<p class="var-foot">Bassa: quasi sempre il primo. Alta: più varietà, e più errori. A 0: sempre il primo.</p>
+
+<p class="fn">* Le percentuali dell'esempio, ricalcolate con le tre temperature sui quattro candidati.</p>
+
+Note: La temperatura divide i punteggi prima di trasformarli in probabilità. Sotto 1 il primo candidato prende ancora di più (a 0,5 «stanco» passa al 73%); sopra 1 le probabilità si avvicinano (a 1,5 «stanco» scende al 42%). A 0 non si estrae più: esce sempre il primo, ed è quello che faceva la demo della domanda 5. Le app di chat usano di solito una temperatura intorno a 1, per questo ogni risposta è diversa.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Dalla temperatura all'effort
+
+<p class="rm-q">Nei modelli Claude recenti non si regola la temperatura, ma quanto ragiona.*</p>
+
+<div class="cols eff2">
+  <div class="ef old">
+    <div class="ef-h">Temperatura<span>API, fino a Opus 4.6</span></div>
+    <div class="ef-q">Quale token esce, a ogni passo</div>
+    <div class="ef-t">Il dado più o meno truccato: bassa, risposte prevedibili; alta, più varie.</div>
+    <div class="ef-tag">tolta da Opus 4.7</div>
+  </div>
+  <div class="ef new">
+    <div class="ef-h">Effort<span><code>claude --effort high</code></span></div>
+    <div class="ef-q">Quanti token di ragionamento, prima della risposta</div>
+    <div class="ef-loop"><span class="ef-lab">low</span><span class="ef-d">domanda</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">risposta</span></div>
+    <div class="ef-loop"><span class="ef-lab">high</span><span class="ef-d">domanda</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">risposta</span></div>
+    <div class="ef-t">Lo stesso ciclo di sempre, un token alla volta: il ragionamento è testo che l'attenzione rilegge prima di rispondere.</div>
+  </div>
+</div>
+
+<div class="ef-also"><b>Anche altrove:</b> OpenAI <code>reasoning_effort</code> · Gemini <code>thinking_level</code> · Qwen3: sì/no · Qwen2.5, SmolLM2: no</div>
+
+<p class="var-foot">Più effort non è sempre meglio: sui problemi semplici costa di più e non migliora.</p>
+
+<p class="fn">* Con il ragionamento attivo la temperatura doveva già restare a 1. In Claude Code i livelli sono low, medium, high, xhigh, max.</p>
+
+Note: Nell'API di Claude, fino ai modelli 4.6, si poteva impostare la temperatura: il dado più o meno truccato delle pagine prima, che decide quale token esce. Da Opus 4.7, e nei modelli 5, temperatura, top_p e top_k sono rifiutati: l'API risponde con un errore (dalla versione dell'API del 21/10/2026 su tutti i modelli). Per guidare lo stile Anthropic consiglia il prompt; l'altra manopola che resta è effort, lo sforzo, che non sostituisce la temperatura: secondo la documentazione controlla quanti token Claude spende per rispondere, scambiando completezza ed efficienza. Riguarda tutti i token: il testo, le chiamate agli strumenti e il ragionamento, che ad high e max è quasi sempre attivo. In Claude Code si sceglie con --effort (low, medium, high, xhigh, max); un'opzione per la temperatura non c'è mai stata. Differenza: la temperatura agisce sulla scelta di ogni singolo token; l'effort su quanto il modello lavora prima e durante la risposta. Già prima, con il ragionamento attivo, la temperatura doveva restare a 1: un ragionamento lungo migliaia di token funziona come è stato addestrato. Come si aggancia a quello che abbiamo visto: il ragionamento non è un meccanismo nuovo. Sono token generati nello stesso ciclo, uno alla volta, prima della risposta; restano nel testo e l'attenzione li rilegge quando scrive la risposta. L'effort decide quanti: pochi a low, molti a high. Lo stesso esiste in OpenAI (reasoning_effort) e in Gemini (thinking_level); Qwen3, uno dei modelli della demo, sa ragionare ma lo abbiamo spento; Qwen2.5 e SmolLM2 non ragionano affatto. Più effort non è sempre meglio: Chen et al. (2025) hanno misurato che i modelli che ragionano «pensano troppo» soprattutto sui problemi semplici, con molti token in più e quasi nessun miglioramento.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Cosa cambia con l'effort
+
+<p class="rm-q">Il modello è statico: cambia il testo scritto prima della risposta.*</p>
+
+<div class="pipe wide eff-pipe">
+  <div class="pipe-step">Il livello di effort<br><span class="key">si aggiunge alla domanda</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">Con il fine tuning ha imparato<br><span class="key">quando chiudere il ragionamento</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Il meccanismo dell'attenzione<br><span class="key">rilegge la risposta</span></div>
+</div>
+
+<div class="ef-ex"><b>Esempio con Qwen3:</b> per spegnere il ragionamento si aggiunge un <code>&amp;lt;think&amp;gt;&amp;lt;/think&amp;gt;</code> vuoto.</div>
+
+<p class="fn">* Pesi, embedding e matrici dell'attenzione restano gli stessi. Anthropic non ha reso pubblico come funziona l'effort: questo è il meccanismo dei modelli aperti.</p>
+
+Note: Pesi, embedding e matrici dell'attenzione restano quelli dell'addestramento: l'effort non li tocca. Il livello scelto entra nell'input, insieme alla domanda. Nel fine tuning, come quello della domanda 3, il modello ha imparato a reagire a quel segnale: con high il token che chiude il ragionamento resta improbabile a lungo e il modello continua a scrivere passaggi intermedi; con low lo chiude presto. Quei token restano nel testo, e quando arriva alla risposta l'attenzione, con le stesse matrici, lavora su un contesto più lungo. Esempio verificabile: in Qwen3, uno dei modelli della demo, il ragionamento spento è solo un blocco <think></think> vuoto che il programma aggiunge al testo prima della risposta. Come lo faccia Claude non è documentato.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## Il dado nel browser
+
+<div class="ex-corner"><span>Demo</span></div>
+
+<p class="rm-q">Stessa domanda, stesso modello: cambia solo la temperatura.*</p>
+
+<div class="gen" data-temp="1.0"><span class="gen-prompt-src">Invent a name for a cat. Answer with just the name.</span>
+<span class="gen-model" data-repo="onnx-community/Qwen2.5-0.5B-Instruct" data-dtype="q4f16" data-size="0,5 B" data-mb="483">Qwen2.5-0.5B</span>
+<span class="gen-model" data-repo="onnx-community/Qwen3-0.6B-ONNX" data-dtype="q4f16" data-size="0,6 B" data-mb="570" data-think="0">Qwen3-0.6B</span>
+<span class="gen-model" data-repo="HuggingFaceTB/SmolLM2-360M-Instruct" data-dtype="q4f16" data-size="360 M" data-mb="273">SmolLM2-360M</span></div>
+
+<p class="fn">* Il bordo ambra segna un token estratto che non era il più probabile. Domanda in inglese, come nella domanda 5.</p>
+
+Note: Il modello della domanda 5, già nella cache del browser. Con la temperatura a 0 premere Rispondi due volte: stessa risposta. Portarla a 1 e premere Rispondi qualche volta: a ogni prova un nome diverso. Cliccare un token con il bordo ambra: non era il primo dei candidati, è uscito dall'estrazione. Si può anche tornare alla domanda di strawberry con la temperatura alta: a volte risponde 3, per caso. DA FAR VEDERE: scegliere SmolLM2-360M e portare la temperatura a 1,5. Esce rumore («hed can v … intervene»), quasi tutti i chip hanno il bordo ambra; cliccando il primo si vede che il più probabile ha appena il 3% e il token estratto meno dello 0,1%: la distribuzione è così piatta che vince la coda di migliaia di token rari, e da lì il testo va fuori strada. Per questo la temperatura non si alza a caso, e le app tagliano la coda (top-p: tengono solo i token che insieme fanno il 90-95%); la nostra demo non la taglia.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## L'effort nel browser
+
+<div class="ex-corner"><span>Demo</span></div>
+
+<p class="rm-q">Stessa domanda, stesso modello: cambia solo quanto ragiona.*</p>
+
+<div class="gen" data-budget="0,50,150"><span class="gen-prompt-src">How many r's are in strawberry?</span>
+<span class="gen-model" data-repo="onnx-community/Qwen3-0.6B-ONNX" data-dtype="q4f16" data-size="0,6 B" data-mb="570">Qwen3-0.6B</span></div>
+
+<p class="fn">* Dei nostri modelli solo Qwen3 sa ragionare. Il budget è in token: raggiunto il limite, la finestra chiude il ragionamento e il modello risponde. I token del ragionamento sono tratteggiati.</p>
+
+Note: Qwen3-0.6B, uno dei modelli della domanda 5, è l'unico dei nostri che sa ragionare. Con il ragionamento spento risponde subito; con 50 o 150 token scrive prima il suo ragionamento (i chip tratteggiati), poi la finestra lo chiude e arriva la risposta. È lo stesso principio di thinking_budget di Gemini: un tetto ai token di ragionamento. La domanda è quella di strawberry. Risultato provato: spento risponde «two r's»; con 50 token comincia a ragionare e nella risposta scrive le lettere separate; con 150 token scrive S-T-R-A-W-B-E-R-R-Y più volte, conta male e conclude «2». Ragiona di più, impiega circa quattro volte il tempo, ma un modello così piccolo sbaglia lo stesso: più effort non basta, come diceva la pagina prima. La domanda si può cambiare. Il modello sceglie sempre il token più probabile, così la differenza dipende solo dal ragionamento.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Anche a temperatura 0
+
+<p class="rm-q">La stessa domanda, 1.000 volte, senza estrazione.*</p>
+
+<div class="cols stat3">
+  <div class="st"><b>1.000</b><span>risposte a «Tell me about Richard Feynman», Qwen3-235B</span></div>
+  <div class="st hit"><b>80</b><span>risposte diverse: uguali per 102 token, poi «Queens» o «New York City»</span></div>
+  <div class="st ok"><b>1</b><span>risposta sola, con calcoli che non dipendono dalle richieste degli altri</span></div>
+</div>
+
+<p class="var-foot">Sul server la tua domanda viaggia insieme a quelle degli altri: cambiano i calcoli, di pochissimo.</p>
+
+<p class="fn">* Thinking Machines, «Defeating Nondeterminism in LLM Inference» (2025). Variazioni a temperatura 0 anche in Atil et al. (2024): cinque modelli, otto compiti.</p>
+
+Note: Temperatura 0 dovrebbe dire sempre la stessa risposta. Thinking Machines ha mandato 1.000 volte la stessa domanda a Qwen3-235B e ha ottenuto 80 risposte diverse: tutte uguali per i primi 102 token, poi 992 dicono «Queens, New York» e 8 «New York City». Il motivo: il server mette insieme la tua richiesta con quelle degli altri utenti, e a seconda di quante sono i calcoli cambiano di pochissimo, abbastanza da cambiare il token più probabile quando due candidati sono quasi pari. Con calcoli resi indipendenti dal gruppo, le 1.000 risposte sono identiche. Atil et al. hanno misurato lo stesso fenomeno su cinque modelli e otto compiti.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="6" -->
+## Stessa domanda, risposte diverse?
+
+<div class="ex-corner q"><span>Risposta 6</span></div>
+
+<p class="answer">Non cambia idea: tira un dado truccato.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>A ogni token estrae a sorte tra i più probabili, pesando le probabilità.</span></div>
+  <div class="tk"><b>2</b><span>La temperatura decide quanto: bassa, quasi sempre il primo; alta, più varietà.</span></div>
+  <div class="tk"><b>3</b><span>Anche a temperatura 0 un servizio online può variare: i calcoli dipendono dagli altri.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Approfondisci</span>
+  <ul>
+    <li><a href="https://arxiv.org/abs/1904.09751" target="_blank">Holtzman et al. · «The Curious Case of Neural Text Degeneration» (ICLR 2020)</a></li>
+    <li><a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/" target="_blank">Thinking Machines · «Defeating Nondeterminism in LLM Inference» (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/2408.04667" target="_blank">Atil et al. · «Non-Determinism of “Deterministic” LLM Settings» (2024)</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank">Anthropic · «Effort», documentazione dell'API di Claude</a></li>
+    <li><a href="https://arxiv.org/abs/2412.21187" target="_blank">Chen et al. · «Do NOT Think That Much for 2+3=?» (ICML 2025)</a></li>
+  </ul>
+</div>
+
+Note: La risposta da portare a casa: il modello non ricorda e non decide, estrae. Per avere risposte ripetibili, ad esempio in un test o in un processo automatico, si abbassa la temperatura; per idee e testi creativi la si alza. E anche a 0 conviene non contare su un'uguaglianza perfetta dei servizi online.
 
 <!-- tags: all -->
 
