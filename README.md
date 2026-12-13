@@ -72,10 +72,13 @@ make new-deck NAME=name            # a new empty bilingual deck in decks/NAME/ (
 ```bash
 make export FORMAT=pdf DEST=folder                        # one PDF, one page per slide (Italian, default deck)
 make export DECK=name FORMAT=zip DEST=folder LINGUA=en    # one numbered PNG per page (pag-001.png, ...), English
+make export DECK=name FORMAT=pdf DEST=folder PAGINE=1-10  # only pages 1 to 10; PAGINE=1,3,4 only pages 1, 3 and 4
 ```
 
 - `DEST` is required: there is no fixed output path, since it changes from machine to machine.
 - `LINGUA` is `it` (default) or `en` (not `LANG`, which `make` takes from the system locale).
+- `PAGINE` picks the pages, numbered like the URL: `1-10` (a range), `1,3,4` (single pages), or both (`1-3,7`).
+  Without it, every page.
 - The result is `NAME-LANG.pdf` or `NAME-LANG.zip`.
 - `scripts/export.py` builds the deck, serves it locally and drives one headless Chrome through
   [Playwright](https://playwright.dev/python/) with four tabs in parallel: each page is captured at 1280×720

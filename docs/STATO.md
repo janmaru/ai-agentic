@@ -48,6 +48,8 @@ Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.y
 
 **Budget di ragionamento nella finestra «modello locale» (13/12):** con `data-budget="0,50,150"` (per un modello che ragiona, come Qwen3) compare il selettore «Ragionamento»: a 0 `enable_thinking: false`, sopra 0 il modello ragiona e, raggiunto il budget, `gen.js` forza il token `</think>`; i token del ragionamento hanno lo stile `span.think`. Colori: manopola della temperatura in ambra (`--meta`), selettore del ragionamento in verde (`--ok`).
 
+**Export di alcune pagine (13/12):** `make export … PAGINE=…` (quinto argomento di `scripts/export.py`) sceglie le pagine, numerate come l'URL: `1-10` un intervallo, `1,3,4` pagine singole, anche insieme (`1-3,7`); senza, tutte. Con meno pagine che schede, le schede in più non si aprono. Nota: con una destinazione dal percorso molto lungo Chrome si ferma («Socket path too long»): il profilo sta dentro la destinazione.
+
 ## Aperti
 
 - Un deck nuovo usa tutti i plugin di `shared/mkslides.yml`, anche `LiveDemo` (innocuo senza finestre live): per spegnerne uno, `deck.yml` deve riscrivere tutta la lista `plugins`.

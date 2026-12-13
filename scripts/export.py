@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Esporta un deck in un formato da distribuire.
 
-Uso: scripts/export.py FORMATO DESTINAZIONE [LINGUA] [DECK]
+Uso: scripts/export.py FORMATO DESTINAZIONE [LINGUA] [DECK] [PAGINE]
   FORMATO       `pdf` (un unico PDF, una pagina per slide) o `zip` (uno snapshot PNG per pagina, numerato)
   DESTINAZIONE  la cartella dove scrivere il risultato, scelta da chi esporta (nessun percorso fisso:
                 cambia da macchina a macchina); i file temporanei stanno lì dentro e si cancellano alla fine
   LINGUA        `it` (default) o `en`
   DECK          il nome in `decks/` (default `agentic-ai`)
+  PAGINE        quali pagine, numerate come l'URL: `1-10` (dalla 1 alla 10), `1,3,4` (solo la 1, la 3 e la 4),
+                anche insieme (`1-3,7`); default tutte
 
 Genera il sito con `make build DECK=…`, lo serve in locale e fotografa ogni pagina a 1280×720, con tutte
 le transizioni (fragment) già mostrate. Un solo browser headless (Playwright, con il Chrome di sistema)
@@ -81,7 +83,23 @@ async def shoot(context, base: str, pages: list[int], work: Path, progress) -> N
     await tab.close()
 
 
-async def snap_all(bin_: str, base: str, pages: int, work: Path, lang: str) -> None:
+def page_range(spec: str, total: int) -> list[int]:
+    """Pagine separate da virgole, ognuna `N` o `A-B` (es. `1-3,7`), dentro 1…total; vuoto = tutte."""
+    if not spec:
+        return list(range(1, total + 1))
+    nums: set[int] = set()
+    for part in spec.split(","):
+        m = re.fullmatch(r"(\d+)(?:-(\d+))?", part.strip())
+        if not m:
+            sys.exit(f"Pagine non valide «{spec}»: es. 1-10, 1,3,4 o 1-3,7")
+        first, last = int(m[1]), int(m[2] or m[1])
+        if not 1 <= first <= last <= total:
+            sys.exit(f"Pagine «{part}» fuori dal deck: va da 1 a {total}")
+        nums.update(range(first, last + 1))
+    return sorted(nums)
+
+
+async def snap_all(bin_: str, base: str, nums: list[int], work: Path, lang: str) -> None:
     from playwright.async_api import async_playwright
 
     done = 0
@@ -89,7 +107,7 @@ async def snap_all(bin_: str, base: str, pages: int, work: Path, lang: str) -> N
     def progress() -> None:
         nonlocal done
         done += 1
-        print(f"\r{done}/{pages} pagine ({lang})", end="", flush=True)
+        print(f"\r{done}/{len(nums)} pagine ({lang})", end="", flush=True)
 
     # Profilo e cache del browser nella cartella di lavoro, cancellata alla fine (regola sulla cache in CLAUDE.md)
     env = {**os.environ, "XDG_CACHE_HOME": str(work / "cache")}
@@ -100,14 +118,15 @@ async def snap_all(bin_: str, base: str, pages: int, work: Path, lang: str) -> N
         )
         try:
             # Le pagine si dividono a turno tra le schede: 1, 5, 9… alla prima, 2, 6, 10… alla seconda
-            nums = list(range(1, pages + 1))
-            await asyncio.gather(*(shoot(context, base, nums[k::TABS], work, progress) for k in range(TABS)))
+            # (con meno pagine che schede, le schede in più non partono)
+            await asyncio.gather(*(shoot(context, base, nums[k::TABS], work, progress)
+                                   for k in range(TABS) if nums[k::TABS]))
         finally:
             await context.close()
     print()
 
 
-def main(fmt: str, dest: str, lang: str = "it", deck: str = "agentic-ai") -> None:
+def main(fmt: str, dest: str, lang: str = "it", deck: str = "agentic-ai", spec: str = "") -> None:
     if fmt not in FORMATS:
         sys.exit(f"Formato sconosciuto «{fmt}»: {', '.join(FORMATS)}")
     if lang not in LANGS:
@@ -115,7 +134,7 @@ def main(fmt: str, dest: str, lang: str = "it", deck: str = "agentic-ai") -> Non
     source = ROOT / "decks" / deck / f"{lang}.md"
     if not source.is_file():
         sys.exit(f"Deck sconosciuto «{deck}»: manca {source.relative_to(ROOT)}")
-    pages = len(SEP.split(source.read_text(encoding="utf-8")))
+    nums = page_range(spec, len(SEP.split(source.read_text(encoding="utf-8"))))
     bin_ = browser()
     subprocess.run(["make", "-s", "build", f"DECK={deck}"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
@@ -132,8 +151,8 @@ def main(fmt: str, dest: str, lang: str = "it", deck: str = "agentic-ai") -> Non
     # Anche i file temporanei di Playwright vanno nella cartella di lavoro, non in quella di sistema
     os.environ["TMPDIR"] = str(work)
     try:
-        asyncio.run(snap_all(bin_, base, pages, work, lang))
-        pngs = [work / f"pag-{n:03d}.png" for n in range(1, pages + 1)]
+        asyncio.run(snap_all(bin_, base, nums, work, lang))
+        pngs = [work / f"pag-{n:03d}.png" for n in nums]
         if fmt == "zip":
             target = out_dir / f"{deck}-{lang}.zip"
             with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
@@ -152,6 +171,6 @@ def main(fmt: str, dest: str, lang: str = "it", deck: str = "agentic-ai") -> Non
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4, 5):
+    if len(sys.argv) not in (3, 4, 5, 6):
         sys.exit(__doc__)
     main(*sys.argv[1:])
