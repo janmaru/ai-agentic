@@ -487,6 +487,76 @@ Note: They are not synonyms: each term sits inside the previous one. AI is the w
 ---
 
 <!-- .slide: class="real" -->
+## Context window
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: transformer, in the ellipses of “Not synonyms”">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e on"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t on">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
+</svg>
+
+<p class="rm-q">Every token in the context is a row and a column of the matrix.</p>
+
+<svg class="lx cw" viewBox="0 0 1192 240" role="img" aria-label="The Claude Code context window: system prompt and tools, CLAUDE.md and memory, the conversation, the files read and the tool results, then the new token. A bracket below: the new token weighs the whole context, it is one row of the attention matrix.">
+<rect x="2" y="44" width="1188" height="120" rx="16" class="cw-frame"/>
+<text x="12" y="30" class="lx-h">Claude Code context window: up to 1M tokens*</text>
+<rect x="12" y="56" width="190" height="96" rx="12" class="ft-st"/><text x="107.0" y="98.0" class="ft-d">system prompt</text><text x="107.0" y="126.0" class="ft-s">and tools</text><rect x="214" y="56" width="210" height="96" rx="12" class="ft-st"/><text x="319.0" y="98.0" class="ft-d">CLAUDE.md</text><text x="319.0" y="126.0" class="ft-s">and memory</text><rect x="436" y="56" width="310" height="96" rx="12" class="ft-st"/><text x="591.0" y="98.0" class="ft-d">conversation</text><text x="591.0" y="126.0" class="ft-s">messages and replies</text><rect x="758" y="56" width="300" height="96" rx="12" class="ft-st"/><text x="908.0" y="98.0" class="ft-d">files read</text><text x="908.0" y="126.0" class="ft-s">tool results</text><rect x="1070" y="56" width="110" height="96" rx="12" class="ft-st hot"/><text x="1125.0" y="98.0" class="ft-d in">new</text><text x="1125.0" y="126.0" class="ft-s in">token</text>
+<path d="M12 182 V194 H1180 V182" class="lx-br r"/><text x="596" y="224" class="lx-bl r">one row of the matrix: the new token weighs the whole context</text>
+</svg>
+
+<p class="var-foot">More context, longer rows: more computation and more diluted attention.</p>
+
+<p class="fn">* 1M on recent models (Opus 4.7 and later, Sonnet 5 and later), 200,000 on earlier ones (Claude Code documentation). The <code>/context</code> command shows how full it is.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Compaction
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: transformer, in the ellipses of “Not synonyms”">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e on"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t on">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
+</svg>
+
+<p class="rm-q">When the context fills up, Claude Code summarizes it and carries on.</p>
+
+<svg class="lx cw" viewBox="0 0 1192 340" role="img" aria-label="Before: the context window almost full, with system prompt and tools, CLAUDE.md, a long conversation, files and tool results. A separate request has the model write a summary. After: system prompt and tools, CLAUDE.md and memory reloaded from disk, the summary, the latest files, and free space.">
+<defs><marker id="cw1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
+<text x="12" y="26" class="lx-h prog">before: almost full</text>
+<rect x="12" y="40" width="190" height="86" rx="12" class="ft-st"/><text x="107.0" y="77.0" class="ft-d">system prompt</text><text x="107.0" y="105.0" class="ft-s">and tools</text><rect x="214" y="40" width="174" height="86" rx="12" class="ft-st"/><text x="301.0" y="77.0" class="ft-d">CLAUDE.md</text><text x="301.0" y="105.0" class="ft-s">and memory</text><rect x="400" y="40" width="538" height="86" rx="12" class="ft-st"/><text x="669.0" y="77.0" class="ft-d">long conversation</text><text x="669.0" y="105.0" class="ft-s">hours of messages, commands, attempts</text><rect x="950" y="40" width="230" height="86" rx="12" class="ft-st"/><text x="1065.0" y="90.0" class="ft-d">files and tools</text>
+<path d="M550 136 V196" class="lx-arc" marker-end="url(#cw1)"/><text x="574" y="174" class="lx-s">a separate request: the model writes a summary</text>
+<text x="12" y="234" class="lx-h">after</text>
+<rect x="12" y="246" width="190" height="86" rx="12" class="ft-st"/><text x="107.0" y="283.0" class="ft-d">system prompt</text><text x="107.0" y="311.0" class="ft-s">and tools</text><rect x="214" y="246" width="240" height="86" rx="12" class="ft-st soft"/><text x="334.0" y="283.0" class="ft-d">CLAUDE.md, memory</text><text x="334.0" y="311.0" class="ft-s">reloaded from disk</text><rect x="466" y="246" width="228" height="86" rx="12" class="ft-st hot"/><text x="580.0" y="283.0" class="ft-d in">summary</text><text x="580.0" y="311.0" class="ft-s in">written by the model</text><rect x="706" y="246" width="190" height="86" rx="12" class="ft-st"/><text x="801.0" y="283.0" class="ft-d">latest files</text><text x="801.0" y="311.0" class="ft-s">up to 5</text><rect x="908" y="246" width="272" height="86" rx="12" class="lx-chip base"/><text x="1044.0" y="296.0" class="ft-d free">free space</text>
+</svg>
+
+<p class="cw-cmd"><code>/compact focus on …</code> summarizes now · <code>/autocompact</code> moves the threshold · <code>/clear</code> starts from scratch</p>
+
+<p class="var-foot">A summary chooses what to keep: what must always stay goes in CLAUDE.md.*</p>
+
+<p class="fn">* The project-root CLAUDE.md, the memory and the rules without <code>paths:</code> are reloaded from disk; of the files read or edited, the 5 most recent come back (Claude Code documentation).</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Training
 
 <svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: LLM, in the ellipses of “Not synonyms”">

@@ -342,6 +342,11 @@
 .reveal .ft-h.in, .reveal .ft-d.in, .reveal .ft-s.in, .reveal .ft-r.in { fill: var(--bg); }
 .reveal .ft-link { stroke: var(--accent-2); stroke-width: 2.5; stroke-dasharray: 6 4; }
 .reveal svg.lx.cx { max-width: 880px; }  /* «Continua il testo»: viewBox stretto sul disegno, così è centrato */
+.reveal svg.lx.cw { max-width: 1120px; margin-top: 0.3em; }  /* «Context window» e «Compattazione»: la barra del contesto */
+.reveal .cw-frame { fill: none; stroke: var(--accent-2); stroke-width: 3; }
+.reveal .ft-d.free { fill: var(--muted); }  /* lo spazio libero dopo la compattazione: fuori, tratteggiato */
+.reveal .cw-cmd { margin: 0.3em 0 0; font-size: 0.5em; color: var(--text); }
+.reveal .cw-cmd code { font-size: 1em; color: var(--accent-2); font-weight: 700; }
 /* «Fine tuning» (la fine del prompt): il modello base che non si ferma finisce nel chip «∞», rosso (--mark: l'errore);
    sotto i token speciali la loro funzione («qui finisce la domanda», «qui si ferma») */
 .reveal .lx-chip.inf { fill: var(--mark); stroke: var(--mark); }
