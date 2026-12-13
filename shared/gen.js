@@ -226,7 +226,7 @@ window.LocalGen = {
               const best = topK(logits);
               steps.push(best.map(([id, p]) => [tokenizer.decode([id]), p]));
               const k = steps.length - 1;
-              const chip = el('span');
+              const chip = el('span', (tokenizer.all_special_ids || []).includes(best[0][0]) ? 'end' : '');  // fine risposta: chip tratteggiato
               chip.append(el('b', '', show(steps[k][0][0])), el('i', '', String(best[0][0])));
               chip.addEventListener('click', () => select(k));
               answer.append(chip);
@@ -242,7 +242,7 @@ window.LocalGen = {
           status.textContent = `${tr('Errore', 'Error')}: ${e.message || e}`;
         } finally {
           busy = false;
-          run.disabled = false;
+          setReady(!!ready[m.repo]);  // «Rispondi» resta attivo solo se il modello è caricato
           trigger.disabled = false;
         }
       });

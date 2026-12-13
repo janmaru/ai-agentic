@@ -938,7 +938,7 @@
 .reveal .gen-trigger:hover { background: var(--accent-2-soft); }
 .reveal .gen-trigger:disabled { opacity: 0.6; cursor: wait; }
 .reveal .gen-caret { color: var(--muted); font-size: 0.8em; }
-.reveal .gen-pop { position: absolute; top: calc(100% + 0.3em); left: 0; z-index: 20; min-width: 26em; padding: 0.3em; background: var(--bg); border: 1px solid var(--muted); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15); outline: none; }
+.reveal .gen-pop { position: absolute; top: calc(100% + 0.3em); left: 0; z-index: 20; min-width: 26em; padding: 0.3em; background: var(--bg); border: 1px solid var(--muted); border-radius: 10px; box-shadow: 0 6px 24px color-mix(in srgb, var(--text) 15%, transparent); outline: none; }
 .reveal .gen-pop[hidden] { display: none; }
 .reveal .gen-row { display: grid; grid-template-columns: 1em minmax(0, 1fr) auto 4.5em; gap: 0.8em; align-items: center; padding: 0.25em 0.6em; border-radius: 6px; cursor: pointer; white-space: nowrap; }
 .reveal .gen-row.hi { background: var(--accent-2-soft); }
@@ -951,3 +951,5 @@
 .reveal .live-actions .gen-get { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
 .reveal .live-actions .gen-get.done { background: var(--accent-2-soft); color: var(--accent-2); opacity: 1; cursor: default; }
 .reveal .live-actions .live-run:disabled:not(.done) { cursor: not-allowed; }
+.reveal .tok-chips.tok-ids.gen-out span.end { border-style: dashed; }
+.reveal .tok-chips.tok-ids.gen-out span.end:not(.on) { background: var(--bg); }  /* token speciale di fine risposta (<|im_end|>) */

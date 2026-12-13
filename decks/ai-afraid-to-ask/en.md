@@ -1179,6 +1179,8 @@ Note: It reconciles with the previous page: the same concept, reached from each 
 
 <p class="below">About 200,000 tokens for every language: same piece, same number.</p>
 
+<p class="fn">␣ = space: it is part of the token.</p>
+
 Note: There is no model per language and no translator at the end: one training run on mixed text, one token vocabulary. At each step the model picks the next token among all of them, in any language: if the context is Italian, the most likely ones are Italian. OpenAI's open o200k_base tokenizer, as an example: Claude's is not public. For Llama 2, about 90% of the training data was English.
 
 <!-- tags: all -->
@@ -1396,10 +1398,10 @@ Note: The answer to take home, also for a client: the model doesn't translate, i
 
 <div class="quotes">
   <div class="qt c0">“It can't even count.”</div>
-  <div class="qt c3">“It's a bug: they'll fix it.”</div>
+  <div class="qt c3">“It's a bug: they'll fix&nbsp;it.”</div>
 </div>
 
-<p class="fn">* The answer of many chatbots in 2024, which went viral. There are three r's.</p>
+<p class="fn">* “There are 2.” was the answer of many chatbots in 2024, which went viral. There are three r's.</p>
 
 Note: The “strawberry” test went viral in 2024: many chatbots answered that there are two r's. Ask the audience: who has tried it? Why does it get it wrong?
 
@@ -1538,9 +1540,9 @@ Note: The vocabulary is a fixed list of pieces of text, each with its number: th
 </div>
 
 <div class="takeaways vocab-tk">
-  <div class="tk"><b>1</b><span>The space is part of the piece: “␣strawberry” is in the list, “strawberry” is built from pieces. <span class="key">Same list, different sequences.</span></span></div>
-  <div class="tk"><b>2</b><span>Qwen receives <span class="key hit">72600</span>, not ten letters. It picks the most likely number: 2 (39.1%); 3 is second (22.5%).</span></div>
-  <div class="tk"><b>3</b><span>Written with separate letters, each r is the same token, <span class="key same">435</span>: now they can be counted.</span></div>
+  <div class="tk"><b>1</b><span>The space is part of the piece: <span class="key">same list, different sequences.</span></span></div>
+  <div class="tk"><b>2</b><span>Qwen receives <span class="key hit">72600</span>, not ten letters: it picks 2 (39.1%), 3 is second (22.5%).</span></div>
+  <div class="tk"><b>3</b><span>With separate letters each r is <span class="key same">435</span>: they can be counted.</span></div>
 </div>
 
 Note: The space is part of the piece: that is why the same word can become one token or several pieces, always from the same list. In the question Qwen receives a single number, 72600: to count the r's it would have to know, from training, how that token is spelled, and it cannot do it well; it picks the most likely number, 2, with 3 in second place. If the word is written with separate letters, each letter is a token, and the three r's are three times the same number, 435. That is why it works to ask the model to first write the word letter by letter, and then count. Or to use a tool, as in question 3: a program that counts.
@@ -1569,7 +1571,7 @@ print(f"count: {count_r}, positions (1-based): {positions}")
 
 <p class="below">“In strawberry there are <b>3</b> r's (3rd, 8th and 9th positions).”</p>
 
-<p class="fn">* Gemini from the web app, the author's test: code, output and answer as the app shows them.</p>
+<p class="fn">* Gemini from the web app, the author's test, asked in Italian: code and output as the app shows them, answer translated.</p>
 
 Note: Gemini does not infer the count from the tokens: it writes four lines of Python that count the r's and find their positions, runs them and reports the result. It is the agency of question 3 applied to letters, and the “a tool” remedy of the closing: the program does the counting, and it will always give 3.
 

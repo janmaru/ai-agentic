@@ -1169,6 +1169,8 @@ Note: Riconcilia con la pagina prima: lo stesso concetto, raggiunto da ogni ling
 
 <p class="below">Circa 200.000 token per tutte le lingue: stesso pezzo, stesso numero.</p>
 
+<p class="fn">␣ = spazio: fa parte del token.</p>
+
 Note: Non c'è un modello per lingua né un traduttore in fondo: un solo addestramento su testi misti, un solo vocabolario di token. A ogni passo il modello sceglie il token successivo tra tutti, di qualunque lingua: se il contesto è italiano, i più probabili sono italiani. Tokenizer o200k_base di OpenAI, aperto, come esempio: quello di Claude non è pubblico. Per Llama 2 il 90% circa dei dati di addestramento era in inglese.
 
 <!-- tags: all -->
@@ -1389,7 +1391,7 @@ Note: La risposta da portare a casa, anche per un cliente: il modello non traduc
   <div class="qt c3">«È un bug: lo correggeranno.»</div>
 </div>
 
-<p class="fn">* La risposta di molti chatbot nel 2024, diventata virale. Le «r» sono tre.</p>
+<p class="fn">* «Sono 2.» è la risposta di molti chatbot nel 2024, diventata virale. Le «r» sono tre.</p>
 
 Note: Il test di «strawberry» è diventato virale nel 2024: molti chatbot rispondevano che le «r» sono due. Chiedere al pubblico: chi l'ha provato? Perché sbaglia?
 
@@ -1528,9 +1530,9 @@ Note: Il vocabolario è una lista fissa di pezzi di testo, ognuno con il suo num
 </div>
 
 <div class="takeaways vocab-tk">
-  <div class="tk"><b>1</b><span>Lo spazio fa parte del pezzo: «␣strawberry» è nella lista, «strawberry» si compone a pezzi. <span class="key">Stessa lista, sequenze diverse.</span></span></div>
-  <div class="tk"><b>2</b><span>Qwen riceve <span class="key hit">72600</span>, non dieci lettere. Sceglie il numero più probabile: 2 (39,1%); il 3 è secondo (22,5%).</span></div>
-  <div class="tk"><b>3</b><span>Scritta con le lettere separate, ogni «r» è lo stesso token, <span class="key same">435</span>: ora si possono contare.</span></div>
+  <div class="tk"><b>1</b><span>Lo spazio fa parte del pezzo: <span class="key">stessa lista, sequenze diverse.</span></span></div>
+  <div class="tk"><b>2</b><span>Qwen riceve <span class="key hit">72600</span>, non dieci lettere: sceglie 2 (39,1%), il 3 è secondo (22,5%).</span></div>
+  <div class="tk"><b>3</b><span>Con le lettere separate ogni «r» è <span class="key same">435</span>: si possono contare.</span></div>
 </div>
 
 Note: Lo spazio fa parte del pezzo: per questo la stessa parola può diventare un token o più pezzi, sempre dalla stessa lista. Nella domanda Qwen riceve un solo numero, 72600: per contare le «r» dovrebbe sapere, dall'addestramento, come si scrive quel token, e non lo sa fare bene; sceglie il numero più probabile, 2, con il 3 al secondo posto. Se la parola è scritta con le lettere separate, ogni lettera è un token, e le tre «r» sono tre volte lo stesso numero, 435. Per questo funziona chiedere al modello di scrivere prima la parola lettera per lettera, e poi contare. Oppure di usare uno strumento, come nella domanda 3: un programma che conta.
@@ -1557,7 +1559,7 @@ print(f"count: {count_r}, positions (1-based): {positions}")
 
 </div>
 
-<p class="below">«In strawberry ci sono <b>3</b> lettere «r» (3ª, 8ª e 9ª posizione).»</p>
+<p class="below">«In strawberry ci sono <b>3</b> lettere “r” (3ª, 8ª e 9ª posizione).»</p>
 
 <p class="fn">* Gemini dall'app web, prova dell'autore: codice, output e risposta come li mostra l'app.</p>
 
