@@ -344,9 +344,21 @@
 .reveal svg.lx.cx { max-width: 880px; }  /* «Continua il testo»: viewBox stretto sul disegno, così è centrato */
 .reveal svg.lx.cw { max-width: 1120px; margin-top: 0.3em; }  /* «Context window» e «Compattazione»: la barra del contesto */
 .reveal .cw-frame { fill: none; stroke: var(--accent-2); stroke-width: 3; }
-.reveal .ft-d.free { fill: var(--muted); }  /* lo spazio libero dopo la compattazione: fuori, tratteggiato */
-.reveal .cw-cmd { margin: 0.3em 0 0; font-size: 0.5em; color: var(--text); }
-.reveal .cw-cmd code { font-size: 1em; color: var(--accent-2); font-weight: 700; }
+/* «Compattazione»: la barra del contesto che si riempie fino alla soglia, la rotella, poi la barra quasi vuota */
+.reveal .cw-blk { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2; }
+.reveal .cw-lab { fill: var(--muted); font-size: 16px; font-weight: 700; text-anchor: middle; }
+.reveal .cw-lab.st { text-anchor: start; }
+.reveal .cw-in { fill: var(--bg); font-size: 19px; font-weight: 800; text-anchor: middle; }
+.reveal .cw-free { fill: var(--muted); font-size: 19px; font-weight: 700; text-anchor: middle; }
+.reveal .cw-pct { fill: var(--accent-2); font-size: 30px; font-weight: 800; text-anchor: end; }
+.reveal .cw-thr { fill: none; stroke: var(--mark); stroke-width: 3; stroke-dasharray: 6 4; }
+.reveal .cw-thr-l { fill: var(--mark); font-size: 16px; font-weight: 700; text-anchor: middle; }
+.reveal .cw-done { text-anchor: middle; }
+.reveal .cw-spin-bg { fill: none; stroke: var(--accent-2-soft); stroke-width: 6; }
+.reveal .cw-spin-arc { fill: none; stroke: var(--accent-2); stroke-width: 6; stroke-linecap: round; }
+.reveal .cw-spin { transform-box: fill-box; transform-origin: center; animation: cw-spin 1s linear infinite; }
+@keyframes cw-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .reveal .cw-spin { animation: none; } }
 /* «Fine tuning» (la fine del prompt): il modello base che non si ferma finisce nel chip «∞», rosso (--mark: l'errore);
    sotto i token speciali la loro funzione («qui finisce la domanda», «qui si ferma») */
 .reveal .lx-chip.inf { fill: var(--mark); stroke: var(--mark); }

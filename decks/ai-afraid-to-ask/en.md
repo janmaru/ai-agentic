@@ -535,22 +535,22 @@ Note: They are not synonyms: each term sits inside the previous one. AI is the w
 <text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
 </svg>
 
-<p class="rm-q">When the context fills up, Claude Code summarizes it and carries on.</p>
+<p class="rm-q">At the threshold, Claude Code summarizes the context and carries on.</p>
 
-<svg class="lx cw" viewBox="0 0 1192 340" role="img" aria-label="Before: the context window almost full, with system prompt and tools, CLAUDE.md, a long conversation, files and tool results. A separate request has the model write a summary. After: system prompt and tools, CLAUDE.md and memory reloaded from disk, the summary, the latest files, and free space.">
-<defs><marker id="cw1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
-<text x="12" y="26" class="lx-h prog">before: almost full</text>
-<rect x="12" y="40" width="190" height="86" rx="12" class="ft-st"/><text x="107.0" y="77.0" class="ft-d">system prompt</text><text x="107.0" y="105.0" class="ft-s">and tools</text><rect x="214" y="40" width="174" height="86" rx="12" class="ft-st"/><text x="301.0" y="77.0" class="ft-d">CLAUDE.md</text><text x="301.0" y="105.0" class="ft-s">and memory</text><rect x="400" y="40" width="538" height="86" rx="12" class="ft-st"/><text x="669.0" y="77.0" class="ft-d">long conversation</text><text x="669.0" y="105.0" class="ft-s">hours of messages, commands, attempts</text><rect x="950" y="40" width="230" height="86" rx="12" class="ft-st"/><text x="1065.0" y="90.0" class="ft-d">files and tools</text>
-<path d="M550 136 V196" class="lx-arc" marker-end="url(#cw1)"/><text x="574" y="174" class="lx-s">a separate request: the model writes a summary</text>
-<text x="12" y="234" class="lx-h">after</text>
-<rect x="12" y="246" width="190" height="86" rx="12" class="ft-st"/><text x="107.0" y="283.0" class="ft-d">system prompt</text><text x="107.0" y="311.0" class="ft-s">and tools</text><rect x="214" y="246" width="240" height="86" rx="12" class="ft-st soft"/><text x="334.0" y="283.0" class="ft-d">CLAUDE.md, memory</text><text x="334.0" y="311.0" class="ft-s">reloaded from disk</text><rect x="466" y="246" width="228" height="86" rx="12" class="ft-st hot"/><text x="580.0" y="283.0" class="ft-d in">summary</text><text x="580.0" y="311.0" class="ft-s in">written by the model</text><rect x="706" y="246" width="190" height="86" rx="12" class="ft-st"/><text x="801.0" y="283.0" class="ft-d">latest files</text><text x="801.0" y="311.0" class="ft-s">up to 5</text><rect x="908" y="246" width="272" height="86" rx="12" class="lx-chip base"/><text x="1044.0" y="296.0" class="ft-d free">free space</text>
+<svg class="lx cw" viewBox="0 0 1192 260" role="img" aria-label="A bar of the context used fills up: system prompt, CLAUDE.md and many blocks of conversation, up to 93%, close to the threshold. On the first click compaction starts: the model writes a summary. On the second click the bar drops to 30%: system prompt, CLAUDE.md, the summary, the latest files and plenty of free space.">
+<text x="20" y="44" class="lx-h">context used</text>
+<rect x="12" y="60" width="1168" height="70" rx="14" class="cw-frame"/>
+<rect x="20" y="70" width="76.6" height="50" rx="8" class="ft-st"/><text x="20" y="152" class="cw-lab st">system and CLAUDE.md</text>
+<rect x="100.6" y="70" width="76.70000000000002" height="50" rx="8" class="ft-st"/>
+<g class="fragment fade-out" data-fragment-index="2"><rect x="181.3" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="246.7" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="312.2" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="377.6" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="443.0" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="508.5" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="573.9" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="639.4" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="704.8" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="770.2" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="835.7" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="901.1" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="966.5" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="1032.0" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><text x="636.35" y="152" class="cw-lab">conversation, commands, files read: it grows at every step</text><text x="1172" y="44" class="cw-pct">93%</text></g>
+<path d="M1114.4 54 V136" class="cw-thr"/><text x="1114.4" y="152" class="cw-thr-l">threshold</text>
+<g class="fragment fade-in-then-out" data-fragment-index="1"><g class="cw-spin"><circle cx="330" cy="222" r="22" class="cw-spin-bg"/><path d="M330 200 A22 22 0 0 1 352 222" class="cw-spin-arc"/></g><text x="368" y="230" class="lx-s">compaction: a separate request, the model writes the summary</text></g>
+<g class="fragment" data-fragment-index="2"><rect x="181.3" y="70" width="111.19999999999999" height="50" rx="8" class="ft-st hot"/><text x="236.9" y="102" class="cw-in">summary</text><rect x="296.5" y="70" width="65.10000000000002" height="50" rx="8" class="cw-blk"/><text x="329.05" y="152" class="cw-lab">latest files</text><rect x="365.6" y="70" width="806.4" height="50" rx="8" class="lx-chip base"/><text x="768.8" y="102" class="cw-free">free space</text><text x="1172" y="44" class="cw-pct">30%</text><text x="596" y="230" class="lx-s cw-done">✓ it carries on, with an almost empty context</text></g>
 </svg>
-
-<p class="cw-cmd"><code>/compact focus on …</code> summarizes now · <code>/autocompact</code> moves the threshold · <code>/clear</code> starts from scratch</p>
 
 <p class="var-foot">A summary chooses what to keep: what must always stay goes in CLAUDE.md.*</p>
 
-<p class="fn">* The project-root CLAUDE.md, the memory and the rules without <code>paths:</code> are reloaded from disk; of the files read or edited, the 5 most recent come back (Claude Code documentation).</p>
+<p class="fn">* After compaction CLAUDE.md and the memory are reloaded from disk, and the latest 5 files come back. <code>/compact</code> starts it by hand, <code>/autocompact</code> moves the threshold (Claude Code documentation). Indicative percentages.</p>
 
 <!-- tags: all -->
 

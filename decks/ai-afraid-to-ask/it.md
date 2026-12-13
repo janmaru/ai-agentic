@@ -533,22 +533,22 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
 </svg>
 
-<p class="rm-q">Quando il contesto si riempie, Claude Code lo riassume e continua.</p>
+<p class="rm-q">Alla soglia, Claude Code riassume il contesto e continua.</p>
 
-<svg class="lx cw" viewBox="0 0 1192 340" role="img" aria-label="Prima: la context window quasi piena, con system prompt e strumenti, CLAUDE.md, una conversazione lunga, file e risultati dei tool. Una richiesta a parte fa scrivere al modello un riassunto. Dopo: system prompt e strumenti, CLAUDE.md e memoria riletti da disco, il riassunto, gli ultimi file, e spazio libero.">
-<defs><marker id="cw1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
-<text x="12" y="26" class="lx-h prog">prima: quasi piena</text>
-<rect x="12" y="40" width="190" height="86" rx="12" class="ft-st"/><text x="107.0" y="77.0" class="ft-d">system prompt</text><text x="107.0" y="105.0" class="ft-s">e strumenti</text><rect x="214" y="40" width="174" height="86" rx="12" class="ft-st"/><text x="301.0" y="77.0" class="ft-d">CLAUDE.md</text><text x="301.0" y="105.0" class="ft-s">e memoria</text><rect x="400" y="40" width="538" height="86" rx="12" class="ft-st"/><text x="669.0" y="77.0" class="ft-d">conversazione lunga</text><text x="669.0" y="105.0" class="ft-s">ore di messaggi, comandi, tentativi</text><rect x="950" y="40" width="230" height="86" rx="12" class="ft-st"/><text x="1065.0" y="90.0" class="ft-d">file e tool</text>
-<path d="M550 136 V196" class="lx-arc" marker-end="url(#cw1)"/><text x="574" y="174" class="lx-s">una richiesta a parte: il modello scrive un riassunto</text>
-<text x="12" y="234" class="lx-h">dopo</text>
-<rect x="12" y="246" width="190" height="86" rx="12" class="ft-st"/><text x="107.0" y="283.0" class="ft-d">system prompt</text><text x="107.0" y="311.0" class="ft-s">e strumenti</text><rect x="214" y="246" width="240" height="86" rx="12" class="ft-st soft"/><text x="334.0" y="283.0" class="ft-d">CLAUDE.md, memoria</text><text x="334.0" y="311.0" class="ft-s">riletti da disco</text><rect x="466" y="246" width="228" height="86" rx="12" class="ft-st hot"/><text x="580.0" y="283.0" class="ft-d in">riassunto</text><text x="580.0" y="311.0" class="ft-s in">scritto dal modello</text><rect x="706" y="246" width="190" height="86" rx="12" class="ft-st"/><text x="801.0" y="283.0" class="ft-d">ultimi file</text><text x="801.0" y="311.0" class="ft-s">fino a 5</text><rect x="908" y="246" width="272" height="86" rx="12" class="lx-chip base"/><text x="1044.0" y="296.0" class="ft-d free">spazio libero</text>
+<svg class="lx cw" viewBox="0 0 1192 260" role="img" aria-label="Una barra del contesto usato si riempie: system prompt, CLAUDE.md e tanti blocchi di conversazione, fino al 93%, vicino alla soglia. Al primo clic parte la compattazione: il modello scrive un riassunto. Al secondo clic la barra scende al 30%: system prompt, CLAUDE.md, il riassunto, gli ultimi file e tanto spazio libero.">
+<text x="20" y="44" class="lx-h">contesto usato</text>
+<rect x="12" y="60" width="1168" height="70" rx="14" class="cw-frame"/>
+<rect x="20" y="70" width="76.6" height="50" rx="8" class="ft-st"/><text x="20" y="152" class="cw-lab st">system e CLAUDE.md</text>
+<rect x="100.6" y="70" width="76.70000000000002" height="50" rx="8" class="ft-st"/>
+<g class="fragment fade-out" data-fragment-index="2"><rect x="181.3" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="246.7" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="312.2" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="377.6" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="443.0" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="508.5" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="573.9" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="639.4" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="704.8" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="770.2" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="835.7" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="901.1" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="966.5" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><rect x="1032.0" y="70" width="59.4" height="50" rx="8" class="cw-blk"/><text x="636.35" y="152" class="cw-lab">conversazione, comandi, file letti: cresce a ogni passo</text><text x="1172" y="44" class="cw-pct">93%</text></g>
+<path d="M1114.4 54 V136" class="cw-thr"/><text x="1114.4" y="152" class="cw-thr-l">soglia</text>
+<g class="fragment fade-in-then-out" data-fragment-index="1"><g class="cw-spin"><circle cx="330" cy="222" r="22" class="cw-spin-bg"/><path d="M330 200 A22 22 0 0 1 352 222" class="cw-spin-arc"/></g><text x="368" y="230" class="lx-s">compattazione: una richiesta a parte, il modello scrive il riassunto</text></g>
+<g class="fragment" data-fragment-index="2"><rect x="181.3" y="70" width="111.19999999999999" height="50" rx="8" class="ft-st hot"/><text x="236.9" y="102" class="cw-in">riassunto</text><rect x="296.5" y="70" width="65.10000000000002" height="50" rx="8" class="cw-blk"/><text x="329.05" y="152" class="cw-lab">ultimi file</text><rect x="365.6" y="70" width="806.4" height="50" rx="8" class="lx-chip base"/><text x="768.8" y="102" class="cw-free">spazio libero</text><text x="1172" y="44" class="cw-pct">30%</text><text x="596" y="230" class="lx-s cw-done">✓ si continua, con il contesto quasi vuoto</text></g>
 </svg>
-
-<p class="cw-cmd"><code>/compact focus on …</code> riassume ora · <code>/autocompact</code> sposta la soglia · <code>/clear</code> riparte da zero</p>
 
 <p class="var-foot">Un riassunto sceglie cosa tenere: ciò che deve restare sempre va in CLAUDE.md.*</p>
 
-<p class="fn">* Si rileggono da disco il CLAUDE.md della radice, la memoria e le regole senza <code>paths:</code>; dei file letti o modificati tornano i 5 più recenti (documentazione di Claude Code).</p>
+<p class="fn">* Dopo la compattazione si rileggono da disco CLAUDE.md e memoria, e tornano gli ultimi 5 file. <code>/compact</code> la lancia a mano, <code>/autocompact</code> sposta la soglia (documentazione di Claude Code). Percentuali indicative.</p>
 
 <!-- tags: all -->
 
