@@ -14,6 +14,7 @@
   <div><b>02</b>Risponde alle domande?</div>
   <div><b>03</b>Sa fare una moltiplicazione?</div>
   <div><b>04</b>In che lingua pensa?</div>
+  <div><b>05</b>Quante «r» in strawberry?</div>
 </div>
 
 <!-- tags: all -->
@@ -1162,8 +1163,8 @@ Note: Riconcilia con la pagina prima: lo stesso concetto, raggiunto da ogni ling
 
 <div class="card solo tok-cmp big">
   <div class="card-title">La stessa risposta, token per token <span class="muted">· o200k_base, esempio</span></div>
-  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-it.svg" alt="">Italiano</span><div class="tok-chips tok-ids"><span><b>E</b><i>36</i></span><span><b>cco</b><i>48819</i></span><span><b> la</b><i>557</i></span><span><b> funzione</b><i>164999</i></span><span class="same"><b> in</b><i>306</i></span><span class="same"><b> Python</b><i>26534</i></span><span class="same"><b>.</b><i>13</i></span></div><b>7</b></div>
-  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-gb.svg" alt="">Inglese</span><div class="tok-chips tok-ids"><span><b>Here</b><i>12253</i></span><span><b> is</b><i>382</i></span><span><b> the</b><i>290</i></span><span><b> function</b><i>1114</i></span><span class="same"><b> in</b><i>306</i></span><span class="same"><b> Python</b><i>26534</i></span><span class="same"><b>.</b><i>13</i></span></div><b>7</b></div>
+  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-it.svg" alt="">Italiano</span><div class="tok-chips tok-ids"><span><b>E</b><i>36</i></span><span><b>cco</b><i>48819</i></span><span><b>␣la</b><i>557</i></span><span><b>␣funzione</b><i>164999</i></span><span class="same"><b>␣in</b><i>306</i></span><span class="same"><b>␣Python</b><i>26534</i></span><span class="same"><b>.</b><i>13</i></span></div><b>7</b></div>
+  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-gb.svg" alt="">Inglese</span><div class="tok-chips tok-ids"><span><b>Here</b><i>12253</i></span><span><b>␣is</b><i>382</i></span><span><b>␣the</b><i>290</i></span><span><b>␣function</b><i>1114</i></span><span class="same"><b>␣in</b><i>306</i></span><span class="same"><b>␣Python</b><i>26534</i></span><span class="same"><b>.</b><i>13</i></span></div><b>7</b></div>
 </div>
 
 <p class="below">Circa 200.000 token per tutte le lingue: stesso pezzo, stesso numero.</p>
@@ -1177,20 +1178,20 @@ Note: Non c'è un modello per lingua né un traduttore in fondo: un solo addestr
 <!-- .slide: class="real" -->
 ## Dal carattere ai byte
 
-<p class="rm-q">Un byte va da 0 a 255 (00-FF): UTF-8 ne usa uno solo fino a 127, poi 2, 3 o 4.</p>
+<p class="rm-q">Un byte va da 0 a 255 (00-FF).</p>
 
 <div class="utf8">
 
-| Carattere | Numero Unicode | Byte UTF-8 (esadecimali) |
+| Carattere | Numero Unicode | Byte UTF-8 (esadecimali e bit) |
 |:---:|:---:|:---|
-| a | 97 | <span class="bt">61</span> |
-| è | 232 | <span class="bt">C3</span> <span class="bt">A8</span> |
-| 我 | 25105 | <span class="bt">E6</span> <span class="bt">88</span> <span class="bt">91</span> |
-| 饿 | 39295 | <span class="bt">E9</span> <span class="bt">A5</span> <span class="bt">BF</span> |
+| <span class="lo">a</span> | 97 | <span class="bt bits">61<small><u>0</u>1100001</small></span> |
+| è | 232 | <span class="bt bits">C3<small><u>110</u>00011</small></span> <span class="bt bits">A8<small><u>10</u>101000</small></span> |
+| 我 | 25105 | <span class="bt bits">E6<small><u>1110</u>0110</small></span> <span class="bt bits">88<small><u>10</u>001000</small></span> <span class="bt bits">91<small><u>10</u>010001</small></span> |
+| 饿 | 39295 | <span class="bt bits">E9<small><u>1110</u>1001</small></span> <span class="bt bits">A5<small><u>10</u>100101</small></span> <span class="bt bits">BF<small><u>10</u>111111</small></span> |
 
 </div>
 
-<p class="below">Il tokenizer non vede caratteri: vede solo byte.</p>
+<p class="below utf8-rule">I primi bit fanno da segnale: <b>0</b> = byte solo, restano 7 bit, quindi fino a 127 (<span class="lo">in rosso</span>).<br>Il tokenizer non vede caratteri: vede solo byte.</p>
 
 Note: Prima di parlare di token: come si scrive un testo nel computer. Unicode dà un numero a ogni carattere di ogni lingua (a = 97, è = 232, 我 = 25105, 饿 = 39295). Il file però è fatto di byte, e un byte va da 0 a 255. UTF-8, la codifica usata quasi ovunque, usa un byte solo per i numeri da 0 a 127 (le lettere inglesi, i numeri, la punteggiatura); per gli altri usa 2, 3 o 4 byte, perché una parte di ogni byte serve a dire quanti byte compongono il carattere: 2 per le lettere accentate (è = 232 → C3 A8), 3 per i caratteri cinesi. Il tokenizer lavora su questi byte, non sui caratteri.
 
@@ -1203,9 +1204,9 @@ Note: Prima di parlare di token: come si scrive un testo nel computer. Unicode d
 
 <div class="card solo tok-cmp langs">
   <div class="card-title">o200k_base: pezzo e numero</div>
-  <div class="tok-pair"><span class="tok-who">Italiano</span><div class="tok-chips tok-ids"><span><b>per</b><i>543</i></span><span><b>ché</b><i>27299</i></span><span><b> è</b><i>6272</i></span><span><b> già</b><i>56554</i></span><span><b> così</b><i>59440</i></span></div></div>
-  <div class="tok-pair"><span class="tok-who">Hindi</span><div class="tok-chips tok-ids"><span><b>म</b><i>1637</i></span><span><b>ुझे</b><i>45001</i></span><span><b> भू</b><i>124274</i></span><span><b>ख</b><i>6087</i></span><span><b> लगी</b><i>101063</i></span><span><b> है</b><i>2487</i></span></div></div>
-  <div class="tok-pair"><span class="tok-who">Urdu</span><div class="tok-chips tok-ids"><span><b>مج</b><i>95524</i></span><span><b>ھے</b><i>68133</i></span><span><b> بھ</b><i>42082</i></span><span><b>وک</b><i>78831</i></span><span><b> ل</b><i>1358</i></span><span><b>گی</b><i>15685</i></span><span><b> ہے</b><i>6825</i></span></div></div>
+  <div class="tok-pair"><span class="tok-who">Italiano</span><div class="tok-chips tok-ids"><span><b>per</b><i>543</i></span><span><b>ché</b><i>27299</i></span><span><b>␣è</b><i>6272</i></span><span><b>␣già</b><i>56554</i></span><span><b>␣così</b><i>59440</i></span></div></div>
+  <div class="tok-pair"><span class="tok-who">Hindi</span><div class="tok-chips tok-ids"><span><b>म</b><i>1637</i></span><span><b>ुझे</b><i>45001</i></span><span><b>␣भू</b><i>124274</i></span><span><b>ख</b><i>6087</i></span><span><b>␣लगी</b><i>101063</i></span><span><b>␣है</b><i>2487</i></span></div></div>
+  <div class="tok-pair"><span class="tok-who">Urdu</span><div class="tok-chips tok-ids"><span><b>مج</b><i>95524</i></span><span><b>ھے</b><i>68133</i></span><span><b>␣بھ</b><i>42082</i></span><span><b>وک</b><i>78831</i></span><span><b>␣ل</b><i>1358</i></span><span><b>گی</b><i>15685</i></span><span><b>␣ہے</b><i>6825</i></span></div></div>
   <div class="tok-pair callout-row"><span class="tok-who">Cinese</span><div class="tok-chips tok-ids"><span><b>我</b><i>7522</i></span><span class="byte"><b>E9</b><i>165</i></span><span class="byte hl"><b>A5 BF</b><i>12297</i><em class="callout">↑ come in 西 («ovest»): frequente, un token</em></span><span><b>了</b><i>4531</i></span></div></div>
   <div class="tok-pair callout-row"><span class="tok-who">鱻 (raro)</span><div class="tok-chips tok-ids"><div class="grp"><span class="byte"><b>E9</b><i>165</i></span><span class="byte"><b>B1</b><i>109</i></span><span class="byte"><b>BB</b><i>119</i></span><em class="callout">↑ un carattere, tre token: nessuna coppia frequente</em></div></div></div>
 </div>
@@ -1221,8 +1222,8 @@ Note: Lo stesso vocabolario di 200.019 token per tutte le scritture: lettere acc
 
 <div class="card solo tok-cmp big c9">
   <div class="card-title">Controlla che l'autenticazione funzioni correttamente.</div>
-  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-it.svg" alt=""><span>Italiano<br><small class="yr">2024</small></span></span><div class="tok-chips mech"><span>Cont</span><span>roll</span><span>a</span><span> che</span><span> l</span><span>'aut</span><span>entic</span><span>azione</span><span> fun</span><span>zioni</span><span> corre</span><span>tt</span><span>amente</span><span>.</span></div><b>14</b></div>
-  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-gb.svg" alt=""><span>Inglese<br><small class="yr">2024</small></span></span><div class="tok-chips mech"><span>Check</span><span> that</span><span> authentication</span><span> works</span><span> correctly</span><span>.</span></div><b>6</b></div>
+  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-it.svg" alt=""><span>Italiano<br><small class="yr">2024</small></span></span><div class="tok-chips mech"><span>Cont</span><span>roll</span><span>a</span><span>␣che</span><span>␣l</span><span>'aut</span><span>entic</span><span>azione</span><span>␣fun</span><span>zioni</span><span>␣corre</span><span>tt</span><span>amente</span><span>.</span></div><b>14</b></div>
+  <div class="tok-pair"><span class="tok-who"><img class="flag" src="img/flag-gb.svg" alt=""><span>Inglese<br><small class="yr">2024</small></span></span><div class="tok-chips mech"><span>Check</span><span>␣that</span><span>␣authentication</span><span>␣works</span><span>␣correctly</span><span>.</span></div><b>6</b></div>
   <div class="card-title sep">Esempio estremo: in media, su 4 frasi, l'italiano costa <b>il 15% in più</b></div>
 </div>
 
@@ -1371,6 +1372,225 @@ Note: L'esperimento è della ricerca di Anthropic «Tracing the thoughts of a la
 </div>
 
 Note: La risposta da portare a casa, anche per un cliente: il modello non traduce, lavora su concetti in gran parte condivisi tra le lingue; ma è addestrato soprattutto in inglese, quindi ha visto più esempi in inglese, e l'inglese è anche più sintetico (l'italiano costa circa il 15% di token in più). L'asterisco: la «lingua interna» inglese è misurata su modelli addestrati soprattutto in inglese, come Llama 2; nei modelli giapponesi (Swallow, LLM-jp) dentro compaiono sia il giapponese sia l'inglese (Zhong et al., ACL 2025), e in Qwen1.5 negli strati intermedi l'inglese non compare (Getting More from Less, EMNLP 2024). Conta la lingua su cui il modello ha imparato di più. Se la qualità in italiano conta, va misurata sul caso d'uso. Nel box le fonti da cui partire: la ricerca di Anthropic sui concetti condivisi, lo studio sugli strati intermedi di Llama 2, il modello gerarchico rivisto di Kroll e Stewart sui bilingui.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example q-open" data-section="5 · Quante R ci sono in strawberry?" -->
+## Quante <span class="r-hl">R</span> ci sono in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y? Sono 2.
+
+<div class="ex-corner q"><span>Domanda 5</span></div>
+
+<p class="rm-q">Le risposte più comuni:*</p>
+
+<div class="quotes">
+  <div class="qt c0">«Non sa nemmeno contare.»</div>
+  <div class="qt c3">«È un bug: lo correggeranno.»</div>
+</div>
+
+<p class="fn">* La risposta di molti chatbot nel 2024, diventata virale. Le «r» sono tre.</p>
+
+Note: Il test di «strawberry» è diventato virale nel 2024: molti chatbot rispondevano che le «r» sono due. Chiedere al pubblico: chi l'ha provato? Perché sbaglia?
+
+<!-- tags: all -->
+
+---
+
+## Il test di strawberry
+
+<p class="rm-q">Come lo immaginano in molti:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Prompt<br><span class="key">«st<span class="r-hl">r</span>awbe<span class="r-hl">r</span><span class="r-hl">r</span>y»</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Legge<br><span class="key">s·t·<span class="r-hl">r</span>·a·w·b·e·<span class="r-hl">r</span>·<span class="r-hl">r</span>·y</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Conta male</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Risposta<br><span class="key">«2»</span></div>
+</div>
+
+Note: Il mito: il modello legge la parola lettera per lettera, come noi, e poi conta male. Se fosse così, sarebbe davvero un difetto di conteggio. Nella pagina dopo vediamo cosa legge davvero.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## Un modello nel browser
+
+<div class="ex-corner"><span>Demo</span></div>
+
+<p class="rm-q">La stessa domanda, a un modello piccolo.*</p>
+
+<div class="gen"><span class="gen-prompt-src">How many r's are in strawberry?</span>
+<span class="gen-model" data-repo="onnx-community/Qwen2.5-0.5B-Instruct" data-dtype="q4f16" data-size="0,5 B" data-mb="483">Qwen2.5-0.5B</span>
+<span class="gen-model" data-repo="onnx-community/Qwen3-0.6B-ONNX" data-dtype="q4f16" data-size="0,6 B" data-mb="570" data-think="0">Qwen3-0.6B</span>
+<span class="gen-model" data-repo="HuggingFaceTB/SmolLM2-360M-Instruct" data-dtype="q4f16" data-size="360 M" data-mb="273">SmolLM2-360M</span></div>
+
+<p class="fn">* Modelli da 360 milioni a 0,6 miliardi di parametri, scelti dal menu: prendono sempre il token più probabile. Domanda in inglese: in italiano modelli così piccoli divagano.</p>
+
+Note: Il modello gira nel browser, senza server: si sceglie dal menu in alto (Qwen2.5-0.5B risponde 2, Qwen3-0.6B «two», SmolLM2-360M 4). Premere «Scarica modello» prima della presentazione (480 MB per Qwen2.5), poi resta nella cache. Premere «Rispondi»: i token compaiono uno alla volta; Qwen2.5 risponde 2. Cliccare il token «2»: il 3 era il secondo candidato, con poco più del 20%. Non ha contato: ha scelto il numero più probabile.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## Dove resta il modello
+
+<div class="ex-corner"><span>Demo</span></div>
+
+<p class="rm-q devt-path">F12 → Application → Cache storage</p>
+
+<div class="devt">
+  <div class="devt-tabs"><span>Elements</span><span>Console</span><span>Sources</span><span>Network</span><span>Performance</span><span>Memory</span><span class="on">Application</span><span>Security</span></div>
+  <div class="devt-body">
+    <div class="devt-side">
+      <div class="devt-h">Application</div>
+      <div>Manifest</div>
+      <div>Service workers</div>
+      <div>Storage</div>
+      <div class="devt-h">Storage</div>
+      <div>▸ Local storage</div>
+      <div>▸ Session storage</div>
+      <div>▸ Extension storage</div>
+      <div>IndexedDB</div>
+      <div>▸ Cookies</div>
+      <div class="open">▾ Cache storage</div>
+      <div class="sel">transformers-cache - http://localhost:8000</div>
+      <div>Storage buckets</div>
+    </div>
+    <div class="devt-main">
+      <div class="devt-origin">http://localhost:8000</div>
+      <div class="devt-table">
+        <div class="devt-row devt-th"><span>#</span><span>Name</span><span>Content-Length</span></div>
+        <div class="devt-row"><span>0</span><span>/HuggingFaceTB/SmolLM2-360M-Instruct/…/config.json</span><span>846</span></div>
+        <div class="devt-row"><span>1</span><span>/HuggingFaceTB/SmolLM2-360M-Instruct/…/generation_config.json</span><span>132</span></div>
+        <div class="devt-row hl"><span>2</span><span>/HuggingFaceTB/SmolLM2-360M-Instruct/…/onnx/model_q4f16.onnx</span><span>272737275</span></div>
+        <div class="devt-row"><span>3</span><span>/HuggingFaceTB/SmolLM2-360M-Instruct/…/tokenizer.json</span><span>0</span></div>
+        <div class="devt-row"><span>4</span><span>/HuggingFaceTB/SmolLM2-360M-Instruct/…/tokenizer_config.json</span><span>0</span></div>
+        <div class="devt-row"><span>5</span><span>/onnx-community/Qwen2.5-0.5B-Instruct/…/config.json</span><span>678</span></div>
+        <div class="devt-row"><span>6</span><span>/onnx-community/Qwen2.5-0.5B-Instruct/…/generation_config.json</span><span>242</span></div>
+        <div class="devt-row hl"><span>7</span><span>/onnx-community/Qwen2.5-0.5B-Instruct/…/onnx/model_q4f16.onnx</span><span>483003582</span></div>
+        <div class="devt-row"><span>8</span><span>/onnx-community/Qwen2.5-0.5B-Instruct/…/tokenizer.json</span><span>0</span></div>
+        <div class="devt-row"><span>9</span><span>/onnx-community/Qwen2.5-0.5B-Instruct/…/tokenizer_config.json</span><span>0</span></div>
+      </div>
+      <div class="devt-total">Total entries: 10</div>
+    </div>
+  </div>
+</div>
+
+<p class="below">Scaricato una volta, resta nel browser: lo ritrovano tutte le slide dello stesso indirizzo.*</p>
+
+<p class="fn">* F12 apre gli strumenti per sviluppatori (Chrome, Edge). Ogni indirizzo ha la sua cache: il deck inglese, su un'altra porta, lo riscarica.</p>
+
+Note: Aprire gli strumenti per sviluppatori con F12 (non F11: è lo schermo intero), scheda Application, a sinistra Cache storage, voce transformers-cache. Dentro ci sono i file scaricati da Hugging Face, per ogni modello provato: qui SmolLM2-360M e Qwen2.5-0.5B, dieci voci; i file grandi (272 e 483 MB) sono i modelli. Resta lì anche chiudendo il browser, finché non si cancellano i dati del sito. La cache è per indirizzo: tutte le slide del deck servite da localhost:8000 la condividono; il deck inglese su localhost:8001 ha la sua.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Cosa vede il modello
+
+<div class="card solo tok-cmp vocab-q">
+  <div class="card-title">La domanda per Qwen2.5, token per token</div>
+  <div class="tok-chips tok-ids"><span><b>How</b><i>4340</i></span><span><b>␣many</b><i>1657</i></span><span><b>␣r</b><i>435</i></span><span><b>'s</b><i>594</i></span><span><b>␣are</b><i>525</i></span><span><b>␣in</b><i>304</i></span><span class="same"><b>␣strawberry</b><i>72600</i></span><span><b>?</b><i>30</i></span></div>
+</div>
+
+<div class="utf8 vocab">
+
+| Tokenizer* | Vocabolario | «␣strawberry» | «strawberry» | «Strawberry» |
+|:---|---:|:---:|:---|:---|
+| o200k_base (GPT-4o) | 200.019 | <span class="bt one">101830</span> | <span class="bt pc">st</span> <span class="bt pc">raw</span> <span class="bt pc">berry</span> | <span class="bt pc">Str</span> <span class="bt pc">aw</span> <span class="bt pc">berry</span> |
+| <b>Qwen2.5 (demo)</b> | 151.665 | <span class="bt one hit">72600</span> | <span class="bt pc">str</span> <span class="bt pc">aw</span> <span class="bt pc">berry</span> | <span class="bt pc">Str</span> <span class="bt pc">aw</span> <span class="bt pc">berry</span> |
+| SmolLM2 (demo) | 49.152 | <span class="bt one">35199</span> | <span class="bt pc">st</span> <span class="bt pc">raw</span> <span class="bt pc">berry</span> | <span class="bt pc">St</span> <span class="bt pc">raw</span> <span class="bt pc">berry</span> |
+
+</div>
+
+<p class="fn">* Token misurati con i tokenizer dei modelli (o200k_base con tiktoken; Qwen2.5 e SmolLM2 da Hugging Face). ␣ = spazio.</p>
+
+Note: Il vocabolario è una lista fissa di pezzi di testo, ognuno con il suo numero: il modello vede solo i numeri. Lo spazio fa parte del pezzo: «␣strawberry» con lo spazio davanti, come a metà frase, è nella lista intero; «strawberry» senza spazio (a inizio testo, dopo le virgolette, dopo un a capo) no, e si compone con pezzi più piccoli. Una stessa parola può quindi diventare sequenze diverse, ma tutte dalla stessa lista, e la stessa stringa dà sempre gli stessi token. Succede con tutti e tre i tokenizer, che hanno vocabolari di grandezza diversa. Nella demo si vede: nella domanda strawberry è un token solo, nella risposta, tra virgolette, diventa str, aw, berry. Per contare le «r» Qwen dovrebbe sapere, dall'addestramento, come si scrive il token 72600: non lo sa fare bene e sceglie il numero più probabile.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Lettera per lettera
+
+<div class="card solo tok-cmp big letters">
+  <div class="card-title">La stessa parola, scritta in due modi <span class="muted">· Qwen2.5</span></div>
+  <div class="tok-pair"><span class="tok-who">Parola</span><div class="tok-chips tok-ids"><span class="hit"><b>␣strawberry</b><i>72600</i></span></div><b>1</b></div>
+  <div class="tok-pair"><span class="tok-who">Lettere</span><div class="tok-chips tok-ids"><span><b>s</b><i>82</i></span><span><b>␣t</b><i>259</i></span><span class="same"><b>␣r</b><i>435</i></span><span><b>␣a</b><i>264</i></span><span><b>␣w</b><i>289</i></span><span><b>␣b</b><i>293</i></span><span><b>␣e</b><i>384</i></span><span class="same"><b>␣r</b><i>435</i></span><span class="same"><b>␣r</b><i>435</i></span><span><b>␣y</b><i>379</i></span></div><b>10</b></div>
+</div>
+
+<div class="takeaways vocab-tk">
+  <div class="tk"><b>1</b><span>Lo spazio fa parte del pezzo: «␣strawberry» è nella lista, «strawberry» si compone a pezzi. <span class="key">Stessa lista, sequenze diverse.</span></span></div>
+  <div class="tk"><b>2</b><span>Qwen riceve <span class="key hit">72600</span>, non dieci lettere. Sceglie il numero più probabile: 2 (39,1%); il 3 è secondo (22,5%).</span></div>
+  <div class="tk"><b>3</b><span>Scritta con le lettere separate, ogni «r» è lo stesso token, <span class="key same">435</span>: ora si possono contare.</span></div>
+</div>
+
+Note: Lo spazio fa parte del pezzo: per questo la stessa parola può diventare un token o più pezzi, sempre dalla stessa lista. Nella domanda Qwen riceve un solo numero, 72600: per contare le «r» dovrebbe sapere, dall'addestramento, come si scrive quel token, e non lo sa fare bene; sceglie il numero più probabile, 2, con il 3 al secondo posto. Se la parola è scritta con le lettere separate, ogni lettera è un token, e le tre «r» sono tre volte lo stesso numero, 435. Per questo funziona chiedere al modello di scrivere prima la parola lettera per lettera, e poi contare. Oppure di usare uno strumento, come nella domanda 3: un programma che conta.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## E i modelli di oggi?
+
+<p class="rm-q">Gemini non conta i token: scrive un programma e lo esegue.*</p>
+
+<div class="gem">
+
+```python
+word = "strawberry"
+count_r = word.count("r")
+positions = [i + 1 for i, ch in enumerate(word) if ch == "r"]
+print(f"count: {count_r}, positions (1-based): {positions}")
+```
+
+<div class="gem-out"><span class="gem-lab">Output</span><code>count: 3, positions (1-based): [3, 8, 9]</code></div>
+
+</div>
+
+<p class="below">«In strawberry ci sono <b>3</b> lettere «r» (3ª, 8ª e 9ª posizione).»</p>
+
+<p class="fn">* Gemini dall'app web, prova dell'autore: codice, output e risposta come li mostra l'app.</p>
+
+Note: Gemini non deduce il conteggio dai token: scrive quattro righe di Python che contano le «r» e ne trovano le posizioni, le esegue e riporta il risultato. È l'agency della domanda 3 applicata alle lettere, e il rimedio «uno strumento» della chiusura: il conteggio lo fa il programma, che darà sempre 3.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="5" -->
+## Quante <span class="r-hl">R</span> ci sono in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y? Sono 2.
+
+<div class="ex-corner q"><span>Risposta 5</span></div>
+
+<p class="answer">Non vede le lettere: vede token.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>La parola arriva come un numero solo, <span class="key hit">72600</span>: lo spazio fa parte del pezzo.</span></div>
+  <div class="tk"><b>2</b><span>Non conta: sceglie il numero più probabile, 2 (39,1%); il 3 era secondo (22,5%).</span></div>
+  <div class="tk"><b>3</b><span>Con le lettere separate ogni «r» è lo stesso token, <span class="key same">435</span>: si può contare. Oppure si usa uno strumento.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Approfondisci</span>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2412.18626" target="_blank">Fu et al. · «Why Do Large Language Models (LLMs) Struggle to Count Letters?» (2024)</a></li>
+    <li><a href="https://aclanthology.org/2024.emnlp-main.177" target="_blank">Edman et al. · «CUTE: Measuring LLMs' Understanding of Their Tokens» (EMNLP 2024)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=zduSFxRajkE" target="_blank">Karpathy · «Let's build the GPT Tokenizer» (video, 2024)</a></li>
+    <li><a href="https://pro.byhand.ai/workflow/generate" target="_blank">AI by Hand · «Generate Text»: un modello piccolo nel browser e i token che ha pesato (2026)</a></li>
+  </ul>
+</div>
+
+Note: La risposta da portare a casa: non è un difetto di conteggio, è il modo in cui il testo entra nel modello. Qwen, nella demo, riceve « strawberry» come un numero solo, 72600, perché lo spazio fa parte del pezzo; non vede le tre «r» e non le conta: sceglie il numero più probabile, 2, con il 3 al secondo posto. Scritta con le lettere separate, ogni «r» è lo stesso token, 435, e si può contare. Nel lavoro di tutti i giorni: per compiti sulle lettere (contare, invertire, controllare la grafia) far scrivere la parola lettera per lettera o usare codice.
 
 <!-- tags: all -->
 

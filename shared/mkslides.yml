@@ -68,6 +68,9 @@ plugins:
   - name: LiveDemo   # finestre demo live (shared/live.js + demo/live_server.py)
     extra_javascript:
       - live.js?v=${deck_version:}
+  - name: LocalGen   # finestre «modello locale»: un piccolo LLM nel browser (shared/gen.js, Transformers.js)
+    extra_javascript:
+      - gen.js?v=${deck_version:}
   - name: Decor   # disegni negli angoli delle slide (shared/decor.js; disegni del deck in img/sprite/decor.json, senza = nessuna decorazione)
     extra_javascript:
       - decor.js?v=${deck_version:}

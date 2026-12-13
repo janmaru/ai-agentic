@@ -35,6 +35,7 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
    Mostrare: la stessa frase in italiano e in inglese tokenizzata, con il numero di token.
 5. **Perché non sa quante «r» ci sono in «strawberry»?**
    Non vede le lettere, vede i token (subito dopo la domanda 4, che li ha spiegati).
+   Mostrare: il mito (legge le lettere e conta male); la prova dal vivo con un modello piccolo nel browser (Qwen2.5-0.5B risponde 2) e dove resta il modello (la cache del browser); cosa vede il modello (domanda in token di Qwen2.5: « strawberry» = 72600; tabella di tre tokenizer); lettera per lettera (ogni «r» è il token 435); come lo fa oggi Gemini (scrive un programma). Slide fatte: pag. 37-44.
 6. **Perché la stessa domanda dà risposte diverse?**
    Sceglie ogni token a sorte tra i più probabili: campionamento e temperatura.
 7. **Perché inventa, e con tanta sicurezza?**

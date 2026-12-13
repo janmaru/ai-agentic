@@ -437,3 +437,76 @@
 .reveal .tr-box.a { stroke: var(--accent-2); stroke-dasharray: none; }
 .reveal .tr-u { fill: var(--text); font-size: 19px; font-weight: 600; }
 .reveal .tr-n.fx { font-size: 17px; }
+
+
+/* Domanda 5: le R di «strawberry» nel titolo, in un colore diverso */
+.reveal .r-hl { color: var(--accent-2); }
+/* Sul fondo viola dei passi «belief» l'ottanio non si legge: le R restano ottanio su un fondino bianco (pag. 38, «Legge») */
+.reveal .pipe-step.belief .r-hl { color: var(--accent-2); background: var(--bg); border-radius: 4px; padding: 0 0.12em; }
+
+/* «Dove resta il modello» (strawberry): disegno degli strumenti per sviluppatori di Chrome, scheda Application,
+   Cache storage → transformers-cache con i file dei due modelli scaricati (classi devt-*) */
+.reveal .devt { max-width: 1180px; margin: 0.2em auto 0; border: 2px solid var(--muted); border-radius: 12px; overflow: hidden; font-size: 0.42em; line-height: 1.25; text-align: left; background: var(--bg); }
+.reveal .devt-tabs { display: flex; border-bottom: 1px solid var(--muted); background: var(--node); }
+.reveal .devt-tabs span { padding: 0.35em 0.8em; color: var(--text); }
+.reveal .devt-tabs span.on { color: var(--accent-2); font-weight: 700; box-shadow: inset 0 -3px 0 var(--accent-2); }
+.reveal .devt-body { display: grid; grid-template-columns: 19em 1fr; }
+.reveal .devt-side { border-right: 1px solid var(--muted); padding: 0.3em 0 0.4em; }
+.reveal .devt-side > div { padding: 0.08em 0.9em 0.08em 1.6em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reveal .devt-side .devt-h { padding-left: 0.9em; margin-top: 0.35em; color: var(--muted); font-weight: 700; }
+.reveal .devt-side .devt-h:first-child { margin-top: 0; }
+.reveal .devt-side .open { font-weight: 700; }
+.reveal .devt-side .sel { margin-left: 1.6em; padding-left: 0.6em; background: var(--accent-2); color: var(--bg); border-radius: 4px 0 0 4px; }
+.reveal .devt-origin { padding: 0.4em 0.8em; font-weight: 700; font-size: 1.15em; border-bottom: 1px solid var(--muted); }
+.reveal .devt-table { font-family: ui-monospace, monospace; }
+.reveal .devt-row { display: grid; grid-template-columns: 2em 1fr 9em; gap: 0.6em; padding: 0.1em 0.8em; color: var(--text); }
+.reveal .devt-row:nth-child(odd):not(.devt-th) { background: var(--node); }
+.reveal .devt-row span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reveal .devt-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.reveal .devt-row.devt-th { font-family: var(--r-main-font); font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--muted); }
+.reveal .devt-table .devt-row.hl { background: var(--accent-2-soft); font-weight: 700; }
+.reveal .devt-total { padding: 0.3em 0.8em; border-top: 1px solid var(--muted); color: var(--muted); }
+.reveal .rm-q.devt-path { font-size: 0.55em; }  /* «F12 → Application → Cache storage»: un'indicazione, non un sottotitolo */
+
+/* «Cosa vede il modello» (strawberry): la domanda in token di Qwen2.5, poi la tabella dei tre tokenizer
+   (riusa la tabella e i pezzi .bt di «UTF-8»), infine due punti */
+.reveal .card.vocab-q { max-width: 1000px; margin: 0.3em auto 0; padding: 0.6em 1em; font-size: 0.85em; }
+.reveal .card.vocab-q .tok-chips { justify-content: center; }
+.reveal .utf8.vocab table { margin: 1.4em auto 1.2em; font-size: 0.62em; }
+.reveal .utf8.vocab th { padding: 0.35em 0.9em; }
+.reveal .utf8.vocab td { padding: 0.5em 0.9em; white-space: nowrap; }
+.reveal .utf8.vocab td:first-child { font-size: 1em; font-weight: 400; }
+.reveal .utf8.vocab td:nth-child(2) { font-variant-numeric: tabular-nums; }
+.reveal .takeaways.vocab-tk { max-width: 1000px; margin: 0.3em auto 2em; font-size: 0.5em; gap: 0.6em; }
+/* Tre colori: token intero ottanio pieno, pezzi in ambra, il 72600 che riceve Qwen in rosso (anche nel punto 2) */
+.reveal .utf8.vocab .bt.one { background: var(--accent-2); color: var(--bg); }
+.reveal .utf8.vocab .bt.pc { border-color: var(--meta); background: color-mix(in srgb, var(--meta) 16%, transparent); color: var(--meta); }
+.reveal .utf8.vocab .bt.one.hit { border-color: var(--mark); background: var(--mark); }
+.reveal .takeaways .key.hit { color: var(--mark); }  /* il 72600 di Qwen: «Lettera per lettera» e chiusura */
+.reveal .card.vocab-q .tok-chips span.same { background: var(--mark); border-color: var(--mark); }
+/* «Lettera per lettera»: il 72600 della parola intera in rosso, come nella pagina prima; i tre punti spostati qui */
+.reveal .tok-chips.tok-ids span.hit { background: var(--mark); border-color: var(--mark); }
+.reveal .tok-chips.tok-ids span.hit b, .reveal .tok-chips.tok-ids span.hit i { color: var(--bg); }
+.reveal .card.solo.tok-cmp.letters { font-size: 0.8em; padding-bottom: 0.4em; margin-bottom: 0.9em; }
+.reveal .takeaways .key.same { color: var(--accent-2); }  /* il 435 delle «r» separate */
+
+/* «E i modelli di oggi?» (strawberry): lo script di Gemini con i colori della palette, non quelli di VS Code del
+   tema comune (parole chiave viola, stringhe ottanio, numeri ambra, funzioni verdi), poi l'output */
+.reveal .gem { max-width: 1120px; margin: 0.3em auto 0; text-align: left; }
+.reveal .gem pre { width: 100%; margin: 0; box-shadow: none; font-size: 0.6em; }
+.reveal .gem pre code.hljs { padding: 0.8em 1em; border: 2px solid var(--accent-2); line-height: 1.5; }
+.reveal .gem pre code.hljs .hljs-keyword, .reveal .gem pre code.hljs .hljs-literal { color: var(--accent); font-weight: 700; }
+.reveal .gem pre code.hljs .hljs-string, .reveal .gem pre code.hljs .hljs-subst { color: var(--accent-2); }
+.reveal .gem pre code.hljs .hljs-number { color: var(--meta); }
+.reveal .gem pre code.hljs .hljs-built_in, .reveal .gem pre code.hljs .hljs-title, .reveal .gem pre code.hljs .call { color: var(--ok); }
+.reveal .gem-out { display: flex; align-items: center; gap: 0.8em; margin-top: 0.5em; padding: 0.5em 1em; border-radius: 8px; background: var(--accent-2); color: var(--bg); font-size: 0.6em; }
+.reveal .gem-out code { font-family: ui-monospace, monospace; font-weight: 700; color: var(--bg); background: none; }
+.reveal .gem-lab { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8em; opacity: 0.85; }
+/* «Dal carattere ai byte»: i caratteri sotto 127 (un byte solo in UTF-8) in rosso, sottolineati a onda */
+.reveal .utf8 .lo, .reveal p.below .lo { color: var(--mark); text-decoration: underline wavy var(--mark); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+/* Sotto ogni byte i suoi 8 bit: i bit di segnale (0, 110, 1110, 10) in ambra (il viola nel deck è il mito) */
+.reveal .utf8 .bt.bits { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; padding: 0.1em 0.4em; }
+.reveal .utf8 .bt.bits small { font-size: 0.5em; font-weight: 400; letter-spacing: 0.04em; }
+.reveal .utf8 .bt.bits small u { color: var(--meta); font-weight: 700; text-decoration: none; }
+.reveal p.below.utf8-rule { font-size: 0.56em; line-height: 1.4; margin-top: 0.3em; }
+.reveal p.below.utf8-rule b { color: var(--meta); font-family: ui-monospace, monospace; }
