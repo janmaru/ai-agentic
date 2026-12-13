@@ -458,7 +458,7 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 
 <p class="rm-q">Da dove viene la matrice: tre letture dello stesso testo.</p>
 
-<svg class="qkv" viewBox="0 0 1000 470" role="img" aria-label="Schema dell'attenzione: dal testo in ingresso X tre moltiplicazioni per pesi imparati danno Query, Key e Value; Query per Key trasposta dà la matrice dei punteggi, il softmax per riga la trasforma nei pesi della pagina prima, e l'uscita è la somma pesata dei Value">
+<svg class="qkv" viewBox="0 0 1000 470" role="img" aria-label="Schema dell'attenzione: dal testo in ingresso X tre moltiplicazioni per pesi imparati danno Query, Key e Value; Query per Key trasposta, diviso per la radice di d, dà la matrice dei punteggi; la maschera toglie le parole dopo e il softmax per riga la trasforma nei pesi della pagina prima, e l'uscita è la somma pesata dei Value">
 <defs><marker id="qkv-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="qkv-ah"/></marker></defs>
 <line x1="500" y1="80" x2="175" y2="118" class="qkv-ln" marker-end="url(#qkv-a)"/>
 <line x1="500" y1="80" x2="500" y2="118" class="qkv-ln" marker-end="url(#qkv-a)"/>
@@ -815,7 +815,7 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 
 <p class="lx-loop">Il fine tuning gli insegna due token*: dove finisce la domanda e dove finisce la risposta.</p>
 
-<p class="fn">* Token di o200k_base (OpenAI). Ogni famiglia di modelli ha i suoi nomi e numeri (ChatML, Llama…).</p>
+<p class="fn">* Token di o200k_base (OpenAI). Ogni famiglia di modelli ha i suoi nomi e numeri (formato ChatML, Llama…).</p>
 
 <!-- tags: all -->
 

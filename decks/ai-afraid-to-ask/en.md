@@ -460,7 +460,7 @@ Note: They are not synonyms: each term sits inside the previous one. AI is the w
 
 <p class="rm-q">Where the matrix comes from: three readings of the same text.</p>
 
-<svg class="qkv" viewBox="0 0 1000 470" role="img" aria-label="Attention diagram: from the input text X three multiplications by learned weights give Query, Key and Value; Query times Key transposed gives the score matrix, the softmax per row turns it into the weights of the previous page, and the output is the weighted sum of the Values">
+<svg class="qkv" viewBox="0 0 1000 470" role="img" aria-label="Attention diagram: from the input text X three multiplications by learned weights give Query, Key and Value; Query times Key transposed, divided by the square root of d, gives the score matrix; the mask removes the words after and the softmax per row turns it into the weights of the previous page, and the output is the weighted sum of the Values">
 <defs><marker id="qkv-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="qkv-ah"/></marker></defs>
 <line x1="500" y1="80" x2="175" y2="118" class="qkv-ln" marker-end="url(#qkv-a)"/>
 <line x1="500" y1="80" x2="500" y2="118" class="qkv-ln" marker-end="url(#qkv-a)"/>
@@ -825,7 +825,7 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 
 <p class="lx-loop">Fine tuning teaches it two tokens*: where the question ends and where the answer ends.</p>
 
-<p class="fn">* Tokens of o200k_base (OpenAI). Each model family has its own names and numbers (ChatML, Llama…).</p>
+<p class="fn">* Tokens of o200k_base (OpenAI). Each model family has its own names and numbers (ChatML format, Llama…).</p>
 
 <!-- tags: all -->
 
@@ -1703,7 +1703,7 @@ Note: At each step the model gives the same probabilities, but the word is not a
   </div>
 </div>
 
-<p class="var-foot">Chat apps choose 2: the randomness is in the choice of the token (decoding), not in the model.</p>
+<p class="var-foot">Chat apps choose 2: the randomness is in the token choice (decoding), not in the model.</p>
 
 <p class="fn">* Real names: they came from the small model in the demo we will see shortly.</p>
 
