@@ -33,24 +33,25 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
 4. **In che lingua pensa un LLM?**
    Non traduce un output inglese: genera direttamente token italiani. L'addestramento però è fatto per lo più su testo inglese, e l'italiano costa più token per frase. Le ricerche di interpretabilità trovano concetti in parte comuni a tutte le lingue, e in alcuni modelli gli strati intermedi sono «vicini all'inglese»: la risposta giusta è sfumata. Copre anche cos'è un token (byte, UTF-8, vocabolario).
    Mostrare: la stessa frase in italiano e in inglese tokenizzata, con il numero di token.
-5. **Perché non sa quante «r» ci sono in «strawberry»?**
+5. **Quante R ci sono in strawberry? Sono 2.**
    Non vede le lettere, vede i token (subito dopo la domanda 4, che li ha spiegati).
    Mostrare: il mito (legge le lettere e conta male); la prova dal vivo con un modello piccolo nel browser (Qwen2.5-0.5B risponde 2) e dove resta il modello (la cache del browser); cosa vede il modello (domanda in token di Qwen2.5: « strawberry» = 72600; tabella di tre tokenizer); lettera per lettera (ogni «r» è il token 435); come lo fa oggi Gemini (scrive un programma). Slide fatte: pag. 37-44.
 6. **Stessa domanda, risposte diverse?**
    Sceglie ogni token a sorte tra i più probabili: campionamento e temperatura.
-   Slide fatte: pag. 45-55, con le pagine su temperatura ed effort in Claude (pag. 50-51), la demo della temperatura (pag. 52) e quella dell'effort (pag. 53) nel browser.
-7. **Perché inventa, e con tanta sicurezza?**
+   Slide fatte: pag. 45-53, con «E in Claude?» (pag. 50, la temperatura tolta dall'API) e la demo della temperatura nel browser (pag. 51); l'effort è passato alla domanda 7.
+7. **Quando «pensa», pensa davvero?**
+   Reasoning e thinking: altri token generati prima della risposta. Qui anche il mito del «pappagallo stocastico» (Bender et al., 2021, spesso attribuito a Chomsky), tolto dalla domanda 1: è legato a «questi sistemi sono intelligenti?».
+   Spunti: «È solo autocomplete» fa credere che non possa astrarre o pianificare, ma per predire bene costruisce rappresentazioni interne complesse; «Pensa e capisce» fa credere che abbia intenzioni e coscienza, ma simula coerenza linguistica senza esperienza né comprensione umana.
+   Slide fatte: pag. 54-61 (apertura, mito «Ci pensa su», chain of thought, effort, «Cosa cambia con l'effort», demo dell'effort con Qwen3, «Pensa davvero?» con Anthropic 2025 e Chen et al. 2025, chiusura). Il pappagallo stocastico non c'è ancora.
+8. **Perché inventa, e con tanta sicurezza?**
    Le allucinazioni: genera il testo più plausibile, non quello vero. Mito d'apertura: i prompt che chiedono al modello di «non sbagliare» (cambiano lo stile, non la verità).
-8. **Si ricorda di me? Impara da quello che gli scrivo?**
+9. **Si ricorda di me? Impara da quello che gli scrivo?**
    No: ogni chiamata parte da zero e la «memoria» è il contesto che il software gli rimanda a ogni messaggio; mentre lo usi i pesi sono fissi, impara solo in un nuovo addestramento.
    Spunto: «Impara parlando con te» fa credere che aggiorni il proprio cervello in chat; in realtà è stateless: la memoria è contesto rimandato a ogni messaggio o uno storage esterno.
-9. **Più contesto è sempre meglio?**
+10. **Più contesto è sempre meglio?**
    No: costa di più (si paga a token, e a ogni messaggio si ripaga tutto il contesto) e il modello guarda meno quello che sta in mezzo («lost in the middle»).
-10. **Più parametri vuol dire più intelligente?**
-11. **«Per favore» serve? Il prompt è meglio in inglese?**
-12. **Quando «pensa», pensa davvero?**
-    Reasoning e thinking: altri token generati prima della risposta. Qui anche il mito del «pappagallo stocastico» (Bender et al., 2021, spesso attribuito a Chomsky), tolto dalla domanda 1: è legato a «questi sistemi sono intelligenti?».
-    Spunti: «È solo autocomplete» fa credere che non possa astrarre o pianificare, ma per predire bene costruisce rappresentazioni interne complesse; «Pensa e capisce» fa credere che abbia intenzioni e coscienza, ma simula coerenza linguistica senza esperienza né comprensione umana.
+11. **Più parametri vuol dire più intelligente?**
+12. **«Per favore» serve? Il prompt è meglio in inglese?**
 13. **Dove finiscono i miei dati?**
     Addestramento, conservazione, modelli in locale.
 

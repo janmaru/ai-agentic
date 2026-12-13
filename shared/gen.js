@@ -88,7 +88,7 @@ window.LocalGen = {
         let r = Math.random() * sum;
         for (let i = 0; i < d.length; i++) { r -= Math.exp((d[i] - max) / t); if (r <= 0) { chosen = i; break; } }
       }
-      return { cands: best.map(([id]) => [id, prob(id)]), chosen, p: prob(chosen), top: best[0][0], d };
+      return { cands: best.map(([id]) => [id, prob(id)]), chosen, p: prob(chosen), prob, top: best[0][0], d };
     };
 
     document.querySelectorAll('.reveal .gen').forEach((box) => {
@@ -138,7 +138,7 @@ window.LocalGen = {
         const vals = box.dataset.budget.split(',').map((v) => +v);
         let cur = vals[0];
         vals.forEach((v) => {
-          const b = el('button', v === cur ? 'on' : '', v === 0 ? tr('spento', 'off') : `${v} token`);
+          const b = el('button', v === cur ? 'on' : '', v === 0 ? tr('spento', 'off') : `${v} ${tr('token', 'tokens')}`);
           b.type = 'button';
           b.addEventListener('click', () => { cur = v; seg.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); });
           seg.append(b);
@@ -285,7 +285,7 @@ window.LocalGen = {
               if (thinking && used >= b && s.chosen !== closeId) {  // budget finito: si chiude il ragionamento
                 s.chosen = closeId;
                 steps[steps.length - 1].chosen = closeId;
-                if (!cands.some((c) => c[2] === closeId)) cands.push([tokenizer.decode([closeId]), 0, closeId]);
+                if (!cands.some((c) => c[2] === closeId)) cands.push([tokenizer.decode([closeId]), s.prob(closeId), closeId]);
               }
               if (thinking) { used++; if (s.chosen === closeId) thinking = false; }
               if (s.chosen !== s.top) s.d[s.chosen] = s.d[s.top] + 1000;  // il modello prosegue con il token estratto (o forzato)

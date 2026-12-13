@@ -18,6 +18,7 @@
   <div><b>04</b><a href="#/d4">What language does it think in?</a></div>
   <div><b>05</b><a href="#/d5">How many r's in strawberry?</a></div>
   <div><b>06</b><a href="#/d6">Same question, different answers?</a></div>
+  <div><b>07</b><a href="#/d7">When it “thinks”, does it really think?</a></div>
 </div>
 
 <!-- tags: all -->
@@ -990,7 +991,7 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 
 <svg class="ma" viewBox="0 0 1160 300" role="img" aria-label="A loop. The user asks “48731 × 9267 = ?”. The LLM understands it is a calculation and asks for the tool: calc(48731*9267). The program, deterministic, computes 451590177, which goes back to the model. The model writes the answer to the user: 451,590,177">
 <defs><marker id="ma2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ma-f"/></marker><marker id="ma2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ma-fh"/></marker></defs>
-<rect x="20" y="70" width="160" height="210" rx="16" class="ma-in"/><image href="img/utente.jpg" x="28" y="78" width="144" height="168" preserveAspectRatio="xMidYMid meet" class="ma-img"/><text x="100" y="268" class="ma-t u sm">user</text>
+<rect x="20" y="70" width="160" height="210" rx="16" class="ma-in"/><image href="img/user-1.jpg" x="28" y="80" width="144" height="160" preserveAspectRatio="xMidYMid meet" class="ma-img"/><text x="100" y="268" class="ma-t u sm">user</text>
 <rect x="380" y="70" width="400" height="210" rx="18" class="ma-llm"/><text x="580" y="118" class="ma-t">LLM</text>
 <circle cx="420" cy="172" r="16" class="ma-n1"/><text x="420" y="179" class="ma-nt">1</text><text x="448" y="179" class="ma-s">understands it is a calculation</text>
 <circle cx="420" cy="228" r="16" class="ma-n1"/><text x="420" y="235" class="ma-nt">2</text><text x="448" y="235" class="ma-s">asks for the tool</text>
@@ -1628,7 +1629,7 @@ Note: Everyone has seen it: you regenerate the answer and get another one, somet
 
 ---
 
-## It thinks again
+## It has second thoughts
 
 <p class="rm-q">The way many people picture it:</p>
 
@@ -1639,7 +1640,7 @@ Note: Everyone has seen it: you regenerate the answer and get another one, somet
   <div class="pipe-arrow">→</div>
   <div class="pipe-step belief">Changes its mind</div>
   <div class="pipe-arrow">→</div>
-  <div class="pipe-step">An answer<br><span class="key">that differs</span></div>
+  <div class="pipe-step"><span class="key">A different</span><br>answer</div>
 </div>
 
 Note: The myth: the model remembers what it answered, thinks again and decides to change. Like a person. On the next page we see what really happens at each token.
@@ -1651,7 +1652,7 @@ Note: The myth: the model remembers what it answered, thinks again and decides t
 <!-- .slide: class="real" -->
 ## A loaded die
 
-<p class="rm-q">Not always the first: it draws at random, weighted by the probabilities.</p>
+<p class="rm-q">Not always the first: it draws at random, weighted by the probabilities.*</p>
 
 <div class="nwp one dice">
   <div class="nw">
@@ -1688,18 +1689,18 @@ Note: At each step the model gives the same probabilities, but the word is not a
     <div class="wy-ex">“Invent a name for a cat”</div>
     <div class="wy-out"><code>Xiaohua</code><code>Xiaohua</code><code>Xiaohua</code></div>
     <div class="wy-pro">✓ Same question, same answer</div>
-    <div class="wy-con">✗ Flat texts, that tend to repeat in loops</div>
+    <div class="wy-con">✗ Flat texts that tend to repeat in loops</div>
   </div>
   <div class="wy smp">
     <div class="wy-h"><b>2</b>At random<span>temperature 1</span></div>
     <div class="wy-ex">“Invent a name for a cat”</div>
-    <div class="wy-out"><code>Nina Escapist</code><code>Eagle Protean</code><code>Xigan…</code></div>
+    <div class="wy-out"><code>Nina Escapist</code><code>Eagle Protean</code><code>Xigan…</code>*</div>
     <div class="wy-pro">✓ Variety, more natural texts</div>
     <div class="wy-con">✗ Different answers, sometimes wrong</div>
   </div>
 </div>
 
-<p class="var-foot">Chat apps choose 2: the randomness is added by the service, not by the model.*</p>
+<p class="var-foot">Chat apps choose 2: the randomness is added by the service, not by the model.</p>
 
 <p class="fn">* Real names: they came from the small model in the demo we will see shortly.</p>
 
@@ -1712,7 +1713,7 @@ Note: The model, with its embeddings and attention, is always the same: given th
 <!-- .slide: class="real" -->
 ## Temperature
 
-<p class="rm-q">A number that decides how loaded the die is.</p>
+<p class="rm-q">A number that decides how loaded the die is.*</p>
 
 <div class="nwp temps">
   <div class="nw">
@@ -1748,57 +1749,26 @@ Note: Temperature divides the scores before they become probabilities. Below 1 t
 
 ---
 
+
 <!-- .slide: class="real" -->
-## From temperature to effort
+## And in Claude?
 
-<p class="rm-q">In recent Claude models you set how much it reasons, not temperature.*</p>
+<p class="rm-q">In recent Claude models temperature can no longer be set.*</p>
 
-<div class="cols eff2">
+<div class="cols eff2 solo">
   <div class="ef old">
     <div class="ef-h">Temperature<span>API, up to Opus 4.6</span></div>
-    <div class="ef-q">Which token comes out, at each step</div>
-    <div class="ef-t">The more or less loaded die: low, predictable answers; high, more varied.</div>
-    <div class="ef-tag">removed from Opus 4.7</div>
-  </div>
-  <div class="ef new">
-    <div class="ef-h">Effort<span><code>claude --effort high</code></span></div>
-    <div class="ef-q">How many reasoning tokens, before the answer</div>
-    <div class="ef-loop"><span class="ef-lab">low</span><span class="ef-d">question</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">answer</span></div>
-    <div class="ef-loop"><span class="ef-lab">high</span><span class="ef-d">question</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">answer</span></div>
-    <div class="ef-t">The same loop as always, one token at a time: the reasoning is text that attention rereads before answering.</div>
+    <div class="ef-q">From Opus 4.7, and in the 5 models, the API rejects a request that contains it.</div>
+    <div class="ef-t">Even before, with reasoning on, it had to stay at 1.</div>
+    <div class="ef-tag">removed as of Opus 4.7</div>
   </div>
 </div>
 
-<div class="ef-also"><b>Elsewhere too:</b> OpenAI <code>reasoning_effort</code> · Gemini <code>thinking_level</code> · Qwen3: on/off · Qwen2.5, SmolLM2: no</div>
+<p class="var-foot">What you set instead is how much it reasons: effort, in question 7.</p>
 
-<p class="var-foot">More effort is not always better: on simple problems it costs more and does not improve.</p>
+<p class="fn">* To steer the style of the answers, Anthropic recommends the prompt.</p>
 
-<p class="fn">* With reasoning on, temperature already had to stay at 1. In Claude Code the levels are low, medium, high, xhigh, max.</p>
-
-Note: In the Claude API, up to the 4.6 models, you could set the temperature: the more or less loaded die of the previous pages, which decides which token comes out. From Opus 4.7, and in the 5 models, temperature, top_p and top_k are rejected: the API returns an error (from the 21/10/2026 API version on every model). To steer the style Anthropic recommends the prompt; the other knob left is effort, which does not replace temperature: according to the documentation it controls how many tokens Claude spends when responding, trading thoroughness for efficiency. It covers all tokens: the text, tool calls and reasoning, which at high and max is almost always on. In Claude Code you choose it with --effort (low, medium, high, xhigh, max); there has never been an option for temperature. The difference: temperature acts on the choice of each single token; effort on how much the model works before and during the answer. Even before, with reasoning on, temperature had to stay at 1: a reasoning thousands of tokens long works the way it was trained. How it connects to what we have seen: reasoning is not a new mechanism. They are tokens generated in the same loop, one at a time, before the answer; they stay in the text and attention rereads them when writing the answer. Effort decides how many: few at low, many at high. The same exists in OpenAI (reasoning_effort) and in Gemini (thinking_level); Qwen3, one of the demo models, can reason but we turned it off; Qwen2.5 and SmolLM2 do not reason at all. More effort is not always better: Chen et al. (2025) measured that reasoning models “overthink” above all on simple problems, with many more tokens and almost no improvement.
-
-<!-- tags: all -->
-
----
-
-<!-- .slide: class="real" -->
-## What effort changes
-
-<p class="rm-q">The model is static: the text written before the answer changes.*</p>
-
-<div class="pipe wide eff-pipe">
-  <div class="pipe-step">The effort level<br><span class="key">is added to the question</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step mech">With fine tuning it learned<br><span class="key">when to close the reasoning</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">The attention mechanism<br><span class="key">rereads the answer</span></div>
-</div>
-
-<div class="ef-ex"><b>Example with Qwen3:</b> to turn reasoning off, an empty <code>&amp;lt;think&amp;gt;&amp;lt;/think&amp;gt;</code> is added.</div>
-
-<p class="fn">* Weights, embeddings and attention matrices stay the same. Anthropic has not made public how effort works: this is the mechanism of open models.</p>
-
-Note: Weights, embeddings and attention matrices stay those of training: effort does not touch them. The chosen level enters the input, together with the question. In fine tuning, like the one in question 3, the model learned to react to that signal: at high the token that closes the reasoning stays unlikely for a long time and the model keeps writing intermediate steps; at low it closes it early. Those tokens stay in the text, and when it gets to the answer attention, with the same matrices, works on a longer context. A verifiable example: in Qwen3, one of the demo models, reasoning off is just an empty <think></think> block the program adds to the text before the answer. How Claude does it is not documented.
+Note: In the Claude API, up to the 4.6 models, you could set the temperature. From Opus 4.7, and in the 5 models, temperature, top_p and top_k are rejected: the API returns an error (from the 21/10/2026 API version on every model). Even before, with extended reasoning on, temperature had to stay at 1. To steer the style Anthropic recommends the prompt. What you set today is how much the model reasons, effort: we see it in the next question.
 
 <!-- tags: all -->
 
@@ -1824,40 +1794,31 @@ Note: The model of question 5, already in the browser cache. With the temperatur
 
 ---
 
-<!-- .slide: class="example real" -->
-## Effort in the browser
-
-<div class="ex-corner"><span>Demo</span></div>
-
-<p class="rm-q">Same question, same model: only how much it reasons changes.*</p>
-
-<div class="gen" data-budget="0,50,150"><span class="gen-prompt-src">How many r's are in strawberry?</span>
-<span class="gen-model" data-repo="onnx-community/Qwen3-0.6B-ONNX" data-dtype="q4f16" data-size="0.6 B" data-mb="570">Qwen3-0.6B</span></div>
-
-<p class="fn">* Of our models only Qwen3 can reason. The budget is in tokens: when the limit is reached, the window closes the reasoning and the model answers. Reasoning tokens are dashed.</p>
-
-Note: Qwen3-0.6B, one of the models of question 5, is the only one of ours that can reason. With reasoning off it answers right away; with 50 or 150 tokens it first writes its reasoning (the dashed chips), then the window closes it and the answer comes. It is the same principle as Gemini's thinking_budget: a cap on reasoning tokens. The question is the strawberry one. Tested result: off, it answers “two r's”; with 50 tokens it starts reasoning and writes the letters separately in the answer; with 150 tokens it writes S-T-R-A-W-B-E-R-R-Y several times, miscounts and concludes “2”. It reasons more, takes about four times as long, but a model this small still gets it wrong: more effort is not enough, as the previous page said. The question can be changed. The model always picks the most likely token, so the difference depends only on the reasoning.
-
-<!-- tags: all -->
-
----
-
 <!-- .slide: class="real" -->
 ## Even at temperature 0
 
 <p class="rm-q">The same question, 1,000 times, with no draw.*</p>
 
-<div class="cols stat3">
-  <div class="st"><b>1,000</b><span>answers to “Tell me about Richard Feynman”, Qwen3-235B</span></div>
-  <div class="st hit"><b>80</b><span>different answers: identical for 102 tokens, then “Queens” or “New York City”</span></div>
-  <div class="st ok"><b>1</b><span>single answer, with computations that do not depend on other people's requests</span></div>
+<div class="t0">
+  <div class="t0-trunk"><span>“Tell me about Richard Feynman”</span><b>1,000 answers</b><span>identical for 102 tokens</span></div>
+  <div class="t0-fork">
+    <div class="t0-br"><span class="t0-ar">↗</span><b>992</b> born in “Queens, New York”</div>
+    <div class="t0-br alt"><span class="t0-ar">↘</span><b>8</b> born in “New York City”</div>
+  </div>
+  <div class="t0-res"><b>80</b><span>different answers in the end</span></div>
 </div>
 
-<p class="var-foot">On the server your question travels with other people's: the computations change, very slightly.</p>
+<svg class="ma t0-svg" viewBox="0 0 1160 230" role="img" aria-label="Two situations. With few people your question ends up in a batch of 2 on the server and the answer says Queens, New York. With many people it ends up in a batch of 6 and the answer says New York City.">
+<defs><marker id="ma9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ma-f"/></marker></defs>
+<rect x="20" y="4" width="46" height="62" rx="8" class="t0-u me"/><image href="img/user-1.jpg" x="22" y="10" width="42" height="54" preserveAspectRatio="xMidYMid meet" class="ma-img"/><rect x="72" y="4" width="46" height="62" rx="8" class="t0-u"/><image href="img/user-2.jpg" x="74" y="10" width="42" height="54" preserveAspectRatio="xMidYMid meet" class="ma-img"/><text x="43" y="84" class="t0-tu" text-anchor="middle">you</text><path d="M128 40 H392" class="ma-l" marker-end="url(#ma9)"/><rect x="400" y="0" width="340" height="80" rx="14" class="ma-llm"/><text x="590" y="54" class="t0-or" text-anchor="start">the GPU adds</text><text x="590" y="74" class="t0-or">in one order</text><text x="570" y="28" class="t0-st" text-anchor="middle">server · LLM — batch of 2</text><rect x="430" y="40" width="19" height="19" rx="4" class="t0-q me"/><rect x="454" y="40" width="19" height="19" rx="4" class="t0-q"/><path d="M748 40 H842" class="ma-l" marker-end="url(#ma9)"/><rect x="850" y="4" width="290" height="72" rx="10" class="t0-o"/><text x="995" y="34" class="t0-ot" text-anchor="middle">“Queens, New York”</text><text x="995" y="62" class="t0-pp" text-anchor="middle">Queens 50.1% · NYC 49.9%</text>
+<rect x="20" y="120" width="46" height="62" rx="8" class="t0-u me"/><image href="img/user-1.jpg" x="22" y="126" width="42" height="54" preserveAspectRatio="xMidYMid meet" class="ma-img"/><rect x="72" y="120" width="46" height="62" rx="8" class="t0-u"/><image href="img/user-2.jpg" x="74" y="126" width="42" height="54" preserveAspectRatio="xMidYMid meet" class="ma-img"/><rect x="124" y="120" width="46" height="62" rx="8" class="t0-u"/><image href="img/user-3.jpg" x="126" y="126" width="42" height="54" preserveAspectRatio="xMidYMid meet" class="ma-img"/><rect x="176" y="120" width="46" height="62" rx="8" class="t0-u"/><image href="img/user-4.jpg" x="178" y="126" width="42" height="54" preserveAspectRatio="xMidYMid meet" class="ma-img"/><rect x="228" y="120" width="46" height="62" rx="8" class="t0-u"/><image href="img/user-5.jpg" x="230" y="126" width="42" height="54" preserveAspectRatio="xMidYMid meet" class="ma-img"/><rect x="280" y="120" width="46" height="62" rx="8" class="t0-u"/><image href="img/user-6.jpg" x="282" y="126" width="42" height="54" preserveAspectRatio="xMidYMid meet" class="ma-img"/><text x="43" y="200" class="t0-tu" text-anchor="middle">you</text><path d="M336 156 H392" class="ma-l" marker-end="url(#ma9)"/><rect x="400" y="116" width="340" height="80" rx="14" class="ma-llm"/><text x="590" y="170" class="t0-or" text-anchor="start">the GPU adds</text><text x="590" y="190" class="t0-or">in another order</text><text x="570" y="144" class="t0-st" text-anchor="middle">server · LLM — batch of 6</text><rect x="430" y="156" width="19" height="19" rx="4" class="t0-q me"/><rect x="454" y="156" width="19" height="19" rx="4" class="t0-q"/><rect x="478" y="156" width="19" height="19" rx="4" class="t0-q"/><rect x="502" y="156" width="19" height="19" rx="4" class="t0-q"/><rect x="526" y="156" width="19" height="19" rx="4" class="t0-q"/><rect x="550" y="156" width="19" height="19" rx="4" class="t0-q"/><path d="M748 156 H842" class="ma-l" marker-end="url(#ma9)"/><rect x="850" y="120" width="290" height="72" rx="10" class="t0-o alt"/><text x="995" y="150" class="t0-ot" text-anchor="middle">“New York City”</text><text x="995" y="178" class="t0-pp" text-anchor="middle">Queens 49.9% · NYC 50.1%</text>
+</svg>
 
-<p class="fn">* Thinking Machines, “Defeating Nondeterminism in LLM Inference” (2025). Variation at temperature 0 also in Atil et al. (2024): five models, eight tasks.</p>
+<p class="var-foot">A shared GPU: to go faster it changes the order of operations.<br>The variability comes not from the model, but from how the service is built.</p>
 
-Note: Temperature 0 should always mean the same answer. Thinking Machines sent the same question 1,000 times to Qwen3-235B and got 80 different answers: all identical for the first 102 tokens, then 992 say “Queens, New York” and 8 “New York City”. The reason: the server batches your request with other users' requests, and depending on how many there are the computations change very slightly, enough to change the most likely token when two candidates are almost tied. With computations made independent of the batch, the 1,000 answers are identical. Atil et al. measured the same phenomenon on five models and eight tasks.
+<p class="fn">* Test by Thinking Machines (2025) with Qwen3‑235B. The percentages in the drawing are an example.</p>
+
+Note: Temperature 0 should always mean the same answer. Thinking Machines sent the same question 1,000 times to Qwen3-235B and got 80 different answers: all identical for the first 102 tokens; at token 103, Feynman's birthplace, 992 say “Queens, New York” and 8 “New York City”, two answers that are both right and that the model gave almost equal odds. The reason: the server batches your request with other users' requests; to choose each word the model does billions of multiplications and additions on the GPU, and depending on how many requests are in the batch the GPU adds them in a different order; with computer numbers the order of additions changes the last digit, very slightly, enough to change the most likely token when two candidates are almost tied. With computations made independent of the batch, the 1,000 answers are identical. It is not a race condition, that is, it does not depend on which operation happens to come first: with the same batch the result is always the same; it is the size of the batch that changes the order of the additions. The variability comes not from the model, but from how the service is built to serve many users at once. Atil et al. measured the same phenomenon on five models and eight tasks.
 
 <!-- tags: all -->
 
@@ -1871,7 +1832,7 @@ Note: Temperature 0 should always mean the same answer. Thinking Machines sent t
 <p class="answer">It doesn't change its mind: it rolls a loaded die.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>At each token it draws at random among the most likely, weighted by the probabilities.</span></div>
+  <div class="tk"><b>1</b><span>At each token it draws at random, weighted by the probabilities.</span></div>
   <div class="tk"><b>2</b><span>Temperature decides how much: low, almost always the first; high, more variety.</span></div>
   <div class="tk"><b>3</b><span>Even at temperature 0 an online service can vary: the computations depend on others.</span></div>
 </div>
@@ -1882,12 +1843,193 @@ Note: Temperature 0 should always mean the same answer. Thinking Machines sent t
     <li><a href="https://arxiv.org/abs/1904.09751" target="_blank">Holtzman et al. · “The Curious Case of Neural Text Degeneration” (ICLR 2020)</a></li>
     <li><a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/" target="_blank">Thinking Machines · “Defeating Nondeterminism in LLM Inference” (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2408.04667" target="_blank">Atil et al. · “Non-Determinism of ‘Deterministic’ LLM Settings” (2024)</a></li>
-    <li><a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank">Anthropic · “Effort”, Claude API documentation</a></li>
-    <li><a href="https://arxiv.org/abs/2412.21187" target="_blank">Chen et al. · “Do NOT Think That Much for 2+3=?” (ICML 2025)</a></li>
   </ul>
 </div>
 
 Note: The takeaway: the model does not remember and does not decide, it draws. For repeatable answers, for example in a test or an automated process, lower the temperature; for ideas and creative texts, raise it. And even at 0 it is better not to count on online services being perfectly identical.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: id="d7" class="example q-open" data-section="7 · When it “thinks”, does it really think?" -->
+## When it “thinks”, does it really think?
+
+<div class="ex-corner q"><span>Question 7</span></div>
+
+<p class="rm-q">The most common reactions:</p>
+
+<div class="quotes">
+  <div class="qt c0">“It's just autocomplete.”</div>
+  <div class="qt c3">“It thinks and understands, like us.”</div>
+</div>
+
+Note: Two opposite reactions. “It's just autocomplete” makes people believe it cannot take steps or plan; “It thinks and understands” makes people believe that behind the “thinking…” there is a thought like ours. Ask the audience: have you seen Claude or ChatGPT write “thinking”? What happens in that moment?
+
+<!-- tags: all -->
+
+---
+
+
+## It thinks it over
+
+<p class="rm-q">The way many people picture it:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step"><span class="key">A hard</span><br>question</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Thinks in silence,<br>like us</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Understands<br>the problem</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step"><span class="key">The right</span><br>answer</div>
+</div>
+
+Note: The myth: while “thinking…” is shown the model reflects in silence, like a person, understands the problem and then answers. On the next page we see what really happens.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: class="real" -->
+## Chain of thought
+
+<p class="rm-q">“Thinking” is writing steps before the answer.</p>
+
+<div class="cot">
+  <div class="ef-loop"><span class="ef-lab">without</span><span class="ef-d">question</span><span class="ef-a">answer</span></div>
+  <div class="ef-loop"><span class="ef-lab">with</span><span class="ef-d">question</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">answer</span></div>
+</div>
+
+<div class="cols cot2">
+  <div class="ct p"><b>Asked in the prompt</b><code>“think step by step”</code><span>Any model, Qwen2.5 and SmolLM2 too</span></div>
+  <div class="ct t"><b>Trained into the model</b><code>&amp;lt;think&amp;gt; … &amp;lt;/think&amp;gt;</code><span>o1, DeepSeek-R1, Qwen3, Claude: a separate block, before the answer</span></div>
+</div>
+
+<p class="var-foot">The same loop as always: the steps are tokens, and the answer takes them into account.</p>
+
+Note: Chain of thought: the model writes the intermediate steps before the answer, instead of giving the result right away. It is not a new mechanism: they are tokens generated in the same loop, which stay in the text; when it gets to the answer, the attention mechanism looks at them too. Two forms. Asked in the prompt: just write “think step by step”, it works with any model and helps above all on multi-step problems with large models (Wei et al., 2022). Trained into the model: with reinforcement fine tuning the model learns to reason on its own, in a separate block between <think> and </think> (o1, DeepSeek-R1, Qwen3, Claude with extended reasoning). It is what shows up as “thinking…”.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: class="real" -->
+## Effort
+
+<p class="rm-q">How much the model reasons: how many tokens it writes before the answer.*</p>
+
+<div class="cols eff2 solo">
+  <div class="ef new">
+    <div class="ef-h">Effort<span><code>claude --effort high</code></span></div>
+    <div class="ef-q">How many reasoning tokens, before the answer</div>
+    <div class="ef-loop"><span class="ef-lab">low</span><span class="ef-d">question</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">answer</span></div>
+    <div class="ef-loop"><span class="ef-lab">high</span><span class="ef-d">question</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">answer</span></div>
+    <div class="ef-t">The same loop as always, one token at a time: the reasoning is text the answer takes into account.</div>
+  </div>
+</div>
+
+<div class="ef-also"><b>Elsewhere too:</b> OpenAI <code>reasoning_effort</code> · Gemini <code>thinking_level</code> · Qwen3: on or off · Qwen2.5, SmolLM2: no</div>
+
+<p class="fn">* Levels in Claude Code: low, medium, high (default), xhigh, max.</p>
+
+Note: Effort sets how much the model reasons: according to Anthropic's documentation it controls how many tokens Claude spends when responding, trading thoroughness for efficiency. It covers all tokens: the text, tool calls and reasoning, which at high and max is almost always on. In Claude Code you choose it with --effort. It is not a new mechanism: they are tokens generated in the same loop, one at a time, before the answer; effort decides how many, few at low, many at high. The same exists in OpenAI (reasoning_effort) and in Gemini (thinking_level); Qwen3, one of the demo models, can be turned on or off; Qwen2.5 and SmolLM2 have no separate reasoning.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## What effort changes
+
+<p class="rm-q">The model is static: the text written before the answer changes.*</p>
+
+<div class="pipe wide eff-pipe">
+  <div class="pipe-step">The effort level<br><span class="key">is added to the question</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">With fine tuning it learned<br><span class="key">when to close the reasoning</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">The attention mechanism<br><span class="key">rereads the answer</span></div>
+</div>
+
+<div class="ef-ex"><b>Example with Qwen3:</b> to turn reasoning off, an empty <code>&amp;lt;think&amp;gt;&amp;lt;/think&amp;gt;</code> is added.</div>
+
+<p class="fn">* Weights, embeddings and attention matrices stay the same. Anthropic has not made public how effort works: this is the mechanism of open models (Qwen3 only has on and off).</p>
+
+Note: Weights, embeddings and attention matrices stay those of training: effort does not touch them. The chosen level enters the input, together with the question. In fine tuning, like the one in question 3, the model learned to react to that signal: at high the token that closes the reasoning stays unlikely for a long time and the model keeps writing intermediate steps; at low it closes it early. Those tokens stay in the text, and when it gets to the answer attention, with the same matrices, works on a longer context. A verifiable example: in Qwen3, one of the demo models, reasoning off is just an empty <think></think> block the program adds to the text before the answer. How Claude does it is not documented.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## Effort in the browser
+
+<div class="ex-corner"><span>Demo</span></div>
+
+<p class="rm-q">Same question, same model: only how much it reasons changes.*</p>
+
+<div class="gen" data-budget="0,50,150"><span class="gen-prompt-src">How many r's are in strawberry?</span>
+<span class="gen-model" data-repo="onnx-community/Qwen3-0.6B-ONNX" data-dtype="q4f16" data-size="0.6 B" data-mb="570">Qwen3-0.6B</span></div>
+
+<p class="fn">* Of our models only Qwen3 is trained to reason, in a separate block. The budget is in tokens: when the limit is reached, the window closes the reasoning and the model answers. Reasoning tokens are dashed.</p>
+
+Note: Qwen3-0.6B, one of the models of question 5, is the only one of ours trained to reason. With reasoning off it answers right away; with 50 or 150 tokens it first writes its reasoning (the dashed chips), then the window closes it and the answer comes. It is the same principle as Gemini's thinking_budget: a cap on reasoning tokens. The question is the strawberry one. Tested result: off, it answers “two r's”; with 50 tokens it starts reasoning and writes the letters separately in the answer; with 150 tokens it writes S-T-R-A-W-B-E-R-R-Y several times, miscounts and concludes “2”. It reasons more, takes about four times as long, but a model this small still gets it wrong: more effort is not enough, as we see on the next page. The question can be changed. The model always picks the most likely token, so the difference depends only on the reasoning.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: class="real" -->
+## Does it really think?
+
+<p class="rm-q">Two measurements of the written reasoning.*</p>
+
+<div class="cols stat3">
+  <div class="st hit"><b>25%</b><span>Claude 3.7 Sonnet: how often it says it used a hidden hint it did use</span></div>
+  <div class="st hit"><b>39%</b><span>DeepSeek R1, same test</span></div>
+  <div class="st"><b>2+3</b><span>On simple problems it overthinks: many more tokens, almost no gain</span></div>
+</div>
+
+<p class="var-foot">Reasoning helps, but it does not show “thought”. More effort is not always better.</p>
+
+<p class="fn">* Anthropic (2025) and Chen et al. (2025): sources in “Go deeper”.</p>
+
+Note: Two measurements. Anthropic (2025) hid a hint about the answer in the questions and checked whether the written reasoning admitted it: Claude 3.7 Sonnet mentions it 25% of the time, DeepSeek R1 39%; in most cases the reasoning does not say what really guided the answer. Chen et al. (2025) measured that reasoning models “overthink” above all on simple problems, like “what is 2+3?”: many more tokens, almost no improvement. So reasoning is text useful to the answer, not a recording of thought; and raising effort costs, but does not always pay off.
+
+<!-- tags: all -->
+
+---
+
+
+<!-- .slide: class="example closing" data-section-end="7" -->
+## When it “thinks”, does it really think?
+
+<div class="ex-corner q"><span>Answer 7</span></div>
+
+<p class="answer">It writes before answering: it is text, not thought.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>Reasoning is tokens written before the answer: the chain of thought.</span></div>
+  <div class="tk"><b>2</b><span>Effort decides how many: it costs more, but does not always answer better.</span></div>
+  <div class="tk"><b>3</b><span>The written reasoning does not always say what guided the answer.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Go deeper</span>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2201.11903" target="_blank">Wei et al. · “Chain-of-Thought Prompting Elicits Reasoning in Large Language Models” (NeurIPS 2022)</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank">Anthropic · “Effort”, Claude API documentation</a></li>
+    <li><a href="https://www.anthropic.com/research/reasoning-models-dont-say-think" target="_blank">Anthropic · “Reasoning Models Don't Always Say What They Think” (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/2412.21187" target="_blank">Chen et al. · “Do NOT Think That Much for 2+3=?” (ICML 2025)</a></li>
+  </ul>
+</div>
+
+Note: The takeaway: when a model “thinks”, it writes. They are tokens like the others, written before the answer, that help it above all on multi-step problems. Effort decides how many to write: more effort costs more and does not always improve things, especially on simple questions. And what the model writes in its reasoning is not necessarily what guided the answer: read it with caution.
 
 <!-- tags: all -->
 

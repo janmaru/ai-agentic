@@ -601,3 +601,68 @@
 /* Indice (pag. 2): ogni voce porta alla copertina della domanda (id="dN" sulla slide, non il numero di pagina) */
 .reveal .path.agenda a { color: inherit; text-decoration: none; }
 .reveal .path.agenda a:hover { color: var(--accent-2); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Un solo riquadro di «eff2», centrato: «E in Claude?» (temperatura, domanda 6) ed «Effort» (domanda 7) */
+.reveal .cols.eff2.solo { justify-content: center; }
+.reveal .cols.eff2.solo .ef { flex: 0 1 760px; font-size: 0.68em; }
+/* Domanda 7, «Chain of thought»: senza e con i passaggi (stesse righe di «Effort»), poi le due forme */
+.reveal .cot { display: flex; flex-direction: column; gap: 0.4em; align-items: center; margin: 0.4em auto 0.6em; font-size: 0.7em; }
+.reveal .cot .ef-loop { display: flex; align-items: center; gap: 0.25em; }
+.reveal .cot .ef-lab { width: 4em; font-family: ui-monospace, monospace; font-weight: 700; color: var(--ok); text-align: right; margin-right: 0.4em; }
+.reveal .cot .ef-d, .reveal .cot .ef-a { padding: 0.05em 0.5em; border-radius: 8px; border: 2px solid var(--muted); background: var(--bg); }
+.reveal .cot .ef-a { border-color: var(--ok); background: var(--ok); color: var(--bg); font-weight: 700; }
+.reveal .cot .ef-k { width: 0.9em; height: 1.2em; border-radius: 4px; border: 2px solid var(--ok); background: var(--bg); }
+.reveal .cols.cot2 { max-width: 1100px; margin: 0 auto 0.3em; gap: 1em; align-items: stretch; }
+.reveal .cot2 .ct { display: flex; flex-direction: column; gap: 0.35em; padding: 0.6em 1em 0.8em; border-radius: 14px; background: var(--node); border: 3px solid var(--accent-2); font-size: 0.62em; }
+.reveal .cot2 .ct.t { border-color: var(--ok); }
+.reveal .cot2 .ct b { font-size: 1.25em; color: var(--accent-2); }
+.reveal .cot2 .ct.t b { color: var(--ok); }
+.reveal .cot2 .ct code { align-self: flex-start; font-family: ui-monospace, monospace; padding: 0.05em 0.5em; border-radius: 6px; background: var(--surface); color: var(--text); }
+.reveal .cot2 .ct span { color: var(--text); }
+/* «La temperatura»: barre più lunghe (meno spazio alle parole e ai numeri) per confrontarle a colpo d'occhio */
+.reveal .nwp.temps .nw-row { grid-template-columns: 4.2em 1fr 2.4em; gap: 0.5em; }
+.reveal .nwp.temps .nw-bar { height: 0.8em; }
+.reveal .nwp.temps { max-width: 1220px; gap: 0.6em; }
+.reveal .nwp.temps .nw { padding: 0.6em 0.7em 0.8em; }
+.reveal .nwp.temps .nw-row { grid-template-columns: 3.9em 1fr 2.3em; font-size: 0.58em; }
+.reveal .ef-also { font-size: 0.5em; }
+
+/* «Anche a temperatura 0»: un tronco comune (102 token uguali) che al token 103 si divide in due rami (992 e 8),
+   poi il risultato (80 risposte diverse, rosso); sotto il perché in tre passi */
+.reveal .t0 { display: flex; align-items: center; justify-content: center; gap: 0.8em; margin: 0.4em auto 0.6em; font-size: 0.66em; }
+.reveal .t0-trunk, .reveal .t0-res { display: flex; flex-direction: column; align-items: center; padding: 0.5em 0.9em; border-radius: 12px; border: 3px solid var(--muted); background: var(--node); }
+.reveal .t0-trunk b, .reveal .t0-res b { font-size: 1.3em; color: var(--text); }
+.reveal .t0-trunk span, .reveal .t0-res span { color: var(--muted); }
+.reveal .t0-res { border-color: var(--mark); }
+.reveal .t0-res b { font-size: 2em; line-height: 1; color: var(--mark); }
+.reveal .t0-fork { display: flex; flex-direction: column; gap: 0.5em; }
+.reveal .t0-br { display: flex; align-items: center; gap: 0.5em; padding: 0.3em 0.8em; border-radius: 10px; border: 2px solid var(--accent-2); background: var(--accent-2-soft); color: var(--text); }
+.reveal .t0-br.alt { border-color: var(--mark); background: color-mix(in srgb, var(--mark) 10%, transparent); }
+.reveal .t0-br b { font-size: 1.2em; min-width: 2em; text-align: right; }
+.reveal .t0-ar { font-size: 1.3em; color: var(--muted); }
+.reveal .pipe.t0-why { font-size: 0.8em; margin-top: 0.3em; }
+/* Il perché: utenti che chiamano lo stesso server (tu in ottanio), gruppo di 2 o di 6, risposta diversa */
+.reveal svg.ma.t0-svg { max-width: 1060px; margin: 0.1em auto 0; }
+.reveal .t0-u { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
+.reveal .t0-u.me { stroke: var(--accent-2); stroke-width: 4; }
+.reveal .t0-tu { fill: var(--accent-2); font-size: 17px; font-weight: 700; }
+.reveal .t0-st { fill: var(--accent-2); font-size: 19px; font-weight: 700; }
+.reveal .t0-q { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.reveal .t0-q.me { fill: var(--accent-2); stroke: var(--accent-2); }
+.reveal .t0-o { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2.5; }
+.reveal .t0-o.alt { fill: color-mix(in srgb, var(--mark) 10%, transparent); stroke: var(--mark); }
+.reveal .t0-ot { fill: var(--text); font-size: 22px; font-weight: 700; }
+.reveal p.t0-cap { margin: 0.1em 0 0; font-size: 0.55em; color: var(--text); font-weight: 700; }
+.reveal .t0 { font-size: 0.6em; }
+.reveal .t0-trunk span, .reveal .t0-res span, .reveal .t0-br { white-space: nowrap; }
+.reveal .t0-trunk span:first-child { font-size: 0.85em; font-style: italic; }
+.reveal .t0-or { fill: var(--text); font-size: 16px; font-style: italic; }
+.reveal .t0-pp { fill: var(--muted); font-size: 16px; font-family: ui-monospace, monospace; }
+/* Ritratti degli utenti: cornice leggera; «tu» resta ottanio */
+.reveal .t0-u { stroke: color-mix(in srgb, var(--muted) 35%, transparent); stroke-width: 1.5; }
+.reveal .t0-u.me { stroke: var(--accent-2); stroke-width: 3; }
+/* «Anche a temperatura 0»: tutte e due le risposte sono giuste, quindi il secondo ramo non è rosso (errore) ma neutro */
+.reveal .t0-br.alt { border-color: var(--muted); background: var(--surface); }
+.reveal .t0-o.alt { fill: var(--surface); stroke: var(--muted); }
+/* «La temperatura»: un po' più di spazio per «vecchio» */
+.reveal .nwp.temps .nw-row { grid-template-columns: 4.3em 1fr 2.3em; }
