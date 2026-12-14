@@ -146,7 +146,7 @@
 /* Barra di avanzamento più evidente (presentazione di 2 ore: serve sapere quanto manca). Colore del testo, come
    le fasce di struttura (non viola: è il mito); il binario chiaro mostra anche la parte che resta */
 .reveal .progress { height: 10px; background: var(--surface); color: var(--text); }
-/* «Non sono sinonimi»: ellissi annidate AI ⊃ machine learning ⊃ deep learning ⊃ transformer ⊃ LLM, con il fondo
+/* «Le parole sono importanti!»: ellissi annidate AI ⊃ machine learning ⊃ deep learning ⊃ transformer ⊃ LLM, con il fondo
    in comune e nome e descrizione nella fascia in alto di ognuna; i contenitori neutri, l'LLM (il messaggio) ottanio pieno */
 .reveal svg.nest { display: block; width: 100%; max-width: 1120px; margin: 0.3em auto 0; }
 .reveal .nest-b { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
@@ -154,6 +154,13 @@
 .reveal .nest-n { font: 800 26px var(--r-main-font); fill: var(--text); }
 .reveal .nest-d { font: 500 19px var(--r-main-font); fill: var(--muted); }
 .reveal .nest-n.hot, .reveal .nest-d.hot { fill: var(--bg); }
+/* l'NLP: un campo dell'AI che attraversa i livelli (forma tratteggiata verde, il terzo colore) e contiene l'LLM */
+.reveal .nest-nlp { fill: none; stroke: var(--ok); stroke-width: 3; stroke-dasharray: 9 6; }
+.reveal .nest-n.nlp { fill: var(--ok); }
+.reveal .nest-nlpt { font: 600 17px var(--r-main-font); fill: var(--ok); paint-order: stroke; stroke: var(--bg); stroke-width: 5; stroke-linejoin: round; }
+.reveal .nest-tok { font: 700 19px var(--r-main-font); fill: var(--ok); }
+.reveal .nest-arr { fill: none; stroke: var(--ok); stroke-width: 3; }
+.reveal .nest-nlpm { fill: var(--ok); }
 /* «Che cos'è un LLM?», apertura: tre frasi che circolano, come citazioni piene. Tre toni di viola per
    distinguerle (scelta dell'autore): restano il mito. Mescolati dalle variabili della palette, nessun colore a mano */
 .reveal .quotes { display: flex; justify-content: center; gap: 0.6em; margin: 0.8em auto 0; max-width: 1180px; }
@@ -206,38 +213,24 @@
 .reveal .nn-svg.dl .dl-rgb { fill: var(--text); font-size: 18px; font-weight: 700; font-family: ui-monospace, monospace; }
 /* «Transformer»: l'attenzione di «Il gatto non salta perché è stanco» (l'esempio di «Attention: un esempio» di Agentic AI).
    In alto la query «stanco» con una linea verso ogni parola, spessa quanto il peso; le parole fanno da intestazione
-   alle colonne della matrice sotto, con i pesi in %: celle ottanio più scure dove il peso è alto, la riga di «stanco»
+   alle colonne della matrice sotto, con i pesi in %: celle ambra più scure dove il peso è alto, la riga di «stanco»
    con il bordo; sopra la diagonale un punto (le parole dopo non si vedono) */
-.reveal svg.att { display: block; width: 100%; max-width: 960px; margin: 0 auto; }
-.reveal .att-q { stroke: var(--accent-2); stroke-linecap: round; }
-.reveal .att-qbox { fill: var(--accent-2); }
+.reveal svg.att { display: block; width: 100%; max-width: 1220px; margin: 0 auto; }  /* più largo: a destra il riquadro del softmax */
+.reveal .att-q { stroke: var(--meta); stroke-linecap: round; }
+.reveal .att-qbox { fill: var(--meta); }
 .reveal .att-qt { fill: var(--bg); font-size: 22px; font-weight: 700; }
 .reveal .att-tok { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
-.reveal .att-cell { fill: var(--accent-2); }
+.reveal .att-cell { fill: var(--meta); }  /* attenzione = ambra (richiesta dell'autore, 14/12): matrice, pesi, anteprima nello zoom di «LLM» */
 .reveal .att-row { fill: none; stroke: var(--text); stroke-width: 3; }
 .reveal .att-v { fill: var(--text); font-size: 17px; font-weight: 600; }
 .reveal .att-v.in { fill: var(--bg); font-weight: 800; }
-.reveal .att-dot { fill: var(--muted); font-size: 20px; }
+.reveal .att-dot { fill: var(--muted); font-size: 20px; opacity: 0.6; }  /* sopra la diagonale: il trattino della maschera */
 .reveal .att-c, .reveal .att-r { fill: var(--text); font-size: 21px; }
 .reveal .att-c.key, .reveal .att-r.key { font-weight: 800; }
 .reveal .att-ax { fill: var(--muted); font-size: 18px; font-weight: 700; }
 .reveal .att-side { fill: var(--muted); font-size: 18px; }
-/* «Query, Key, Value»: da dove viene la matrice di «Transformer»; ingresso e uscita neutri, Q/K/V ottanio tenue,
-   punteggi e softmax (la matrice, il messaggio) ottanio pieni; come in «Query, Key, Value» di Agentic AI, in disegno */
-.reveal svg.qkv { display: block; width: 100%; max-width: 930px; margin: 0.2em auto 0; }
-.reveal .qkv-n { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
-.reveal .qkv-p { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2.5; }
-.reveal .qkv-h { fill: var(--accent-2); }
-.reveal .qkv-t { fill: var(--text); font-size: 25px; font-weight: 700; }
-.reveal .qkv-s { fill: var(--muted); font-size: 19px; }
-.reveal .qkv-t.in, .reveal .qkv-s.in { fill: var(--bg); }
-.reveal .qkv-ln { stroke: var(--muted); stroke-width: 2.5; }
-.reveal .qkv-ah { fill: var(--muted); }
-.reveal .qkv-w { fill: var(--muted); font-size: 18px; font-style: italic; }
 /* più aria tra la formula e la spiegazione dentro i riquadri */
-.reveal .qkv-t { transform: translateY(-5px); }
-.reveal .qkv-s { transform: translateY(6px); }
-.reveal .var-foot.sm { font-size: 0.6em; }  /* «Query, Key, Value»: la frase della biblioteca, più piccola, stesso colore */
+.reveal .var-foot.sm { font-size: 0.6em; }  /* frase in fondo più piccola, stesso colore («Layer e head», «Embedding») */
 /* «LLM»: la parola successiva (sul modello dato dall'autore): l'input con lo spazio vuoto, le candidate con barra e
    percentuale; la prima ottanio piena, le altre tenui. Un solo esempio (one), più grande; la barra più lunga è la prima */
 .reveal .nwp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; max-width: 1200px; margin: 0.6em auto 0.4em; text-align: left; }
@@ -260,7 +253,7 @@
 .reveal .nwp.one .nw-bar { height: 0.8em; }
 
 /* Discesa dentro le ellissi («AI» … «LLM»): in alto a sinistra, sotto l'etichetta della sezione, le ellissi di
-   «Non sono sinonimi» in piccolo, con i nomi (AI, ML, DL, TR, LLM) e il livello della pagina pieno in ottanio: «sei qui».
+   «Le parole sono importanti!» in piccolo, con i nomi (AI, ML, DL, TR, LLM) e il livello della pagina pieno in ottanio: «sei qui».
    Sta nello sfondo della slide (pin-bg, shared/decor.js), stesso punto in ogni pagina */
 .reveal svg.where { position: absolute; top: 56px; left: 18px; width: 132px; height: auto; margin: 0; }
 .reveal .where-e { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
@@ -316,10 +309,10 @@
 .reveal .tx-tok.q { font-weight: 700; }
 .reveal .tx-w { fill: var(--text); font-size: 19px; font-weight: 700; text-anchor: middle; }
 .reveal .tx-w.in { fill: var(--bg); }
-.reveal .tx-a { fill: var(--accent-2); }
+.reveal .tx-a { fill: var(--meta); }
 .reveal .tx-l { fill: var(--text); font-size: 20px; font-weight: 700; text-anchor: end; }
 .reveal .tx-ls { fill: var(--muted); font-size: 17px; text-anchor: end; }
-.reveal .tx-l.at, .reveal .tx-ls.at { fill: var(--accent-2); }
+.reveal .tx-l.at, .reveal .tx-ls.at { fill: var(--meta); }
 .reveal .tx-v { fill: var(--muted); }
 .reveal .tx-arr { fill: none; stroke: var(--muted); stroke-width: 3; }
 .reveal .tx-fm { fill: var(--muted); }
@@ -740,7 +733,7 @@
 .reveal .parrot-row .parrot { border-left: 0; border-radius: 14px; padding: 1.2em 1.6em 1.3em; }
 .reveal .parrot .pr-q { font-size: 0.9em; line-height: 1.45; }
 .reveal .parrot .pr-w { margin-top: 0.8em; }
-/* «Testo dentro, testo fuori» (domanda 1): la scatola nera di «Black box» senza l'interfaccia, quindi senza lo spazio sotto */
+/* «Input, output» (domanda 1): la scatola nera di «Black box» senza l'interfaccia, quindi senza lo spazio sotto */
 .reveal .cli-frame.bb.plain { margin-bottom: 0.6em; }
 .reveal .cli-frame.bb.plain .agent-core.black { flex: 0 0 5em; }
 /* «Parola, carattere, frammento»: la stessa frase in tre colonne, sinistra, centro, destra (parola, carattere,
@@ -760,13 +753,17 @@
 .reveal .cut3 .c3-pc .ok { color: var(--ok); }
 .reveal .cut3 .c3-pc .ko { color: var(--mark); }
 .reveal .cut3 .c3-pc code { color: inherit; }
-/* «Token»: la frase in frammenti con i loro numeri (chip di «Un solo vocabolario»), la sequenza, due punti numerati */
-.reveal .card.solo.tok-cmp.tokdef { max-width: 1100px; padding: 0.7em 1.2em 0.8em; }
-.reveal .card.solo.tok-cmp.tokdef .tok-chips { justify-content: center; flex-wrap: nowrap; }
-.reveal .card.solo.tok-cmp.tokdef .tok-chips span { font-size: 0.62em; padding: 0.3em 0.4em; }
-.reveal .tokdef-n { margin-top: 0.4em; text-align: center; font-size: 0.6em; font-weight: 700; color: var(--accent-2); }
-.reveal .takeaways.tokdef-tk { max-width: 1000px; margin: 0.9em auto 0.4em; font-size: 0.62em; gap: 0.5em; }
-/* «Testo dentro, testo fuori»: le etichette «prompt» e «output» sopra le frasi, staccate */
+/* «Token»: dal testo ai numeri in due righe allineate colonna per colonna (griglia, --n = numero di token):
+   sopra i pezzi (neutri), in mezzo le frecce del vocabolario, sotto i numeri che riceve il modello (ottanio pieni) */
+.reveal .lkp { display: grid; grid-template-columns: auto repeat(var(--n), auto); justify-content: center; align-items: center; column-gap: 0.35em; row-gap: 0.25em; margin: 0.9em auto 0.8em; }
+.reveal .lkp-l { padding-right: 0.6em; text-align: right; white-space: nowrap; font-size: 0.6em; color: var(--muted); }
+.reveal .lkp-l.v { color: var(--accent-2); font-weight: 700; }
+.reveal .lkp .t, .reveal .lkp .n { padding: 0.25em 0.5em; border: 2px solid var(--muted); border-radius: 8px; text-align: center; font-family: ui-monospace, monospace; font-size: 0.8em; white-space: pre; }
+.reveal .lkp .t { background: var(--bg); color: var(--text); }
+.reveal .lkp .n { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); font-weight: 700; }
+.reveal .lkp .a { text-align: center; font-size: 0.9em; font-weight: 700; color: var(--accent-2); line-height: 1; }
+
+/* «Input, output»: le etichette «prompt» e «output» sopra le frasi, staccate */
 /* come l'intestazione di una CLI: nome a sinistra, in disparte; a destra i token, come il contatore di Claude Code
    (↑ inviati, ↓ ricevuti), in un'etichetta ottanio piena che si vede da lontano */
 .reveal .cli-frame.bb.plain .io-l { display: flex; justify-content: space-between; align-items: center; gap: 1em; margin: -0.2em 0 0.5em; padding: 0 0 0.35em 0.3em; border-bottom: 2px dashed var(--muted); font-family: ui-monospace, monospace; font-size: 0.72em; color: var(--muted); }
@@ -790,3 +787,120 @@
 /* i frammenti su una riga sola (in inglese il «.» andava a capo da solo) */
 .reveal .cut3 .c3.on .tok-chips { flex-wrap: nowrap; align-items: center; gap: 0.1em; }
 .reveal .cut3 .c3.on .tok-chips span { padding: 0.2em 0.26em; }
+/* «Layer e head»: a sinistra la pila dei layer (testo in basso e probabilità in alto in verde, layer nascosti scuri), il layer 2 bordato ambra;
+   a destra lo zoom su un layer: le head di attenzione come piccole matrici triangolari (ambra più scuro dove il peso è
+   alto, come la matrice di «Transformer»), una bordata ambra = la matrice della pagina prima; sotto la rete feed-forward */
+.reveal svg.lyr { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0.2em auto 0; }
+.reveal .lyr-ff { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.reveal .lyr-io { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 3; }  /* ingresso e uscita in verde, come «Deep learning» e «LLM» */
+.reveal .lyr-l { fill: var(--text); stroke: var(--text); stroke-width: 2.5; }  /* layer nascosti scuri, come il transformer di «LLM» */
+.reveal .lyr-l.z { stroke: var(--meta); stroke-width: 5; }
+.reveal .lyr-t { font: 600 20px var(--r-main-font); fill: var(--text); }
+.reveal .lyr-t.in { fill: var(--bg); font-weight: 700; }
+.reveal .lyr-s { font: 400 16px var(--r-main-font); fill: var(--muted); }
+.reveal .lyr-dots { font: 700 30px var(--r-main-font); fill: var(--muted); }
+.reveal .lyr-dots.s { font-size: 26px; }
+.reveal .lyr-ar { stroke: var(--muted); stroke-width: 2.5; fill: none; }
+.reveal .lyr-ah { fill: var(--muted); }
+.reveal .lyr-zl { stroke: var(--meta); stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+.reveal .lyr-zb { fill: var(--node); stroke: var(--meta); stroke-width: 2.5; stroke-dasharray: 6 5; }
+.reveal .lyr-zt { font: 700 17px var(--r-main-font); fill: var(--meta); }
+.reveal .lyr-h { font: 700 19px var(--r-main-font); fill: var(--text); }
+.reveal .lyr-c { fill: var(--meta); }
+.reveal .lyr-m { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.reveal .lyr-m.on { stroke: var(--meta); stroke-width: 4; }
+.reveal .lyr-mine { font: 700 16px var(--r-main-font); fill: var(--meta); }
+/* «LLM»: la catena in sei passi (token, vettori, transformer, punteggi, probabilità, scelta); il transformer è una
+   scatola chiusa scura (come la «Black box»), le probabilità ottanio piene; la graffa «il modello» sui passi 2-5;
+   la freccia sotto torna dalla scelta ai token */
+.reveal .ch6-b { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.reveal .ch6-b.tr { fill: var(--text); stroke: var(--text); }
+.reveal .ch6-t { font: 700 23px var(--r-main-font); fill: var(--text); }
+.reveal .ch6-s { font: 500 17px var(--r-main-font); fill: var(--muted); }
+.reveal .ch6-t.tr, .reveal .ch6-s.tr { fill: var(--bg); }
+.reveal .ch6-ar { stroke: var(--muted); stroke-width: 2.5; fill: none; }
+.reveal .ch6-ah { fill: var(--muted); }
+.reveal .ch6-bl { font: 700 19px var(--r-main-font); fill: var(--accent-2); }
+.reveal .ch6-loop { font: 700 20px var(--r-main-font); fill: var(--accent-2); }
+/* «Embedding»: a sinistra la tabella (token → vettore di numeri, «fattura» diversa), a destra lo spazio dei significati
+   in due dimensioni: punti ottanio vicini per gatto, micio, cane, stanco, pigro; fattura e bolletta grigi, lontani */
+.reveal svg.eb { display: block; width: 100%; max-width: 1200px; height: auto; margin: 0.4em auto 0; }
+.reveal .eb-h { font: 700 18px var(--r-main-font); fill: var(--accent-2); }
+.reveal .eb-tok { fill: var(--bg); stroke: var(--accent-2); stroke-width: 2.5; }
+.reveal .eb-tok.far { stroke: var(--muted); }
+.reveal .eb-w { font: 600 21px ui-monospace, monospace; fill: var(--text); }
+.reveal .eb-ar { font: 700 24px var(--r-main-font); fill: var(--muted); }
+.reveal .eb-sp { fill: var(--node); stroke: var(--muted); stroke-width: 2; }
+.reveal .eb-p { fill: var(--accent-2); }
+.reveal .eb-p.far { fill: var(--muted); }
+.reveal .eb-pl { font: 600 19px var(--r-main-font); fill: var(--text); }
+.reveal .eb-pl.far { fill: var(--muted); }
+.reveal .eb-near { fill: none; stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 5 4; }
+.reveal .eb-nl { font: 700 16px var(--r-main-font); fill: var(--accent-2); }
+/* «Deep learning»: i layer di ingresso e di uscita evidenziati da un rettangolo verde (il terzo colore), i layer nascosti restano ottanio */
+.reveal .dl-io { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 3; }
+/* «LLM»: nei riquadri con la frase d'esempio (token, probabilità) un filo tratteggiato separa il nome dalla frase, come nei riquadri di «Input, output» */
+.reveal .ch6-sep { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+/* «Embedding», versione con le strisce: in alto il vettore all'inizio (casuale, grigio tratteggiato), poi l'addestramento
+   e i vettori imparati come strisce di quadratini (ottanio più scuro = numero più alto; gatto e micio quasi uguali);
+   la graffa «ogni numero è un peso»; nello spazio un'ellisse ottanio tenue intorno ai vicini */
+.reveal .eb-h.dim, .reveal .eb-w.dim { fill: var(--muted); }
+.reveal .eb-tok.dim { stroke: var(--muted); stroke-dasharray: 5 4; }
+.reveal .eb-c { fill: var(--accent-2); }
+.reveal .eb-c.dim { fill: var(--muted); }
+.reveal .eb-cn { font: 700 14px ui-monospace, monospace; fill: var(--text); }
+.reveal .eb-cn.dim { fill: var(--muted); }
+.reveal .eb-br.dim { stroke: var(--muted); }
+.reveal .eb-wl.dim { fill: var(--muted); }
+.reveal .eb-more { font: 700 20px var(--r-main-font); fill: var(--muted); }
+.reveal .eb-br { stroke: var(--accent-2); stroke-width: 2; fill: none; }
+.reveal .eb-wl { font: 700 15px var(--r-main-font); fill: var(--accent-2); }
+.reveal .eb-cl { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 7 5; }
+.reveal .eb-cl.lt { fill-opacity: 0.5; stroke-opacity: 0.5; }
+/* «LLM», versione compatta: a sinistra i token della frase (chip, l'esempio), al centro il modello dall'alto in basso
+   (vettori, transformer chiuso e scuro, punteggi) in una cornice ottanio, a destra le barre delle probabilità
+   (stanco piena); la freccia sotto riporta «stanco» al testo */
+.reveal svg.lc2 { display: block; width: 100%; max-width: 1060px; height: auto; margin: 0.3em auto 0; }
+.reveal .lc2-chip { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2; }
+.reveal .lc2-w { font: 700 19px ui-monospace, monospace; fill: var(--text); }
+.reveal .lc2-m { fill: var(--node); stroke: var(--accent-2); stroke-width: 3; }
+.reveal .lc2-bw { font: 600 18px var(--r-main-font); fill: var(--text); }
+.reveal .lc2-bw.top { font-weight: 800; fill: var(--accent-2); }
+.reveal .lc2-bar { fill: var(--accent-2-soft); }
+.reveal .lc2-bar.top { fill: var(--accent-2); }
+.reveal .lc2-bp { font: 600 16px var(--r-main-font); fill: var(--muted); }
+.reveal .lc2-bp.top { font-weight: 800; fill: var(--accent-2); }
+/* «LLM»: ingresso e uscita in verde come i rettangoli di «Deep learning» (layer di ingresso e di uscita), il transformer
+   scuro sono i layer nascosti; l'etichetta piccola in alto a sinistra di ogni riquadro dice quale layer è */
+.reveal .ch6-b.io { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 3; }
+.reveal .lc2-cap { font: 700 14px var(--r-main-font); fill: var(--muted); }
+.reveal .lc2-cap.io { fill: var(--ok); }
+.reveal .lc2-cap.tr { fill: var(--bg); opacity: 0.8; }
+/* «LLM»: dal transformer esce un cono (come quello del pixel in «Deep learning») verso il riquadro di un layer, con una
+   piccola matrice di attenzione triangolare; la riga dell'ultimo token bordata, come in «Transformer» */
+/* la fetta staccata dal transformer (un layer), il cono e il riquadro dello zoom in ambra (--meta), il colore dell'attenzione */
+.reveal .lc2-slice { fill: var(--meta); }
+.reveal .lc2-cone { fill: color-mix(in srgb, var(--meta) 18%, transparent); }
+.reveal .lc2-zb { fill: var(--bg); stroke: var(--meta); stroke-width: 2.5; stroke-dasharray: 6 5; }
+.reveal .lc2-zt { font: 700 15px var(--r-main-font); fill: var(--meta); }
+.reveal .lc2-mw { font: 600 14px var(--r-main-font); fill: var(--text); }
+.reveal .lc2-mw.on { font-weight: 800; fill: var(--meta); }
+.reveal .lc2-row { fill: none; stroke: var(--text); stroke-width: 2; }
+/* «Transformer»: sopra la diagonale il trattino (la maschera); a destra una riga sola, quella di «gatto»: punteggi
+   (−∞ tratteggiati, grigi) → softmax → percentuali (ambra come la matrice; 0 grigio) */
+.reveal .sm-box { fill: var(--node); stroke: var(--muted); stroke-width: 2; }
+.reveal .sm-col { font: 600 18px var(--r-main-font); fill: var(--text); }
+.reveal .sm-lab { font: 700 17px var(--r-main-font); fill: var(--muted); }
+.reveal .sm-c { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+.reveal .sm-c.off, .reveal .sm-c.z { stroke-dasharray: 4 3; fill: var(--surface); }
+.reveal .sm-c.gap { fill: none; stroke: none; }
+.reveal .sm-v { font: 700 17px ui-monospace, monospace; fill: var(--text); }
+.reveal .sm-v.off, .reveal .sm-v.z, .reveal .sm-v.gap { fill: var(--muted); }
+.reveal .sm-arr { font: 700 18px var(--r-main-font); fill: var(--meta); }
+/* «Transformer»: la riga di «gatto» segnata in ambra tratteggiato e un cono ambra tenue verso il riquadro del softmax (più piccolo) */
+.reveal .sm-rowmark { fill: none; stroke: var(--meta); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.reveal .sm-cone { fill: color-mix(in srgb, var(--meta) 16%, transparent); }
+.reveal .lyr-cap { font: 700 13px var(--r-main-font); fill: var(--ok); }
+.reveal .lyr-cap.h { fill: var(--muted); font-size: 15px; }
+.reveal .lyr-br { stroke: var(--muted); stroke-width: 2; fill: none; }
+.reveal .sm-box ~ .att-side { font-size: 20px; }  /* le due righe sotto il softmax, più grandi nel riquadro rimpicciolito */

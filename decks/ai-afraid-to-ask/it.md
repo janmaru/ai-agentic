@@ -41,7 +41,7 @@
   <div class="qt c3"><span>«È un motore di ricerca.»<small class="qt-c">Google AI Mode: nella ricerca risponde un LLM, Gemini.</small></span></div>
 </div>
 
-<p class="fn tip">💡 E l'output? È tuo solo se c'è il tuo lavoro creativo (legge italiana 132/2025).</p>
+<p class="fn tip">💡 E l'output? È protetto dal diritto d'autore solo se è frutto del tuo lavoro intellettuale (legge italiana 132/2025).</p>
 
 Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pagine seguenti smontano. «È un ladro di parole»: le cause sul copyright (Bartz contro Anthropic, accordo da 1,5 miliardi per i libri scaricati da biblioteche pirata; Kadrey contro Meta, fair use) riguardano da dove vengono i dati; il testo dell'addestramento corregge i pesi, e di norma non ne resta una copia (pagina «Addestramento»), ma i testi molto ripetuti si possono memorizzare (GEMA contro OpenAI, Monaco 2025: testi di canzoni). «È l'Algoritmo che decide tutto»: come se qualcuno avesse scritto le regole; le trova la macchina negli esempi (pagina «Machine learning»). «È un motore di ricerca»: diversi utenti si aspettano accesso al web e memoria (WildChat, 11.429 conversazioni); un LLM fa una cosa sola, prevede il token successivo (pagine «LLM» e «L'LLM in una slide»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
 
@@ -49,7 +49,7 @@ Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pa
 
 ---
 
-## Testo dentro, testo fuori
+## Input, output
 
 <p class="rm-q">Magic Black Box</p>
 
@@ -57,7 +57,7 @@ Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pa
   <div class="agent">
     <div class="agent-io wide"><span class="io-l"><span>prompt</span><span class="io-n">↑ 9 token</span></span><b>«Perché il gatto non salta?»</b></div>
     <div class="agent-arrow">→</div>
-    <div class="agent-core black"><div class="black-q">LLM</div><div class="io-sum"><span class="io-n">Σ 15 token</span></div></div>
+    <div class="agent-core black"><div class="black-q">LLM</div><div class="io-sum"><span class="io-n">+ 15 token</span></div></div>
     <div class="agent-arrow">→</div>
     <div class="agent-io out wide"><span class="io-l"><span>output</span><span class="io-n">↓ 6 token</span></span><b>«Forse è stanco.»</b></div>
   </div>
@@ -115,29 +115,22 @@ Note: La stessa frase tagliata in tre modi. Per parola: 4 pezzi, ma il vocabolar
 
 <p class="rm-q">Il modello non vede il testo: vede numeri, uno per pezzo.</p>
 
-<div class="card solo tok-cmp tokdef">
-  <div class="card-title">La frase, in frammenti <span class="muted">· o200k_base</span></div>
-  <div class="tok-chips tok-ids"><span><b>Il</b><i>8438</i></span><span><b>␣gat</b><i>31975</i></span><span><b>to</b><i>935</i></span><span><b>␣dorm</b><i>22870</i></span><span><b>e</b><i>68</i></span><span><b>.</b><i>13</i></span></div>
-  <div class="tokdef-n">↑ una sequenza di 6 token</div>
-</div>
+<div class="lkp" style="--n:6"><span class="lkp-l">testo</span><span class="t">Il</span><span class="t">␣gat</span><span class="t">to</span><span class="t">␣dorm</span><span class="t">e</span><span class="t">.</span><span class="lkp-l v">vocabolario*</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="lkp-l">il modello riceve</span><span class="n">8438</span><span class="n">31975</span><span class="n">935</span><span class="n">22870</span><span class="n">68</span><span class="n">13</span></div>
 
-<div class="takeaways tokdef-tk">
-  <div class="tk"><b>1</b><span>Il vocabolario è una lista fissa: <span class="key">circa 200.000 pezzi</span>, ognuno con il suo numero.</span></div>
-  <div class="tk"><b>2</b><span>Ogni numero diventa un vettore, imparato nell'addestramento: <span class="key">8.192 numeri</span> in Llama&nbsp;3&nbsp;70B.</span></div>
-</div>
+<p class="fn">* Vocabolario o200k_base (OpenAI): 200.019 pezzi, ognuno con il suo numero; misurato con tiktoken.</p>
 
-<p class="var-foot">Da qui, per semplicità, dirò anche «parola»: quando la differenza conta, lo dico.</p>
+<p class="fn">Per semplicità userò in modo intercambiabile <b>parola</b>, <b>frammento</b>, <b>token</b> e <b>testo</b>.</p>
 
-Note: Il token è il pezzo, e il modello lo riceve come un numero: la sua posizione nel vocabolario (o200k_base ha 200.019 voci). Dentro il modello ogni numero diventa un vettore, imparato nell'addestramento (in Llama 3 70B sono 8.192 numeri per token): da lì partono le pagine che seguono. Nelle pagine successive, per semplicità, i token sono spesso parole intere; nelle domande 4 e 5 la differenza conta, e torniamo ai pezzi veri.
+Note: Il vocabolario è una lista fissa di pezzi di testo, ognuno con il suo numero: o200k_base ne ha 200.019, compresi i token speciali in fondo (come &lt;|endofprompt|&gt;, che vediamo nella domanda 2). Il testo si taglia in pezzi, ogni pezzo si cerca nella lista, e al modello arriva solo la sequenza dei numeri: 8438, 31975, 935, 22870, 68, 13. Da qui in avanti, per semplicità, parola, frammento, token e testo si usano in modo intercambiabile; nelle domande 4 e 5 la differenza conta, e torniamo ai pezzi veri.
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## Non sono sinonimi
+## Le parole sono importanti!
 
-<svg class="nest" viewBox="0 0 1120 480" role="img" aria-label="Insiemi uno dentro l'altro: AI, machine learning, deep learning, transformer, LLM">
+<svg class="nest" viewBox="0 0 1120 480" role="img" aria-label="Insiemi uno dentro l'altro: AI, machine learning, deep learning, transformer, LLM; una forma tratteggiata, NLP, attraversa i livelli dall'alto a destra e contiene l'LLM; una freccia: i token nascono qui">
 <ellipse cx="560" cy="242" rx="556" ry="232" class="nest-b"/>
 <text x="560" y="48" text-anchor="middle" class="nest-n">AI</text>
 <text x="560" y="74" text-anchor="middle" class="nest-d">sistemi che apprendono, ragionano o decidono</text>
@@ -149,15 +142,21 @@ Note: Il token è il pezzo, e il modello lo riceve come un numero: la sua posizi
 <text x="560" y="250" text-anchor="middle" class="nest-d">reti neurali multilayer</text>
 <ellipse cx="560" cy="374" rx="320" ry="100" class="nest-b"/>
 <text x="560" y="312" text-anchor="middle" class="nest-n">Transformer*</text>
-<text x="560" y="338" text-anchor="middle" class="nest-d">attention: ogni token pesa tutti gli altri</text>
+<text x="560" y="338" text-anchor="middle" class="nest-d">architetture in cui ogni token pesa tutti gli altri</text>
 <ellipse cx="560" cy="418" rx="240" ry="56" class="nest-hot"/>
 <text x="560" y="410" text-anchor="middle" class="nest-n hot">LLM</text>
-<text x="560" y="440" text-anchor="middle" class="nest-d hot">prevede il token successivo</text>
+<text x="560" y="440" text-anchor="middle" class="nest-d hot">modelli che prevedono il token successivo</text>
+<path d="M760 371 L880 165 Q905 110 960 110 Q1040 112 1035 175 L812 410 A252 64 0 1 1 760 371 Z" class="nest-nlp"/>
+<text x="958" y="158" text-anchor="middle" class="nest-n nlp">NLP</text>
+<text x="872" y="284" text-anchor="middle" transform="rotate(-59.8 872 284)" class="nest-nlpt">Natural Language Processing</text>
+<defs><marker id="nlp-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nest-nlpm"/></marker></defs>
+<text x="1112" y="30" text-anchor="end" class="nest-tok">i token nascono qui</text>
+<path d="M1062 42 Q1058 92 986 106" class="nest-arr" marker-end="url(#nlp-m)"/>
 </svg>
 
 <p class="fn">* 2017, Vaswani et al. · «Attention Is All You Need»: l'articolo che ha introdotto il transformer.</p>
 
-Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo intero, compresi i sistemi a regole scritte a mano (i sistemi esperti, i motori degli scacchi classici). Machine learning: il programma ricava le regole dagli esempi invece di riceverle. Deep learning: machine learning con reti neurali di molti layer. Transformer: l'architettura proposta da Google nel 2017 («Attention Is All You Need»), alla base di GPT, Claude, Gemini, Llama; il suo cuore è il meccanismo di attenzione: per ogni token il modello calcola quanto pesa ciascuno degli altri token del contesto (la matrice di attenzione), così «sul» in «Il gatto è salito sul» guarda soprattutto «gatto» e «salito». LLM: un transformer molto grande, addestrato su moltissimo testo con un solo compito, prevedere il token successivo. Un modello di computer vision è deep learning ma non è un LLM; un filtro antispam classico è machine learning ma non deep learning.
+Note: Le parole sono importanti (Nanni Moretti, «Palombella rossa», 1989): non sono sinonimi, ogni termine sta dentro il precedente. L'NLP, l'elaborazione del linguaggio naturale, è un campo dell'AI che attraversa i livelli: a regole (grammatiche, espressioni regolari), statistico (n-grammi, filtri antispam), con le reti neurali (word2vec), con i transformer (BERT); l'LLM ci sta tutto dentro, e la tokenizzazione delle pagine prima viene da lì. AI è il campo intero, compresi i sistemi a regole scritte a mano (i sistemi esperti, i motori degli scacchi classici). Machine learning: il programma ricava le regole dagli esempi invece di riceverle. Deep learning: machine learning con reti neurali di molti layer. Transformer: l'architettura proposta da Google nel 2017 («Attention Is All You Need»), alla base di GPT, Claude, Gemini, Llama; il suo cuore è il meccanismo di attenzione: per ogni token il modello calcola quanto pesa ciascuno degli altri token del contesto (la matrice di attenzione), così «sul» in «Il gatto è salito sul» guarda soprattutto «gatto» e «salito». LLM: un transformer molto grande, addestrato su moltissimo testo con un solo compito, prevedere il token successivo. Un modello di computer vision è deep learning ma non è un LLM; un filtro antispam classico è machine learning ma non deep learning.
 
 <!-- tags: all -->
 
@@ -166,7 +165,7 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <!-- .slide: class="real" -->
 ## AI
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: AI, nelle ellissi di «Non sono sinonimi»">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: AI, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e on"/>
 <ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
@@ -195,7 +194,7 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <!-- .slide: class="real" -->
 ## Machine learning
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: machine learning, nelle ellissi di «Non sono sinonimi»">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: machine learning, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
 <ellipse cx="200" cy="154" rx="165" ry="96" class="where-e on"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
@@ -248,7 +247,7 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <!-- .slide: class="real" -->
 ## Deep learning
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: deep learning, nelle ellissi di «Non sono sinonimi»">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: deep learning, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
 <ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e on"/>
@@ -357,6 +356,8 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <text x="495" y="215" class="nn-w">−0,3</text>
 <text x="685" y="215" class="nn-w">1,2</text>
 <text x="880" y="220" class="nn-w">−0,7</text>
+<rect x="110" y="4" width="120" height="432" rx="14" class="dl-io"/>
+<rect x="930" y="4" width="240" height="432" rx="14" class="dl-io"/>
 <text x="170" y="30" class="nn-h" text-anchor="middle">ingresso</text>
 <text x="170" y="58" class="nn-hs" text-anchor="middle">pixel</text>
 <circle cx="170" cy="110" r="20" class="nn-bg"/><circle cx="170" cy="110" r="20" class="nn-node edge"/>
@@ -400,9 +401,190 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 ---
 
 <!-- .slide: class="real" -->
+## Embedding
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
+
+<p class="rm-q">Ogni token diventa un vettore: le sue coordinate in uno spazio di significati.</p>
+
+<svg class="eb" viewBox="0 0 1200 340" role="img" aria-label="A sinistra il vettore di gatto all'inizio dell'addestramento, numeri casuali in grigio; dopo l'addestramento i vettori di gatto, micio e fattura come strisce di quadratini colorati: ogni numero è un peso; gatto e micio hanno strisce quasi uguali, fattura diversa. A destra lo spazio dei significati in due dimensioni: un'ellisse intorno a gatto, micio e cane, vicini; una più leggera intorno a stanco e pigro; fattura e bolletta lontane">
+<path d="M160 26 V18 H518 V26" class="eb-br dim"/><text x="339" y="11" text-anchor="middle" class="eb-wl dim">all'inizio: numeri casuali</text>
+<rect x="0" y="41" width="110" height="40" rx="10" class="eb-tok dim"/><text x="55" y="68" text-anchor="middle" class="eb-w dim">gatto</text><text x="124" y="69" class="eb-ar">→</text>
+<rect x="160" y="46" width="46" height="30" rx="5" class="eb-c dim" fill-opacity="0.41"/>
+<text x="183.0" y="39" text-anchor="middle" class="eb-cn dim">0,02</text>
+<rect x="212" y="46" width="46" height="30" rx="5" class="eb-c dim" fill-opacity="0.30"/>
+<text x="235.0" y="39" text-anchor="middle" class="eb-cn dim">−0,71</text>
+<rect x="264" y="46" width="46" height="30" rx="5" class="eb-c dim" fill-opacity="0.47"/>
+<text x="287.0" y="39" text-anchor="middle" class="eb-cn dim">0,44</text>
+<rect x="316" y="46" width="46" height="30" rx="5" class="eb-c dim" fill-opacity="0.36"/>
+<rect x="368" y="46" width="46" height="30" rx="5" class="eb-c dim" fill-opacity="0.50"/>
+<rect x="420" y="46" width="46" height="30" rx="5" class="eb-c dim" fill-opacity="0.40"/>
+<rect x="472" y="46" width="46" height="30" rx="5" class="eb-c dim" fill-opacity="0.44"/>
+<text x="524" y="68" class="eb-more">…</text>
+<text x="160" y="99" class="eb-h">↓ addestramento</text>
+<path d="M160 140 V132 H518 V140" class="eb-br"/><text x="339" y="125" text-anchor="middle" class="eb-wl">ogni numero è un peso</text>
+<rect x="0" y="163" width="110" height="40" rx="10" class="eb-tok"/><text x="55" y="190" text-anchor="middle" class="eb-w">gatto</text><text x="124" y="191" class="eb-ar">→</text>
+<rect x="160" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.76"/>
+<text x="183.0" y="161" text-anchor="middle" class="eb-cn">0,37</text>
+<rect x="212" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.14"/>
+<text x="235.0" y="161" text-anchor="middle" class="eb-cn">−1,24</text>
+<rect x="264" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.93"/>
+<text x="287.0" y="161" text-anchor="middle" class="eb-cn">0,82</text>
+<rect x="316" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.67"/>
+<rect x="368" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.39"/>
+<rect x="420" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.96"/>
+<rect x="472" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.54"/>
+<text x="524" y="190" class="eb-more">…</text>
+<rect x="0" y="221" width="110" height="40" rx="10" class="eb-tok"/><text x="55" y="248" text-anchor="middle" class="eb-w">micio</text><text x="124" y="249" class="eb-ar">→</text>
+<rect x="160" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.75"/>
+<text x="183.0" y="219" text-anchor="middle" class="eb-cn">0,35</text>
+<rect x="212" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.20"/>
+<text x="235.0" y="219" text-anchor="middle" class="eb-cn">−1,10</text>
+<rect x="264" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.92"/>
+<text x="287.0" y="219" text-anchor="middle" class="eb-cn">0,79</text>
+<rect x="316" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.69"/>
+<rect x="368" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.41"/>
+<rect x="420" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.94"/>
+<rect x="472" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.52"/>
+<text x="524" y="248" class="eb-more">…</text>
+<rect x="0" y="279" width="110" height="40" rx="10" class="eb-tok far"/><text x="55" y="306" text-anchor="middle" class="eb-w">fattura</text><text x="124" y="307" class="eb-ar">→</text>
+<rect x="160" y="284" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.27"/>
+<text x="183.0" y="277" text-anchor="middle" class="eb-cn">−0,91</text>
+<rect x="212" y="284" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.79"/>
+<text x="235.0" y="277" text-anchor="middle" class="eb-cn">0,44</text>
+<rect x="264" y="284" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.57"/>
+<text x="287.0" y="277" text-anchor="middle" class="eb-cn">−0,12</text>
+<rect x="316" y="284" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.92"/>
+<rect x="368" y="284" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.89"/>
+<rect x="420" y="284" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.27"/>
+<rect x="472" y="284" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.85"/>
+<text x="524" y="306" class="eb-more">…</text>
+<rect x="560" y="30" width="640" height="300" rx="14" class="eb-sp"/><text x="580" y="60" class="eb-h">lo spazio dei significati (2 dimensioni delle 8.192*)</text>
+<ellipse cx="706" cy="188" rx="136" ry="86" class="eb-cl"/><ellipse cx="918" cy="280" rx="92" ry="40" class="eb-cl lt"/>
+<path d="M645 165 L705 215 L768 160 Z" class="eb-near"/><line x1="880" y1="265" x2="935" y2="290" class="eb-near"/>
+<text x="852" y="196" text-anchor="start" class="eb-nl">vicini</text>
+<circle cx="645" cy="165" r="8" class="eb-p"/><text x="645" y="149" text-anchor="middle" class="eb-pl">gatto</text>
+<circle cx="705" cy="215" r="8" class="eb-p"/><text x="705" y="245" text-anchor="middle" class="eb-pl">micio</text>
+<circle cx="768" cy="160" r="8" class="eb-p"/><text x="768" y="144" text-anchor="middle" class="eb-pl">cane</text>
+<circle cx="880" cy="265" r="8" class="eb-p"/><text x="894" y="255" text-anchor="start" class="eb-pl">stanco</text>
+<circle cx="935" cy="290" r="8" class="eb-p"/><text x="949" y="280" text-anchor="start" class="eb-pl">pigro</text>
+<circle cx="1060" cy="120" r="8" class="eb-p far"/><text x="1074" y="110" text-anchor="start" class="eb-pl far">fattura</text>
+<circle cx="1095" cy="165" r="8" class="eb-p far"/><text x="1109" y="155" text-anchor="start" class="eb-pl far">bolletta</text>
+</svg>
+
+<p class="var-foot sm">Vicini = usati negli stessi contesti. I numeri li impara l'addestramento.</p>
+
+<p class="fn">* La dimensione è una scelta di progetto: 768 numeri in GPT-2, 4.096 in Llama 3 8B, 8.192 in Llama 3 70B. Numeri e posizioni di esempio.</p>
+
+Note: Il modello ha una tabella: una riga per ogni token del vocabolario, e in ogni riga un vettore (in Llama 3 70B 8.192 numeri). Il token prende la sua riga: è sempre la stessa, qualunque sia la frase. Un numero da solo non significa niente: contano tutti insieme, come coordinate di un punto in uno spazio con migliaia di dimensioni. Nessuno calcola le distanze: l'unico obiettivo dell'addestramento resta prevedere il token successivo, e per farlo bene i token usati negli stessi contesti finiscono vicini (gatto, micio, cane), gli altri lontani (fattura). All'inizio dell'addestramento i numeri sono casuali, poi si correggono insieme a tutti gli altri pesi. Il disegno mostra 2 dimensioni delle 8.192, con posizioni di esempio. Il punteggio di attenzione, più avanti, è proprio un prodotto tra vettori: più puntano nella stessa direzione, più alto il peso.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## LLM
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
+
+<p class="rm-q">Un solo compito: prevedere il token successivo. Poi ripetere.</p>
+
+<svg class="lc2" viewBox="-50 0 1154 480" role="img" aria-label="A sinistra i token di «Il gatto non salta perché è»; entrano nel modello, che dall'alto in basso ha il layer di ingresso (vettori: da token a vettori, verde), i layer nascosti (transformer, 80 layer, scatola chiusa) e il layer di uscita (punteggi: da vettori a punteggi, verde); a destra le probabilità: stanco 42%, pigro 21%, ferito 12%, vecchio 8%; una freccia torna al testo: «stanco» si aggiunge, e si ricomincia">
+<defs><marker id="lc2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ch6-ah"/></marker></defs>
+<rect x="0" y="40" width="290" height="190" rx="14" class="ch6-b"/><text x="145" y="78" text-anchor="middle" class="ch6-t">token</text><line x1="20" y1="94" x2="270" y2="94" class="ch6-sep"/>
+<rect x="47" y="114" width="44" height="40" rx="8" class="lc2-chip"/><text x="69" y="141" text-anchor="middle" class="lc2-w">Il</text>
+<rect x="99" y="114" width="80" height="40" rx="8" class="lc2-chip"/><text x="139" y="141" text-anchor="middle" class="lc2-w">gatto</text>
+<rect x="187" y="114" width="56" height="40" rx="8" class="lc2-chip"/><text x="215" y="141" text-anchor="middle" class="lc2-w">non</text>
+<rect x="35" y="168" width="80" height="40" rx="8" class="lc2-chip"/><text x="75" y="195" text-anchor="middle" class="lc2-w">salta</text>
+<rect x="123" y="168" width="92" height="40" rx="8" class="lc2-chip"/><text x="169" y="195" text-anchor="middle" class="lc2-w">perché</text>
+<rect x="223" y="168" width="32" height="40" rx="8" class="lc2-chip"/><text x="239" y="195" text-anchor="middle" class="lc2-w">è</text>
+<rect x="350" y="0" width="330" height="372" rx="16" class="lc2-m"/><text x="515" y="28" text-anchor="middle" class="ch6-bl">il modello</text>
+<rect x="376" y="44" width="278" height="92" rx="12" class="ch6-b io"/>
+<text x="390" y="64" class="lc2-cap io">ingresso</text>
+<text x="515" y="94" text-anchor="middle" class="ch6-t io">vettori</text><text x="515" y="121" text-anchor="middle" class="ch6-s io">da token a vettori</text>
+<line x1="515" y1="138" x2="515" y2="152" class="ch6-ar" marker-end="url(#lc2-a)"/>
+<rect x="376" y="154" width="278" height="74" rx="12" class="ch6-b tr"/>
+<text x="390" y="172" class="lc2-cap tr">layer nascosti</text>
+<text x="515" y="196" text-anchor="middle" class="ch6-t tr">transformer</text><text x="515" y="219" text-anchor="middle" class="ch6-s tr">80 layer*</text>
+<rect x="376" y="233" width="278" height="13" rx="4" class="lc2-slice"/>
+<line x1="515" y1="248" x2="515" y2="262" class="ch6-ar" marker-end="url(#lc2-a)"/>
+<rect x="376" y="264" width="278" height="92" rx="12" class="ch6-b io"/>
+<text x="390" y="284" class="lc2-cap io">uscita</text>
+<text x="515" y="314" text-anchor="middle" class="ch6-t io">punteggi</text><text x="515" y="341" text-anchor="middle" class="ch6-s io">da vettori a punteggi*</text>
+<path d="M292 90 H372" class="ch6-ar" marker-end="url(#lc2-a)"/>
+<path d="M656 310 H736" class="ch6-ar" marker-end="url(#lc2-a)"/>
+<rect x="740" y="190" width="360" height="190" rx="14" class="ch6-b"/><text x="920" y="226" text-anchor="middle" class="ch6-t">probabilità</text><line x1="760" y1="242" x2="1080" y2="242" class="ch6-sep"/>
+<text x="760" y="275" class="lc2-bw top">stanco</text><rect x="868" y="261" width="151" height="18" rx="5" class="lc2-bar top"/><text x="1027" y="276" class="lc2-bp top">42%</text>
+<text x="760" y="305" class="lc2-bw">pigro</text><rect x="868" y="291" width="76" height="18" rx="5" class="lc2-bar"/><text x="952" y="306" class="lc2-bp">21%</text>
+<text x="760" y="335" class="lc2-bw">ferito</text><rect x="868" y="321" width="43" height="18" rx="5" class="lc2-bar"/><text x="919" y="336" class="lc2-bp">12%</text>
+<text x="760" y="365" class="lc2-bw">vecchio</text><rect x="868" y="351" width="29" height="18" rx="5" class="lc2-bar"/><text x="905" y="366" class="lc2-bp">8%</text>
+<polygon points="376,233 376,246 280,452 280,266" class="lc2-cone"/>
+<rect x="40" y="266" width="240" height="186" rx="12" class="lc2-zb"/><text x="54" y="290" class="lc2-zt">un layer: l'attenzione</text>
+<text x="128" y="317" text-anchor="end" class="lc2-mw">Il</text>
+<rect x="136" y="302" width="20" height="20" class="lyr-c" fill-opacity="1.00"/>
+<text x="128" y="339" text-anchor="end" class="lc2-mw">gatto</text>
+<rect x="136" y="324" width="20" height="20" class="lyr-c" fill-opacity="0.18"/>
+<rect x="158" y="324" width="20" height="20" class="lyr-c" fill-opacity="0.94"/>
+<text x="128" y="361" text-anchor="end" class="lc2-mw">non</text>
+<rect x="136" y="346" width="20" height="20" class="lyr-c" fill-opacity="0.15"/>
+<rect x="158" y="346" width="20" height="20" class="lyr-c" fill-opacity="0.84"/>
+<rect x="180" y="346" width="20" height="20" class="lyr-c" fill-opacity="0.26"/>
+<text x="128" y="383" text-anchor="end" class="lc2-mw">salta</text>
+<rect x="136" y="368" width="20" height="20" class="lyr-c" fill-opacity="0.14"/>
+<rect x="158" y="368" width="20" height="20" class="lyr-c" fill-opacity="0.81"/>
+<rect x="180" y="368" width="20" height="20" class="lyr-c" fill-opacity="0.13"/>
+<rect x="202" y="368" width="20" height="20" class="lyr-c" fill-opacity="0.28"/>
+<text x="128" y="405" text-anchor="end" class="lc2-mw">perché</text>
+<rect x="136" y="390" width="20" height="20" class="lyr-c" fill-opacity="0.14"/>
+<rect x="158" y="390" width="20" height="20" class="lyr-c" fill-opacity="0.57"/>
+<rect x="180" y="390" width="20" height="20" class="lyr-c" fill-opacity="0.25"/>
+<rect x="202" y="390" width="20" height="20" class="lyr-c" fill-opacity="0.37"/>
+<rect x="224" y="390" width="20" height="20" class="lyr-c" fill-opacity="0.16"/>
+<text x="128" y="427" text-anchor="end" class="lc2-mw on">è</text>
+<rect x="136" y="412" width="20" height="20" class="lyr-c" fill-opacity="0.15"/>
+<rect x="158" y="412" width="20" height="20" class="lyr-c" fill-opacity="0.54"/>
+<rect x="180" y="412" width="20" height="20" class="lyr-c" fill-opacity="0.21"/>
+<rect x="202" y="412" width="20" height="20" class="lyr-c" fill-opacity="0.24"/>
+<rect x="224" y="412" width="20" height="20" class="lyr-c" fill-opacity="0.25"/>
+<rect x="246" y="412" width="20" height="20" class="lyr-c" fill-opacity="0.21"/>
+<rect x="133" y="409" width="136" height="26" rx="3" class="lc2-row"/>
+<path d="M920 382 V476 H-34 V135 H-6" class="ch6-ar" marker-end="url(#lc2-a)"/><text x="610" y="462" text-anchor="middle" class="ch6-loop">↺ scelta: «stanco» si aggiunge al testo, e si ricomincia</text>
+</svg>
+
+<p class="fn">* Llama 3 70B: 80 layer; un punteggio per ogni token del vocabolario (o200k_base: circa 200.000). Percentuali di esempio.</p>
+
+Note: Tutto il percorso di un LLM, con il transformer ancora chiuso. Il testo diventa token (le pagine dei token); ogni token diventa un vettore, il suo embedding; i vettori attraversano il blocco centrale, che nei modelli di oggi è un transformer (in Mamba o RWKV è un'altra architettura, ma entra un vettore ed escono vettori); il vettore dell'ultimo token si confronta con tutti i token del vocabolario e dà un punteggio per ognuno; il softmax trasforma i punteggi in probabilità; il programma intorno al modello sceglie un token, lo aggiunge al testo e ricomincia. Il modello sono i passi dal secondo al quinto: i pesi dell'addestramento. Una risposta di 500 token sono 500 giri. Dire «prevede la parola successiva» non vuol dire «è banale»: per prevederla bene il modello ha dovuto imparare grammatica, fatti, stili, ragionamenti. In termini di rete neurale, come in «Deep learning»: i vettori sono il layer di ingresso (da token a vettori), il transformer sono i layer nascosti, i punteggi il layer di uscita (da vettori a punteggi). Se qualcuno pensa all'autoencoder o al VAE: lì l'encoder comprime l'ingresso in un collo stretto e il decoder genera partendo da un punto estratto in quel collo (un 3 nuovo); qui non c'è imbuto, il vettore resta di 8.192 numeri in tutti gli 80 layer, e GPT, Llama e Claude usano solo la parte decoder del transformer: la generazione viene dal ripetere il token successivo, estratto a sorte.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Transformer
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Non sono sinonimi»">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
 <ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
@@ -417,7 +599,7 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 
 <p class="rm-q">Attention: ogni parola pesa tutte quelle prima di lei.</p>
 
-<svg class="att" viewBox="0 0 1100 500" role="img" aria-label="Matrice di attenzione di «Il gatto non salta perché è stanco»: dalla query «stanco» partono linee verso ogni parola, più spesse dove il peso è alto (52% verso «gatto»); sotto, la matrice con i pesi in percentuale di ogni parola verso quelle prima di lei">
+<svg class="att" viewBox="0 0 1420 500" role="img" aria-label="Matrice di attenzione di «Il gatto non salta perché è stanco»: dalla query «stanco» partono linee verso ogni parola, più spesse dove il peso è alto (52% verso «gatto»); sotto, la matrice con i pesi in percentuale di ogni parola verso quelle prima di lei; a destra la riga di «gatto»: punteggi 1,15, 2,0, −∞, −∞ diventano con il softmax 30%, 70%, 0, 0">
 <text x="917.0" y="18" class="att-ax" text-anchor="middle">query</text>
 <line x1="917.0" y1="66" x2="209.0" y2="150" class="att-q" stroke-width="1.4" stroke-opacity="0.40"/>
 <line x1="917.0" y1="66" x2="327.0" y2="150" class="att-q" stroke-width="7.2" stroke-opacity="1.00"/>
@@ -439,22 +621,22 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <text x="138" y="254.5" class="att-r" text-anchor="end">Il</text>
 <rect x="152" y="234" width="114" height="27" rx="4" class="att-cell" fill-opacity="1.00"/>
 <text x="209.0" y="253.5" class="att-v in" text-anchor="middle">100</text>
-<text x="327.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
-<text x="445.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
-<text x="563.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
-<text x="681.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
-<text x="799.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
-<text x="917.0" y="253.5" class="att-dot" text-anchor="middle">·</text>
+<text x="327.0" y="253.5" class="att-dot" text-anchor="middle">–</text>
+<text x="445.0" y="253.5" class="att-dot" text-anchor="middle">–</text>
+<text x="563.0" y="253.5" class="att-dot" text-anchor="middle">–</text>
+<text x="681.0" y="253.5" class="att-dot" text-anchor="middle">–</text>
+<text x="799.0" y="253.5" class="att-dot" text-anchor="middle">–</text>
+<text x="917.0" y="253.5" class="att-dot" text-anchor="middle">–</text>
 <text x="138" y="285.5" class="att-r" text-anchor="end">gatto</text>
 <rect x="152" y="265" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.48"/>
 <text x="209.0" y="284.5" class="att-v" text-anchor="middle">30</text>
 <rect x="270" y="265" width="114" height="27" rx="4" class="att-cell" fill-opacity="1.00"/>
 <text x="327.0" y="284.5" class="att-v in" text-anchor="middle">70</text>
-<text x="445.0" y="284.5" class="att-dot" text-anchor="middle">·</text>
-<text x="563.0" y="284.5" class="att-dot" text-anchor="middle">·</text>
-<text x="681.0" y="284.5" class="att-dot" text-anchor="middle">·</text>
-<text x="799.0" y="284.5" class="att-dot" text-anchor="middle">·</text>
-<text x="917.0" y="284.5" class="att-dot" text-anchor="middle">·</text>
+<text x="445.0" y="284.5" class="att-dot" text-anchor="middle">–</text>
+<text x="563.0" y="284.5" class="att-dot" text-anchor="middle">–</text>
+<text x="681.0" y="284.5" class="att-dot" text-anchor="middle">–</text>
+<text x="799.0" y="284.5" class="att-dot" text-anchor="middle">–</text>
+<text x="917.0" y="284.5" class="att-dot" text-anchor="middle">–</text>
 <text x="138" y="316.5" class="att-r" text-anchor="end">non</text>
 <rect x="152" y="296" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.21"/>
 <text x="209.0" y="315.5" class="att-v" text-anchor="middle">10</text>
@@ -462,10 +644,10 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <text x="327.0" y="315.5" class="att-v in" text-anchor="middle">55</text>
 <rect x="388" y="296" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.55"/>
 <text x="445.0" y="315.5" class="att-v" text-anchor="middle">35</text>
-<text x="563.0" y="315.5" class="att-dot" text-anchor="middle">·</text>
-<text x="681.0" y="315.5" class="att-dot" text-anchor="middle">·</text>
-<text x="799.0" y="315.5" class="att-dot" text-anchor="middle">·</text>
-<text x="917.0" y="315.5" class="att-dot" text-anchor="middle">·</text>
+<text x="563.0" y="315.5" class="att-dot" text-anchor="middle">–</text>
+<text x="681.0" y="315.5" class="att-dot" text-anchor="middle">–</text>
+<text x="799.0" y="315.5" class="att-dot" text-anchor="middle">–</text>
+<text x="917.0" y="315.5" class="att-dot" text-anchor="middle">–</text>
 <text x="138" y="347.5" class="att-r" text-anchor="end">salta</text>
 <rect x="152" y="327" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.19"/>
 <text x="209.0" y="346.5" class="att-v" text-anchor="middle">8</text>
@@ -475,9 +657,9 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <text x="445.0" y="346.5" class="att-v" text-anchor="middle">12</text>
 <rect x="506" y="327" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.61"/>
 <text x="563.0" y="346.5" class="att-v in" text-anchor="middle">40</text>
-<text x="681.0" y="346.5" class="att-dot" text-anchor="middle">·</text>
-<text x="799.0" y="346.5" class="att-dot" text-anchor="middle">·</text>
-<text x="917.0" y="346.5" class="att-dot" text-anchor="middle">·</text>
+<text x="681.0" y="346.5" class="att-dot" text-anchor="middle">–</text>
+<text x="799.0" y="346.5" class="att-dot" text-anchor="middle">–</text>
+<text x="917.0" y="346.5" class="att-dot" text-anchor="middle">–</text>
 <text x="138" y="378.5" class="att-r" text-anchor="end">perché</text>
 <rect x="152" y="358" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.15"/>
 <text x="209.0" y="377.5" class="att-v" text-anchor="middle">5</text>
@@ -489,8 +671,8 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <text x="563.0" y="377.5" class="att-v" text-anchor="middle">35</text>
 <rect x="624" y="358" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.48"/>
 <text x="681.0" y="377.5" class="att-v" text-anchor="middle">30</text>
-<text x="799.0" y="377.5" class="att-dot" text-anchor="middle">·</text>
-<text x="917.0" y="377.5" class="att-dot" text-anchor="middle">·</text>
+<text x="799.0" y="377.5" class="att-dot" text-anchor="middle">–</text>
+<text x="917.0" y="377.5" class="att-dot" text-anchor="middle">–</text>
 <text x="138" y="409.5" class="att-r" text-anchor="end">è</text>
 <rect x="152" y="389" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.12"/>
 <text x="209.0" y="408.5" class="att-v" text-anchor="middle">3</text>
@@ -504,7 +686,7 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <text x="681.0" y="408.5" class="att-v" text-anchor="middle">15</text>
 <rect x="742" y="389" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.21"/>
 <text x="799.0" y="408.5" class="att-v" text-anchor="middle">10</text>
-<text x="917.0" y="408.5" class="att-dot" text-anchor="middle">·</text>
+<text x="917.0" y="408.5" class="att-dot" text-anchor="middle">–</text>
 <text x="138" y="440.5" class="att-r key" text-anchor="end">stanco</text>
 <rect x="152" y="420" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.12"/>
 <text x="209.0" y="439.5" class="att-v" text-anchor="middle">3</text>
@@ -521,21 +703,45 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <rect x="860" y="420" width="114" height="27" rx="4" class="att-cell" fill-opacity="0.19"/>
 <text x="917.0" y="439.5" class="att-v" text-anchor="middle">8</text>
 <rect x="150" y="418" width="826" height="31" rx="5" class="att-row"/>
-<text x="150" y="479" class="att-side">ogni riga somma 100 · sopra la diagonale niente: una parola non vede quelle dopo</text>
+<text x="150" y="479" class="att-side">ogni riga somma 100 · sopra la diagonale –: la maschera nasconde le parole dopo</text>
+<rect x="146" y="262" width="842" height="33" rx="5" class="sm-rowmark"/>
+<polygon points="988,264 988,293 1072,170 1072,440" class="sm-cone"/>
+<g transform="translate(1072,170) scale(0.9) translate(-1030,-150)">
+<rect x="1030" y="150" width="380" height="300" rx="14" class="sm-box"/>
+<text x="1050" y="180" class="att-ax">una riga: «gatto»</text>
+<text x="1080" y="214" text-anchor="middle" class="sm-col">Il</text>
+<text x="1150" y="214" text-anchor="middle" class="sm-col">gatto</text>
+<text x="1220" y="214" text-anchor="middle" class="sm-col">non</text>
+<text x="1290" y="214" text-anchor="middle" class="sm-col">salta</text>
+<text x="1050" y="236" class="sm-lab">punteggi</text>
+<rect x="1050" y="244" width="60" height="34" rx="6" class="sm-c"/><text x="1080" y="267" text-anchor="middle" class="sm-v">1,15</text>
+<rect x="1120" y="244" width="60" height="34" rx="6" class="sm-c"/><text x="1150" y="267" text-anchor="middle" class="sm-v">2,0</text>
+<rect x="1190" y="244" width="60" height="34" rx="6" class="sm-c off"/><text x="1220" y="267" text-anchor="middle" class="sm-v off">−∞</text>
+<rect x="1260" y="244" width="60" height="34" rx="6" class="sm-c off"/><text x="1290" y="267" text-anchor="middle" class="sm-v off">−∞</text>
+<rect x="1330" y="244" width="60" height="34" rx="6" class="sm-c gap"/><text x="1360" y="267" text-anchor="middle" class="sm-v gap">…</text>
+<text x="1050" y="310" class="sm-arr">↓ softmax</text>
+<text x="1050" y="338" class="sm-lab">percentuali</text>
+<rect x="1050" y="346" width="60" height="34" rx="6" class="att-cell" fill-opacity="0.45"/><text x="1080" y="369" text-anchor="middle" class="att-v">30%</text>
+<rect x="1120" y="346" width="60" height="34" rx="6" class="att-cell" fill-opacity="1.0"/><text x="1150" y="369" text-anchor="middle" class="att-v in">70%</text>
+<rect x="1190" y="346" width="60" height="34" rx="6" class="sm-c z"/><text x="1220" y="369" text-anchor="middle" class="sm-v z">0</text>
+<rect x="1260" y="346" width="60" height="34" rx="6" class="sm-c z"/><text x="1290" y="369" text-anchor="middle" class="sm-v z">0</text>
+<rect x="1330" y="346" width="60" height="34" rx="6" class="sm-c gap"/><text x="1360" y="369" text-anchor="middle" class="sm-v gap">…</text>
+<text x="1050" y="412" class="att-side">percentuali che sommano 100;</text><text x="1050" y="436" class="att-side">−∞ diventa 0</text>
+</g>
 </svg>
 
 <p class="var-foot">La matrice di attenzione si ricalcola per ogni testo, in ogni layer.*</p>
 
-<p class="fn">* Valori di esempio; nei modelli veri le righe sono token e le matrici sono molte, una per «testa» di attenzione.</p>
+<p class="fn">* Valori di esempio; nei modelli veri le righe sono token e le matrici sono molte, una per «head» di attenzione.</p>
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## Query, Key, Value
+## Layer e head
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Non sono sinonimi»">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
 <ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
@@ -548,29 +754,146 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
 </svg>
 
-<p class="rm-q">Da dove viene la matrice: tre letture dello stesso testo.</p>
+<p class="rm-q">Ogni layer ha le sue matrici di attenzione.</p>
 
-<svg class="qkv" viewBox="0 0 1000 470" role="img" aria-label="Schema dell'attenzione: dal testo in ingresso X tre moltiplicazioni per pesi imparati danno Query, Key e Value; Query per Key trasposta, diviso per la radice di d, dà la matrice dei punteggi; la maschera toglie le parole dopo e il softmax per riga la trasforma nei pesi della pagina prima, e l'uscita è la somma pesata dei Value">
-<defs><marker id="qkv-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="qkv-ah"/></marker></defs>
-<line x1="500" y1="80" x2="175" y2="118" class="qkv-ln" marker-end="url(#qkv-a)"/>
-<line x1="500" y1="80" x2="500" y2="118" class="qkv-ln" marker-end="url(#qkv-a)"/>
-<line x1="500" y1="80" x2="825" y2="118" class="qkv-ln" marker-end="url(#qkv-a)"/>
-<line x1="175" y1="198" x2="300" y2="244" class="qkv-ln" marker-end="url(#qkv-a)"/>
-<line x1="500" y1="198" x2="380" y2="244" class="qkv-ln" marker-end="url(#qkv-a)"/>
-<line x1="340" y1="324" x2="340" y2="348" class="qkv-ln" marker-end="url(#qkv-a)"/>
-<path d="M340 428 V448 H600" class="qkv-ln" marker-end="url(#qkv-a)" fill="none"/>
-<line x1="825" y1="198" x2="825" y2="385" class="qkv-ln" marker-end="url(#qkv-a)"/>
-<rect x="380" y="0" width="240" height="80" rx="12" class="qkv-n"/><text x="500.0" y="41.0" class="qkv-t" text-anchor="middle">Testo in ingresso X</text><text x="500.0" y="67.0" class="qkv-s" text-anchor="middle">n token × d numeri</text>
-<rect x="25" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="175.0" y="155.0" class="qkv-t" text-anchor="middle">Q = X · W<tspan baseline-shift="sub" font-size="70%">Q</tspan></text><text x="175.0" y="183.0" class="qkv-s" text-anchor="middle">domanda: cosa cerco?</text>
-<rect x="355" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="500.0" y="155.0" class="qkv-t" text-anchor="middle">K = X · W<tspan baseline-shift="sub" font-size="70%">K</tspan></text><text x="500.0" y="183.0" class="qkv-s" text-anchor="middle">etichetta: cosa offro?</text>
-<rect x="685" y="120" width="300" height="78" rx="12" class="qkv-p"/><text x="825.0" y="155.0" class="qkv-t" text-anchor="middle">V = X · W<tspan baseline-shift="sub" font-size="70%">V</tspan></text><text x="825.0" y="183.0" class="qkv-s" text-anchor="middle">contenuto: cosa passo?</text>
-<rect x="180" y="246" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="281.0" class="qkv-t in" text-anchor="middle">Punteggi = Q · Kᵀ / √d</text><text x="340.0" y="309.0" class="qkv-s in" text-anchor="middle">matrice n × n</text>
-<rect x="180" y="350" width="320" height="78" rx="12" class="qkv-h"/><text x="340.0" y="385.0" class="qkv-t in" text-anchor="middle">Maschera + softmax</text><text x="340.0" y="413.0" class="qkv-s in" text-anchor="middle">per riga: la matrice di prima</text>
-<rect x="605" y="388" width="280" height="78" rx="12" class="qkv-n"/><text x="745.0" y="423.0" class="qkv-t" text-anchor="middle">Uscita</text><text x="745.0" y="451.0" class="qkv-s" text-anchor="middle">somma pesata dei V</text>
-<text x="0" y="466" class="qkv-w">W: pesi imparati nell'addestramento</text>
+<svg class="lyr" viewBox="-24 0 1124 420" role="img" aria-label="A sinistra la pila dei layer: il testo «Il gatto non salta perché è» entra in basso, passa per il layer 1, il layer 2 e così via fino al layer 80, ed escono le probabilità, stanco 42%. A destra lo zoom su un layer: l'attenzione con 64 head, una matrice per head, una evidenziata (la matrice della pagina prima), poi la rete feed-forward">
+<defs><marker id="lyr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lyr-ah"/></marker></defs>
+<rect x="40" y="372" width="400" height="44" rx="10" class="lyr-io"/><text x="52" y="388" class="lyr-cap">ingresso</text><text x="262" y="401" text-anchor="middle" class="lyr-t">«Il gatto non salta perché è»</text>
+<rect x="40" y="10" width="400" height="44" rx="10" class="lyr-io"/><text x="52" y="26" class="lyr-cap">uscita</text><text x="262" y="39" text-anchor="middle" class="lyr-t">probabilità: stanco 42% …</text>
+<rect x="40" y="300" width="400" height="48" rx="10" class="lyr-l"/><text x="240" y="331" text-anchor="middle" class="lyr-t in">layer 1</text>
+<rect x="40" y="234" width="400" height="48" rx="10" class="lyr-l z"/><text x="240" y="265" text-anchor="middle" class="lyr-t in">layer 2</text>
+<text x="240" y="204" text-anchor="middle" class="lyr-dots">⋮</text>
+<rect x="40" y="102" width="400" height="48" rx="10" class="lyr-l"/><text x="240" y="133" text-anchor="middle" class="lyr-t in">layer 80</text>
+<path d="M30 102 H20 V348 H30" class="lyr-br"/><text x="12" y="225" text-anchor="middle" transform="rotate(-90 12 225)" class="lyr-cap h">layer nascosti</text>
+<line x1="240" y1="372" x2="240" y2="350" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<line x1="240" y1="300" x2="240" y2="284" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<line x1="240" y1="102" x2="240" y2="56" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<line x1="240" y1="234" x2="240" y2="216" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<line x1="240" y1="170" x2="240" y2="152" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<path d="M440 234 L520 70" class="lyr-zl"/><path d="M440 282 L520 404" class="lyr-zl"/>
+<rect x="520" y="70" width="560" height="334" rx="14" class="lyr-zb"/><text x="540" y="98" class="lyr-zt">dentro un layer</text>
+<text x="800" y="132" text-anchor="middle" class="lyr-h">attenzione · 64 head</text>
+<rect x="560" y="150" width="11" height="11" class="lyr-c" fill-opacity="1.00"/>
+<rect x="560" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.37"/>
+<rect x="572" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.78"/>
+<rect x="560" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.36"/>
+<rect x="572" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.77"/>
+<rect x="584" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.17"/>
+<rect x="560" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.15"/>
+<rect x="572" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.83"/>
+<rect x="584" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.24"/>
+<rect x="596" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.23"/>
+<rect x="560" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.33"/>
+<rect x="572" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.46"/>
+<rect x="584" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.30"/>
+<rect x="596" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.24"/>
+<rect x="608" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.27"/>
+<rect x="560" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.18"/>
+<rect x="572" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.48"/>
+<rect x="584" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.30"/>
+<rect x="596" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.24"/>
+<rect x="608" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.28"/>
+<rect x="620" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.27"/>
+<rect x="556" y="146" width="79" height="79" rx="5" class="lyr-m"/>
+<rect x="652" y="150" width="11" height="11" class="lyr-c" fill-opacity="1.00"/>
+<rect x="652" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.20"/>
+<rect x="664" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.95"/>
+<rect x="652" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.22"/>
+<rect x="664" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.74"/>
+<rect x="676" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.34"/>
+<rect x="652" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.35"/>
+<rect x="664" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.59"/>
+<rect x="676" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.32"/>
+<rect x="688" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.20"/>
+<rect x="652" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.33"/>
+<rect x="664" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.65"/>
+<rect x="676" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.21"/>
+<rect x="688" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.19"/>
+<rect x="700" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.22"/>
+<rect x="652" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.31"/>
+<rect x="664" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.49"/>
+<rect x="676" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.29"/>
+<rect x="688" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.28"/>
+<rect x="700" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.18"/>
+<rect x="712" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.20"/>
+<rect x="648" y="146" width="79" height="79" rx="5" class="lyr-m on"/>
+<rect x="744" y="150" width="11" height="11" class="lyr-c" fill-opacity="1.00"/>
+<rect x="744" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.38"/>
+<rect x="756" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.77"/>
+<rect x="744" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.36"/>
+<rect x="756" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.58"/>
+<rect x="768" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.36"/>
+<rect x="744" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.16"/>
+<rect x="756" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.58"/>
+<rect x="768" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.39"/>
+<rect x="780" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.32"/>
+<rect x="744" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.37"/>
+<rect x="756" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.47"/>
+<rect x="768" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.26"/>
+<rect x="780" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.21"/>
+<rect x="792" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.28"/>
+<rect x="744" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.27"/>
+<rect x="756" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.41"/>
+<rect x="768" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.20"/>
+<rect x="780" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.21"/>
+<rect x="792" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.35"/>
+<rect x="804" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.31"/>
+<rect x="740" y="146" width="79" height="79" rx="5" class="lyr-m"/>
+<rect x="836" y="150" width="11" height="11" class="lyr-c" fill-opacity="1.00"/>
+<rect x="836" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.43"/>
+<rect x="848" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.72"/>
+<rect x="836" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.25"/>
+<rect x="848" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.63"/>
+<rect x="860" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.42"/>
+<rect x="836" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.26"/>
+<rect x="848" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.62"/>
+<rect x="860" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.24"/>
+<rect x="872" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.33"/>
+<rect x="836" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.21"/>
+<rect x="848" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.58"/>
+<rect x="860" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.31"/>
+<rect x="872" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.24"/>
+<rect x="884" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.27"/>
+<rect x="836" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.28"/>
+<rect x="848" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.41"/>
+<rect x="860" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.25"/>
+<rect x="872" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.30"/>
+<rect x="884" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.20"/>
+<rect x="896" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.30"/>
+<rect x="832" y="146" width="79" height="79" rx="5" class="lyr-m"/>
+<text x="934" y="196" text-anchor="middle" class="lyr-dots s">…</text>
+<rect x="974" y="150" width="11" height="11" class="lyr-c" fill-opacity="1.00"/>
+<rect x="974" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.34"/>
+<rect x="986" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.81"/>
+<rect x="974" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.44"/>
+<rect x="986" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.55"/>
+<rect x="998" y="174" width="11" height="11" class="lyr-c" fill-opacity="0.32"/>
+<rect x="974" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.38"/>
+<rect x="986" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.47"/>
+<rect x="998" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.29"/>
+<rect x="1010" y="186" width="11" height="11" class="lyr-c" fill-opacity="0.31"/>
+<rect x="974" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.16"/>
+<rect x="986" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.53"/>
+<rect x="998" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.32"/>
+<rect x="1010" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.26"/>
+<rect x="1022" y="198" width="11" height="11" class="lyr-c" fill-opacity="0.33"/>
+<rect x="974" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.19"/>
+<rect x="986" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.48"/>
+<rect x="998" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.18"/>
+<rect x="1010" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.27"/>
+<rect x="1022" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.36"/>
+<rect x="1034" y="210" width="11" height="11" class="lyr-c" fill-opacity="0.28"/>
+<rect x="970" y="146" width="79" height="79" rx="5" class="lyr-m"/>
+<text x="688" y="262" text-anchor="middle" class="lyr-mine">↑ la matrice della pagina prima</text>
+<line x1="800" y1="282" x2="800" y2="312" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<rect x="620" y="314" width="360" height="70" rx="10" class="lyr-ff"/><text x="800" y="344" text-anchor="middle" class="lyr-t">rete feed-forward</text><text x="800" y="370" text-anchor="middle" class="lyr-s">elabora ogni token</text>
 </svg>
 
-<p class="var-foot sm">Come in biblioteca: confronti la domanda con le etichette e prendi il contenuto dei libri più adatti.</p>
+<p class="var-foot sm">La matrice della pagina prima è una di 5.120: 64 head in ognuno degli 80 layer.*</p>
+
+<p class="fn">* Llama 3 70B (Meta, 2024).</p>
+
+Note: Un passo indietro, per collegare le due pagine prima: il transformer è una rete neurale fatta di tanti blocchi uguali in fila, i layer (come i layer nascosti di «Deep learning»). Il testo entra in basso, il vettore di ogni token attraversa tutti i layer e si arricchisce a ogni passaggio; dall'ultimo escono le probabilità del token successivo. Dentro ogni layer ci sono due parti: l'attenzione, con più head in parallelo, ognuna con la sua matrice (una può seguire la grammatica, un'altra a chi si riferisce un pronome), e una rete feed-forward che elabora ogni token. In Llama 3 70B sono 80 layer con 64 head ciascuno: 5.120 matrici di attenzione, e a ogni nuovo token se ne aggiunge una riga in ognuna.
 
 <!-- tags: all -->
 
@@ -579,7 +902,7 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <!-- .slide: class="real" -->
 ## Context window
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Non sono sinonimi»">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
 <ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
@@ -612,7 +935,7 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <!-- .slide: class="real" -->
 ## Compattazione
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Non sono sinonimi»">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
 <ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
@@ -656,7 +979,7 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 <!-- .slide: class="real" -->
 ## Addestramento
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Non sono sinonimi»">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
 <ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
@@ -727,49 +1050,9 @@ Note: Non sono sinonimi: ogni termine sta dentro il precedente. AI è il campo i
 ---
 
 <!-- .slide: class="real" -->
-## LLM
-
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Non sono sinonimi»">
-<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
-<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
-<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
-<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
-<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
-<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
-<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
-<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
-<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
-<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
-</svg>
-
-<p class="rm-q">Un solo compito: prevedere il token successivo. Poi ripetere.</p>
-
-<div class="nwp one">
-  <div class="nw">
-    <div class="nw-lab">Input</div>
-    <div class="nw-in">Il gatto non salta perché è <span class="nw-gap"></span></div>
-    <div class="nw-lab">Probabilità della parola successiva</div>
-    <div class="nw-row top"><code>stanco</code><span class="nw-bar" style="--p:100"></span><b>42%</b></div>
-    <div class="nw-row"><code>pigro</code><span class="nw-bar" style="--p:50"></span><b>21%</b></div>
-    <div class="nw-row"><code>ferito</code><span class="nw-bar" style="--p:28"></span><b>12%</b></div>
-    <div class="nw-row"><code>vecchio</code><span class="nw-bar" style="--p:19"></span><b>8%</b></div>
-  </div>
-</div>
-
-<p class="var-foot sm">Il modello sceglie (quasi sempre) la parola in cima, la aggiunge all'input e ricomincia da capo.*</p>
-
-<p class="fn">* Percentuali di esempio; in realtà la scelta è fra circa 200.000 token.</p>
-
-Note: È tutto quello che fa un LLM: dato il testo fin qui, calcola una probabilità per ognuno dei circa 200.000 token del vocabolario, ne sceglie uno, lo aggiunge al testo e ricomincia. Una risposta di 500 token sono 500 giri di questo ciclo. Le percentuali qui sono un esempio, non misurate. Dire «prevede la parola successiva» non vuol dire «è banale»: per prevederla bene il modello ha dovuto imparare grammatica, fatti, stili, ragionamenti.
-
-<!-- tags: all -->
-
----
-
-<!-- .slide: class="real" -->
 ## L'LLM in una slide
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Non sono sinonimi»">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
 <ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
@@ -2327,7 +2610,7 @@ Note: La risposta da portare a casa: quando un modello «pensa», scrive. Sono t
 
 <p class="fn">* Valori senza GPU. Con la GPU, per esempio su Colab, il notebook usa un modello più grande.</p>
 
-Note: Il lab chiude la sessione: si costruisce da zero un piccolo GPT a caratteri, sul codice di nanoGPT di Karpathy. Tre parti da completare: encode e decode, i quattro passi di una testa di attenzione (punteggi, maschera, softmax, somma dei value) e la temperatura. Prima un bigram come baseline, poi il GPT; alla fine si guarda la matrice di attenzione su «To be, or not to be». Senza GPU l'addestramento dura alcuni minuti (8,6 sulla nostra VM a 2 core); su Colab con la GPU il notebook usa un modello più grande. Il notebook con le soluzioni è nella stessa cartella. Il notebook è in italiano.
+Note: Il lab chiude la sessione: si costruisce da zero un piccolo GPT a caratteri, sul codice di nanoGPT di Karpathy. Tre parti da completare: encode e decode, i quattro passi di una head di attenzione (punteggi, maschera, softmax, somma dei value) e la temperatura. Prima un bigram come baseline, poi il GPT; alla fine si guarda la matrice di attenzione su «To be, or not to be». Senza GPU l'addestramento dura alcuni minuti (8,6 sulla nostra VM a 2 core); su Colab con la GPU il notebook usa un modello più grande. Il notebook con le soluzioni è nella stessa cartella. Il notebook è in italiano.
 
 <!-- tags: all -->
 
