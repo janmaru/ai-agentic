@@ -740,3 +740,53 @@
 .reveal .parrot-row .parrot { border-left: 0; border-radius: 14px; padding: 1.2em 1.6em 1.3em; }
 .reveal .parrot .pr-q { font-size: 0.9em; line-height: 1.45; }
 .reveal .parrot .pr-w { margin-top: 0.8em; }
+/* «Testo dentro, testo fuori» (domanda 1): la scatola nera di «Black box» senza l'interfaccia, quindi senza lo spazio sotto */
+.reveal .cli-frame.bb.plain { margin-bottom: 0.6em; }
+.reveal .cli-frame.bb.plain .agent-core.black { flex: 0 0 5em; }
+/* «Parola, carattere, frammento»: la stessa frase in tre colonne, sinistra, centro, destra (parola, carattere,
+   frammento); chip neutri, la colonna dei frammenti con bordo e chip ottanio pieni (il messaggio: è il modo degli LLM);
+   sotto i chip il numero di token, un pro (verde) e un contro (rosso) */
+.reveal .cut3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7em; max-width: 1180px; margin: 0.6em auto 0.2em; text-align: center; }
+.reveal .cut3 .c3 { display: flex; flex-direction: column; align-items: center; gap: 0.45em; padding: 0.5em 0.6em 0.7em; border: 3px solid var(--muted); border-radius: 14px; background: var(--node); }
+.reveal .cut3 .c3.on { border-color: var(--accent-2); }
+.reveal .cut3 .c3-h { font-size: 0.78em; font-weight: 700; color: var(--text); }
+.reveal .cut3 .c3.on .c3-h { color: var(--accent-2); }
+.reveal .cut3 .tok-chips { justify-content: center; gap: 0.14em; height: 3.3em; align-content: center; }
+.reveal .cut3 .tok-chips span { font-size: 0.52em; padding: 0.2em 0.34em; background: var(--bg); border-color: var(--muted); color: var(--text); white-space: pre; }
+.reveal .cut3 .c3.on .tok-chips span { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+.reveal .cut3 .c3-n { font-size: 0.6em; color: var(--muted); }
+.reveal .cut3 .c3-n b { font-size: 1.7em; color: var(--accent-2); }
+.reveal .cut3 .c3-pc { display: flex; flex-direction: column; gap: 0.3em; font-size: 0.46em; font-weight: 700; text-align: left; }
+.reveal .cut3 .c3-pc .ok { color: var(--ok); }
+.reveal .cut3 .c3-pc .ko { color: var(--mark); }
+.reveal .cut3 .c3-pc code { color: inherit; }
+/* «Token»: la frase in frammenti con i loro numeri (chip di «Un solo vocabolario»), la sequenza, due punti numerati */
+.reveal .card.solo.tok-cmp.tokdef { max-width: 1100px; padding: 0.7em 1.2em 0.8em; }
+.reveal .card.solo.tok-cmp.tokdef .tok-chips { justify-content: center; flex-wrap: nowrap; }
+.reveal .card.solo.tok-cmp.tokdef .tok-chips span { font-size: 0.62em; padding: 0.3em 0.4em; }
+.reveal .tokdef-n { margin-top: 0.4em; text-align: center; font-size: 0.6em; font-weight: 700; color: var(--accent-2); }
+.reveal .takeaways.tokdef-tk { max-width: 1000px; margin: 0.9em auto 0.4em; font-size: 0.62em; gap: 0.5em; }
+/* «Testo dentro, testo fuori»: le etichette «prompt» e «output» sopra le frasi, staccate */
+/* come l'intestazione di una CLI: nome a sinistra, in disparte; a destra i token, come il contatore di Claude Code
+   (↑ inviati, ↓ ricevuti), in un'etichetta ottanio piena che si vede da lontano */
+.reveal .cli-frame.bb.plain .io-l { display: flex; justify-content: space-between; align-items: center; gap: 1em; margin: -0.2em 0 0.5em; padding: 0 0 0.35em 0.3em; border-bottom: 2px dashed var(--muted); font-family: ui-monospace, monospace; font-size: 0.72em; color: var(--muted); }
+.reveal .cli-frame.bb.plain .io-n { padding: 0.15em 0.55em; border-radius: 8px; background: var(--accent-2); color: var(--bg); font-weight: 700; font-size: 1.15em; white-space: nowrap; }
+.reveal .cli-frame.bb.plain .agent-io b { display: block; }
+/* Apertura della domanda 1: sotto «È un motore di ricerca.» una riga di commento, più piccola, nel riquadro
+   (Google AI Mode); gli altri riquadri si allungano da soli alla stessa altezza */
+.reveal .quotes .qt .qt-c { display: block; margin-top: 0.6em; font-size: 0.62em; font-weight: 400; opacity: 0.9; }
+/* il totale dei token (prompt + output) sotto la scatola LLM, stessa etichetta ottanio; più spazio sotto nella cornice */
+.reveal .cli-frame.bb.plain { padding-bottom: 2.2em; }
+.reveal .cli-frame.bb.plain .io-sum { position: absolute; top: calc(100% + 0.5em); left: 50%; transform: translateX(-50%); font-family: ui-monospace, monospace; font-size: 0.62em; }
+/* «Parola, carattere, frammento»: in fondo a ogni colonna, sotto un trattino, la stessa parola nuova (da «Perché token e
+   non parole?» di Agentic AI): per parola diventa [UNK] (rosso tratteggiato), per carattere e per frammento si scrive */
+.reveal .cut3 .c3 { justify-content: flex-start; }
+.reveal .cut3 .c3-ex { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.12em; margin-top: auto; padding-top: 0.5em; width: 100%; border-top: 2px dashed var(--muted); font-family: ui-monospace, monospace; font-size: 0.5em; }
+.reveal .cut3 .c3-ex span { padding: 0.15em 0.35em; border: 2px solid var(--muted); border-radius: 6px; background: var(--bg); color: var(--text); }
+.reveal .cut3 .c3-ex span.ch { padding: 0.15em 0.2em; font-size: 0.85em; }
+.reveal .cut3 .c3-ex span.arr { border: 0; background: none; padding: 0 0.1em; }
+.reveal .cut3 .c3-ex span.unk { border: 2px dashed var(--mark); color: var(--mark); font-weight: 700; }
+.reveal .cut3 .c3-ex span.fr { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+/* i frammenti su una riga sola (in inglese il «.» andava a capo da solo) */
+.reveal .cut3 .c3.on .tok-chips { flex-wrap: nowrap; align-items: center; gap: 0.1em; }
+.reveal .cut3 .c3.on .tok-chips span { padding: 0.2em 0.26em; }

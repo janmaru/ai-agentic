@@ -38,12 +38,99 @@
 <p class="rm-q">The most common reactions:</p>
 
 <div class="quotes">
-  <div class="qt c0">“It's artificial intelligence.”</div>
-  <div class="qt c2">“It's just an algorithm.”</div>
-  <div class="qt c3">“It's a search engine.”</div>
+  <div class="qt c0"><span>“It's a word thief.”<small class="qt-c">Copyright: Anthropic pays $1.5&nbsp;billion for pirated books; Meta wins on fair use.</small></span></div>
+  <div class="qt c2">“The Algorithm is the boss.”</div>
+  <div class="qt c3"><span>“It's a search engine.”<small class="qt-c">Google AI Mode: Search answers with an LLM, Gemini.</small></span></div>
 </div>
 
-Note: Three phrases that go around on LinkedIn and in comments, each one taken apart by one of the following pages. “It's artificial intelligence”: LLM used as a synonym for AI, machine learning and deep learning; “It's just an algorithm”: as if someone had written the rules. Both are answered by the next page, “Not synonyms”. “It's a search engine”: in 11,429 real programming conversations (WildChat) several users expect web access, code execution and memory across sessions; it falls with the definition of LLM (the pages “LLM” and “The LLM in one slide”). Ask the audience: which of the three have you heard, or said, to a client?
+<p class="fn tip">💡 And the output? It's yours only with your own creative work (Italian law 132/2025).</p>
+
+Note: Three phrases that go around on LinkedIn and in comments, three misconceptions that the following pages take apart. “It's a word thief”: the copyright cases (Bartz v. Anthropic, a $1.5 billion settlement for books downloaded from pirate libraries; Kadrey v. Meta, fair use) are about where the data comes from; the training text corrects the weights, and as a rule no copy of it remains (page “Training”), but very repeated texts can be memorized (GEMA v. OpenAI, Munich 2025: song lyrics). “The Algorithm is the boss”: as if someone had written the rules; the machine finds them in the examples (page “Machine learning”). “It's a search engine”: several users expect web access and memory (WildChat, 11,429 conversations); an LLM does one thing only, it predicts the next token (pages “LLM” and “The LLM in one slide”). Ask the audience: which of the three have you heard, or said, to a client?
+
+<!-- tags: all -->
+
+---
+
+## Text in, text out
+
+<p class="rm-q">Magic Black Box</p>
+
+<div class="cli-frame bb plain">
+  <div class="agent">
+    <div class="agent-io wide"><span class="io-l"><span>prompt</span><span class="io-n">↑ 6 tokens</span></span><b>“Why doesn't the cat jump?”</b></div>
+    <div class="agent-arrow">→</div>
+    <div class="agent-core black"><div class="black-q">LLM</div><div class="io-sum"><span class="io-n">Σ 10 tokens</span></div></div>
+    <div class="agent-arrow">→</div>
+    <div class="agent-io out wide"><span class="io-l"><span>output</span><span class="io-n">↓ 4 tokens</span></span><b>“Maybe it's tired.”</b></div>
+  </div>
+</div>
+
+<p class="var-foot">But are tokens letters, words or pieces of text?</p>
+
+<p class="fn">Tokens counted with o200k_base (OpenAI), as an example.</p>
+
+Note: From the outside the LLM is a box: a text goes in, the prompt, and a text comes out. Before opening it we need just one word: token. The model doesn't read text the way we do, it receives it cut into pieces; how big they are is decided by whoever builds the model, and the next pages show the three possible ways.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Word, character, subword
+
+<div class="cut3">
+  <div class="c3">
+    <div class="c3-h">Word</div>
+    <div class="tok-chips"><span>The</span><span>cat</span><span>sunbathes</span><span>.</span></div>
+    <div class="c3-n"><b>4</b> tokens</div>
+    <div class="c3-pc"><span class="ok">✓ simple, readable</span><span class="ko">✗ huge vocabulary</span><span class="ko">✗ unseen word →&nbsp;<code>[UNK]</code></span></div>
+    <div class="c3-ex"><span class="w">doomscrolling</span><span class="arr">→</span><span class="unk">[UNK]</span></div>
+  </div>
+  <div class="c3">
+    <div class="c3-h">Character</div>
+    <div class="tok-chips"><span>T</span><span>h</span><span>e</span><span>␣</span><span>c</span><span>a</span><span>t</span><span>␣</span><span>s</span><span>u</span><span>n</span><span>b</span><span>a</span><span>t</span><span>h</span><span>e</span><span>s</span><span>.</span></div>
+    <div class="c3-n"><b>18</b> tokens</div>
+    <div class="c3-pc"><span class="ok">✓ small vocabulary (lab: 100 symbols)</span><span class="ko">✗ long sequences</span><span class="ko">✗ a letter says nothing</span></div>
+    <div class="c3-ex"><span class="ch">d</span><span class="ch">o</span><span class="ch">o</span><span class="ch">m</span><span class="ch">s</span><span class="ch">c</span><span class="ch">r</span><span class="ch">o</span><span class="ch">l</span><span class="ch">l</span><span class="ch">i</span><span class="ch">n</span><span class="ch">g</span></div>
+  </div>
+  <div class="c3 on">
+    <div class="c3-h">Subword</div>
+    <div class="tok-chips"><span>The</span><span>␣cat</span><span>␣sun</span><span>bath</span><span>es</span><span>.</span></div>
+    <div class="c3-n"><b>6</b> tokens</div>
+    <div class="c3-pc"><span class="ok">✓ shared roots (sun·bath·es); no word left out</span><span class="ko">✗ the pieces depend on the training texts</span></div>
+    <div class="c3-ex"><span class="fr">doom</span><span class="fr">scroll</span><span class="fr">ing</span></div>
+  </div>
+</div>
+
+<p class="var-foot">GPT, Claude, Llama use subwords.*</p>
+
+<p class="fn">* Subwords of o200k_base (OpenAI), about 200,000. ␣ = space: it is part of the token.</p>
+
+Note: The same sentence cut in three ways. By word: 4 pieces, but the vocabulary must contain every word of every language, with all its forms (sunbathe, sunbathes, sunbathing…), and a word that isn't there becomes [UNK], “unknown”. By character: 18 pieces, the vocabulary is tiny (in the Shakespeare GPT lab it is 100 symbols), but sequences are long and the model has to learn from scratch that c-a-t is a cat. By subword: 6 pieces, frequent words stay whole, the others are built from smaller recurring pieces (roots, prefixes, suffixes); the vocabulary is learned from the training texts, so how efficient it is depends on those texts (we'll see it in question 4). It is the choice of every LLM today. Subwords measured with tiktoken (o200k_base).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Token
+
+<p class="rm-q">The model doesn't see the text: it sees numbers, one per piece.</p>
+
+<div class="card solo tok-cmp tokdef">
+  <div class="card-title">The sentence, in subwords <span class="muted">· o200k_base</span></div>
+  <div class="tok-chips tok-ids"><span><b>The</b><i>976</i></span><span><b>␣cat</b><i>9059</i></span><span><b>␣sun</b><i>7334</i></span><span><b>bath</b><i>137354</i></span><span><b>es</b><i>268</i></span><span><b>.</b><i>13</i></span></div>
+  <div class="tokdef-n">↑ a sequence of 6 tokens</div>
+</div>
+
+<div class="takeaways tokdef-tk">
+  <div class="tk"><b>1</b><span>The vocabulary is a fixed list: <span class="key">about 200,000 pieces</span>, each with its own number.</span></div>
+  <div class="tk"><b>2</b><span>Each number becomes a vector, learned in training: <span class="key">8,192 numbers</span> in Llama&nbsp;3&nbsp;70B.</span></div>
+</div>
+
+<p class="var-foot">From here on, for simplicity, I will also say “word”: when the difference matters, I'll say so.</p>
+
+Note: The token is the piece, and the model receives it as a number: its position in the vocabulary (o200k_base has 200,019 entries). Inside the model each number becomes a vector, learned in training (in Llama 3 70B it is 8,192 numbers per token): the following pages start from there. In the next pages, for simplicity, tokens are often whole words; in questions 4 and 5 the difference matters, and we go back to the real pieces.
 
 <!-- tags: all -->
 

@@ -36,12 +36,99 @@
 <p class="rm-q">Le reazioni più comuni:</p>
 
 <div class="quotes">
-  <div class="qt c0">«È&nbsp;intelligenza artificiale.»</div>
-  <div class="qt c2">«È solo un algoritmo.»</div>
-  <div class="qt c3">«È un motore di ricerca.»</div>
+  <div class="qt c0"><span>«È un ladro di parole.»<small class="qt-c">Copyright: Anthropic paga 1,5&nbsp;miliardi per i libri pirata; Meta vince sul fair use.</small></span></div>
+  <div class="qt c2">«È l'Algoritmo che decide tutto.»</div>
+  <div class="qt c3"><span>«È un motore di ricerca.»<small class="qt-c">Google AI Mode: nella ricerca risponde un LLM, Gemini.</small></span></div>
 </div>
 
-Note: Tre frasi che circolano su LinkedIn e nei commenti, ognuna smontata da una delle pagine che seguono. «È intelligenza artificiale»: LLM usato come sinonimo di AI, machine learning e deep learning; «È solo un algoritmo»: come se qualcuno avesse scritto le regole. Rispondono tutte e due alla pagina dopo, «Non sono sinonimi». «È un motore di ricerca»: in 11.429 conversazioni reali di programmazione (WildChat) diversi utenti si aspettano accesso al web, esecuzione di codice e memoria tra sessioni; cade con la definizione di LLM (le pagine «LLM» e «L'LLM in una slide»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
+<p class="fn tip">💡 E l'output? È tuo solo se c'è il tuo lavoro creativo (legge italiana 132/2025).</p>
+
+Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pagine seguenti smontano. «È un ladro di parole»: le cause sul copyright (Bartz contro Anthropic, accordo da 1,5 miliardi per i libri scaricati da biblioteche pirata; Kadrey contro Meta, fair use) riguardano da dove vengono i dati; il testo dell'addestramento corregge i pesi, e di norma non ne resta una copia (pagina «Addestramento»), ma i testi molto ripetuti si possono memorizzare (GEMA contro OpenAI, Monaco 2025: testi di canzoni). «È l'Algoritmo che decide tutto»: come se qualcuno avesse scritto le regole; le trova la macchina negli esempi (pagina «Machine learning»). «È un motore di ricerca»: diversi utenti si aspettano accesso al web e memoria (WildChat, 11.429 conversazioni); un LLM fa una cosa sola, prevede il token successivo (pagine «LLM» e «L'LLM in una slide»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
+
+<!-- tags: all -->
+
+---
+
+## Testo dentro, testo fuori
+
+<p class="rm-q">Magic Black Box</p>
+
+<div class="cli-frame bb plain">
+  <div class="agent">
+    <div class="agent-io wide"><span class="io-l"><span>prompt</span><span class="io-n">↑ 9 token</span></span><b>«Perché il gatto non salta?»</b></div>
+    <div class="agent-arrow">→</div>
+    <div class="agent-core black"><div class="black-q">LLM</div><div class="io-sum"><span class="io-n">Σ 15 token</span></div></div>
+    <div class="agent-arrow">→</div>
+    <div class="agent-io out wide"><span class="io-l"><span>output</span><span class="io-n">↓ 6 token</span></span><b>«Forse è stanco.»</b></div>
+  </div>
+</div>
+
+<p class="var-foot">Ma i token sono lettere, parole o pezzi di testo?</p>
+
+<p class="fn">Token contati con o200k_base (OpenAI), come esempio.</p>
+
+Note: Da fuori l'LLM è una scatola: entra un testo, il prompt, ed esce un testo. Prima di aprirla serve una parola sola: token. Il modello non legge il testo come lo leggiamo noi, lo riceve tagliato in pezzi; quanto grandi lo decide chi costruisce il modello, e le pagine dopo mostrano i tre modi possibili.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Parola, carattere, frammento
+
+<div class="cut3">
+  <div class="c3">
+    <div class="c3-h">Parola</div>
+    <div class="tok-chips"><span>Il</span><span>gatto</span><span>dorme</span><span>.</span></div>
+    <div class="c3-n"><b>4</b> token</div>
+    <div class="c3-pc"><span class="ok">✓ semplice, leggibile</span><span class="ko">✗ vocabolario enorme</span><span class="ko">✗ parola nuova →&nbsp;<code>[UNK]</code></span></div>
+    <div class="c3-ex"><span class="w">smartworkando</span><span class="arr">→</span><span class="unk">[UNK]</span></div>
+  </div>
+  <div class="c3">
+    <div class="c3-h">Carattere</div>
+    <div class="tok-chips"><span>I</span><span>l</span><span>␣</span><span>g</span><span>a</span><span>t</span><span>t</span><span>o</span><span>␣</span><span>d</span><span>o</span><span>r</span><span>m</span><span>e</span><span>.</span></div>
+    <div class="c3-n"><b>15</b> token</div>
+    <div class="c3-pc"><span class="ok">✓ vocabolario piccolo (lab: 100 simboli)</span><span class="ko">✗ sequenze lunghe</span><span class="ko">✗ una lettera non dice niente</span></div>
+    <div class="c3-ex"><span class="ch">s</span><span class="ch">m</span><span class="ch">a</span><span class="ch">r</span><span class="ch">t</span><span class="ch">w</span><span class="ch">o</span><span class="ch">r</span><span class="ch">k</span><span class="ch">a</span><span class="ch">n</span><span class="ch">d</span><span class="ch">o</span></div>
+  </div>
+  <div class="c3 on">
+    <div class="c3-h">Frammento</div>
+    <div class="tok-chips"><span>Il</span><span>␣gat</span><span>to</span><span>␣dorm</span><span>e</span><span>.</span></div>
+    <div class="c3-n"><b>6</b> token</div>
+    <div class="c3-pc"><span class="ok">✓ radici in comune (gat·to, dorm·e); nessuna parola fuori</span><span class="ko">✗ i pezzi dipendono dai testi di addestramento</span></div>
+    <div class="c3-ex"><span class="fr">smart</span><span class="fr">work</span><span class="fr">ando</span></div>
+  </div>
+</div>
+
+<p class="var-foot">GPT, Claude, Llama usano i frammenti.*</p>
+
+<p class="fn">* Frammenti di o200k_base (OpenAI), circa 200.000. ␣ = spazio: fa parte del token.</p>
+
+Note: La stessa frase tagliata in tre modi. Per parola: 4 pezzi, ma il vocabolario deve contenere ogni parola di ogni lingua, con tutte le sue forme (dorme, dormono, dormiva…), e una parola che non c'è diventa [UNK], «sconosciuta». Per carattere: 15 pezzi, il vocabolario è piccolissimo (nel lab Shakespeare GPT sono 100 simboli), ma le sequenze sono lunghe e il modello deve imparare da zero che g-a-t-t-o è un gatto. Per frammento: 6 pezzi, le parole frequenti restano intere, le altre si compongono da pezzi più piccoli che si ripetono (radici, desinenze); il vocabolario si impara dai testi di addestramento, quindi quanto è efficiente dipende da quei testi (lo vediamo nella domanda 4). È la scelta di tutti gli LLM di oggi. Frammenti misurati con tiktoken (o200k_base).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Token
+
+<p class="rm-q">Il modello non vede il testo: vede numeri, uno per pezzo.</p>
+
+<div class="card solo tok-cmp tokdef">
+  <div class="card-title">La frase, in frammenti <span class="muted">· o200k_base</span></div>
+  <div class="tok-chips tok-ids"><span><b>Il</b><i>8438</i></span><span><b>␣gat</b><i>31975</i></span><span><b>to</b><i>935</i></span><span><b>␣dorm</b><i>22870</i></span><span><b>e</b><i>68</i></span><span><b>.</b><i>13</i></span></div>
+  <div class="tokdef-n">↑ una sequenza di 6 token</div>
+</div>
+
+<div class="takeaways tokdef-tk">
+  <div class="tk"><b>1</b><span>Il vocabolario è una lista fissa: <span class="key">circa 200.000 pezzi</span>, ognuno con il suo numero.</span></div>
+  <div class="tk"><b>2</b><span>Ogni numero diventa un vettore, imparato nell'addestramento: <span class="key">8.192 numeri</span> in Llama&nbsp;3&nbsp;70B.</span></div>
+</div>
+
+<p class="var-foot">Da qui, per semplicità, dirò anche «parola»: quando la differenza conta, lo dico.</p>
+
+Note: Il token è il pezzo, e il modello lo riceve come un numero: la sua posizione nel vocabolario (o200k_base ha 200.019 voci). Dentro il modello ogni numero diventa un vettore, imparato nell'addestramento (in Llama 3 70B sono 8.192 numeri per token): da lì partono le pagine che seguono. Nelle pagine successive, per semplicità, i token sono spesso parole intere; nelle domande 4 e 5 la differenza conta, e torniamo ai pezzi veri.
 
 <!-- tags: all -->
 
