@@ -9,7 +9,7 @@
 <!-- .slide: class="toc" -->
 ## Di che cosa parleremo
 
-<div class="path agenda">
+<div class="path agenda two">
   <div><b>01</b><a href="#/d1">Che cos'è un LLM?</a></div>
   <div><b>02</b><a href="#/d2">Risponde alle domande?</a></div>
   <div><b>03</b><a href="#/d3">Sa fare una moltiplicazione?</a></div>
@@ -17,6 +17,11 @@
   <div><b>05</b><a href="#/d5">Quante «r» in strawberry?</a></div>
   <div><b>06</b><a href="#/d6">Stessa domanda, risposte diverse?</a></div>
   <div><b>07</b><a href="#/d7">Quando «pensa», pensa davvero?</a></div>
+  <div class="todo"><b>08</b><span>Perché inventa?</span></div>
+  <div class="todo"><b>09</b><span>Si ricorda di me?</span></div>
+  <div class="todo"><b>10</b><span>Più parametri, più intelligente?</span></div>
+  <div class="todo"><b>11</b><span>«Per favore» serve?</span></div>
+  <div class="todo"><b>12</b><span>Dove finiscono i miei dati?</span></div>
 </div>
 
 <!-- tags: all -->

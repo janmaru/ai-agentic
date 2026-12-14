@@ -11,7 +11,7 @@
 <!-- .slide: class="toc" -->
 ## What we will talk about
 
-<div class="path agenda">
+<div class="path agenda two">
   <div><b>01</b><a href="#/d1">What is an LLM?</a></div>
   <div><b>02</b><a href="#/d2">Does it answer questions?</a></div>
   <div><b>03</b><a href="#/d3">Can it multiply?</a></div>
@@ -19,6 +19,11 @@
   <div><b>05</b><a href="#/d5">How many r's in strawberry?</a></div>
   <div><b>06</b><a href="#/d6">Same question, different answers?</a></div>
   <div><b>07</b><a href="#/d7">When it “thinks”, does it really think?</a></div>
+  <div class="todo"><b>08</b><span>Why does it make things up?</span></div>
+  <div class="todo"><b>09</b><span>Does it remember me?</span></div>
+  <div class="todo"><b>10</b><span>More parameters, more intelligent?</span></div>
+  <div class="todo"><b>11</b><span>Does “please” help?</span></div>
+  <div class="todo"><b>12</b><span>Where does my data go?</span></div>
 </div>
 
 <!-- tags: all -->

@@ -9,12 +9,12 @@ Cosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `
 - Brown bag: una sessione informale, con domande.
 - Durata: 2 ore (la durata abituale dei brown bag).
 - Pubblico: sviluppatori senior che lavorano anche come consulenti; hanno usato Claude e degli agenti, hanno un minimo di esperienza di ML e qualche conoscenza degli LLM.
-- Una serie di domande (oggi 13 in scaletta; ne resteranno 5, 10 o più, a seconda del materiale e dell'impatto su chi ascolta: si decide strada facendo) che tutti pensano di sapere, ma a cui quasi nessuno sa rispondere bene. Nessun vincolo sul numero di slide per domanda: dipende dalla domanda e dal tempo che l'autore ci passa.
+- Una serie di domande (oggi 12 in scaletta; ne resteranno 5, 10 o più, a seconda del materiale e dell'impatto su chi ascolta: si decide strada facendo) che tutti pensano di sapere, ma a cui quasi nessuno sa rispondere bene. Nessun vincolo sul numero di slide per domanda: dipende dalla domanda e dal tempo che l'autore ci passa.
 - Esempi concreti dove possibile, con `claude -p` (finestre live) o con altri strumenti.
 
 ## Scaletta
 
-Le domande fatte sono elencate nella pag. 2 delle slide («Di che cosa parleremo»), da aggiornare a ogni domanda nuova.
+Tutte le domande della scaletta sono elencate nella pag. 2 delle slide («Di che cosa parleremo»), in due colonne: quelle fatte con il link, quelle da fare in grigio; si aggiorna quando cambia la scaletta o una domanda è fatta.
 
 Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrare.
 
@@ -48,13 +48,13 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
 9. **Si ricorda di me? Impara da quello che gli scrivo?**
    No: ogni chiamata parte da zero e la «memoria» è il contesto che il software gli rimanda a ogni messaggio; mentre lo usi i pesi sono fissi, impara solo in un nuovo addestramento.
    Spunto: «Impara parlando con te» fa credere che aggiorni il proprio cervello in chat; in realtà è stateless: la memoria è contesto rimandato a ogni messaggio o uno storage esterno.
-10. **Più contesto è sempre meglio?**
-   No: costa di più (si paga a token, e a ogni messaggio si ripaga tutto il contesto) e il modello guarda meno quello che sta in mezzo («lost in the middle»).
-11. **Più parametri vuol dire più intelligente?**
-12. **«Per favore» serve? Il prompt è meglio in inglese?**
-13. **Dove finiscono i miei dati?**
+10. **Più parametri vuol dire più intelligente?**
+11. **«Per favore» serve? Il prompt è meglio in inglese?**
+12. **Dove finiscono i miei dati?**
     Addestramento, conservazione, modelli in locale.
 
 Riordinata il 12/12 con l'autore: prima che cos'è un LLM (assorbe «Il modello sa le cose?»), poi lingua e token, poi le domande che ne dipendono. «Cos'è un token, e perché si paga a token?» non è più una domanda a sé: il token è nella domanda 4, il costo nella 9. Il 12/12 aggiunte la domanda 2, «Un LLM risponde alle domande?», e la 3, «Un LLM sa fare una moltiplicazione?», che assorbe «LLM e agente sono la stessa cosa?» e «L'agente esegue il codice?». Gli «Spunti» vengono da una tabella «luogo comune / cosa fa credere / cosa succede davvero» data dall'autore: tracce per la scaletta, non slide.
+
+Il 14/12 tolta la domanda 10, «Più contesto è sempre meglio?» (scelta dell'autore): è già nelle pag. 10 «Context window» e 11 «Compattazione» (più contesto, più calcolo e attenzione più diluita); le domande 11-13 diventano 10-12.
 
 I punti 1-8 toccano argomenti anche del deck «Agentic AI» (token, temperatura, allucinazioni): cosa riprendere e cosa raccontare in modo diverso si decide slide per slide, mentre si scrivono. Le soluzioni grafiche si riusano (regola sulla coerenza grafica).
