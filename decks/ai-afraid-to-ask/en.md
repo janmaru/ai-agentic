@@ -2219,6 +2219,43 @@ Note: The takeaway: when a model “thinks”, it writes. They are tokens like t
 
 ---
 
+<!-- .slide: class="example real" -->
+## Lab: Shakespeare GPT
+
+<div class="ex-corner"><span>Lab</span></div>
+
+<p class="rm-q">We build and train a small GPT from scratch on Shakespeare's works.</p>
+
+<div class="pipe wide lab-pipe">
+  <div class="pipe-step">Text<br><span class="key">5.4 M characters</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Tokens<br><span class="key">100 characters</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">Attention<br><span class="key">to complete</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Training<br><span class="key">loss 4.6 → 1.75</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Generation<br><span class="key">temperature</span></div>
+</div>
+
+<p class="rm-q">The same mechanism as an LLM, with 0.8 million parameters.*</p>
+
+<div class="deep">
+  <span class="deep-tab">The notebook</span>
+  <ul>
+    <li><a href="https://colab.research.google.com/github/janmaru/ai-agentic/blob/main/decks/ai-afraid-to-ask/lab/shakespeare-gpt.ipynb" target="_blank">Open in Google Colab</a></li>
+    <li><a href="https://github.com/janmaru/ai-agentic/tree/main/decks/ai-afraid-to-ask/lab" target="_blank">On GitHub, to download to your laptop (Python 3.10 or later)</a></li>
+  </ul>
+</div>
+
+<p class="fn">* Values without a GPU. With a GPU, for example on Colab, the notebook uses a larger model.</p>
+
+Note: The lab closes the session: we build a small character-level GPT from scratch, on Karpathy's nanoGPT code. Three parts to complete: encode and decode, the four steps of an attention head (scores, mask, softmax, sum of the values) and temperature. First a bigram as the baseline, then the GPT; at the end we look at the attention matrix on “To be, or not to be”. Without a GPU training takes a few minutes (8.6 on our 2-core VM); on Colab with a GPU the notebook uses a larger model. The notebook with the solutions is in the same folder. The notebook is in Italian.
+
+<!-- tags: all -->
+
+---
+
 # Thank you
 
 <!-- tags: all -->

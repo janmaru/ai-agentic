@@ -2209,6 +2209,43 @@ Note: La risposta da portare a casa: quando un modello «pensa», scrive. Sono t
 
 ---
 
+<!-- .slide: class="example real" -->
+## Lab: Shakespeare GPT
+
+<div class="ex-corner"><span>Lab</span></div>
+
+<p class="rm-q">Costruiamo e addestriamo da zero un piccolo GPT sulle opere di Shakespeare.</p>
+
+<div class="pipe wide lab-pipe">
+  <div class="pipe-step">Testo<br><span class="key">5,4 M caratteri</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Token<br><span class="key">100 caratteri</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">Attenzione<br><span class="key">da completare</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Addestramento<br><span class="key">loss 4,6 → 1,75</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Generazione<br><span class="key">temperatura</span></div>
+</div>
+
+<p class="rm-q">Lo stesso meccanismo di un LLM, con 0,8 milioni di parametri.*</p>
+
+<div class="deep">
+  <span class="deep-tab">Il notebook</span>
+  <ul>
+    <li><a href="https://colab.research.google.com/github/janmaru/ai-agentic/blob/main/decks/ai-afraid-to-ask/lab/shakespeare-gpt.ipynb" target="_blank">Apri in Google Colab</a></li>
+    <li><a href="https://github.com/janmaru/ai-agentic/tree/main/decks/ai-afraid-to-ask/lab" target="_blank">Su GitHub, da scaricare sul portatile (Python 3.10 o successivo)</a></li>
+  </ul>
+</div>
+
+<p class="fn">* Valori senza GPU. Con la GPU, per esempio su Colab, il notebook usa un modello più grande.</p>
+
+Note: Il lab chiude la sessione: si costruisce da zero un piccolo GPT a caratteri, sul codice di nanoGPT di Karpathy. Tre parti da completare: encode e decode, i quattro passi di una testa di attenzione (punteggi, maschera, softmax, somma dei value) e la temperatura. Prima un bigram come baseline, poi il GPT; alla fine si guarda la matrice di attenzione su «To be, or not to be». Senza GPU l'addestramento dura alcuni minuti (8,6 sulla nostra VM a 2 core); su Colab con la GPU il notebook usa un modello più grande. Il notebook con le soluzioni è nella stessa cartella. Il notebook è in italiano.
+
+<!-- tags: all -->
+
+---
+
 # Grazie
 
 <!-- tags: all -->

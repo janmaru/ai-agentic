@@ -600,6 +600,8 @@
 .reveal .ef-ex { max-width: 1000px; margin: 0.9em auto 0; padding: 0.5em 1em; border-radius: 10px; background: var(--node); font-size: 0.6em; color: var(--text); }
 .reveal .ef-ex code { font-family: ui-monospace, monospace; padding: 0.05em 0.4em; border-radius: 6px; background: var(--surface); color: var(--accent-2); font-weight: 700; }
 .reveal .pipe.eff-pipe { font-size: 0.82em; }
+/* «Lab: Shakespeare GPT»: cinque passi, più piccoli come in «Cosa cambia con l'effort» ma con il passo pieno in ottanio */
+.reveal .pipe.lab-pipe { font-size: 0.82em; }
 .reveal .ef-ex { font-size: 0.56em; max-width: 1100px; }
 
 /* Domanda 6: due colori fissi. Temperatura = ambra (--meta, come i token estratti a sorte); effort = verde (--ok).
