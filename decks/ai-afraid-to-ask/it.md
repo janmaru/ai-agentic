@@ -43,7 +43,7 @@
 
 <p class="fn tip">💡 E l'output? È protetto dal diritto d'autore solo se è frutto del tuo lavoro intellettuale (legge italiana 132/2025).</p>
 
-Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pagine seguenti smontano. «È un ladro di parole»: le cause sul copyright (Bartz contro Anthropic, accordo da 1,5 miliardi per i libri scaricati da biblioteche pirata; Kadrey contro Meta, fair use) riguardano da dove vengono i dati; il testo dell'addestramento corregge i pesi, e di norma non ne resta una copia (pagina «Addestramento»), ma i testi molto ripetuti si possono memorizzare (GEMA contro OpenAI, Monaco 2025: testi di canzoni). «È l'Algoritmo che decide tutto»: come se qualcuno avesse scritto le regole; le trova la macchina negli esempi (pagina «Machine learning»). «È un motore di ricerca»: diversi utenti si aspettano accesso al web e memoria (WildChat, 11.429 conversazioni); un LLM fa una cosa sola, prevede il token successivo (pagine «LLM» e «L'LLM in una slide»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
+Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pagine seguenti smontano. «È un ladro di parole»: le cause sul copyright (Bartz contro Anthropic, accordo da 1,5 miliardi per i libri scaricati da biblioteche pirata; Kadrey contro Meta, fair use) riguardano da dove vengono i dati; il testo dell'addestramento corregge i pesi, e di norma non ne resta una copia (pagina «Addestramento»), ma i testi molto ripetuti si possono memorizzare (GEMA contro OpenAI, Monaco 2025: testi di canzoni). «È l'Algoritmo che decide tutto»: come se qualcuno avesse scritto le regole; le trova la macchina negli esempi (pagina «Machine learning»). «È un motore di ricerca»: diversi utenti si aspettano accesso al web e memoria (WildChat, 11.429 conversazioni); un LLM fa una cosa sola, prevede il token successivo (pagine «LLM in uso (inferenza)» e «L'LLM in una slide»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
 
 <!-- tags: all -->
 
@@ -141,6 +141,8 @@ Note: Il vocabolario è una lista fissa di pezzi di testo, ognuno con il suo num
 <text x="560" y="224" text-anchor="middle" class="nest-n">Deep learning</text>
 <text x="560" y="250" text-anchor="middle" class="nest-d">reti neurali multilayer</text>
 <ellipse cx="560" cy="374" rx="320" ry="100" class="nest-b"/>
+<defs><pattern id="nlp-h" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" class="nest-hatch"/></pattern></defs>
+<path d="M760 371 L880 165 Q905 110 960 110 Q1040 112 1035 175 L812 410 A252 64 0 1 1 760 371 Z" class="nest-nlpf"/>
 <text x="560" y="312" text-anchor="middle" class="nest-n">Transformer*</text>
 <text x="560" y="338" text-anchor="middle" class="nest-d">architetture in cui ogni token pesa tutti gli altri</text>
 <ellipse cx="560" cy="418" rx="240" ry="56" class="nest-hot"/>
@@ -192,6 +194,38 @@ Note: Le parole sono importanti (Nanni Moretti, «Palombella rossa», 1989): non
 ---
 
 <!-- .slide: class="real" -->
+## Programmazione classica
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: machine learning, nelle ellissi di «Le parole sono importanti!»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e on"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t on">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
+</svg>
+
+<p class="rm-q">Il dev scrive il programma, il computer lo esegue.</p>
+
+<div class="mlg one">
+  <div class="mlg-in"><div class="ml-box focus det">Programma</div><div class="ml-box">Dati</div></div>
+  <div class="agent-arrow">→</div>
+  <div class="ml-box">Computer</div>
+  <div class="agent-arrow">→</div>
+  <div class="ml-box">Output</div>
+</div>
+
+<p class="fn tip">💡 AI Act europeo, <b>art. 3.1</b> (definizione di «sistema di IA») e <b>considerando 12</b>: un sistema con <b>sole regole scritte da persone</b> non è un «sistema di IA».</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Machine learning
 
 <svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: machine learning, nelle ellissi di «Le parole sono importanti!»">
@@ -207,38 +241,30 @@ Note: Le parole sono importanti (Nanni Moretti, «Palombella rossa», 1989): non
 <text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
 </svg>
 
-<p class="rm-q">Le regole non le scrive nessuno: le trova la macchina negli esempi.</p>
+<p class="rm-q">Il modello apprende dai dati, partendo dagli esempi.</p>
 
-<div class="mlv">
-  <div class="mlv-col">
-    <div class="mlv-lab">Programmazione classica*</div>
-    <div class="ml pair">
-      <div class="ml-col">
-        <div class="ml-box">Regole</div>
-        <div class="ml-box">Dati</div>
-      </div>
-      <div class="agent-arrow">→</div>
-      <div class="ml-box focus det">Programma</div>
-      <div class="agent-arrow">→</div>
-      <div class="ml-box">Risposte</div>
-    </div>
-  </div>
-  <div class="mlv-col">
-    <div class="mlv-lab">Machine learning</div>
-    <div class="ml pair">
-      <div class="ml-col">
-        <div class="ml-box">Dati</div>
-        <div class="ml-box">Risposte</div>
-      </div>
-      <div class="agent-arrow">→</div>
-      <div class="ml-box">Addestramento</div>
-      <div class="agent-arrow">→</div>
-      <div class="ml-box focus det">Regole: il modello</div>
-    </div>
-  </div>
+<div class="mlg one">
+  <div class="mlg-in"><div class="ml-box">Dati<span class="mlg-ex">«Il gatto non salta perché è …»</span></div><div class="ml-box">Risposte attese<span class="mlg-ex">«stanco»</span></div></div>
+  <div class="agent-arrow">→</div>
+  <div class="mlg-train"><svg class="mlt" viewBox="0 0 450 250" role="img" aria-label="L'addestramento è un ciclo di trial and error: il modello prevede «felice», sbagliato; il costo misura l'errore e scende giro dopo giro; l'ottimizzatore corregge i pesi, e si ricomincia">
+<defs><marker id="mlt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="mlt-ah"/></marker></defs>
+<text x="225" y="26" text-anchor="middle" class="mlt-h">↺ trial and error</text>
+<rect x="115" y="40" width="220" height="74" rx="10" class="mlt-b"/>
+<text x="225" y="70" text-anchor="middle" class="mlt-t">previsione</text>
+<text x="225" y="100" text-anchor="middle" class="mlt-bad">felice ✗</text>
+<rect x="250" y="164" width="192" height="80" rx="10" class="mlt-b"/>
+<text x="346" y="194" text-anchor="middle" class="mlt-t">costo (errore)</text>
+<polyline points="282,208 296,218 310,225 324,229 338,232 352,234 366,235 380,236 394,236 408,236" class="mlt-c"/>
+<rect x="8" y="164" width="210" height="80" rx="10" class="mlt-b"/>
+<text x="113" y="198" text-anchor="middle" class="mlt-t">ottimizzatore</text>
+<text x="113" y="226" text-anchor="middle" class="mlt-s">corregge i pesi</text>
+<path d="M335 98 Q384 120 366 160" class="mlt-ar" marker-end="url(#mlt-a)"/>
+<path d="M246 204 H222" class="mlt-ar" marker-end="url(#mlt-a)"/>
+<path d="M80 160 Q62 122 111 94" class="mlt-ar" marker-end="url(#mlt-a)"/>
+</svg></div>
+  <div class="agent-arrow">→</div>
+  <div class="ml-box focus det">Regole: il modello</div>
 </div>
-
-<p class="fn">* AI Act europeo, <b>art. 3.1</b> (definizione di «sistema di IA») e <b>considerando 12</b>: un sistema con <b>sole regole scritte da persone</b> non è un «sistema di IA».</p>
 
 <!-- tags: all -->
 
@@ -401,6 +427,260 @@ Note: Le parole sono importanti (Nanni Moretti, «Palombella rossa», 1989): non
 ---
 
 <!-- .slide: class="real" -->
+## LLM <span class="ttl-phase">(addestramento)</span>
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
+
+<p class="rm-q">Prima di partire: vocabolario e transformer fissi, pesi casuali.</p>
+
+<div class="cut3">
+  <div class="c3">
+    <div class="c3-h">Vocabolario</div>
+    <div class="tok-chips one"><span>Il</span><span>␣gat</span><span>to</span><span>␣dorm</span><span>e</span><span>…</span></div>
+    <div class="c3-n"><b>128.000</b> token*</div>
+    <div class="c3-pc"><span>i frammenti delle pagine dei token</span></div>
+  </div>
+  <div class="c3">
+    <div class="c3-h">Transformer</div>
+    <div class="tok-chips stack"><span>layer 80 · 64 head</span><span>…</span><span>layer 3 · 64 head</span><span>layer 2 · 64 head</span><span>layer 1 · 64 head</span></div>
+    <div class="c3-n"><b>8.192</b> numeri per vettore*</div>
+    <div class="c3-pc"><span>dimensioni del transformer: scelte prima, poi fisse</span></div>
+  </div>
+  <div class="c3 on">
+    <div class="c3-h">Pesi</div>
+    <svg class="tv" viewBox="0 0 420 180" role="img" aria-label="Un token e il suo vettore in colonna: 0,02, −0,71, puntini, 0,44; in tutto 8.192 numeri">
+<defs><marker id="tv-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="tv-ah"/></marker></defs>
+<rect x="2" y="64" width="104" height="48" class="tv-box"/><text x="54" y="96" text-anchor="middle" class="tv-tok">token</text>
+<path d="M114 88 H160" class="tv-ar" marker-start="url(#tv-a)" marker-end="url(#tv-a)"/>
+<path d="M186 6 Q162 88 186 170" class="tv-par"/><path d="M290 6 Q314 88 290 170" class="tv-par"/>
+<text x="238" y="40" text-anchor="middle" class="tv-n">0,02</text>
+<text x="238" y="78" text-anchor="middle" class="tv-n">−0,71</text>
+<text x="238" y="114" text-anchor="middle" class="tv-n">⋮</text>
+<text x="238" y="160" text-anchor="middle" class="tv-n">0,44</text>
+<path d="M318 12 H326 V164 H318" class="tv-br"/>
+<text x="334" y="84" class="tv-l">8.192</text><text x="334" y="108" class="tv-l">numeri</text>
+</svg>
+    <div class="c3-pc"><span>all'inizio i pesi sono casuali</span></div>
+  </div>
+</div>
+
+<p class="var-foot">Il modello non sa ancora niente: prevede a caso.</p>
+
+<p class="fn">* Llama 3 (Meta, 2024): vocabolario di 128.256 token; nel modello 70B, 80 layer, 64 head per layer, 8.192 numeri per vettore, circa 70 miliardi di pesi.</p>
+
+Note: Primo passo dell'addestramento. Prima di cominciare si decidono tre cose. Il vocabolario: l'elenco dei token, i frammenti visti nelle pagine dei token; in Llama 3 sono 128.256 e non cambiano più. Le dimensioni del transformer: quanti layer (80 in Llama 3 70B), quante head in ogni layer (64) e quanti numeri ha ogni vettore (8.192); anche queste sono scelte di progetto, fisse. I pesi: tutti i numeri che il modello userà per calcolare, circa 70 miliardi; all'inizio sono casuali, tutti, non solo gli embedding. Con i pesi casuali il modello prevede il token successivo a caso: l'addestramento serve a correggerli.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## LLM <span class="ttl-phase">(addestramento)</span>
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
+
+<p class="rm-q">In ogni head, tre matrici di pesi casuali: W<sub>Q</sub>, W<sub>K</sub>, W<sub>V</sub>.</p>
+
+<svg class="wq" viewBox="0 0 1200 380" role="img" aria-label="Il layer 1 con le sue 64 head (head 1, 2, 3, …, 64), e così per 80 layer; dentro la head 1 tre matrici di pesi, W_Q, W_K, W_V, di 8.192 × 128 numeri casuali in grigio; con un testo producono la matrice di attenzione, in ambra tratteggiato: non c'è ancora, nasce dal testo">
+<defs><marker id="wq-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="wq-ah"/></marker></defs>
+<rect x="0" y="4" width="160" height="50" rx="10" class="wq-layer"/><text x="80" y="37" text-anchor="middle" class="wq-lt">layer 1</text>
+<rect x="200" y="4" width="112" height="50" rx="10" class="eb-tok"/><text x="256" y="37" text-anchor="middle" class="eb-w">head 1</text>
+<rect x="330" y="4" width="112" height="50" rx="10" class="eb-tok far"/><text x="386" y="37" text-anchor="middle" class="eb-w">head 2</text>
+<rect x="460" y="4" width="112" height="50" rx="10" class="eb-tok far"/><text x="516" y="37" text-anchor="middle" class="eb-w">head 3</text>
+<rect x="720" y="4" width="112" height="50" rx="10" class="eb-tok far"/><text x="776" y="37" text-anchor="middle" class="eb-w">head 64</text>
+<text x="646" y="37" text-anchor="middle" class="eb-more">…</text>
+<text x="850" y="37" class="wq-x">… × 80 layer</text>
+<path d="M200 54 L120 106 M312 54 L650 106" class="wq-z"/>
+<rect x="110" y="96" width="550" height="262" rx="14" class="wq-zone"/>
+<text x="191" y="128" text-anchor="middle" class="wq-n">W<tspan class="wq-sub" dy="6">Q</tspan></text>
+<rect x="130" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.46"/>
+<rect x="151" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.35"/>
+<rect x="172" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.67"/>
+<rect x="193" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.3"/>
+<rect x="214" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.6"/>
+<rect x="235" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.49"/>
+<rect x="130" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.29"/>
+<rect x="151" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.58"/>
+<rect x="172" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.27"/>
+<rect x="193" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.53"/>
+<rect x="214" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.3"/>
+<rect x="235" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.31"/>
+<rect x="130" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.53"/>
+<rect x="151" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.79"/>
+<rect x="172" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.33"/>
+<rect x="193" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.4"/>
+<rect x="214" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.66"/>
+<rect x="235" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.87"/>
+<rect x="130" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.63"/>
+<rect x="151" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.51"/>
+<rect x="172" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.88"/>
+<rect x="193" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.28"/>
+<rect x="214" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.81"/>
+<rect x="235" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.44"/>
+<rect x="130" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.34"/>
+<rect x="151" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.33"/>
+<rect x="172" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.45"/>
+<rect x="193" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.78"/>
+<rect x="214" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.37"/>
+<rect x="235" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.63"/>
+<rect x="130" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.67"/>
+<rect x="151" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.49"/>
+<rect x="172" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.61"/>
+<rect x="193" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.29"/>
+<rect x="214" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.29"/>
+<rect x="235" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.38"/>
+<rect x="130" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.69"/>
+<rect x="151" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.53"/>
+<rect x="172" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.45"/>
+<rect x="193" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.63"/>
+<rect x="214" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.54"/>
+<rect x="235" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.44"/>
+<rect x="130" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.77"/>
+<rect x="151" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.7"/>
+<rect x="172" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.41"/>
+<rect x="193" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.62"/>
+<rect x="214" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.59"/>
+<rect x="235" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.82"/>
+<text x="381" y="128" text-anchor="middle" class="wq-n">W<tspan class="wq-sub" dy="6">K</tspan></text>
+<rect x="320" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.72"/>
+<rect x="341" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.44"/>
+<rect x="362" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.89"/>
+<rect x="383" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.33"/>
+<rect x="404" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.52"/>
+<rect x="425" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.74"/>
+<rect x="320" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.35"/>
+<rect x="341" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.57"/>
+<rect x="362" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.28"/>
+<rect x="383" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.68"/>
+<rect x="404" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.75"/>
+<rect x="425" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.62"/>
+<rect x="320" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.82"/>
+<rect x="341" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.45"/>
+<rect x="362" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.7"/>
+<rect x="383" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.64"/>
+<rect x="404" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.63"/>
+<rect x="425" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.55"/>
+<rect x="320" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.8"/>
+<rect x="341" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.86"/>
+<rect x="362" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.56"/>
+<rect x="383" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.68"/>
+<rect x="404" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.29"/>
+<rect x="425" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.71"/>
+<rect x="320" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.67"/>
+<rect x="341" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.9"/>
+<rect x="362" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.78"/>
+<rect x="383" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.43"/>
+<rect x="404" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.5"/>
+<rect x="425" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.68"/>
+<rect x="320" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.26"/>
+<rect x="341" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.55"/>
+<rect x="362" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.36"/>
+<rect x="383" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.33"/>
+<rect x="404" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.29"/>
+<rect x="425" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.75"/>
+<rect x="320" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.33"/>
+<rect x="341" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.41"/>
+<rect x="362" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.5"/>
+<rect x="383" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.82"/>
+<rect x="404" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.3"/>
+<rect x="425" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.54"/>
+<rect x="320" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.61"/>
+<rect x="341" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.82"/>
+<rect x="362" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.78"/>
+<rect x="383" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.81"/>
+<rect x="404" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.43"/>
+<rect x="425" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.52"/>
+<text x="571" y="128" text-anchor="middle" class="wq-n">W<tspan class="wq-sub" dy="6">V</tspan></text>
+<rect x="510" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.48"/>
+<rect x="531" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.82"/>
+<rect x="552" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.87"/>
+<rect x="573" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.35"/>
+<rect x="594" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.36"/>
+<rect x="615" y="142" width="18" height="18" rx="3" class="eb-c dim" opacity="0.4"/>
+<rect x="510" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.4"/>
+<rect x="531" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.57"/>
+<rect x="552" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.63"/>
+<rect x="573" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.42"/>
+<rect x="594" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.25"/>
+<rect x="615" y="163" width="18" height="18" rx="3" class="eb-c dim" opacity="0.52"/>
+<rect x="510" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.49"/>
+<rect x="531" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.62"/>
+<rect x="552" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.87"/>
+<rect x="573" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.7"/>
+<rect x="594" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.59"/>
+<rect x="615" y="184" width="18" height="18" rx="3" class="eb-c dim" opacity="0.65"/>
+<rect x="510" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.69"/>
+<rect x="531" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.29"/>
+<rect x="552" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.83"/>
+<rect x="573" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.76"/>
+<rect x="594" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.82"/>
+<rect x="615" y="205" width="18" height="18" rx="3" class="eb-c dim" opacity="0.77"/>
+<rect x="510" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.51"/>
+<rect x="531" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.51"/>
+<rect x="552" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.32"/>
+<rect x="573" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.66"/>
+<rect x="594" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.29"/>
+<rect x="615" y="226" width="18" height="18" rx="3" class="eb-c dim" opacity="0.29"/>
+<rect x="510" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.39"/>
+<rect x="531" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.36"/>
+<rect x="552" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.47"/>
+<rect x="573" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.28"/>
+<rect x="594" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.25"/>
+<rect x="615" y="247" width="18" height="18" rx="3" class="eb-c dim" opacity="0.35"/>
+<rect x="510" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.32"/>
+<rect x="531" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.49"/>
+<rect x="552" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.27"/>
+<rect x="573" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.82"/>
+<rect x="594" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.65"/>
+<rect x="615" y="268" width="18" height="18" rx="3" class="eb-c dim" opacity="0.35"/>
+<rect x="510" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.41"/>
+<rect x="531" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.48"/>
+<rect x="552" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.49"/>
+<rect x="573" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.33"/>
+<rect x="594" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.8"/>
+<rect x="615" y="289" width="18" height="18" rx="3" class="eb-c dim" opacity="0.9"/>
+<text x="385" y="342" text-anchor="middle" class="eb-wl dim">ogni matrice: 8.192 × 128 numeri, all'inizio casuali*</text>
+<path d="M672 226 H800" class="wq-ar" marker-end="url(#wq-a)"/>
+<text x="736" y="212" text-anchor="middle" class="wq-ql">+ un testo</text>
+<rect x="812" y="126" width="200" height="200" rx="8" class="wq-att"/>
+<text x="912" y="218" text-anchor="middle" class="wq-at">matrice di</text>
+<text x="912" y="244" text-anchor="middle" class="wq-at">attenzione</text>
+<text x="912" y="350" text-anchor="middle" class="wq-as">non si salva: nasce dal testo</text>
+</svg>
+
+<p class="var-foot">Si salvano le matrici, non l'attenzione.</p>
+
+<p class="fn">* Llama 3 70B: 80 layer × 64 head = 5.120 head; 8.192 / 64 = 128. In Llama 3 le head condividono K e V a gruppi di 8.</p>
+
+Note: Sempre il primo passo: prima di partire. Dentro ogni layer ci sono 64 head, e ogni head ha tre matrici di pesi: W_Q, W_K, W_V. Ognuna trasforma il vettore di un token (8.192 numeri) in un vettore più corto, di 128 numeri (8.192 diviso 64 head): la query, la key e il value. All'inizio i numeri delle tre matrici sono casuali, come tutti gli altri pesi. La matrice di attenzione invece qui non c'è: nasce solo quando passa un testo, dalle query e dalle key dei suoi token, e cambia con ogni frase. Per questo l'addestramento salva le matrici W, non l'attenzione. 80 layer per 64 head fanno 5.120 head, ognuna con le sue tre matrici.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Embedding
 
 <svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
@@ -536,7 +816,80 @@ Note: Un esempio pratico dell'embedding appena visto. Il testo è un articolo su
 ---
 
 <!-- .slide: class="real" -->
-## LLM
+## Addestramento dell'LLM
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
+
+<p class="rm-q">Stesso calcolo; in addestramento i pesi si correggono.</p>
+
+<svg class="tr" viewBox="0 0 1200 410" role="img" aria-label="In alto l'addestramento: dato il testo «Il gatto non salta perché è …», il modello prevede «pigro», ma la parola vera è «stanco»; l'errore fa correggere all'ottimizzatore tutti i pesi (embedding, attention, layer), su oltre 15.000 miliardi di token. In basso il calcolo, uguale in addestramento e in uso: il token «è» diventa un vettore di 8.192 numeri, passa per i layer con l'attention, esce come 200.000 punteggi che il softmax trasforma in percentuali, stanco 42%. A destra, in uso: sceglie il token e lo aggiunge al testo, con i pesi fermi">
+<defs><marker id="trm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tr-f"/></marker><marker id="trh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tr-fh"/></marker></defs>
+<rect x="0" y="0" width="1200" height="180" rx="16" class="tr-box a"/><text x="20" y="32" class="tr-h">addestramento</text>
+<rect x="20" y="66" width="390" height="48" rx="10" class="tr-in"/><text x="215" y="96" class="tr-m xs">Il gatto non salta perché è …</text>
+<path d="M416 90 H446" class="tr-l" marker-end="url(#trm)"/>
+<text x="514" y="138" class="tr-n" text-anchor="middle">il modello prevede</text><rect x="454" y="66" width="120" height="48" rx="8" class="tr-bad"/><text x="514" y="97" class="tr-m s">pigro</text>
+<text x="672" y="138" class="tr-n" text-anchor="middle">la parola vera è</text><rect x="612" y="66" width="120" height="48" rx="8" class="tr-ok"/><text x="672" y="97" class="tr-m s">stanco</text>
+<path d="M736 90 H756" class="tr-l" marker-end="url(#trm)"/>
+<rect x="760" y="66" width="120" height="48" rx="10" class="tr-err"/><text x="820" y="97" class="tr-t s in">errore</text>
+<path d="M886 90 H916" class="tr-l h" marker-end="url(#trh)"/>
+<text x="924" y="72" class="tr-n h fx">l'ottimizzatore corregge</text><text x="924" y="94" class="tr-n h fx">tutti i pesi: embedding,</text><text x="924" y="116" class="tr-n h fx">attention, layer</text>
+<text x="20" y="160" class="tr-rep">↺ su oltre 15.000 miliardi di token*</text>
+<path d="M400 184 V222" class="tr-l h" marker-end="url(#trh)"/><text x="412" y="208" class="tr-n h fx">i pesi corretti</text>
+<rect x="0" y="230" width="860" height="180" rx="16" class="tr-box"/><text x="20" y="262" class="tr-h">il calcolo, uguale in addestramento e in uso</text>
+<rect x="20" y="300" width="90" height="48" rx="8" class="tr-in"/><text x="65" y="331" class="tr-m s">«è»</text>
+<path d="M114 324 H136" class="tr-l" marker-end="url(#trm)"/>
+<rect x="142" y="308" width="12" height="32" class="tr-v" style="opacity:0.69"/>
+<rect x="157" y="308" width="12" height="32" class="tr-v" style="opacity:0.77"/>
+<rect x="172" y="308" width="12" height="32" class="tr-v" style="opacity:0.81"/>
+<rect x="187" y="308" width="12" height="32" class="tr-v" style="opacity:0.91"/>
+<rect x="202" y="308" width="12" height="32" class="tr-v" style="opacity:0.77"/>
+<rect x="217" y="308" width="12" height="32" class="tr-v" style="opacity:0.90"/>
+<rect x="232" y="308" width="12" height="32" class="tr-v" style="opacity:0.27"/>
+<text x="194" y="370" class="tr-n" text-anchor="middle">8.192 numeri*</text>
+<path d="M252 324 H274" class="tr-l" marker-end="url(#trm)"/>
+<rect x="280" y="300" width="190" height="48" rx="10" class="tr-lay"/><text x="375" y="331" class="tr-t s in">layer · attention</text>
+<path d="M474 324 H496" class="tr-l" marker-end="url(#trm)"/>
+<rect x="502" y="326" width="7" height="16" class="tr-sc"/>
+<rect x="513" y="315" width="7" height="27" class="tr-sc"/>
+<rect x="524" y="322" width="7" height="20" class="tr-sc"/>
+<rect x="535" y="316" width="7" height="26" class="tr-sc"/>
+<rect x="546" y="334" width="7" height="8" class="tr-sc"/>
+<rect x="557" y="306" width="7" height="36" class="tr-sc hi"/>
+<rect x="568" y="326" width="7" height="16" class="tr-sc"/>
+<rect x="579" y="331" width="7" height="11" class="tr-sc"/>
+<rect x="590" y="324" width="7" height="18" class="tr-sc"/>
+<rect x="601" y="323" width="7" height="19" class="tr-sc"/>
+<rect x="612" y="336" width="7" height="6" class="tr-sc"/>
+<rect x="623" y="331" width="7" height="11" class="tr-sc"/>
+<rect x="634" y="330" width="7" height="12" class="tr-sc"/>
+<rect x="645" y="316" width="7" height="26" class="tr-sc"/>
+<text x="578" y="370" class="tr-n" text-anchor="middle">200.000 punteggi*</text>
+<path d="M660 324 H684" class="tr-l" marker-end="url(#trm)"/><text x="765" y="370" class="tr-n" text-anchor="middle">softmax</text>
+<rect x="690" y="300" width="150" height="48" rx="10" class="tr-win"/><text x="765" y="331" class="tr-t s in">stanco 42%</text>
+<path d="M864 324 H894" class="tr-l" marker-end="url(#trm)"/>
+<rect x="900" y="230" width="300" height="180" rx="16" class="tr-box"/><text x="920" y="262" class="tr-h">in uso</text>
+<text x="920" y="300" class="tr-u">sceglie il token</text><text x="920" y="326" class="tr-u">e lo aggiunge al testo;</text><text x="920" y="352" class="tr-u">pesi fermi: si rifà</text><text x="920" y="378" class="tr-u">solo il calcolo</text>
+</svg>
+
+<p class="fn">* Llama 3 70B: 8.192 numeri per token, oltre 15.000 miliardi di token di addestramento (Meta, 2024). Vocabolario di circa 200.000 token: o200k_base di OpenAI.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## LLM in uso (inferenza)
 
 <svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
@@ -1036,79 +1389,6 @@ Note: La context window è tutto il testo che il modello rilegge a ogni token: i
 <p class="var-foot">Un riassunto sceglie cosa tenere: ciò che deve restare sempre va in CLAUDE.md.*</p>
 
 <p class="fn">* Si rileggono da disco il CLAUDE.md della radice, la memoria e le regole senza <code>paths:</code>; dei file letti o modificati tornano i 5 più recenti (documentazione di Claude Code). Percentuale indicativa. 1M di token nei modelli recenti (Opus 4.7 e successivi, Sonnet 5 e successivi), 200.000 nei precedenti.</p>
-
-<!-- tags: all -->
-
----
-
-<!-- .slide: class="real" -->
-## Addestramento
-
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
-<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
-<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
-<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
-<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
-<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
-<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
-<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
-<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
-<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
-<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
-</svg>
-
-<p class="rm-q">Stesso calcolo; in addestramento i pesi si correggono.</p>
-
-<svg class="tr" viewBox="0 0 1200 410" role="img" aria-label="In alto l'addestramento: dato il testo «Il gatto non salta perché è …», il modello prevede «pigro», ma la parola vera è «stanco»; l'errore fa correggere all'ottimizzatore tutti i pesi (embedding, attention, layer), su oltre 15.000 miliardi di token. In basso il calcolo, uguale in addestramento e in uso: il token «è» diventa un vettore di 8.192 numeri, passa per i layer con l'attention, esce come 200.000 punteggi che il softmax trasforma in percentuali, stanco 42%. A destra, in uso: sceglie il token e lo aggiunge al testo, con i pesi fermi">
-<defs><marker id="trm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tr-f"/></marker><marker id="trh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tr-fh"/></marker></defs>
-<rect x="0" y="0" width="1200" height="180" rx="16" class="tr-box a"/><text x="20" y="32" class="tr-h">addestramento</text>
-<rect x="20" y="66" width="390" height="48" rx="10" class="tr-in"/><text x="215" y="96" class="tr-m xs">Il gatto non salta perché è …</text>
-<path d="M416 90 H446" class="tr-l" marker-end="url(#trm)"/>
-<text x="514" y="138" class="tr-n" text-anchor="middle">il modello prevede</text><rect x="454" y="66" width="120" height="48" rx="8" class="tr-bad"/><text x="514" y="97" class="tr-m s">pigro</text>
-<text x="672" y="138" class="tr-n" text-anchor="middle">la parola vera è</text><rect x="612" y="66" width="120" height="48" rx="8" class="tr-ok"/><text x="672" y="97" class="tr-m s">stanco</text>
-<path d="M736 90 H756" class="tr-l" marker-end="url(#trm)"/>
-<rect x="760" y="66" width="120" height="48" rx="10" class="tr-err"/><text x="820" y="97" class="tr-t s in">errore</text>
-<path d="M886 90 H916" class="tr-l h" marker-end="url(#trh)"/>
-<text x="924" y="72" class="tr-n h fx">l'ottimizzatore corregge</text><text x="924" y="94" class="tr-n h fx">tutti i pesi: embedding,</text><text x="924" y="116" class="tr-n h fx">attention, layer</text>
-<text x="20" y="160" class="tr-rep">↺ su oltre 15.000 miliardi di token*</text>
-<path d="M400 184 V222" class="tr-l h" marker-end="url(#trh)"/><text x="412" y="208" class="tr-n h fx">i pesi corretti</text>
-<rect x="0" y="230" width="860" height="180" rx="16" class="tr-box"/><text x="20" y="262" class="tr-h">il calcolo, uguale in addestramento e in uso</text>
-<rect x="20" y="300" width="90" height="48" rx="8" class="tr-in"/><text x="65" y="331" class="tr-m s">«è»</text>
-<path d="M114 324 H136" class="tr-l" marker-end="url(#trm)"/>
-<rect x="142" y="308" width="12" height="32" class="tr-v" style="opacity:0.69"/>
-<rect x="157" y="308" width="12" height="32" class="tr-v" style="opacity:0.77"/>
-<rect x="172" y="308" width="12" height="32" class="tr-v" style="opacity:0.81"/>
-<rect x="187" y="308" width="12" height="32" class="tr-v" style="opacity:0.91"/>
-<rect x="202" y="308" width="12" height="32" class="tr-v" style="opacity:0.77"/>
-<rect x="217" y="308" width="12" height="32" class="tr-v" style="opacity:0.90"/>
-<rect x="232" y="308" width="12" height="32" class="tr-v" style="opacity:0.27"/>
-<text x="194" y="370" class="tr-n" text-anchor="middle">8.192 numeri*</text>
-<path d="M252 324 H274" class="tr-l" marker-end="url(#trm)"/>
-<rect x="280" y="300" width="190" height="48" rx="10" class="tr-lay"/><text x="375" y="331" class="tr-t s in">layer · attention</text>
-<path d="M474 324 H496" class="tr-l" marker-end="url(#trm)"/>
-<rect x="502" y="326" width="7" height="16" class="tr-sc"/>
-<rect x="513" y="315" width="7" height="27" class="tr-sc"/>
-<rect x="524" y="322" width="7" height="20" class="tr-sc"/>
-<rect x="535" y="316" width="7" height="26" class="tr-sc"/>
-<rect x="546" y="334" width="7" height="8" class="tr-sc"/>
-<rect x="557" y="306" width="7" height="36" class="tr-sc hi"/>
-<rect x="568" y="326" width="7" height="16" class="tr-sc"/>
-<rect x="579" y="331" width="7" height="11" class="tr-sc"/>
-<rect x="590" y="324" width="7" height="18" class="tr-sc"/>
-<rect x="601" y="323" width="7" height="19" class="tr-sc"/>
-<rect x="612" y="336" width="7" height="6" class="tr-sc"/>
-<rect x="623" y="331" width="7" height="11" class="tr-sc"/>
-<rect x="634" y="330" width="7" height="12" class="tr-sc"/>
-<rect x="645" y="316" width="7" height="26" class="tr-sc"/>
-<text x="578" y="370" class="tr-n" text-anchor="middle">200.000 punteggi*</text>
-<path d="M660 324 H684" class="tr-l" marker-end="url(#trm)"/><text x="765" y="370" class="tr-n" text-anchor="middle">softmax</text>
-<rect x="690" y="300" width="150" height="48" rx="10" class="tr-win"/><text x="765" y="331" class="tr-t s in">stanco 42%</text>
-<path d="M864 324 H894" class="tr-l" marker-end="url(#trm)"/>
-<rect x="900" y="230" width="300" height="180" rx="16" class="tr-box"/><text x="920" y="262" class="tr-h">in uso</text>
-<text x="920" y="300" class="tr-u">sceglie il token</text><text x="920" y="326" class="tr-u">e lo aggiunge al testo;</text><text x="920" y="352" class="tr-u">pesi fermi: si rifà</text><text x="920" y="378" class="tr-u">solo il calcolo</text>
-</svg>
-
-<p class="fn">* Llama 3 70B: 8.192 numeri per token, oltre 15.000 miliardi di token di addestramento (Meta, 2024). Vocabolario di circa 200.000 token: o200k_base di OpenAI.</p>
 
 <!-- tags: all -->
 

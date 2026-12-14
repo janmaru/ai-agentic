@@ -156,8 +156,10 @@
 .reveal .nest-n.hot, .reveal .nest-d.hot { fill: var(--bg); }
 /* l'NLP: un campo dell'AI che attraversa i livelli (forma tratteggiata verde, il terzo colore) e contiene l'LLM */
 .reveal .nest-nlp { fill: none; stroke: var(--ok); stroke-width: 3; stroke-dasharray: 9 6; }
+.reveal .nest-nlpf { fill: url(#nlp-h); stroke: none; }  /* l'interno dell'NLP: righe oblique verdi, più leggere del pieno dell'LLM (disegnate sotto l'LLM e le scritte) */
+.reveal .nest-hatch { stroke: var(--ok); stroke-width: 2.5; stroke-opacity: 0.4; }
 .reveal .nest-n.nlp { fill: var(--ok); }
-.reveal .nest-nlpt { font: 600 17px var(--r-main-font); fill: var(--ok); paint-order: stroke; stroke: var(--bg); stroke-width: 5; stroke-linejoin: round; }
+.reveal .nest-nlpt { font: 800 17px var(--r-main-font); fill: var(--ok); paint-order: stroke; stroke: var(--bg); stroke-width: 5; stroke-linejoin: round; }
 .reveal .nest-tok { font: 700 19px var(--r-main-font); fill: var(--ok); }
 .reveal .nest-arr { fill: none; stroke: var(--ok); stroke-width: 3; }
 .reveal .nest-nlpm { fill: var(--ok); }
@@ -176,18 +178,6 @@
 /* «AI»: nome e anno di ogni programma in verticale, accanto al lato sinistro dell'immagine (si legge dal basso) */
 .reveal .coin-row.chess figure { position: relative; }
 .reveal .coin-row.chess .vlab { position: absolute; left: -0.2em; top: 150px; transform: translate(-100%, -50%) rotate(180deg); writing-mode: vertical-rl; font-size: 0.6em; font-weight: 700; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }
-/* «Machine learning»: programmazione classica e machine learning affiancate, separate da una linea verticale; in
-   ognuna lo schema di «Sistemi deterministici» / «Sistemi stocastici» di Agentic AI (ml, ml-box), più piccolo;
-   il cuore di ognuna, il programma e il modello, ottanio pieno */
-.reveal .mlv { display: grid; grid-template-columns: auto auto; justify-content: center; max-width: 1260px; margin: 1.2em auto 0.5em; }
-.reveal .mlv-col { padding: 0.4em 0.7em; }
-.reveal .mlv-col + .mlv-col { border-left: 3px solid var(--muted); }
-.reveal .mlv-lab { margin-bottom: 0.6em; font-size: 0.75em; font-weight: 700; color: var(--text); }
-.reveal .mlv .ml { margin: 0.3em auto; gap: 0.4em; }
-.reveal .mlv .ml-col { gap: 0.6em; }
-.reveal .mlv .ml-box { padding: 0.35em 0.5em; font-size: 0.6em; }
-.reveal .mlv .agent-arrow { font-size: 1.1em; }
-.reveal .mlv .ml-box.focus.det { background: var(--accent-2); color: var(--bg); }
 /* «Deep learning»: la rete di «Una rete e i suoi pesi» di Agentic AI (nn-*), con tre layer nascosti; qui i nodi e
    i pesi sono ottanio (meccanismo), non viola (mito); l'uscita più probabile piena */
 .reveal svg.nn-svg.dl { width: 1120px; max-width: 100%; margin: 0.3em auto 0; }
@@ -787,6 +777,24 @@
 /* i frammenti su una riga sola (in inglese il «.» andava a capo da solo) */
 .reveal .cut3 .c3.on .tok-chips { flex-wrap: nowrap; align-items: center; gap: 0.1em; }
 .reveal .cut3 .c3.on .tok-chips span { padding: 0.2em 0.26em; }
+/* «LLM (addestramento)», passo 1: i layer del transformer uno sopra l'altro */
+.reveal .cut3 .tok-chips.stack { flex-direction: column; align-items: center; height: auto; gap: 0.06em; }
+.reveal .cut3 .tok-chips.stack span { padding: 0.02em 0.34em; font-size: 0.44em; width: 12em; text-align: center; }
+/* «LLM (addestramento)», passo 1, vocabolario: i frammenti su una riga (in inglese «…» andava a capo da solo) */
+.reveal .cut3 .tok-chips.one { flex-wrap: nowrap; align-items: center; gap: 0.1em; }
+.reveal .cut3 .tok-chips.one span { padding: 0.2em 0.26em; }
+/* «LLM (addestramento)»: la fase nel titolo, in verde, colore che la pagina non usa */
+.reveal h2 .ttl-phase { color: var(--ok); }
+/* «LLM (addestramento)», riquadro dei pesi: il token e il suo vettore in colonna, con la parentesi degli 8.192 numeri */
+.reveal .cut3 svg.tv { width: 100%; height: auto; margin-top: 0.4em; }
+.reveal .tv-box { fill: var(--bg); stroke: var(--text); stroke-width: 2; }
+.reveal .tv-tok { fill: var(--text); font: 500 26px ui-monospace, monospace; }
+.reveal .tv-ar { stroke: var(--text); stroke-width: 2; fill: none; }
+.reveal .tv-ah { fill: var(--text); }
+.reveal .tv-par { stroke: var(--accent-2); stroke-width: 3.5; fill: none; }
+.reveal .tv-n { fill: var(--accent-2); font: 700 30px var(--r-main-font); }
+.reveal .tv-br { stroke: var(--accent-2); stroke-width: 2; fill: none; }
+.reveal .tv-l { fill: var(--accent-2); font: 700 20px var(--r-main-font); }
 /* «Layer e head»: a sinistra la pila dei layer (testo in basso e probabilità in alto in verde, layer nascosti scuri), il layer 2 bordato ambra;
    a destra lo zoom su un layer: le head di attenzione come piccole matrici triangolari (ambra più scuro dove il peso è
    alto, come la matrice di «Transformer»), una bordata ambra = la matrice della pagina prima; sotto la rete feed-forward */
@@ -951,3 +959,46 @@
 .reveal .cmp-br { fill: none; stroke: var(--muted); stroke-width: 2; }
 .reveal .cmp-max { font: 800 20px var(--r-main-font); fill: var(--muted); }  /* la graffa lunga quanto la barra: il massimo, 1M token */
 .reveal .fn b.acc { color: var(--accent-2); }  /* un dato da far notare nella nota («un vettore di 384 numeri») */
+
+/* «LLM (addestramento)», seconda pagina: un layer con le sue head, dentro una head le tre matrici W (grigio = casuali, come in «Embedding»),
+   la matrice di attenzione in ambra tratteggiato (regola: l'attenzione è ambra) perché nasce solo dal testo */
+.reveal svg.wq { width: 1150px; max-width: 100%; height: auto; margin: 0.3em auto 0; display: block; }
+.reveal .wq-layer { fill: var(--accent-2); }
+.reveal .wq-lt { font: 700 21px ui-monospace, monospace; fill: var(--bg); }
+.reveal .wq-x { font: 700 22px var(--r-main-font); fill: var(--muted); }
+.reveal .wq-z { stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+.reveal .wq-zone { fill: var(--node); stroke: var(--accent-2); stroke-width: 2; }
+.reveal .wq-n { font: 700 26px var(--r-main-font); fill: var(--text); }
+.reveal .wq-sub { font-size: 17px; }
+.reveal .wq-ar { stroke: var(--text); stroke-width: 2.5; fill: none; }
+.reveal .wq-ah { fill: var(--text); }
+.reveal .wq-ql { font: 700 19px var(--r-main-font); fill: var(--text); }
+.reveal .wq-att { fill: none; stroke: var(--meta); stroke-width: 3; stroke-dasharray: 9 6; }
+.reveal .wq-at { font: 700 22px var(--r-main-font); fill: var(--meta); }
+.reveal .wq-as { font: 700 17px var(--r-main-font); fill: var(--meta); }
+
+/* «Programmazione classica» e «Machine learning»: una riga ingressi → processo → uscita (mlg one); nel machine learning
+   gli esempi sotto Dati e Risposte e, al posto del programma, il ciclo di prova ed errore (previsione, costo, ottimizzatore) */
+.reveal .mlg { display: grid; grid-template-columns: auto auto auto auto auto auto; align-items: center; justify-content: center; column-gap: 0.45em; row-gap: 0.5em; margin: 0.6em auto 0.3em; }
+.reveal .mlg-lab { font-size: 0.62em; font-weight: 700; color: var(--text); text-align: right; padding-right: 0.4em; max-width: 7.5em; }
+.reveal .mlg-in { display: flex; flex-direction: column; gap: 0.35em; }
+.reveal .mlg .ml-box { padding: 0.3em 0.55em; font-size: 0.6em; white-space: nowrap; }
+.reveal .mlg .mlg-in .ml-box { display: flex; flex-direction: column; }
+.reveal .mlg-ex { font-size: 0.64em; font-weight: 700; font-style: italic; color: var(--ok); }
+.reveal .mlg .agent-arrow { font-size: 1em; }
+.reveal .mlg-train { justify-self: center; }
+.reveal .mlg.one { grid-template-columns: auto auto auto auto auto; column-gap: 0.6em; margin-top: 1em; }
+.reveal .mlg.one .ml-box { font-size: 0.75em; }
+.reveal .mlg.one .mlg-in { width: 370px; }  /* stessi rettangoli in «Programmazione classica» e «Machine learning» */
+.reveal .mlg.one > .ml-box:last-child { min-width: 240px; box-sizing: border-box; }
+.reveal .mlg.one .agent-arrow { font-size: 1.3em; }
+.reveal .mlg .ml-box.focus.det { background: var(--accent-2); color: var(--bg); }
+.reveal svg.mlt { display: block; width: 450px; height: auto; }
+.reveal .mlt-h { font: 700 24px var(--r-main-font); fill: var(--accent-2); }
+.reveal .mlt-b { fill: var(--node); stroke: var(--muted); stroke-width: 2.5; }
+.reveal .mlt-t { font: 700 22px var(--r-main-font); fill: var(--text); }
+.reveal .mlt-s { font: 500 18px var(--r-main-font); fill: var(--muted); }
+.reveal .mlt-bad { font: 700 23px ui-monospace, monospace; fill: var(--mark); }  /* la previsione sbagliata: rosso = errore */
+.reveal .mlt-c { fill: none; stroke: var(--accent-2); stroke-width: 3.5; stroke-linejoin: round; }
+.reveal .mlt-ar { fill: none; stroke: var(--muted); stroke-width: 3; }
+.reveal .mlt-ah { fill: var(--muted); }
