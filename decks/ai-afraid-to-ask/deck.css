@@ -17,7 +17,7 @@
   --mark: #DC2626;        /* rosso (4.8) */
 }
 
-/* «In che lingua pensa un LLM?» e le pagine dopo: in questo deck l'accento viola è il mito e l'ottanio
+/* «In che lingua pensa?» e le pagine dopo: in questo deck l'accento viola è il mito e l'ottanio
    il meccanismo reale, quindi i passi del mito sono viola e i chip dei token e i passi del meccanismo ottanio
    (le classi comuni pipe-step e tok-chips usano l'accento). */
 /* Gerarchia (regola comune): il passo su cui cade il messaggio è pieno, gli altri neutri su fondo bianco */
@@ -42,7 +42,7 @@
 .reveal .card.solo.tok-cmp.cost .card-title.sep { color: var(--accent-2); font-size: 0.7em; }
 /* Titoli delle card: in questo deck il viola è il mito, una card è un esempio, quindi colore del testo */
 .reveal .card .card-title { color: var(--text); }
-/* Flussi con molti passi o etichette lunghe («In che lingua pensa un LLM?», «Dentro il modello»): più larghi e compatti */
+/* Flussi con molti passi o etichette lunghe («In che lingua pensa?», «Dentro il modello»): più larghi e compatti */
 .reveal .pipe.wide { max-width: 1180px; }
 .reveal .pipe.wide .pipe-step { font-size: 0.75em; padding: 0.4em 0.7em; }
 /* Il titolo segue il significato della pagina: viola (accento) le pagine del mito, ottanio quelle dei fatti
@@ -154,7 +154,7 @@
 .reveal .nest-n { font: 800 26px var(--r-main-font); fill: var(--text); }
 .reveal .nest-d { font: 500 19px var(--r-main-font); fill: var(--muted); }
 .reveal .nest-n.hot, .reveal .nest-d.hot { fill: var(--bg); }
-/* «Che cos'è, davvero, un LLM?», apertura: tre frasi che circolano, come citazioni piene. Tre toni di viola per
+/* «Che cos'è un LLM?», apertura: tre frasi che circolano, come citazioni piene. Tre toni di viola per
    distinguerle (scelta dell'autore): restano il mito. Mescolati dalle variabili della palette, nessun colore a mano */
 .reveal .quotes { display: flex; justify-content: center; gap: 0.6em; margin: 0.8em auto 0; max-width: 1180px; }
 .reveal .quotes .qt { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0.7em 0.8em; border-radius: 14px; background: var(--accent); color: var(--bg); font: 700 0.85em var(--r-main-font); }
@@ -377,7 +377,7 @@
 .reveal section.closing .deep ul { font-size: 0.5em; line-height: 1.4; }  /* stessa grandezza dei link in tutte le chiusure */
 .reveal .ftw { width: fit-content; margin: 0 auto; }  /* «Come si fa il fine tuning»: la frase in fondo centrata; la nota sotto */
 .reveal .ftw p.fn { width: 0; min-width: 100%; margin: 0.2em 0 0; text-align: left; }  /* inizia sotto «Il modello» e va a capo dove finisce la frase */
-/* «Un LLM sa fare una moltiplicazione?»: «Senza agency» e «Con agency» di Agentic AI, con i colori di questo deck:
+/* «Sa fare una moltiplicazione?»: «Senza agency» e «Con agency» di Agentic AI, con i colori di questo deck:
    l'LLM ottanio tenue, il programma tratteggiato (non è il modello), giusto/sbagliato in verde/rosso (regola comune),
    la risposta finale ottanio */
 .reveal svg.ma { display: block; width: 100%; max-width: 1100px; margin: 0.6em auto 0.2em; overflow: visible; }

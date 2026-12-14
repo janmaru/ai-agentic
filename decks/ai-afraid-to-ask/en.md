@@ -17,11 +17,11 @@
   <div><b>03</b><a href="#/d3">Can it multiply?</a></div>
   <div><b>04</b><a href="#/d4">What language does it think in?</a></div>
   <div><b>05</b><a href="#/d5">How many r's in strawberry?</a></div>
-  <div><b>06</b><a href="#/d6">Same question, different answers?</a></div>
+  <div><b>06</b><a href="#/d6">One question, different answers?</a></div>
   <div><b>07</b><a href="#/d7">When it “thinks”, does it really think?</a></div>
   <div class="todo"><b>08</b><span>Why does it make things up?</span></div>
   <div class="todo"><b>09</b><span>Does it remember me?</span></div>
-  <div class="todo"><b>10</b><span>More parameters, more intelligent?</span></div>
+  <div class="todo"><b>10</b><span>More parameters, more intelligence?</span></div>
   <div class="todo"><b>11</b><span>Does “please” help?</span></div>
   <div class="todo"><b>12</b><span>Where does my data go?</span></div>
 </div>
@@ -30,8 +30,8 @@
 
 ---
 
-<!-- .slide: id="d1" class="example q-open" data-section="1 · What is an LLM, really?" -->
-## What is an LLM, really?
+<!-- .slide: id="d1" class="example q-open" data-section="1 · What is an LLM?" -->
+## What is an LLM?
 
 <div class="ex-corner q"><span>Question 1</span></div>
 
@@ -755,7 +755,7 @@ Note: That is all an LLM does: given the text so far, it computes a probability 
 ---
 
 <!-- .slide: class="example closing" data-section-end="1" -->
-## What is an LLM, really?
+## What is an LLM?
 
 <div class="ex-corner q"><span>Answer 1</span></div>
 
@@ -789,8 +789,8 @@ Note: The answer to take home, also for a client: an LLM is a special case of de
 
 ---
 
-<!-- .slide: id="d2" class="example q-open" data-section="2 · Does an LLM answer questions?" -->
-## Does an LLM answer questions?
+<!-- .slide: id="d2" class="example q-open" data-section="2 · Does it answer questions?" -->
+## Does it answer questions?
 
 <div class="ex-corner q"><span>Question 2</span></div>
 
@@ -963,7 +963,7 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 ---
 
 <!-- .slide: class="example closing" data-section-end="2" -->
-## Does an LLM answer questions?
+## Does it answer questions?
 
 <div class="ex-corner q"><span>Answer 2</span></div>
 
@@ -988,8 +988,8 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 
 ---
 
-<!-- .slide: id="d3" class="example q-open" data-section="3 · Can an LLM multiply?" -->
-## Can an LLM multiply?
+<!-- .slide: id="d3" class="example q-open" data-section="3 · Can it multiply?" -->
+## Can it multiply?
 
 <div class="ex-corner q"><span>Question 3</span></div>
 
@@ -1103,7 +1103,7 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 ---
 
 <!-- .slide: class="example closing" data-section-end="3" -->
-## Can an LLM multiply?
+## Can it multiply?
 
 <div class="ex-corner q"><span>Answer 3</span></div>
 
@@ -1128,8 +1128,8 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 
 ---
 
-<!-- .slide: id="d4" class="example q-open" data-section="4 · What language does an LLM think in?" -->
-## What language does an LLM think in?
+<!-- .slide: id="d4" class="example q-open" data-section="4 · What language does it think in?" -->
+## What language does it think in?
 
 <div class="ex-corner q"><span>Question 4</span></div>
 
@@ -1446,7 +1446,7 @@ Note: The experiment comes from Anthropic's research “Tracing the thoughts of 
 ---
 
 <!-- .slide: class="example closing" data-section-end="4" -->
-## What language does an LLM think in?
+## What language does it think in?
 
 <div class="ex-corner q"><span>Answer 4</span></div>
 
@@ -1476,8 +1476,8 @@ Note: The answer to take home, also for a client: the model doesn't translate, i
 
 ---
 
-<!-- .slide: id="d5" class="example q-open" data-section="5 · How many R's are in strawberry?" -->
-## How many <span class="r-hl">R</span>'s are in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y? There are 2.
+<!-- .slide: id="d5" class="example q-open" data-section="5 · How many r's in strawberry?" -->
+## How many <span class="r-hl">r</span>'s in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y?
 
 <div class="ex-corner q"><span>Question 5</span></div>
 
@@ -1667,7 +1667,7 @@ Note: Gemini does not infer the count from the tokens: it writes four lines of P
 ---
 
 <!-- .slide: class="example closing" data-section-end="5" -->
-## How many <span class="r-hl">R</span>'s are in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y? There are 2.
+## How many <span class="r-hl">r</span>'s in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y?
 
 <div class="ex-corner q"><span>Answer 5</span></div>
 
@@ -1695,8 +1695,8 @@ Note: The takeaway: it is not a counting flaw, it is the way text enters the mod
 
 ---
 
-<!-- .slide: id="d6" class="example q-open" data-section="6 · Same question, different answers?" -->
-## Same question, different answers?
+<!-- .slide: id="d6" class="example q-open" data-section="6 · One question, different answers?" -->
+## One question, different answers?
 
 <div class="ex-corner q"><span>Question 6</span></div>
 
@@ -1910,7 +1910,7 @@ Note: Temperature 0 should always mean the same answer. Thinking Machines sent t
 ---
 
 <!-- .slide: class="example closing" data-section-end="6" -->
-## Same question, different answers?
+## One question, different answers?
 
 <div class="ex-corner q"><span>Answer 6</span></div>
 

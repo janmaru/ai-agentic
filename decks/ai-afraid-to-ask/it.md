@@ -15,11 +15,11 @@
   <div><b>03</b><a href="#/d3">Sa fare una moltiplicazione?</a></div>
   <div><b>04</b><a href="#/d4">In che lingua pensa?</a></div>
   <div><b>05</b><a href="#/d5">Quante «r» in strawberry?</a></div>
-  <div><b>06</b><a href="#/d6">Stessa domanda, risposte diverse?</a></div>
+  <div><b>06</b><a href="#/d6">Una domanda, risposte diverse?</a></div>
   <div><b>07</b><a href="#/d7">Quando «pensa», pensa davvero?</a></div>
   <div class="todo"><b>08</b><span>Perché inventa?</span></div>
   <div class="todo"><b>09</b><span>Si ricorda di me?</span></div>
-  <div class="todo"><b>10</b><span>Più parametri, più intelligente?</span></div>
+  <div class="todo"><b>10</b><span>Più parametri, più intelligenza?</span></div>
   <div class="todo"><b>11</b><span>«Per favore» serve?</span></div>
   <div class="todo"><b>12</b><span>Dove finiscono i miei dati?</span></div>
 </div>
@@ -28,8 +28,8 @@
 
 ---
 
-<!-- .slide: id="d1" class="example q-open" data-section="1 · Che cos'è, davvero, un LLM?" -->
-## Che cos'è, davvero, un LLM?
+<!-- .slide: id="d1" class="example q-open" data-section="1 · Che cos'è un LLM?" -->
+## Che cos'è un LLM?
 
 <div class="ex-corner q"><span>Domanda 1</span></div>
 
@@ -753,7 +753,7 @@ Note: È tutto quello che fa un LLM: dato il testo fin qui, calcola una probabil
 ---
 
 <!-- .slide: class="example closing" data-section-end="1" -->
-## Che cos'è, davvero, un LLM?
+## Che cos'è un LLM?
 
 <div class="ex-corner q"><span>Risposta 1</span></div>
 
@@ -787,8 +787,8 @@ Note: La risposta da portare a casa, anche per un cliente: un LLM è un caso par
 
 ---
 
-<!-- .slide: id="d2" class="example q-open" data-section="2 · Un LLM risponde alle domande?" -->
-## Un LLM risponde alle domande?
+<!-- .slide: id="d2" class="example q-open" data-section="2 · Risponde alle domande?" -->
+## Risponde alle domande?
 
 <div class="ex-corner q"><span>Domanda 2</span></div>
 
@@ -953,7 +953,7 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 ---
 
 <!-- .slide: class="example closing" data-section-end="2" -->
-## Un LLM risponde alle domande?
+## Risponde alle domande?
 
 <div class="ex-corner q"><span>Risposta 2</span></div>
 
@@ -978,8 +978,8 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 
 ---
 
-<!-- .slide: id="d3" class="example q-open" data-section="3 · Un LLM sa fare una moltiplicazione?" -->
-## Un LLM sa fare una moltiplicazione?
+<!-- .slide: id="d3" class="example q-open" data-section="3 · Sa fare una moltiplicazione?" -->
+## Sa fare una moltiplicazione?
 
 <div class="ex-corner q"><span>Domanda 3</span></div>
 
@@ -1093,7 +1093,7 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 ---
 
 <!-- .slide: class="example closing" data-section-end="3" -->
-## Un LLM sa fare una moltiplicazione?
+## Sa fare una moltiplicazione?
 
 <div class="ex-corner q"><span>Risposta 3</span></div>
 
@@ -1118,8 +1118,8 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 
 ---
 
-<!-- .slide: id="d4" class="example q-open" data-section="4 · In che lingua pensa un LLM?" -->
-## In che lingua pensa un LLM?
+<!-- .slide: id="d4" class="example q-open" data-section="4 · In che lingua pensa?" -->
+## In che lingua pensa?
 
 <div class="ex-corner q"><span>Domanda 4</span></div>
 
@@ -1436,7 +1436,7 @@ Note: L'esperimento è della ricerca di Anthropic «Tracing the thoughts of a la
 ---
 
 <!-- .slide: class="example closing" data-section-end="4" -->
-## In che lingua pensa un LLM?
+## In che lingua pensa?
 
 <div class="ex-corner q"><span>Risposta 4</span></div>
 
@@ -1466,8 +1466,8 @@ Note: La risposta da portare a casa, anche per un cliente: il modello non traduc
 
 ---
 
-<!-- .slide: id="d5" class="example q-open" data-section="5 · Quante R ci sono in strawberry?" -->
-## Quante <span class="r-hl">R</span> ci sono in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y? Sono 2.
+<!-- .slide: id="d5" class="example q-open" data-section="5 · Quante «r» in strawberry?" -->
+## Quante «<span class="r-hl">r</span>» in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y?
 
 <div class="ex-corner q"><span>Domanda 5</span></div>
 
@@ -1657,7 +1657,7 @@ Note: Gemini non deduce il conteggio dai token: scrive quattro righe di Python c
 ---
 
 <!-- .slide: class="example closing" data-section-end="5" -->
-## Quante <span class="r-hl">R</span> ci sono in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y? Sono 2.
+## Quante «<span class="r-hl">r</span>» in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y?
 
 <div class="ex-corner q"><span>Risposta 5</span></div>
 
@@ -1685,8 +1685,8 @@ Note: La risposta da portare a casa: non è un difetto di conteggio, è il modo 
 
 ---
 
-<!-- .slide: id="d6" class="example q-open" data-section="6 · Stessa domanda, risposte diverse?" -->
-## Stessa domanda, risposte diverse?
+<!-- .slide: id="d6" class="example q-open" data-section="6 · Una domanda, risposte diverse?" -->
+## Una domanda, risposte diverse?
 
 <div class="ex-corner q"><span>Domanda 6</span></div>
 
@@ -1900,7 +1900,7 @@ Note: Temperatura 0 dovrebbe dire sempre la stessa risposta. Thinking Machines h
 ---
 
 <!-- .slide: class="example closing" data-section-end="6" -->
-## Stessa domanda, risposte diverse?
+## Una domanda, risposte diverse?
 
 <div class="ex-corner q"><span>Risposta 6</span></div>
 
