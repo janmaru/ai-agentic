@@ -71,6 +71,9 @@ plugins:
   - name: LocalGen   # finestre «modello locale»: un piccolo LLM nel browser (shared/gen.js, Transformers.js)
     extra_javascript:
       - gen.js?v=${deck_version:}
+  - name: SemSearch   # finestre «ricerca semantica»: embedding nel browser, ricerca per parola contro per significato (shared/sem.js, Transformers.js)
+    extra_javascript:
+      - sem.js?v=${deck_version:}
   - name: Decor   # disegni negli angoli delle slide (shared/decor.js; disegni del deck in img/sprite/decor.json, senza = nessuna decorazione)
     extra_javascript:
       - decor.js?v=${deck_version:}

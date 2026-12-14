@@ -904,3 +904,50 @@
 .reveal .lyr-cap.h { fill: var(--muted); font-size: 15px; }
 .reveal .lyr-br { stroke: var(--muted); stroke-width: 2; fill: none; }
 .reveal .sm-box ~ .att-side { font-size: 20px; }  /* le due righe sotto il softmax, più grandi nel riquadro rimpicciolito */
+/* «Context window»: a sinistra un terminale scuro (nessun prodotto: «contesto del modello») con la barra del contesto
+   al 62% divisa per voci e l'elenco con i token; a destra il riquadro delle risorse, memoria della GPU (KV cache) e
+   calcolo per token nuovo, barre ambra come l'attenzione */
+.reveal svg.cw2 { display: block; width: 100%; max-width: 1150px; height: auto; margin: 0.4em auto 0.2em; }
+.reveal .cw2-term { fill: var(--text); }
+.reveal .cw2-dot { fill: color-mix(in srgb, var(--bg) 35%, transparent); }
+.reveal .cw2-tt { font: 600 17px ui-monospace, monospace; fill: color-mix(in srgb, var(--bg) 75%, transparent); }
+.reveal .cw2-sep { stroke: color-mix(in srgb, var(--bg) 25%, transparent); stroke-width: 1.5; }
+.reveal .cw2-l { font: 700 22px ui-monospace, monospace; fill: var(--bg); }
+.reveal .cw2-pct { font: 800 30px ui-monospace, monospace; fill: var(--bg); }
+.reveal .cw2-u { font: 600 19px ui-monospace, monospace; fill: color-mix(in srgb, var(--bg) 80%, transparent); }
+.reveal .cw2-bar { fill: none; stroke: color-mix(in srgb, var(--bg) 55%, transparent); stroke-width: 2; }
+.reveal .cw2-s1 { fill: color-mix(in srgb, var(--bg) 60%, transparent); }
+.reveal .cw2-s2 { fill: color-mix(in srgb, var(--bg) 35%, transparent); }
+.reveal .cw2-s3 { fill: var(--accent-2); }
+.reveal .cw2-s4 { fill: color-mix(in srgb, var(--accent-2) 55%, var(--bg)); }
+.reveal .cw2-free { fill: transparent; stroke: color-mix(in srgb, var(--bg) 45%, transparent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.reveal .cw2-r { font: 500 19px ui-monospace, monospace; fill: var(--bg); }
+.reveal .cw2-n { font: 700 19px ui-monospace, monospace; fill: var(--bg); }
+.reveal .cw2-card { fill: var(--node); stroke: var(--muted); stroke-width: 2; }
+.reveal .cw2-h { font: 700 21px var(--r-main-font); fill: var(--text); }
+.reveal .cw2-rl { font: 700 18px var(--r-main-font); fill: var(--text); }
+.reveal .cw2-rs { font: 500 16px var(--r-main-font); fill: var(--muted); }
+.reveal .cw2-gt { fill: var(--surface); }
+.reveal .cw2-gf { fill: var(--meta); }
+.reveal .cw2-gp { font: 800 18px var(--r-main-font); fill: var(--meta); }
+/* «Compattazione» (fascia «Esempio»): le barre «prima» e «dopo» nello stile del terminale di «Context window»: cornice
+   scura, voci lavanda (system prompt chiaro, CLAUDE.md e memoria più scuro), conversazione ottanio pieno, file letti
+   ottanio chiaro; il riassunto resta ottanio pieno con bordo chiaro, perché è il messaggio */
+.reveal svg.cw.cmp .cw-frame { fill: var(--text); stroke: var(--text); }
+.reveal svg.cw.cmp .ft-st { fill: color-mix(in srgb, var(--bg) 82%, var(--text)); stroke: none; }
+.reveal svg.cw.cmp .ft-st.c2 { fill: color-mix(in srgb, var(--bg) 64%, var(--text)); stroke: none; }
+.reveal svg.cw.cmp .ft-st.c4, .reveal svg.cw.cmp .cw-blk.c4 { fill: color-mix(in srgb, var(--accent-2) 45%, var(--bg)); stroke: none; }
+.reveal svg.cw.cmp .cw-blk { fill: var(--accent-2); stroke: color-mix(in srgb, var(--bg) 30%, var(--accent-2)); stroke-width: 1.5; }
+.reveal svg.cw.cmp .ft-st.hot { fill: var(--accent-2); stroke: var(--bg); stroke-width: 3; }
+.reveal svg.cw.cmp .lx-chip.base { fill: var(--bg); stroke: var(--muted); stroke-dasharray: 5 4; }  /* spazio libero: chiaro e tratteggiato, la soglia rossa si legge sopra */
+.reveal svg.cw.cmp .cw-free { fill: var(--muted); }
+.reveal .cmp-ar { stroke: var(--mark); stroke-width: 2.5; fill: none; }
+.reveal .cmp-n { font: 700 18px var(--r-main-font); fill: var(--mark); }  /* «Claude Code se ne accorge», sotto la soglia */
+.reveal .cmp-ah { fill: var(--mark); }
+.reveal svg.cw.cmp .ft-st.hot ~ .ft-s.in { font-size: 15px; }
+.reveal .cmp-free { fill: var(--bg); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }  /* lo spazio libero anche nella barra «prima» */
+.reveal svg.cw.cmp .cw-pct { fill: var(--mark); }  /* «930k / 1M token · 93%» nel colore della soglia */
+.reveal svg.cw.cmp .cw-thr { stroke-width: 5; }
+.reveal .cmp-br { fill: none; stroke: var(--muted); stroke-width: 2; }
+.reveal .cmp-max { font: 800 20px var(--r-main-font); fill: var(--muted); }  /* la graffa lunga quanto la barra: il massimo, 1M token */
+.reveal .fn b.acc { color: var(--accent-2); }  /* un dato da far notare nella nota («un vettore di 384 numeri») */

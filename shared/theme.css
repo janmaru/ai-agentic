@@ -966,3 +966,35 @@
 .reveal .tok-chips.tok-ids.gen-out span.think { border-style: dashed; }
 .reveal .tok-chips.tok-ids.gen-out span.think:not(.on) { background: var(--surface); }
 .reveal .tok-chips.tok-ids.gen-out span.think:not(.on) b { font-style: italic; color: var(--muted); }
+
+/* Finestra «ricerca semantica» (shared/sem.js): stessa cornice delle finestre «modello locale»; la query in un campo
+   con il bordo ottanio, la selezione «LIKE / CONTAINS» | «semantico» e un solo riquadro di risultati con la query SQL:
+   le frasi trovate (in grassetto) o le cinque più vicine (ottanio, con barra e valore, la prima in evidenza).
+   Prima della ricerca le frasi del testo sono grigie, su due colonne */
+.reveal .sem { text-align: left; border: 2px solid var(--muted); border-radius: 12px; overflow: hidden; background: var(--bg); font-size: 0.46em; margin: 0.3em 0; }
+.reveal .sem-name { font-weight: 700; color: var(--text); }
+.reveal .sem-h { font-weight: 800; color: var(--muted); }
+.reveal .sem-sql { display: block; margin: 0.2em 0 0.4em; font-size: 0.85em; color: var(--muted); }
+.reveal .sem-list { display: flex; flex-direction: column; gap: 0.25em; }
+.reveal .sem-row { display: grid; grid-template-columns: 1fr 5em 2.6em; gap: 0.5em; align-items: center; line-height: 1.2; color: var(--text); }
+.reveal .sem-row.dim, .reveal .sem-row.hit { display: block; }
+.reveal .sem-row.dim { color: var(--muted); }
+.reveal .sem-row.hit { font-weight: 700; }
+.reveal .sem-row.top .sem-txt { font-weight: 700; }
+.reveal .sem-bar { height: 0.7em; border-radius: 4px; background: linear-gradient(90deg, var(--accent-2) calc(var(--p) * 100%), var(--surface) 0); }
+.reveal .sem-row:not(.top) .sem-bar { background: linear-gradient(90deg, var(--accent-2-soft) calc(var(--p) * 100%), var(--surface) 0); }
+.reveal .sem-score { font-family: ui-monospace, monospace; font-size: 0.9em; color: var(--accent-2); text-align: right; }
+.reveal .sem-empty { color: var(--muted); font-style: italic; }
+.reveal .sem-qrow { display: flex; align-items: center; gap: 0.6em; padding: 0.4em 0.8em; background: var(--node); border-bottom: 1px solid var(--muted); }
+.reveal .sem-qlab { font-family: ui-monospace, monospace; font-weight: 700; color: var(--accent-2); }
+.reveal .live-prompt.sem-input { flex: 1; border: 2px solid var(--accent-2); border-radius: 8px; background: var(--bg); padding: 0.3em 0.6em; cursor: text; }  /* si vede che si può scrivere */
+.reveal .sem-res { padding: 0.5em 0.8em 0.7em; border-top: 1px solid var(--muted); min-height: 12em; }
+.reveal .sem-h.vec { color: var(--accent-2); }
+.reveal .sem-cap { color: var(--muted); font-weight: 700; }
+.reveal .sem-seg button { font-size: 0.95em; }
+.reveal .sem-res .sem-row { grid-template-columns: 1fr 9em 3em; }
+.reveal .gen-seg.sem-seg { border-color: var(--accent-2); }  /* selezione del tipo di ricerca: ottanio, non il verde dell'effort */
+.reveal .gen-seg.sem-seg button { color: var(--accent-2); padding: 0.3em 0.9em; border: 0; border-radius: 0; }
+.reveal .gen-seg.sem-seg button + button { border-left: 2px solid var(--accent-2); }
+.reveal .gen-seg.sem-seg button.on { background: var(--accent-2); color: var(--bg); }
+.reveal .sem-text { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25em 1.5em; }  /* le frasi del testo su due colonne, prima della ricerca */

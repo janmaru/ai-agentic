@@ -493,6 +493,48 @@ Note: Il modello ha una tabella: una riga per ogni token del vocabolario, e in o
 
 ---
 
+<!-- .slide: class="example real" -->
+## Cercare per significato
+
+<div class="ex-corner"><span>Demo</span></div>
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
+
+<p class="rm-q">Testi vicini, non lettere uguali: una parola, una frase, un paragrafo.</p>
+
+<div class="sem" data-repo="Xenova/paraphrase-multilingual-MiniLM-L12-v2" data-dtype="q8" data-mb="118" data-name="MiniLM multilingue*">
+  <span class="sem-q">macchina</span>
+  <span class="sem-doc">Le polveri sottili superano i limiti in molte città del nord.</span>
+  <span class="sem-doc">Il traffico dei veicoli diesel è la prima fonte di biossido di azoto.</span>
+  <span class="sem-doc">I riscaldamenti a legna pesano sull'inquinamento invernale.</span>
+  <span class="sem-doc">Le zone a basse emissioni vietano l'ingresso ai mezzi più vecchi.</span>
+  <span class="sem-doc">Gli alberi in città assorbono una parte dello smog.</span>
+  <span class="sem-doc">Le fabbriche devono filtrare i fumi dei camini.</span>
+  <span class="sem-doc">Chi va al lavoro in bicicletta respira meno inquinanti di quanto si pensi.</span>
+  <span class="sem-doc">La pioggia pulisce l'aria, ma solo per poche ore.</span>
+</div>
+
+<p class="fn tip">💡 Il vettore di un testo è la media dei vettori dei suoi token, dopo i layer; dentro l'LLM resta un vettore per <b>token</b>.</p>
+
+<p class="fn">* Modello di embedding già addestrato (paraphrase-multilingual-MiniLM-L12-v2, circa 118 MB): <b class="acc">un vettore di 384 numeri</b> per frase, vicinanza misurata con il coseno. Nessun addestramento nel browser: solo il calcolo dei vettori.</p>
+
+Note: Un esempio pratico dell'embedding appena visto. Il testo è un articolo sull'inquinamento in otto frasi, e non contiene mai «macchina» né «auto». La ricerca per parola (in SQL, WHERE frase LIKE '%macchina%') non trova niente: cerca solo quelle lettere. La ricerca per significato trasforma ogni frase e la query in un vettore, con un modello di embedding già addestrato che gira nel browser, e ordina le frasi per vicinanza: in cima il traffico dei veicoli diesel e i mezzi più vecchi. È così che funzionano i database vettoriali (pgvector, il tipo VECTOR di SQL Server 2025 e Azure SQL, Qdrant…) e il RAG. Qui il modello dà un vettore per frase, non per token. Premere «Scarica modello» prima della presentazione (circa 118 MB, poi resta nella cache del browser). Da provare anche: «aria pulita», «industria», «pedalare». Attenzione: la ricerca semantica dà sempre una classifica, anche quando nessuna frase è pertinente.
+
+<!-- tags: all -->
+
+---
+
 <!-- .slide: class="real" -->
 ## LLM
 
@@ -917,23 +959,46 @@ Note: Un passo indietro, per collegare le due pagine prima: il transformer è un
 
 <p class="rm-q">Ogni token del contesto è una riga e una colonna della matrice.</p>
 
-<svg class="lx cw" viewBox="0 0 1192 240" role="img" aria-label="La context window di Claude Code: system prompt e strumenti, CLAUDE.md e memoria, la conversazione, i file letti e i risultati dei tool, poi il nuovo token. Una parentesi sotto: il nuovo token pesa tutto il contesto, è una riga della matrice di attenzione.">
-<rect x="2" y="44" width="1188" height="120" rx="16" class="cw-frame"/>
-<text x="12" y="30" class="lx-h">context window di Claude Code: fino a 1M di token*</text>
-<rect x="12" y="56" width="190" height="96" rx="12" class="ft-st"/><text x="107.0" y="98.0" class="ft-d">system prompt</text><text x="107.0" y="126.0" class="ft-s">e strumenti</text><rect x="214" y="56" width="210" height="96" rx="12" class="ft-st"/><text x="319.0" y="98.0" class="ft-d">CLAUDE.md</text><text x="319.0" y="126.0" class="ft-s">e memoria</text><rect x="436" y="56" width="310" height="96" rx="12" class="ft-st"/><text x="591.0" y="98.0" class="ft-d">conversazione</text><text x="591.0" y="126.0" class="ft-s">messaggi e risposte</text><rect x="758" y="56" width="300" height="96" rx="12" class="ft-st"/><text x="908.0" y="98.0" class="ft-d">file letti</text><text x="908.0" y="126.0" class="ft-s">risultati dei tool</text><rect x="1070" y="56" width="110" height="96" rx="12" class="ft-st hot"/><text x="1125.0" y="98.0" class="ft-d in">nuovo</text><text x="1125.0" y="126.0" class="ft-s in">token</text>
-<path d="M12 182 V194 H1180 V182" class="lx-br r"/><text x="596" y="224" class="lx-bl r">una riga della matrice: il nuovo token pesa tutto il contesto</text>
+<svg class="cw2" viewBox="0 0 1200 400" role="img" aria-label="Un terminale mostra il contesto del modello: una barra piena al 62%, 620k token su 1M, divisa in system prompt e strumenti (18k), istruzioni e memoria (6k), conversazione (410k), file letti e risultati (186k), libero (380k). A destra le risorse: la memoria della GPU per la KV cache e il calcolo per ogni token nuovo, tutte e due al 62%, crescono con il contesto">
+<rect x="0" y="0" width="740" height="400" rx="16" class="cw2-term"/>
+<circle cx="26" cy="24" r="7" class="cw2-dot"/><circle cx="48" cy="24" r="7" class="cw2-dot"/><circle cx="70" cy="24" r="7" class="cw2-dot"/>
+<text x="370" y="30" text-anchor="middle" class="cw2-tt">contesto del modello</text><line x1="0" y1="46" x2="740" y2="46" class="cw2-sep"/>
+<text x="30" y="92" class="cw2-l">context window</text><text x="710" y="92" text-anchor="end" class="cw2-pct">62%</text>
+<rect x="30.0" y="108" width="12.2" height="38" class="cw2-s1"/>
+<rect x="42.2" y="108" width="4.1" height="38" class="cw2-s2"/>
+<rect x="46.3" y="108" width="278.8" height="38" class="cw2-s3"/>
+<rect x="325.1" y="108" width="126.5" height="38" class="cw2-s4"/>
+<rect x="451.6" y="108" width="258.4" height="38" class="cw2-free"/>
+<rect x="30" y="108" width="680" height="38" rx="4" class="cw2-bar"/>
+<text x="30" y="176" class="cw2-u">620k / 1M token</text>
+<rect x="30" y="198" width="18" height="18" rx="3" class="cw2-s1"/><text x="60" y="214" class="cw2-r">system prompt e strumenti</text><text x="710" y="214" text-anchor="end" class="cw2-n">18k</text>
+<rect x="30" y="234" width="18" height="18" rx="3" class="cw2-s2"/><text x="60" y="250" class="cw2-r">istruzioni e memoria</text><text x="710" y="250" text-anchor="end" class="cw2-n">6k</text>
+<rect x="30" y="270" width="18" height="18" rx="3" class="cw2-s3"/><text x="60" y="286" class="cw2-r">conversazione</text><text x="710" y="286" text-anchor="end" class="cw2-n">410k</text>
+<rect x="30" y="306" width="18" height="18" rx="3" class="cw2-s4"/><text x="60" y="322" class="cw2-r">file letti e risultati</text><text x="710" y="322" text-anchor="end" class="cw2-n">186k</text>
+<rect x="30" y="342" width="18" height="18" rx="3" class="cw2-free"/><text x="60" y="358" class="cw2-r">libero</text><text x="710" y="358" text-anchor="end" class="cw2-n">380k</text>
+<rect x="780" y="40" width="420" height="320" rx="16" class="cw2-card"/><text x="804" y="78" class="cw2-h">risorse</text>
+<text x="804" y="124" class="cw2-rl">memoria della GPU · KV cache</text>
+<rect x="804" y="138" width="372" height="26" rx="6" class="cw2-gt"/><rect x="804" y="138" width="231" height="26" rx="6" class="cw2-gf"/><text x="1176" y="190" text-anchor="end" class="cw2-gp">62%</text>
+<text x="804" y="190" class="cw2-rs">cresce a ogni token*</text>
+<text x="804" y="244" class="cw2-rl">calcolo per ogni token nuovo</text>
+<rect x="804" y="258" width="372" height="26" rx="6" class="cw2-gt"/><rect x="804" y="258" width="231" height="26" rx="6" class="cw2-gf"/><text x="1176" y="310" text-anchor="end" class="cw2-gp">62%</text>
+<text x="804" y="310" class="cw2-rs">la riga nuova è lunga quanto il contesto</text>
 </svg>
 
-<p class="var-foot">Più contesto, righe più lunghe: più calcolo e un'attenzione più diluita.</p>
+<p class="var-foot">Più contesto: righe più lunghe, più memoria, più calcolo, e un'attenzione più diluita.</p>
 
-<p class="fn">* 1M nei modelli recenti (Opus 4.7 e successivi, Sonnet 5 e successivi), 200.000 nei precedenti (documentazione di Claude Code). Il comando <code>/context</code> mostra quanto è pieno.</p>
+<p class="fn">* Numeri di esempio. Nei modelli recenti il contesto arriva a 1M di token. La KV cache tiene key e value dei token già letti: in Llama 3 70B circa 0,33 MB per token, 42 GB a 128.000 token.</p>
+
+Note: La context window è tutto il testo che il modello rilegge a ogni token: istruzioni, strumenti, memoria, la conversazione, i file letti. Ogni token è una riga e una colonna della matrice di attenzione: a ogni token nuovo si calcola una riga lunga quanto tutto il contesto. Per non rifare il resto, il modello tiene in memoria key e value dei token già letti, la KV cache, che cresce con il contesto: in Llama 3 70B circa 0,33 MB per token (80 layer × 8 head per key e value × 128 numeri × 2 × 2 byte), 42 GB a 128.000 token, oltre al modello. Per questo il contesto ha un limite e costa: più memoria della GPU, più calcolo per token, e un'attenzione più diluita. Numeri della barra di esempio; nei modelli recenti il limite arriva a 1M di token.
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: class="real" -->
+<!-- .slide: class="example real" -->
 ## Compattazione
+
+<div class="ex-corner"><span>Esempio</span></div>
 
 <svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
@@ -948,29 +1013,29 @@ Note: Un passo indietro, per collegare le due pagine prima: il transformer è un
 <text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
 </svg>
 
-<p class="rm-q">Alla soglia, Claude Code riassume il contesto e continua.</p>
+<p class="rm-q">In Claude Code: alla soglia, il contesto si riassume e si continua.</p>
 
-<svg class="lx cw" viewBox="0 0 1192 356" role="img" aria-label="Prima: la barra del contesto usato si riempie fino al 93%, vicino alla soglia: system prompt e strumenti, CLAUDE.md e memoria, una conversazione lunga, file letti e risultati dei tool. Al primo clic parte la compattazione: una richiesta a parte, il modello scrive il riassunto. Al secondo clic, dopo: la barra con system prompt e strumenti, CLAUDE.md e memoria riletti da disco, il riassunto, gli ultimi file e lo spazio libero.">
-<defs><marker id="cw1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
-<text x="20" y="26" class="lx-h prog">prima: quasi piena</text><text x="1172" y="28" class="cw-pct">93%</text>
+<svg class="lx cw cmp" viewBox="0 -16 1192 372" role="img" aria-label="Prima: la barra del contesto usato si riempie fino al 93%, vicino alla soglia: system prompt e strumenti, CLAUDE.md e memoria, una conversazione lunga, file letti e risultati dei tool. Al primo clic parte la compattazione: una richiesta a parte, il modello scrive il riassunto. Al secondo clic, dopo: la barra con system prompt e strumenti, CLAUDE.md e memoria riletti da disco, il riassunto, gli ultimi file e lo spazio libero.">
+<defs><marker id="cw1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker><marker id="cw2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="cmp-ah"/></marker></defs>
+<text x="20" y="14" class="lx-h prog">prima: quasi piena</text><text x="1172" y="16" class="cw-pct">93%</text><path d="M12 34 V26 H1180 V34" class="cmp-br"/><text x="596" y="16" text-anchor="middle" class="cmp-max">1M token</text>
 <rect x="12" y="38" width="1168" height="92" rx="14" class="cw-frame"/>
 <rect x="20" y="46" width="178.3" height="76" rx="8" class="ft-st"/><text x="109.2" y="79.0" class="ft-d">system prompt</text><text x="109.2" y="105.0" class="ft-s">e strumenti</text>
-<rect x="204.3" y="46" width="166.8" height="76" rx="8" class="ft-st"/><text x="287.7" y="79.0" class="ft-d">CLAUDE.md</text><text x="287.7" y="105.0" class="ft-s">e memoria</text>
+<rect x="204.3" y="46" width="166.8" height="76" rx="8" class="ft-st c2"/><text x="287.7" y="79.0" class="ft-d">CLAUDE.md</text><text x="287.7" y="105.0" class="ft-s">e memoria</text>
 <rect x="377.1" y="46" width="60.2" height="76" rx="8" class="cw-blk"/><rect x="443.3" y="46" width="60.2" height="76" rx="8" class="cw-blk"/><rect x="509.6" y="46" width="60.2" height="76" rx="8" class="cw-blk"/><rect x="575.8" y="46" width="60.2" height="76" rx="8" class="cw-blk"/><rect x="642.0" y="46" width="60.2" height="76" rx="8" class="cw-blk"/><rect x="708.3" y="46" width="60.2" height="76" rx="8" class="cw-blk"/><rect x="774.5" y="46" width="60.2" height="76" rx="8" class="cw-blk"/><rect x="840.8" y="46" width="60.2" height="76" rx="8" class="cw-blk"/>
 <text x="639.0" y="152" class="cw-lab">conversazione lunga: ore di messaggi, comandi, tentativi</text>
-<rect x="907.0" y="46" width="178.4" height="76" rx="8" class="ft-st"/><text x="996.2" y="79.0" class="ft-d">file letti</text><text x="996.2" y="105.0" class="ft-s">risultati dei tool</text>
-<path d="M1114.4 32 V136" class="cw-thr"/><text x="1114.4" y="152" class="cw-thr-l">soglia</text>
-<g class="fragment" data-fragment-index="1"><text x="368" y="198" class="lx-s">compattazione: una richiesta a parte, il modello scrive il riassunto</text></g>
+<rect x="907.0" y="46" width="178.4" height="76" rx="8" class="ft-st c4"/><text x="996.2" y="79.0" class="ft-d">file letti</text><text x="996.2" y="105.0" class="ft-s">risultati dei tool</text>
+<rect x="1091.4" y="46" width="80.6" height="76" rx="8" class="cmp-free"/><path d="M1114.4 32 V136" class="cw-thr"/><text x="1114.4" y="152" class="cw-thr-l">soglia</text>
+<g class="fragment" data-fragment-index="1"><text x="368" y="190" class="lx-s">compattazione: Claude Code chiede al modello</text><text x="368" y="214" class="lx-s">un riassunto, con una richiesta a parte</text><path d="M1114.4 158 V172" class="cmp-ar" marker-end="url(#cw2r)"/><text x="1188" y="194" text-anchor="end" class="cmp-n">Claude Code se ne accorge</text></g>
 <g class="fragment fade-in-then-out" data-fragment-index="1"><g class="cw-spin"><circle cx="330" cy="190" r="20" class="cw-spin-bg"/><path d="M330 170 A20 20 0 0 1 350 190" class="cw-spin-arc"/></g></g>
 <g class="fragment" data-fragment-index="2"><path d="M330 166 V214" class="lx-arc" marker-end="url(#cw1)"/></g>
-<g class="fragment" data-fragment-index="2"><text x="20" y="242" class="lx-h">dopo</text><rect x="12" y="254" width="1168" height="92" rx="14" class="cw-frame"/><rect x="20" y="262" width="178.3" height="76" rx="8" class="ft-st"/><text x="109.2" y="295.0" class="ft-d">system prompt</text><text x="109.2" y="321.0" class="ft-s">e strumenti</text><rect x="204.3" y="262" width="235.9" height="76" rx="8" class="ft-st soft"/><text x="322.2" y="295.0" class="ft-d">CLAUDE.md, memoria</text><text x="322.2" y="321.0" class="ft-s">riletti da disco</text><rect x="446.2" y="262" width="201.4" height="76" rx="8" class="ft-st hot"/><text x="546.9" y="295.0" class="ft-d in">riassunto</text><text x="546.9" y="321.0" class="ft-s in">scritto dal modello</text><rect x="653.6" y="262" width="132.2" height="76" rx="8" class="cw-blk"/><text x="719.7" y="295.0" class="ft-d">ultimi file</text><text x="719.7" y="321.0" class="ft-s">fino a 5</text><rect x="791.8" y="262" width="380.2" height="76" rx="8" class="lx-chip base"/><text x="981.9" y="307.0" class="cw-free">spazio libero</text><path d="M1114.4 248 V352" class="cw-thr"/></g>
+<g class="fragment" data-fragment-index="2"><text x="20" y="242" class="lx-h">dopo</text><rect x="12" y="254" width="1168" height="92" rx="14" class="cw-frame"/><rect x="20" y="262" width="178.3" height="76" rx="8" class="ft-st"/><text x="109.2" y="295.0" class="ft-d">system prompt</text><text x="109.2" y="321.0" class="ft-s">e strumenti</text><rect x="204.3" y="262" width="235.9" height="76" rx="8" class="ft-st soft c2"/><text x="322.2" y="295.0" class="ft-d">CLAUDE.md, memoria</text><text x="322.2" y="321.0" class="ft-s">riletti da disco</text><rect x="446.2" y="262" width="201.4" height="76" rx="8" class="ft-st hot"/><text x="546.9" y="295.0" class="ft-d in">riassunto</text><text x="546.9" y="321.0" class="ft-s in">chiesto da Claude Code</text><rect x="653.6" y="262" width="132.2" height="76" rx="8" class="cw-blk c4"/><text x="719.7" y="295.0" class="ft-d">ultimi file</text><text x="719.7" y="321.0" class="ft-s">fino a 5</text><rect x="791.8" y="262" width="380.2" height="76" rx="8" class="lx-chip base"/><text x="981.9" y="307.0" class="cw-free">spazio libero</text><path d="M1114.4 248 V352" class="cw-thr"/></g>
 </svg>
 
 <p class="cw-cmd"><code>/compact focus on …</code> riassume ora · <code>/autocompact</code> sposta la soglia · <code>/clear</code> riparte da zero</p>
 
 <p class="var-foot">Un riassunto sceglie cosa tenere: ciò che deve restare sempre va in CLAUDE.md.*</p>
 
-<p class="fn">* Si rileggono da disco il CLAUDE.md della radice, la memoria e le regole senza <code>paths:</code>; dei file letti o modificati tornano i 5 più recenti (documentazione di Claude Code). Percentuale indicativa.</p>
+<p class="fn">* Si rileggono da disco il CLAUDE.md della radice, la memoria e le regole senza <code>paths:</code>; dei file letti o modificati tornano i 5 più recenti (documentazione di Claude Code). Percentuale indicativa. 1M di token nei modelli recenti (Opus 4.7 e successivi, Sonnet 5 e successivi), 200.000 nei precedenti.</p>
 
 <!-- tags: all -->
 
