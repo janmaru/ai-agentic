@@ -8,3 +8,6 @@ demo/workspace/report.md
 .tmp-decks/
 .cache/
 export/
+
+# lab: il testo scaricato dal notebook
+decks/*/lab/shakespeare.txt

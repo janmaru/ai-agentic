@@ -4,7 +4,7 @@ Contesto che non si ricava dal codice. Cosa contiene il deck (la scaletta): `REA
 
 ## Pubblico e obiettivo
 
-Un brown bag: sessione informale, con domande, di 2 ore.
+Una sessione di formazione, con domande, di 2 ore.
 
 Il pubblico sono sviluppatori senior, che l'autore vede soprattutto come consulenti: hanno usato Claude e degli agenti, hanno un minimo di esperienza di ML e qualche conoscenza degli LLM. Le basi non vanno spiegate da zero.
 

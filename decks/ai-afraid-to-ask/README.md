@@ -6,8 +6,10 @@ Cosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `
 
 ## Formato
 
-- Brown bag: una sessione informale, con domande.
-- Durata: 2 ore (la durata abituale dei brown bag).
+- Sessione di formazione, con domande.
+- Durata: 2 ore.
+- Alla fine un lab, «Shakespeare GPT»: un notebook Python (Colab o portatile) in cui i partecipanti costruiscono e addestrano da zero un piccolo GPT sulle opere complete di Shakespeare (`lab/`).
+- Abstract della sessione, completo e breve: `ABSTRACT.md`.
 - Pubblico: sviluppatori senior che lavorano anche come consulenti; hanno usato Claude e degli agenti, hanno un minimo di esperienza di ML e qualche conoscenza degli LLM.
 - Una serie di domande (oggi 12 in scaletta; ne resteranno 5, 10 o più, a seconda del materiale e dell'impatto su chi ascolta: si decide strada facendo) che tutti pensano di sapere, ma a cui quasi nessuno sa rispondere bene. Nessun vincolo sul numero di slide per domanda: dipende dalla domanda e dal tempo che l'autore ci passa.
 - Esempi concreti dove possibile, con `claude -p` (finestre live) o con altri strumenti.
