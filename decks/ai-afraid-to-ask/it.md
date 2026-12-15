@@ -1749,11 +1749,11 @@ Note: La risposta da portare a casa, anche per un cliente: un LLM è un caso par
 <p class="rm-q">Le reazioni più comuni:</p>
 
 <div class="quotes">
-  <div class="qt c0">«Risponde alle domande.»</div>
-  <div class="qt c3">«È come Google.»</div>
+  <div class="qt c0">«Ha capito la mia domanda.»</div>
+  <div class="qt c3">«Legge la domanda, poi pensa alla risposta.»</div>
 </div>
 
-Note: Due frasi che circolano: il modello «risponde» come una persona, o «è come Google» e cerca la risposta. Le pagine che seguono aprono la scatola.
+Note: Due frasi che circolano, tutte e due sullo stesso mito: il modello riceve una domanda, la capisce e ci pensa, poi risponde. Le pagine che seguono aprono la scatola: per il modello non c'è nessuna domanda, c'è un testo, e ci aggiunge il token successivo come farebbe con una frase qualsiasi; non ci sono due fasi, è sempre lo stesso giro.
 
 <!-- tags: all -->
 
@@ -1788,7 +1788,7 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 <!-- .slide: class="real" -->
 ## Continua il testo
 
-<p class="rm-q">Non risponde: riparte dal prompt e aggiunge un token.</p>
+<p class="rm-q">Un LLM non risponde realmente: <b>riparte</b> dal prompt e aggiunge semplicemente il token successivo.</p>
 
 <svg class="lx cx" viewBox="0 0 814 250" role="img" aria-label="Il prompt «Perché il gatto non salta?» e la risposta scritta fin lì, «Forse è», token per token; un arco parte dal primo token e arriva al token nuovo, «stanco»">
 <defs><marker id="lx1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker><marker id="lx1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
@@ -1814,39 +1814,66 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 ---
 
 <!-- .slide: class="real" -->
+## Pre-addestramento
+
+<p class="rm-q">Il modello appena addestrato continua il testo, all'infinito.</p>
+
+<svg class="lx tall" viewBox="0 0 1000 455" role="img" aria-label="Il modello dopo il pre-addestramento, dopo «Perché il gatto non salta?», continua con altre domande, «Perché il cane non abbaia? …», senza fermarsi mai">
+<defs><marker id="lx2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker></defs>
+<rect x="246" y="0" width="114" height="56" rx="8" class="lx-chip p"/><text x="303.0" y="37" class="lx-tok p">Perché</text>
+<rect x="366" y="0" width="55" height="56" rx="8" class="lx-chip p"/><text x="393.5" y="37" class="lx-tok p">il</text>
+<rect x="427" y="0" width="99" height="56" rx="8" class="lx-chip p"/><text x="476.5" y="37" class="lx-tok p">gatto</text>
+<rect x="532" y="0" width="70" height="56" rx="8" class="lx-chip p"/><text x="567.0" y="37" class="lx-tok p">non</text>
+<rect x="608" y="0" width="99" height="56" rx="8" class="lx-chip p"/><text x="657.5" y="37" class="lx-tok p">salta</text>
+<rect x="713" y="0" width="41" height="56" rx="8" class="lx-chip p"/><text x="733.5" y="37" class="lx-tok p">?</text>
+<path d="M500 62 V92" class="lx-arr" marker-end="url(#lx2)"/>
+<rect x="246" y="100" width="114" height="56" rx="8" class="lx-chip r"/><text x="303.0" y="137" class="lx-tok r">Perché</text>
+<rect x="366" y="100" width="55" height="56" rx="8" class="lx-chip r"/><text x="393.5" y="137" class="lx-tok r">il</text>
+<rect x="427" y="100" width="84" height="56" rx="8" class="lx-chip r"/><text x="469.0" y="137" class="lx-tok r">cane</text>
+<rect x="517" y="100" width="70" height="56" rx="8" class="lx-chip r"/><text x="552.0" y="137" class="lx-tok r">non</text>
+<rect x="593" y="100" width="114" height="56" rx="8" class="lx-chip r"/><text x="650.0" y="137" class="lx-tok r">abbaia</text>
+<rect x="713" y="100" width="41" height="56" rx="8" class="lx-chip r"/><text x="733.5" y="137" class="lx-tok r">?</text>
+<path d="M500 162 V192" class="lx-arr" marker-end="url(#lx2)"/>
+<rect x="217" y="200" width="114" height="56" rx="8" class="lx-chip r fade"/><text x="274.0" y="237" class="lx-tok r fade">Perché</text>
+<rect x="337" y="200" width="55" height="56" rx="8" class="lx-chip r fade"/><text x="364.5" y="237" class="lx-tok r fade">il</text>
+<rect x="398" y="200" width="84" height="56" rx="8" class="lx-chip r fade"/><text x="440.0" y="237" class="lx-tok r fade">topo</text>
+<rect x="488" y="200" width="70" height="56" rx="8" class="lx-chip r fade"/><text x="523.0" y="237" class="lx-tok r fade">non</text>
+<rect x="564" y="200" width="172" height="56" rx="8" class="lx-chip r fade"/><text x="650.0" y="237" class="lx-tok r fade">squittisce</text>
+<rect x="742" y="200" width="41" height="56" rx="8" class="lx-chip r fade"/><text x="762.5" y="237" class="lx-tok r fade">?</text>
+<text x="500" y="300" text-anchor="middle" class="lx-dots">⋮</text>
+<text x="500" y="412" text-anchor="middle" class="lx-inf">∞</text>
+<text x="500" y="450" text-anchor="middle" class="lx-n bad">non sa dove finisce la domanda: non si ferma mai</text>
+</svg>
+
+Note: Il modello del ciclo della domanda 1, appena finito il pre-addestramento: ha imparato a continuare il testo, non a rispondere. Dopo «Perché il gatto non salta?» la cosa più probabile, nei testi che ha visto, è un'altra domanda, poi un'altra ancora: non sa dove finisce la domanda e non si ferma mai.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Fine tuning
 
-<p class="rm-q">Senza un segnale di fine, continuerebbe all'infinito.</p>
+<p class="rm-q">Completa il primo: il modello impara dove fermarsi.</p>
 
-<svg class="lx" viewBox="0 0 1240 300" role="img" aria-label="Due righe. Il modello addestrato, dopo «Perché il gatto non salta?», continua con altre domande, «Perché il cane non abbaia? Perché…», senza fermarsi mai. Dopo il fine tuning il prompt finisce con il token speciale &lt;|endofprompt|&gt;, qui finisce la domanda; il modello risponde «Forse è stanco.» e si ferma con &lt;|endoftext|&gt;">
+<svg class="lx big" viewBox="0 0 1390 150" role="img" aria-label="Dopo il fine tuning il prompt finisce con il token speciale &lt;|endofprompt|&gt;, qui finisce la domanda; il modello risponde «Forse è stanco.» e si ferma con &lt;|endoftext|&gt;">
 <defs><marker id="lx2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker></defs>
-<text x="20" y="30" class="lx-h">modello addestrato</text>
-<rect x="20" y="44" width="101" height="52" rx="8" class="lx-chip p"/><text x="70.5" y="77.0" class="lx-tok p">Perché</text>
-<rect x="127" y="44" width="48" height="52" rx="8" class="lx-chip p"/><text x="151.0" y="77.0" class="lx-tok p">il</text>
-<rect x="181" y="44" width="88" height="52" rx="8" class="lx-chip p"/><text x="225.0" y="77.0" class="lx-tok p">gatto</text>
-<rect x="275" y="44" width="62" height="52" rx="8" class="lx-chip p"/><text x="306.0" y="77.0" class="lx-tok p">non</text>
-<rect x="343" y="44" width="88" height="52" rx="8" class="lx-chip p"/><text x="387.0" y="77.0" class="lx-tok p">salta</text>
-<rect x="437" y="44" width="35" height="52" rx="8" class="lx-chip p"/><text x="454.5" y="77.0" class="lx-tok p">?</text>
-<path d="M482 70 H518" class="lx-arr" marker-end="url(#lx2)"/>
-<rect x="530" y="44" width="101" height="52" rx="8" class="lx-chip base"/><text x="580.5" y="77.0" class="lx-tok base">Perché</text><rect x="637" y="44" width="48" height="52" rx="8" class="lx-chip base"/><text x="661.0" y="77.0" class="lx-tok base">il</text><rect x="691" y="44" width="75" height="52" rx="8" class="lx-chip base"/><text x="728.5" y="77.0" class="lx-tok base">cane</text><rect x="772" y="44" width="62" height="52" rx="8" class="lx-chip base"/><text x="803.0" y="77.0" class="lx-tok base">non</text><rect x="840" y="44" width="101" height="52" rx="8" class="lx-chip base"/><text x="890.5" y="77.0" class="lx-tok base">abbaia</text><rect x="947" y="44" width="35" height="52" rx="8" class="lx-chip base"/><text x="964.5" y="77.0" class="lx-tok base">?</text><rect x="988" y="44" width="101" height="52" rx="8" class="lx-chip base"/><text x="1038.5" y="77.0" class="lx-tok base">Perché</text><rect x="1095" y="44" width="35" height="52" rx="8" class="lx-chip base"/><text x="1112.5" y="77.0" class="lx-tok base">…</text>
-<rect x="1136" y="44" width="52" height="52" rx="8" class="lx-chip inf"/><text x="1162" y="80" class="lx-tok inf">∞</text>
-<text x="530" y="30" class="lx-n bad">non sa dove finisce la domanda: non si ferma mai</text>
-<text x="20" y="166" class="lx-h">dopo il fine tuning</text>
-<rect x="20" y="180" width="101" height="52" rx="8" class="lx-chip p"/><text x="70.5" y="213.0" class="lx-tok p">Perché</text>
-<rect x="127" y="180" width="48" height="52" rx="8" class="lx-chip p"/><text x="151.0" y="213.0" class="lx-tok p">il</text>
-<rect x="181" y="180" width="88" height="52" rx="8" class="lx-chip p"/><text x="225.0" y="213.0" class="lx-tok p">gatto</text>
-<rect x="275" y="180" width="62" height="52" rx="8" class="lx-chip p"/><text x="306.0" y="213.0" class="lx-tok p">non</text>
-<rect x="343" y="180" width="88" height="52" rx="8" class="lx-chip p"/><text x="387.0" y="213.0" class="lx-tok p">salta</text>
-<rect x="437" y="180" width="35" height="52" rx="8" class="lx-chip p"/><text x="454.5" y="213.0" class="lx-tok p">?</text>
-<rect x="478" y="180" width="220" height="52" rx="8" class="lx-chip sp"/><text x="588.0" y="213.0" class="lx-tok sp">&lt;|endofprompt|&gt;</text>
-<text x="588.0" y="256" class="lx-lab">qui finisce la domanda</text><text x="588.0" y="278" class="lx-id">200018</text>
-<path d="M708 206 H744" class="lx-arr" marker-end="url(#lx2)"/>
-<rect x="756" y="180" width="88" height="52" rx="8" class="lx-chip r"/><text x="800.0" y="213.0" class="lx-tok r">Forse</text>
-<rect x="850" y="180" width="35" height="52" rx="8" class="lx-chip r"/><text x="867.5" y="213.0" class="lx-tok r">è</text>
-<rect x="891" y="180" width="101" height="52" rx="8" class="lx-chip r"/><text x="941.5" y="213.0" class="lx-tok r">stanco</text>
-<rect x="998" y="180" width="35" height="52" rx="8" class="lx-chip r"/><text x="1015.5" y="213.0" class="lx-tok r">.</text>
-<rect x="1039" y="180" width="194" height="52" rx="8" class="lx-chip sp"/><text x="1136.0" y="213.0" class="lx-tok sp">&lt;|endoftext|&gt;</text>
-<text x="1136.0" y="256" class="lx-lab">qui si ferma</text><text x="1136.0" y="278" class="lx-id">199999</text>
+<rect x="20" y="20" width="114" height="62" rx="8" class="lx-chip p"/><text x="77.0" y="61.0" class="lx-tok p">Perché</text>
+<rect x="140" y="20" width="55" height="62" rx="8" class="lx-chip p"/><text x="167.5" y="61.0" class="lx-tok p">il</text>
+<rect x="201" y="20" width="99" height="62" rx="8" class="lx-chip p"/><text x="250.5" y="61.0" class="lx-tok p">gatto</text>
+<rect x="306" y="20" width="70" height="62" rx="8" class="lx-chip p"/><text x="341.0" y="61.0" class="lx-tok p">non</text>
+<rect x="382" y="20" width="99" height="62" rx="8" class="lx-chip p"/><text x="431.5" y="61.0" class="lx-tok p">salta</text>
+<rect x="487" y="20" width="41" height="62" rx="8" class="lx-chip p"/><text x="507.5" y="61.0" class="lx-tok p">?</text>
+<rect x="534" y="20" width="245" height="62" rx="8" class="lx-chip sp"/><text x="656.5" y="61.0" class="lx-tok sp">&lt;|endofprompt|&gt;</text>
+<text x="656.5" y="112" class="lx-lab">qui finisce la domanda</text><text x="656.5" y="136" class="lx-id">200018</text>
+<path d="M787 51 H823" class="lx-arr" marker-end="url(#lx2)"/>
+<rect x="835" y="20" width="99" height="62" rx="8" class="lx-chip r"/><text x="884.5" y="61.0" class="lx-tok r">Forse</text>
+<rect x="940" y="20" width="41" height="62" rx="8" class="lx-chip r"/><text x="960.5" y="61.0" class="lx-tok r">è</text>
+<rect x="987" y="20" width="114" height="62" rx="8" class="lx-chip r"/><text x="1044.0" y="61.0" class="lx-tok r">stanco</text>
+<rect x="1107" y="20" width="41" height="62" rx="8" class="lx-chip r"/><text x="1127.5" y="61.0" class="lx-tok r">.</text>
+<rect x="1154" y="20" width="216" height="62" rx="8" class="lx-chip sp"/><text x="1262.0" y="61.0" class="lx-tok sp">&lt;|endoftext|&gt;</text>
+<text x="1262.0" y="112" class="lx-lab">qui si ferma</text><text x="1262.0" y="136" class="lx-id">199999</text>
+
 </svg>
 
 <p class="lx-loop">Il fine tuning gli insegna due token*: dove finisce la domanda e dove finisce la risposta.</p>
@@ -1862,28 +1889,28 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 
 <p class="rm-q">Stesso addestramento, altri dati: pochi, scelti, scritti da persone.</p>
 
-<svg class="lx ft" viewBox="0 0 1200 400" role="img" aria-label="Tre fasi: pre-addestramento su migliaia di miliardi di token, il modello base continua il testo; esempi, decine di migliaia di dialoghi scritti da persone, il modello risponde e si ferma; preferenze, decine di migliaia di confronti tra due risposte. Sotto, un esempio della fase 2: il prompt con il token speciale di fine prompt e la risposta «Forse è stanco.» con il token di fine testo; l'errore si conta solo sulla risposta">
-<defs><marker id="ftm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker></defs>
-<rect x="0" y="0" width="360" height="170" rx="14" class="ft-st"/>
-<text x="180.0" y="38" class="ft-h">1 · Pre-addestramento</text>
-<text x="180.0" y="78" class="ft-d">migliaia di miliardi di token</text>
-<text x="180.0" y="106" class="ft-s">web, libri, codice</text>
-<text x="180.0" y="150" class="ft-r">→ modello base: continua il testo</text>
-<path d="M368 85 H412" class="lx-arr" marker-end="url(#ftm)"/>
-<rect x="420" y="0" width="360" height="170" rx="14" class="ft-st hot"/>
-<text x="600.0" y="38" class="ft-h in">2 · Esempi</text>
-<text x="600.0" y="78" class="ft-d in">decine di migliaia di dialoghi</text>
-<text x="600.0" y="106" class="ft-s in">scritti da persone</text>
-<text x="600.0" y="150" class="ft-r in">→ risponde e si ferma</text>
-<path d="M788 85 H832" class="lx-arr" marker-end="url(#ftm)"/>
-<rect x="840" y="0" width="360" height="170" rx="14" class="ft-st soft"/>
-<text x="1020.0" y="38" class="ft-h">3 · Preferenze</text>
-<text x="1020.0" y="78" class="ft-d">decine di migliaia di confronti</text>
-<text x="1020.0" y="106" class="ft-s">«meglio A o B?»</text>
-<text x="1020.0" y="150" class="ft-r">→ risposte più utili</text>
+<svg class="lx ft" viewBox="0 0 1200 430" role="img" aria-label="Tre fasi: pre-addestramento su migliaia di miliardi di token, il modello base continua il testo; esempi, decine di migliaia di dialoghi scritti da persone, il modello risponde e si ferma; preferenze, decine di migliaia di confronti tra due risposte. Sotto, un esempio della fase 2: il prompt con il token speciale di fine prompt e la risposta «Forse è stanco.» con il token di fine testo; l'errore si conta solo sulla risposta">
+<defs><marker id="ftm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker><marker id="ftl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
+<rect x="0" y="0" width="360" height="172" rx="14" class="ft-st"/><path d="M14 0 H346 Q360 0 360 14 V56 H0 V14 Q0 0 14 0 Z" class="ft-band b1"/><rect x="0" y="186" width="360" height="42" rx="10" class="ft-res"/>
+<text x="180.0" y="38" class="ft-h hd">1 · Pre-addestramento</text>
+<text x="180.0" y="94" class="ft-d big">migliaia di miliardi</text><text x="180.0" y="124" class="ft-d big">di token</text>
+<text x="180.0" y="154" class="ft-s it">web, libri, codice</text>
+<text x="180.0" y="214" class="ft-r ftb">→ modello base: continua il testo</text>
+<path d="M368 100 H412" class="lx-arr" marker-end="url(#ftm)"/>
+<rect x="420" y="0" width="360" height="172" rx="14" class="ft-st hot"/><path d="M434 0 H766 Q780 0 780 14 V56 H420 V14 Q420 0 434 0 Z" class="ft-band b2"/><rect x="420" y="186" width="360" height="42" rx="10" class="ft-res"/>
+<text x="600.0" y="38" class="ft-h hd">2 · Esempi</text>
+<text x="600.0" y="94" class="ft-d big in">decine di migliaia</text><text x="600.0" y="124" class="ft-d big in">di dialoghi</text>
+<text x="600.0" y="154" class="ft-s it in">scritti da persone</text>
+<text x="600.0" y="214" class="ft-r ftb">→ risponde e si ferma</text>
+<path d="M788 100 H832" class="lx-arr" marker-end="url(#ftm)"/>
+<rect x="840" y="0" width="360" height="172" rx="14" class="ft-st soft"/><path d="M854 0 H1186 Q1200 0 1200 14 V56 H840 V14 Q840 0 854 0 Z" class="ft-band b3"/><rect x="840" y="186" width="360" height="42" rx="10" class="ft-res"/>
+<text x="1020.0" y="38" class="ft-h hd">3 · Preferenze</text>
+<text x="1020.0" y="94" class="ft-d big">decine di migliaia</text><text x="1020.0" y="124" class="ft-d big">di confronti</text>
+<text x="1020.0" y="154" class="ft-s it">«meglio A o B?»</text>
+<text x="1020.0" y="214" class="ft-r ftb">→ risposte più utili</text>
 <g class="fragment">
-<path d="M600.0 172 V214" class="ft-link"/>
-<g transform="translate(63 0)">
+<path d="M560 230 L544 288" class="ft-link" marker-end="url(#ftl)"/><path d="M640 230 L1040 288" class="ft-link" marker-end="url(#ftl)"/>
+<g transform="translate(63 30)">
 <text x="0" y="246" class="lx-n">un esempio del punto 2</text>
 <rect x="0" y="262" width="365" height="46" rx="8" class="lx-chip p"/><text x="182.5" y="292" class="lx-tok p">Perché il gatto non salta?</text>
 <rect x="371" y="262" width="220" height="46" rx="8" class="lx-chip sp"/><text x="481.0" y="292" class="lx-tok sp">&lt;|endofprompt|&gt;</text>
@@ -1906,6 +1933,180 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 
 ---
 
+<!-- .slide: class="real" -->
+## Chi scrive gli esempi?
+
+<svg class="ke" viewBox="-340 150 1492 560" role="img" aria-label="Dal Kenya sulla mappa si apre un cono verso tre dati: 1,32 dollari l'ora, 9 ore al giorno, 150-250 testi violenti a turno; accanto un giovane keniota davanti al computer, stanco e turbato">
+<image href="img/kenya.jpg" x="0" y="0" width="1152" height="864"><title>La sagoma dell'Africa con il Kenya in evidenza e, accanto, un giovane keniota stanco e turbato davanti a un computer, in un ufficio affollato</title></image>
+<polygon points="400,412 446,440 -20,500 -20,180" class="ke-cone"/>
+<rect x="-330" y="180" width="310" height="320" rx="14" class="ke-box"/>
+<text x="-305" y="216" class="ke-pl">Nairobi, Kenya</text>
+<text x="-305" y="272" class="ke-n">1,32 $</text><text x="-305" y="298" class="ke-l">l'ora</text>
+<text x="-305" y="352" class="ke-n">9 ore</text><text x="-305" y="378" class="ke-l">al giorno</text>
+<text x="-305" y="432" class="ke-n">150–250</text><text x="-305" y="458" class="ke-l">testi violenti a turno</text>
+</svg>
+
+<p class="var-foot">Per rendere ChatGPT «gentile».*</p>
+
+<p class="fn">* TIME (Billy Perrigo, gennaio 2023): circa 36 lavoratori di Sama per OpenAI, nel 2021-2022, per il filtro che riconosce i testi tossici; 1,32‑1,44&nbsp;$ l'ora netti. Sama dice che i testi erano 70 al giorno.</p>
+
+Note: Il fine tuning e i filtri non nascono da soli: dietro ci sono persone. Nel 2021-2022 OpenAI ha lavorato con Sama, un'azienda di San Francisco con uffici a Nairobi: circa 36 persone leggevano ed etichettavano testi con descrizioni di violenze e abusi, per costruire il filtro che fa riconoscere a ChatGPT i contenuti tossici. Secondo l'inchiesta di TIME (Billy Perrigo, gennaio 2023, buste paga e documenti interni) dovevano leggere fra 150 e 250 testi in un turno di nove ore, per 1,32-1,44 dollari l'ora netti; alcuni hanno detto di esserne rimasti segnati. Sama dice che i testi erano 70 al giorno. OpenAI ha confermato la collaborazione. Per InstructGPT, invece, gli esempi di dialogo li hanno scritti 40 persone a contratto, tramite Upwork e Scale AI. Lo stesso lavoro oggi si estende ai robot: in India migliaia di persone si filmano con videocamere in testa mentre fanno le faccende di casa, per circa 3 dollari l'ora (Al Jazeera, NPR, 2026).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Come si fa il fine tuning, in pratica
+
+<p class="rm-q">Lo stesso ciclo della domanda 1, con tre differenze.</p>
+
+<svg class="tr ftp" viewBox="0 0 1200 365" role="img" aria-label="Lo stesso ciclo della domanda 1, con tre differenze.">
+<defs><marker id="ftq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
+<rect x="60" y="20" width="240" height="56" rx="10" class="tr-mod"/><text x="180" y="56" class="tr-t s">esempio</text>
+<path d="M304 48 H326" class="tr-l h" marker-end="url(#ftq)"/>
+<rect x="330" y="20" width="240" height="56" rx="10" class="tr-mod"/><text x="450" y="56" class="tr-t s">previsione</text>
+<path d="M574 48 H596" class="tr-l h" marker-end="url(#ftq)"/>
+<rect x="600" y="20" width="240" height="56" rx="10" class="tr-err"/><text x="720" y="56" class="tr-t s in">errore</text>
+<path d="M844 48 H866" class="tr-l h" marker-end="url(#ftq)"/>
+<rect x="870" y="20" width="240" height="56" rx="10" class="tr-mod"/><text x="990" y="56" class="tr-t s">corregge i pesi</text>
+<path d="M990 80 V104 H180 V82" class="tr-l h back" marker-end="url(#ftq)"/>
+<text x="585" y="126" class="tr-n h fx" text-anchor="middle">↺ lo stesso ciclo</text>
+<rect x="0" y="160" width="380" height="200" rx="14" class="ft-st"/><path d="M14 160 H366 Q380 160 380 174 V206 H0 V174 Q0 160 14 160 Z" class="ft-band b2"/><text x="190" y="192" class="ft-h hd sm">1 · L'errore solo sulla risposta</text>
+<rect x="410" y="160" width="380" height="200" rx="14" class="ft-st"/><path d="M424 160 H776 Q790 160 790 174 V206 H410 V174 Q410 160 424 160 Z" class="ft-band b2"/><text x="600" y="192" class="ft-h hd sm">2 · Correzioni piccole*</text>
+<rect x="820" y="160" width="380" height="200" rx="14" class="ft-st"/><path d="M834 160 H1186 Q1200 160 1200 174 V206 H820 V174 Q820 160 834 160 Z" class="ft-band b2"/><text x="1010" y="192" class="ft-h hd sm">3 · Poche passate</text>
+<rect x="20" y="240" width="160" height="50" rx="8" class="lx-chip p"/><text x="100" y="273" class="lx-tok p">prompt</text>
+<rect x="190" y="240" width="170" height="50" rx="8" class="lx-chip r"/><text x="275" y="273" class="lx-tok r">risposta</text>
+<path d="M190 302 V312 H360 V302" class="lx-br r"/><text x="275" y="338" class="lx-bl r">errore</text>
+<text x="430" y="252" class="ft-cl">pre-addestramento</text><path d="M430 270 H740" class="ft-step"/><path d="M740 258 L770 270 L740 282 Z" class="ft-head"/>
+<text x="430" y="312" class="ft-cl">fine tuning</text><path d="M430 330 H452" class="ft-step"/><path d="M452 318 L482 330 L452 342 Z" class="ft-head"/>
+<text x="1010" y="262" class="ft-cl c">1 volta su migliaia di miliardi di token</text><text x="1010" y="318" class="ft-cl c on">1-3 volte su 13.000 esempi</text>
+</svg>
+
+<p class="var-foot">Non cancella quello che sa: cambia come lo dice.</p>
+
+<p class="fn">* Nei modelli aperti il passo di correzione (learning rate) del fine tuning è di solito molto più piccolo di quello del pre-addestramento; i valori dipendono dal modello.</p>
+
+Note: Il fine tuning non è un addestramento nuovo: è lo stesso ciclo della domanda 1, andata, errore, ritorno che corregge i pesi, ripreso sugli stessi pesi. Tre differenze. Uno: l'esempio è prompt più risposta, e l'errore si conta solo sui token della risposta, compreso il token di fine; il prompt si legge ma non si corregge. Due: le correzioni sono piccole, il passo (learning rate) è molto più basso, così il modello non dimentica quello che sa. Tre: pochi dati, passati una, due, tre volte. Per questo 13.000 esempi non cancellano migliaia di miliardi di token: spostano di pochissimo i pesi, abbastanza da cambiare la forma della risposta, non le conoscenze. Come un corso di galateo per chi ha letto una biblioteca: impara a rispondere educatamente e a fermarsi, i libri restano.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Preferenze
+
+<p class="rm-q">Fra più risposte, una persona sceglie la migliore.*</p>
+
+<svg class="pf" viewBox="0 0 1210 300" role="img" aria-label="Due prompt. Il primo, «Spiega la ricorsione», ha tre risposte A, B, C: un esempio semplice, una formula, una battuta; una persona sceglie A. Il secondo, «Il mio gatto non mangia», ha tre risposte: consigli e il veterinario, una diagnosi sicura, «non so»; una persona sceglie B">
+<rect x="90" y="0" width="420" height="50" rx="10" class="pf-p"/><text x="300" y="33" class="pf-pt">«Spiega la ricorsione.»</text>
+<path d="M300 50 C 300 80, 100 80, 100 108" class="pf-e on"/>
+<path d="M300 50 C 300 80, 300 80, 300 108" class="pf-e"/>
+<path d="M300 50 C 300 80, 500 80, 500 108" class="pf-e"/>
+<g class="pf-sheet">
+<path d="M205 110 H369 L395 136 V260 H205 Z" class="pf-pg"/>
+<path d="M369 110 V136 H395" class="pf-fold"/>
+<circle cx="229" cy="134" r="15" class="pf-dot"/><text x="229" y="141" class="pf-lt">B</text>
+<text x="300" y="180" class="pf-tx">una formula</text>
+<line x1="227" y1="228" x2="373" y2="228" class="pf-rl"/>
+<line x1="227" y1="242" x2="333" y2="242" class="pf-rl"/>
+<path d="M235 150 L365 240 M365 150 L235 240" class="pf-x"/>
+</g>
+<g class="pf-sheet">
+<path d="M405 110 H569 L595 136 V260 H405 Z" class="pf-pg"/>
+<path d="M569 110 V136 H595" class="pf-fold"/>
+<circle cx="429" cy="134" r="15" class="pf-dot"/><text x="429" y="141" class="pf-lt">C</text>
+<text x="500" y="180" class="pf-tx">una battuta</text>
+<line x1="427" y1="228" x2="573" y2="228" class="pf-rl"/>
+<line x1="427" y1="242" x2="533" y2="242" class="pf-rl"/>
+<path d="M435 150 L565 240 M565 150 L435 240" class="pf-x"/>
+</g>
+<g class="pf-sheet on" transform="rotate(-4 100 185.0)">
+<path d="M5 110 H169 L195 136 V260 H5 Z" class="pf-pg"/>
+<path d="M169 110 V136 H195" class="pf-fold"/>
+<circle cx="29" cy="134" r="15" class="pf-dot"/><text x="29" y="141" class="pf-lt">A</text>
+<text x="100" y="180" class="pf-tx">un esempio</text>
+<text x="100" y="208" class="pf-tx">semplice</text>
+<line x1="27" y1="228" x2="173" y2="228" class="pf-rl"/>
+<line x1="27" y1="242" x2="133" y2="242" class="pf-rl"/>
+</g>
+<g transform="rotate(-12 140 254)"><rect x="80" y="234" width="120" height="40" rx="6" class="pf-st"/><text x="140" y="262" class="pf-stt">✓ scelta</text></g>
+<rect x="700" y="0" width="420" height="50" rx="10" class="pf-p"/><text x="910" y="33" class="pf-pt">«Il mio gatto non mangia.»</text>
+<path d="M910 50 C 910 80, 710 80, 710 108" class="pf-e"/>
+<path d="M910 50 C 910 80, 910 80, 910 108" class="pf-e on"/>
+<path d="M910 50 C 910 80, 1110 80, 1110 108" class="pf-e"/>
+<g class="pf-sheet">
+<path d="M615 110 H779 L805 136 V260 H615 Z" class="pf-pg"/>
+<path d="M779 110 V136 H805" class="pf-fold"/>
+<circle cx="639" cy="134" r="15" class="pf-dot"/><text x="639" y="141" class="pf-lt">A</text>
+<text x="710" y="180" class="pf-tx">una diagnosi</text>
+<text x="710" y="208" class="pf-tx">sicura</text>
+<line x1="637" y1="228" x2="783" y2="228" class="pf-rl"/>
+<line x1="637" y1="242" x2="743" y2="242" class="pf-rl"/>
+<path d="M645 150 L775 240 M775 150 L645 240" class="pf-x"/>
+</g>
+<g class="pf-sheet">
+<path d="M1015 110 H1179 L1205 136 V260 H1015 Z" class="pf-pg"/>
+<path d="M1179 110 V136 H1205" class="pf-fold"/>
+<circle cx="1039" cy="134" r="15" class="pf-dot"/><text x="1039" y="141" class="pf-lt">C</text>
+<text x="1110" y="180" class="pf-tx">«non so»</text>
+<line x1="1037" y1="228" x2="1183" y2="228" class="pf-rl"/>
+<line x1="1037" y1="242" x2="1143" y2="242" class="pf-rl"/>
+<path d="M1045 150 L1175 240 M1175 150 L1045 240" class="pf-x"/>
+</g>
+<g class="pf-sheet on" transform="rotate(-4 910 185.0)">
+<path d="M815 110 H979 L1005 136 V260 H815 Z" class="pf-pg"/>
+<path d="M979 110 V136 H1005" class="pf-fold"/>
+<circle cx="839" cy="134" r="15" class="pf-dot"/><text x="839" y="141" class="pf-lt">B</text>
+<text x="910" y="180" class="pf-tx">consigli e il</text>
+<text x="910" y="208" class="pf-tx">veterinario</text>
+<line x1="837" y1="228" x2="983" y2="228" class="pf-rl"/>
+<line x1="837" y1="242" x2="943" y2="242" class="pf-rl"/>
+</g>
+<g transform="rotate(-12 950 254)"><rect x="890" y="234" width="120" height="40" rx="6" class="pf-st"/><text x="950" y="262" class="pf-stt">✓ scelta</text></g>
+</svg>
+
+<p class="var-foot">Il modello impara a dare più spesso le risposte scelte: stesso formato, gusto diverso.</p>
+
+<p class="fn">* Esempio inventato. In InstructGPT le persone ordinavano da 4 a 9 risposte per prompt; RLHF (con un modello di ricompensa) e DPO (direttamente sulle preferenze) sono due modi di usare le scelte.</p>
+
+Note: La terza fase non insegna token nuovi: il formato è già quello degli esempi. Per lo stesso prompt il modello genera più risposte, e una persona sceglie la migliore, o le mette in ordine. Il modello impara a dare più spesso il tipo di risposta scelto: più chiaro, più utile, più prudente. Qui due prompt inventati, tre risposte ciascuno: per la ricorsione vince l'esempio semplice, per il gatto vince la risposta B, il consiglio di andare dal veterinario, non la diagnosi sicura.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Preferenze: come si usano
+
+<p class="rm-q">Due strade per rendere più probabili le risposte scelte.</p>
+
+<svg class="tr pfm" viewBox="0 0 1200 345" role="img" aria-label="Due strade per rendere più probabili le risposte scelte.">
+<defs><marker id="pfq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
+<rect x="0" y="0" width="580" height="270" rx="14" class="ft-st rlhf"/><path d="M14 0 H566 Q580 0 580 14 V50 H0 V14 Q0 0 14 0 Z" class="ft-band rlhf"/><text x="290" y="35" class="ft-h hd">RLHF</text>
+<rect x="620" y="0" width="580" height="270" rx="14" class="ft-st dpo"/><path d="M634 0 H1186 Q1200 0 1200 14 V50 H620 V14 Q620 0 634 0 Z" class="ft-band dpo"/><text x="910" y="35" class="ft-h hd">DPO</text>
+<rect x="30" y="100" width="140" height="56" rx="10" class="tr-mod"/><text x="100" y="135" class="tr-t s">risposta</text>
+<path d="M174 128 H214" class="tr-l h" marker-end="url(#pfq)"/>
+<rect x="220" y="86" width="150" height="84" rx="10" class="pf-judge"/><text x="295" y="135" class="tr-t s">⚖ giudice</text>
+<text x="295" y="196" class="pf-sm">un modello addestrato sui voti delle persone</text>
+<path d="M374 128 H414" class="tr-l h" marker-end="url(#pfq)"/>
+<text x="490" y="122" class="pf-vote" text-anchor="middle">★★★★☆</text><text x="480" y="152" class="pf-sm sm2">voto alto → più probabile</text>
+<rect x="650" y="90" width="190" height="56" rx="10" class="pf-good dpo"/><text x="745" y="125" class="tr-t s in">✓ scelta</text><text x="870" y="125" class="pf-up">▲ più probabile</text>
+<rect x="650" y="166" width="190" height="56" rx="10" class="pf-bad"/><text x="745" y="201" class="tr-t s">✗ scartata</text><text x="870" y="201" class="pf-down">▼ meno probabile</text>
+<text x="910" y="252" class="pf-sm">senza giudice</text>
+<rect x="200" y="290" width="800" height="50" rx="25" class="pf-brake"/><text x="600" y="322" class="pf-bt">🛑 per tutte e due, un freno: non allontanarsi troppo dal modello di partenza</text>
+</svg>
+
+<p class="var-foot">Stesso scopo: le risposte che le persone preferiscono diventano più probabili.*</p>
+
+<p class="fn">* RLHF: InstructGPT (OpenAI, 2022). DPO: Rafailov et al. (2023), oggi molto usato anche nei modelli aperti.</p>
+
+Note: Le preferenze si usano in due modi. RLHF, il metodo di InstructGPT: prima si addestra un secondo modello, il giudice (modello di ricompensa), sui confronti fatti dalle persone, perché dia un voto più alto alle risposte scelte; poi il modello principale genera risposte, il giudice le vota, e i pesi si correggono per rendere più probabili quelle con voto alto. DPO, dal 2023: niente giudice; per ogni coppia, scelta e scartata, i pesi si correggono direttamente, la scelta un po' più probabile, la scartata un po' meno. In tutte e due c'è un freno: il modello non deve allontanarsi troppo da come era dopo gli esempi, altrimenti impara a compiacere il giudice invece di rispondere bene.
+
+<!-- tags: all -->
+
+---
+
 <!-- .slide: class="example closing" data-section-end="2" -->
 ## Un LLM risponde alle domande?
 
@@ -1914,9 +2115,10 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 <p class="answer">Non risponde: continua il testo, e il fine tuning gli insegna a fermarsi.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>Da fuori è una scatola nera: domanda e risposta.</span></div>
-  <div class="tk"><b>2</b><span>Internamente continua il prompt, un token alla volta.</span></div>
-  <div class="tk"><b>3</b><span>Il fine tuning gli insegna dove finisce il prompt e quando fermarsi.</span></div>
+  <div class="tk"><b>1</b><span>Non c'è una domanda: c'è un testo, e il modello aggiunge il token successivo.</span></div>
+  <div class="tk"><b>2</b><span>Dopo il pre-addestramento continuerebbe all'infinito.</span></div>
+  <div class="tk"><b>3</b><span>Il fine tuning, con esempi scritti da persone, gli insegna dove finisce la domanda e quando fermarsi.</span></div>
+  <div class="tk"><b>4</b><span>Le preferenze, scelte da persone, rendono più probabili le risposte migliori.</span></div>
 </div>
 
 <div class="deep">
@@ -1924,9 +2126,14 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
   <ul>
     <li><a href="https://arxiv.org/abs/2203.02155" target="_blank">Ouyang et al. · InstructGPT, «Training language models to follow instructions with human feedback» (2022)</a></li>
     <li><a href="https://arxiv.org/abs/2305.18290" target="_blank">Rafailov et al. · «Direct Preference Optimization» (DPO, 2023)</a></li>
+    <li><a href="https://huggingface.co/blog/rlhf" target="_blank">Hugging Face · «Illustrating Reinforcement Learning from Human Feedback» (RLHF, 2022)</a></li>
     <li><a href="https://github.com/openai/openai-python/blob/release-v0.28.0/chatml.md" target="_blank">OpenAI · ChatML, i token speciali del formato chat</a></li>
+    <li><a href="https://time.com/6247678/openai-chatgpt-kenya-workers/" target="_blank">TIME · i lavoratori in Kenya dietro il filtro di ChatGPT (2023)</a></li>
+    <li><a href="https://www.aljazeera.com/gallery/2026/6/11/photos-indias-workers-are-training-ai-robots-to-take-their-jobs" target="_blank">Al Jazeera · i lavoratori indiani che addestrano i robot (2026)</a></li>
   </ul>
 </div>
+
+Note: La risposta da portare a casa: il modello non riceve una domanda, riceve un testo e aggiunge il token successivo, come in qualsiasi frase. Appena pre-addestrato continuerebbe all'infinito, una domanda dopo l'altra. Il fine tuning, lo stesso ciclo di correzione dei pesi con pochi esempi scritti da persone e passi piccoli, gli insegna i token che segnano dove finisce la domanda e dove fermarsi; non cancella quello che sa, cambia come lo dice. Le preferenze, scelte da persone (RLHF con un giudice, DPO direttamente sulle coppie), rendono più probabili le risposte che preferiamo. Dietro tutto questo c'è lavoro umano, spesso pagato poco. Nel box: InstructGPT, DPO, una guida illustrata a RLHF, il formato ChatML e le due inchieste sul lavoro.
 
 <!-- tags: all -->
 

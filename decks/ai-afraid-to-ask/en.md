@@ -1751,11 +1751,11 @@ Note: The answer to take home, also for a client: an LLM is a special case of de
 <p class="rm-q">The most common reactions:</p>
 
 <div class="quotes">
-  <div class="qt c0">“It answers questions.”</div>
-  <div class="qt c3">“It's like Google.”</div>
+  <div class="qt c0">“It understood my question.”</div>
+  <div class="qt c3">“It reads the question, then thinks about the answer.”</div>
 </div>
 
-Note: Two phrases that go around: the model “answers” like a person, or “it's like Google” and looks up the answer. The following pages open the box.
+Note: Two phrases that go around, both about the same myth: the model receives a question, understands it and thinks about it, then answers. The following pages open the box: for the model there is no question, there is a text, and it adds the next token as it would to any sentence; there are no two phases, it is always the same loop.
 
 <!-- tags: all -->
 
@@ -1790,7 +1790,7 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 <!-- .slide: class="real" -->
 ## It continues the text
 
-<p class="rm-q">It doesn't answer: it starts over from the prompt and adds a token.</p>
+<p class="rm-q">An LLM doesn't really answer: it <b>starts over</b> from the prompt and simply adds the next token.</p>
 
 <svg class="lx cx" viewBox="0 0 829 250" role="img" aria-label="The prompt “Why doesn't the cat jump?” and the answer written so far, “Maybe it's”, token by token; an arc goes from the first token to the new token, “tired”">
 <defs><marker id="lx1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker><marker id="lx1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
@@ -1816,47 +1816,66 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 ---
 
 <!-- .slide: class="real" -->
+## Pre-training
+
+<p class="rm-q">The freshly trained model continues the text, forever.</p>
+
+<svg class="lx tall" viewBox="0 0 1000 455" role="img" aria-label="The model after pre-training, after “Why doesn't the cat jump?”, continues with more questions, “Why doesn't the dog bark? …”, never stopping">
+<defs><marker id="lx2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker></defs>
+<rect x="254" y="0" width="70" height="56" rx="8" class="lx-chip p"/><text x="288.5" y="37" class="lx-tok p">Why</text>
+<rect x="330" y="0" width="128" height="56" rx="8" class="lx-chip p"/><text x="393.5" y="37" class="lx-tok p">doesn't</text>
+<rect x="464" y="0" width="70" height="56" rx="8" class="lx-chip p"/><text x="498.5" y="37" class="lx-tok p">the</text>
+<rect x="540" y="0" width="70" height="56" rx="8" class="lx-chip p"/><text x="574.5" y="37" class="lx-tok p">cat</text>
+<rect x="616" y="0" width="84" height="56" rx="8" class="lx-chip p"/><text x="657.5" y="37" class="lx-tok p">jump</text>
+<rect x="706" y="0" width="41" height="56" rx="8" class="lx-chip p"/><text x="726.0" y="37" class="lx-tok p">?</text>
+<path d="M500 62 V92" class="lx-arr" marker-end="url(#lx2)"/>
+<rect x="254" y="100" width="70" height="56" rx="8" class="lx-chip r"/><text x="288.5" y="137" class="lx-tok r">Why</text>
+<rect x="330" y="100" width="128" height="56" rx="8" class="lx-chip r"/><text x="393.5" y="137" class="lx-tok r">doesn't</text>
+<rect x="464" y="100" width="70" height="56" rx="8" class="lx-chip r"/><text x="498.5" y="137" class="lx-tok r">the</text>
+<rect x="540" y="100" width="70" height="56" rx="8" class="lx-chip r"/><text x="574.5" y="137" class="lx-tok r">dog</text>
+<rect x="616" y="100" width="84" height="56" rx="8" class="lx-chip r"/><text x="657.5" y="137" class="lx-tok r">bark</text>
+<rect x="706" y="100" width="41" height="56" rx="8" class="lx-chip r"/><text x="726.0" y="137" class="lx-tok r">?</text>
+<path d="M500 162 V192" class="lx-arr" marker-end="url(#lx2)"/>
+<rect x="224" y="200" width="70" height="56" rx="8" class="lx-chip r fade"/><text x="259.0" y="237" class="lx-tok r fade">Why</text>
+<rect x="300" y="200" width="128" height="56" rx="8" class="lx-chip r fade"/><text x="364.0" y="237" class="lx-tok r fade">doesn't</text>
+<rect x="434" y="200" width="70" height="56" rx="8" class="lx-chip r fade"/><text x="469.0" y="237" class="lx-tok r fade">the</text>
+<rect x="510" y="200" width="99" height="56" rx="8" class="lx-chip r fade"/><text x="559.5" y="237" class="lx-tok r fade">mouse</text>
+<rect x="615" y="200" width="114" height="56" rx="8" class="lx-chip r fade"/><text x="672.0" y="237" class="lx-tok r fade">squeak</text>
+<rect x="735" y="200" width="41" height="56" rx="8" class="lx-chip r fade"/><text x="755.5" y="237" class="lx-tok r fade">?</text>
+<text x="500" y="300" text-anchor="middle" class="lx-dots">⋮</text>
+<text x="500" y="412" text-anchor="middle" class="lx-inf">∞</text>
+<text x="500" y="450" text-anchor="middle" class="lx-n bad">it doesn't know where the question ends: it never stops</text>
+</svg>
+
+Note: The model from the loop in question 1, right after pre-training: it has learned to continue text, not to answer. After “Why doesn't the cat jump?” the most likely thing, in the texts it has seen, is another question, then another: it doesn't know where the question ends and it never stops.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Fine tuning
 
-<p class="rm-q">Without an end signal, it would go on forever.</p>
+<p class="rm-q">It completes the first: the model learns where to stop.</p>
 
-<svg class="lx" viewBox="0 0 1240 300" role="img" aria-label="Two rows. The trained model, after “Why doesn't the cat jump?”, continues with more questions, “Why doesn't the dog bark? Why does…”, never stopping. After fine tuning the prompt ends with the special token &lt;|endofprompt|&gt;, where the question ends; the model answers “Maybe it's tired.” and stops with &lt;|endoftext|&gt;">
+<svg class="lx big" viewBox="0 0 1403 150" role="img" aria-label="After fine tuning the prompt ends with the special token &lt;|endofprompt|&gt;, where the question ends; the model answers “Maybe it's tired.” and stops with &lt;|endoftext|&gt;">
 <defs><marker id="lx2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker></defs>
-<text x="20" y="30" class="lx-h">trained model</text>
-<rect x="20" y="44" width="62" height="52" rx="8" class="lx-chip p"/><text x="51.0" y="77.0" class="lx-tok p">Why</text>
-<rect x="88" y="44" width="114" height="52" rx="8" class="lx-chip p"/><text x="145.0" y="77.0" class="lx-tok p">doesn't</text>
-<rect x="208" y="44" width="62" height="52" rx="8" class="lx-chip p"/><text x="239.0" y="77.0" class="lx-tok p">the</text>
-<rect x="276" y="44" width="62" height="52" rx="8" class="lx-chip p"/><text x="307.0" y="77.0" class="lx-tok p">cat</text>
-<rect x="344" y="44" width="75" height="52" rx="8" class="lx-chip p"/><text x="381.5" y="77.0" class="lx-tok p">jump</text>
-<rect x="425" y="44" width="35" height="52" rx="8" class="lx-chip p"/><text x="442.5" y="77.0" class="lx-tok p">?</text>
-<path d="M470 70 H506" class="lx-arr" marker-end="url(#lx2)"/>
-<rect x="518" y="44" width="62" height="52" rx="8" class="lx-chip base"/><text x="549.0" y="77.0" class="lx-tok base">Why</text>
-<rect x="586" y="44" width="114" height="52" rx="8" class="lx-chip base"/><text x="643.0" y="77.0" class="lx-tok base">doesn't</text>
-<rect x="706" y="44" width="62" height="52" rx="8" class="lx-chip base"/><text x="737.0" y="77.0" class="lx-tok base">the</text>
-<rect x="774" y="44" width="62" height="52" rx="8" class="lx-chip base"/><text x="805.0" y="77.0" class="lx-tok base">dog</text>
-<rect x="842" y="44" width="75" height="52" rx="8" class="lx-chip base"/><text x="879.5" y="77.0" class="lx-tok base">bark</text>
-<rect x="923" y="44" width="35" height="52" rx="8" class="lx-chip base"/><text x="940.5" y="77.0" class="lx-tok base">?</text>
-<rect x="964" y="44" width="62" height="52" rx="8" class="lx-chip base"/><text x="995.0" y="77.0" class="lx-tok base">Why</text>
-<rect x="1032" y="44" width="75" height="52" rx="8" class="lx-chip base"/><text x="1069.5" y="77.0" class="lx-tok base">does</text>
-<rect x="1113" y="44" width="35" height="52" rx="8" class="lx-chip base"/><text x="1130.5" y="77.0" class="lx-tok base">…</text>
-<rect x="1154" y="44" width="52" height="52" rx="8" class="lx-chip inf"/><text x="1180" y="80" class="lx-tok inf">∞</text>
-<text x="518" y="30" class="lx-n bad">it doesn't know where the question ends: it never stops</text>
-<text x="20" y="166" class="lx-h">after fine tuning</text>
-<rect x="20" y="180" width="62" height="52" rx="8" class="lx-chip p"/><text x="51.0" y="213.0" class="lx-tok p">Why</text>
-<rect x="88" y="180" width="114" height="52" rx="8" class="lx-chip p"/><text x="145.0" y="213.0" class="lx-tok p">doesn't</text>
-<rect x="208" y="180" width="62" height="52" rx="8" class="lx-chip p"/><text x="239.0" y="213.0" class="lx-tok p">the</text>
-<rect x="276" y="180" width="62" height="52" rx="8" class="lx-chip p"/><text x="307.0" y="213.0" class="lx-tok p">cat</text>
-<rect x="344" y="180" width="75" height="52" rx="8" class="lx-chip p"/><text x="381.5" y="213.0" class="lx-tok p">jump</text>
-<rect x="425" y="180" width="35" height="52" rx="8" class="lx-chip p"/><text x="442.5" y="213.0" class="lx-tok p">?</text>
-<rect x="466" y="180" width="220" height="52" rx="8" class="lx-chip sp"/><text x="576.0" y="213.0" class="lx-tok sp">&lt;|endofprompt|&gt;</text>
-<text x="576.0" y="256" class="lx-lab">the question ends here</text><text x="576.0" y="278" class="lx-id">200018</text>
-<path d="M696 206 H732" class="lx-arr" marker-end="url(#lx2)"/>
-<rect x="744" y="180" width="88" height="52" rx="8" class="lx-chip r"/><text x="788.0" y="213.0" class="lx-tok r">Maybe</text>
-<rect x="838" y="180" width="75" height="52" rx="8" class="lx-chip r"/><text x="875.5" y="213.0" class="lx-tok r">it's</text>
-<rect x="919" y="180" width="88" height="52" rx="8" class="lx-chip r"/><text x="963.0" y="213.0" class="lx-tok r">tired</text>
-<rect x="1013" y="180" width="35" height="52" rx="8" class="lx-chip r"/><text x="1030.5" y="213.0" class="lx-tok r">.</text>
-<rect x="1054" y="180" width="194" height="52" rx="8" class="lx-chip sp"/><text x="1151.0" y="213.0" class="lx-tok sp">&lt;|endoftext|&gt;</text>
-<text x="1151.0" y="256" class="lx-lab">it stops here</text><text x="1151.0" y="278" class="lx-id">199999</text>
+<rect x="20" y="20" width="70" height="62" rx="8" class="lx-chip p"/><text x="55.0" y="61.0" class="lx-tok p">Why</text>
+<rect x="96" y="20" width="128" height="62" rx="8" class="lx-chip p"/><text x="160.0" y="61.0" class="lx-tok p">doesn't</text>
+<rect x="230" y="20" width="70" height="62" rx="8" class="lx-chip p"/><text x="265.0" y="61.0" class="lx-tok p">the</text>
+<rect x="306" y="20" width="70" height="62" rx="8" class="lx-chip p"/><text x="341.0" y="61.0" class="lx-tok p">cat</text>
+<rect x="382" y="20" width="84" height="62" rx="8" class="lx-chip p"/><text x="424.0" y="61.0" class="lx-tok p">jump</text>
+<rect x="472" y="20" width="41" height="62" rx="8" class="lx-chip p"/><text x="492.5" y="61.0" class="lx-tok p">?</text>
+<rect x="519" y="20" width="245" height="62" rx="8" class="lx-chip sp"/><text x="641.5" y="61.0" class="lx-tok sp">&lt;|endofprompt|&gt;</text>
+<text x="641.5" y="112" class="lx-lab">the question ends here</text><text x="641.5" y="136" class="lx-id">200018</text>
+<path d="M772 51 H808" class="lx-arr" marker-end="url(#lx2)"/>
+<rect x="820" y="20" width="99" height="62" rx="8" class="lx-chip r"/><text x="869.5" y="61.0" class="lx-tok r">Maybe</text>
+<rect x="925" y="20" width="84" height="62" rx="8" class="lx-chip r"/><text x="967.0" y="61.0" class="lx-tok r">it's</text>
+<rect x="1015" y="20" width="99" height="62" rx="8" class="lx-chip r"/><text x="1064.5" y="61.0" class="lx-tok r">tired</text>
+<rect x="1120" y="20" width="41" height="62" rx="8" class="lx-chip r"/><text x="1140.5" y="61.0" class="lx-tok r">.</text>
+<rect x="1167" y="20" width="216" height="62" rx="8" class="lx-chip sp"/><text x="1275.0" y="61.0" class="lx-tok sp">&lt;|endoftext|&gt;</text>
+<text x="1275.0" y="112" class="lx-lab">it stops here</text><text x="1275.0" y="136" class="lx-id">199999</text>
+
 </svg>
 
 <p class="lx-loop">Fine tuning teaches it two tokens*: where the question ends and where the answer ends.</p>
@@ -1872,28 +1891,28 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 
 <p class="rm-q">Same training, different data: few, chosen, written by people.</p>
 
-<svg class="lx ft" viewBox="0 0 1200 400" role="img" aria-label="Three stages: pretraining on trillions of tokens, the base model continues the text; examples, tens of thousands of dialogues written by people, the model answers and stops; preferences, tens of thousands of comparisons between two answers. Below, an example of stage 2: the prompt with the end-of-prompt special token and the answer “Maybe it's tired.” with the end-of-text token; the error counts only on the answer">
-<defs><marker id="ftm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker></defs>
-<rect x="0" y="0" width="360" height="170" rx="14" class="ft-st"/>
-<text x="180.0" y="38" class="ft-h">1 · Pretraining</text>
-<text x="180.0" y="78" class="ft-d">trillions of tokens</text>
-<text x="180.0" y="106" class="ft-s">web, books, code</text>
-<text x="180.0" y="150" class="ft-r">→ base model: continues the text</text>
-<path d="M368 85 H412" class="lx-arr" marker-end="url(#ftm)"/>
-<rect x="420" y="0" width="360" height="170" rx="14" class="ft-st hot"/>
-<text x="600.0" y="38" class="ft-h in">2 · Examples</text>
-<text x="600.0" y="78" class="ft-d in">tens of thousands of dialogues</text>
-<text x="600.0" y="106" class="ft-s in">written by people</text>
-<text x="600.0" y="150" class="ft-r in">→ answers and stops</text>
-<path d="M788 85 H832" class="lx-arr" marker-end="url(#ftm)"/>
-<rect x="840" y="0" width="360" height="170" rx="14" class="ft-st soft"/>
-<text x="1020.0" y="38" class="ft-h">3 · Preferences</text>
-<text x="1020.0" y="78" class="ft-d">tens of thousands of comparisons</text>
-<text x="1020.0" y="106" class="ft-s">“A or B, which is better?”</text>
-<text x="1020.0" y="150" class="ft-r">→ more helpful answers</text>
+<svg class="lx ft" viewBox="0 0 1200 430" role="img" aria-label="Three stages: pretraining on trillions of tokens, the base model continues the text; examples, tens of thousands of dialogues written by people, the model answers and stops; preferences, tens of thousands of comparisons between two answers. Below, an example of stage 2: the prompt with the end-of-prompt special token and the answer “Maybe it's tired.” with the end-of-text token; the error counts only on the answer">
+<defs><marker id="ftm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker><marker id="ftl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
+<rect x="0" y="0" width="360" height="172" rx="14" class="ft-st"/><path d="M14 0 H346 Q360 0 360 14 V56 H0 V14 Q0 0 14 0 Z" class="ft-band b1"/><rect x="0" y="186" width="360" height="42" rx="10" class="ft-res"/>
+<text x="180.0" y="38" class="ft-h hd">1 · Pre-training</text>
+<text x="180.0" y="94" class="ft-d big">trillions</text><text x="180.0" y="124" class="ft-d big">of tokens</text>
+<text x="180.0" y="154" class="ft-s it">web, books, code</text>
+<text x="180.0" y="214" class="ft-r ftb">→ base model: continues the text</text>
+<path d="M368 100 H412" class="lx-arr" marker-end="url(#ftm)"/>
+<rect x="420" y="0" width="360" height="172" rx="14" class="ft-st hot"/><path d="M434 0 H766 Q780 0 780 14 V56 H420 V14 Q420 0 434 0 Z" class="ft-band b2"/><rect x="420" y="186" width="360" height="42" rx="10" class="ft-res"/>
+<text x="600.0" y="38" class="ft-h hd">2 · Examples</text>
+<text x="600.0" y="94" class="ft-d big in">tens of thousands</text><text x="600.0" y="124" class="ft-d big in">of dialogues</text>
+<text x="600.0" y="154" class="ft-s it in">written by people</text>
+<text x="600.0" y="214" class="ft-r ftb">→ answers and stops</text>
+<path d="M788 100 H832" class="lx-arr" marker-end="url(#ftm)"/>
+<rect x="840" y="0" width="360" height="172" rx="14" class="ft-st soft"/><path d="M854 0 H1186 Q1200 0 1200 14 V56 H840 V14 Q840 0 854 0 Z" class="ft-band b3"/><rect x="840" y="186" width="360" height="42" rx="10" class="ft-res"/>
+<text x="1020.0" y="38" class="ft-h hd">3 · Preferences</text>
+<text x="1020.0" y="94" class="ft-d big">tens of thousands</text><text x="1020.0" y="124" class="ft-d big">of comparisons</text>
+<text x="1020.0" y="154" class="ft-s it">“A or B, which is better?”</text>
+<text x="1020.0" y="214" class="ft-r ftb">→ more helpful answers</text>
 <g class="fragment">
-<path d="M600.0 172 V214" class="ft-link"/>
-<g transform="translate(56 0)">
+<path d="M560 230 L524 288" class="ft-link" marker-end="url(#ftl)"/><path d="M640 230 L1047 288" class="ft-link" marker-end="url(#ftl)"/>
+<g transform="translate(56 30)">
 <text x="0" y="246" class="lx-n">an example of step 2</text>
 <rect x="0" y="262" width="352" height="46" rx="8" class="lx-chip p"/><text x="176.0" y="292" class="lx-tok p">Why doesn't the cat jump?</text>
 <rect x="358" y="262" width="220" height="46" rx="8" class="lx-chip sp"/><text x="468.0" y="292" class="lx-tok sp">&lt;|endofprompt|&gt;</text>
@@ -1916,6 +1935,180 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 
 ---
 
+<!-- .slide: class="real" -->
+## Who writes the examples?
+
+<svg class="ke" viewBox="-340 150 1492 560" role="img" aria-label="From Kenya on the map a cone opens towards three figures: 1.32 dollars an hour, 9 hours a day, 150-250 violent texts per shift; next to it a young Kenyan man at the computer, tired and troubled">
+<image href="img/kenya.jpg" x="0" y="0" width="1152" height="864"><title>The outline of Africa with Kenya highlighted and, next to it, a young Kenyan man, tired and troubled, at a computer in a crowded office</title></image>
+<polygon points="400,412 446,440 -20,500 -20,180" class="ke-cone"/>
+<rect x="-330" y="180" width="310" height="320" rx="14" class="ke-box"/>
+<text x="-305" y="216" class="ke-pl">Nairobi, Kenya</text>
+<text x="-305" y="272" class="ke-n">$1.32</text><text x="-305" y="298" class="ke-l">an hour</text>
+<text x="-305" y="352" class="ke-n">9 hours</text><text x="-305" y="378" class="ke-l">a day</text>
+<text x="-305" y="432" class="ke-n">150–250</text><text x="-305" y="458" class="ke-l">violent texts per shift</text>
+</svg>
+
+<p class="var-foot">To make ChatGPT “polite”.*</p>
+
+<p class="fn">* TIME (Billy Perrigo, January 2023): about 36 Sama workers for OpenAI, in 2021-2022, for the filter that detects toxic texts; $1.32-1.44 an hour after tax. Sama says the texts were 70 a day.</p>
+
+Note: Fine tuning and filters don't come from nowhere: there are people behind them. In 2021-2022 OpenAI worked with Sama, a San Francisco company with offices in Nairobi: about 36 people read and labeled texts describing violence and abuse, to build the filter that lets ChatGPT recognize toxic content. According to TIME's investigation (Billy Perrigo, January 2023, payslips and internal documents) they had to read between 150 and 250 texts in a nine-hour shift, for 1.32-1.44 dollars an hour after tax; some said they were left scarred. Sama says the texts were 70 a day. OpenAI confirmed the work. For InstructGPT, instead, the dialogue examples were written by 40 contractors, through Upwork and Scale AI. The same work now extends to robots: in India thousands of people film themselves with head cameras doing household chores, for about 3 dollars an hour (Al Jazeera, NPR, 2026).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## How fine tuning is done, in practice
+
+<p class="rm-q">The same loop as in question 1, with three differences.</p>
+
+<svg class="tr ftp" viewBox="0 0 1200 365" role="img" aria-label="The same loop as in question 1, with three differences.">
+<defs><marker id="ftq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
+<rect x="60" y="20" width="240" height="56" rx="10" class="tr-mod"/><text x="180" y="56" class="tr-t s">example</text>
+<path d="M304 48 H326" class="tr-l h" marker-end="url(#ftq)"/>
+<rect x="330" y="20" width="240" height="56" rx="10" class="tr-mod"/><text x="450" y="56" class="tr-t s">prediction</text>
+<path d="M574 48 H596" class="tr-l h" marker-end="url(#ftq)"/>
+<rect x="600" y="20" width="240" height="56" rx="10" class="tr-err"/><text x="720" y="56" class="tr-t s in">error</text>
+<path d="M844 48 H866" class="tr-l h" marker-end="url(#ftq)"/>
+<rect x="870" y="20" width="240" height="56" rx="10" class="tr-mod"/><text x="990" y="56" class="tr-t s">corrects the weights</text>
+<path d="M990 80 V104 H180 V82" class="tr-l h back" marker-end="url(#ftq)"/>
+<text x="585" y="126" class="tr-n h fx" text-anchor="middle">↺ the same loop</text>
+<rect x="0" y="160" width="380" height="200" rx="14" class="ft-st"/><path d="M14 160 H366 Q380 160 380 174 V206 H0 V174 Q0 160 14 160 Z" class="ft-band b2"/><text x="190" y="192" class="ft-h hd sm">1 · Error only on the answer</text>
+<rect x="410" y="160" width="380" height="200" rx="14" class="ft-st"/><path d="M424 160 H776 Q790 160 790 174 V206 H410 V174 Q410 160 424 160 Z" class="ft-band b2"/><text x="600" y="192" class="ft-h hd sm">2 · Small corrections*</text>
+<rect x="820" y="160" width="380" height="200" rx="14" class="ft-st"/><path d="M834 160 H1186 Q1200 160 1200 174 V206 H820 V174 Q820 160 834 160 Z" class="ft-band b2"/><text x="1010" y="192" class="ft-h hd sm">3 · Few passes</text>
+<rect x="20" y="240" width="160" height="50" rx="8" class="lx-chip p"/><text x="100" y="273" class="lx-tok p">prompt</text>
+<rect x="190" y="240" width="170" height="50" rx="8" class="lx-chip r"/><text x="275" y="273" class="lx-tok r">answer</text>
+<path d="M190 302 V312 H360 V302" class="lx-br r"/><text x="275" y="338" class="lx-bl r">error</text>
+<text x="430" y="252" class="ft-cl">pre-training</text><path d="M430 270 H740" class="ft-step"/><path d="M740 258 L770 270 L740 282 Z" class="ft-head"/>
+<text x="430" y="312" class="ft-cl">fine tuning</text><path d="M430 330 H452" class="ft-step"/><path d="M452 318 L482 330 L452 342 Z" class="ft-head"/>
+<text x="1010" y="262" class="ft-cl c">once over trillions of tokens</text><text x="1010" y="318" class="ft-cl c on">1-3 times over 13,000 examples</text>
+</svg>
+
+<p class="var-foot">It doesn't erase what it knows: it changes how it says it.</p>
+
+<p class="fn">* In open models the correction step (learning rate) of fine tuning is usually much smaller than in pre-training; the values depend on the model.</p>
+
+Note: Fine tuning is not a new training: it is the same loop as in question 1, forward, error, backward correcting the weights, resumed on the same weights. Three differences. One: the example is prompt plus answer, and the error counts only on the answer tokens, including the end token; the prompt is read but not corrected. Two: the corrections are small, the step (learning rate) is much lower, so the model doesn't forget what it knows. Three: little data, passed once, twice, three times. That is why 13,000 examples don't erase trillions of tokens: they move the weights very slightly, enough to change the shape of the answer, not the knowledge. Like an etiquette class for someone who has read a whole library: they learn to answer politely and to stop, the books remain.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Preferences
+
+<p class="rm-q">Among several answers, a person picks the best one.*</p>
+
+<svg class="pf" viewBox="0 0 1210 300" role="img" aria-label="Two prompts. The first, “Explain recursion”, has three answers A, B, C: a simple example, a formula, a joke; a person picks A. The second, “My cat isn't eating”, has three answers: advice and the vet, a confident diagnosis, “I don't know”; a person picks B">
+<rect x="90" y="0" width="420" height="50" rx="10" class="pf-p"/><text x="300" y="33" class="pf-pt">“Explain recursion.”</text>
+<path d="M300 50 C 300 80, 100 80, 100 108" class="pf-e on"/>
+<path d="M300 50 C 300 80, 300 80, 300 108" class="pf-e"/>
+<path d="M300 50 C 300 80, 500 80, 500 108" class="pf-e"/>
+<g class="pf-sheet">
+<path d="M205 110 H369 L395 136 V260 H205 Z" class="pf-pg"/>
+<path d="M369 110 V136 H395" class="pf-fold"/>
+<circle cx="229" cy="134" r="15" class="pf-dot"/><text x="229" y="141" class="pf-lt">B</text>
+<text x="300" y="180" class="pf-tx">a formula</text>
+<line x1="227" y1="228" x2="373" y2="228" class="pf-rl"/>
+<line x1="227" y1="242" x2="333" y2="242" class="pf-rl"/>
+<path d="M235 150 L365 240 M365 150 L235 240" class="pf-x"/>
+</g>
+<g class="pf-sheet">
+<path d="M405 110 H569 L595 136 V260 H405 Z" class="pf-pg"/>
+<path d="M569 110 V136 H595" class="pf-fold"/>
+<circle cx="429" cy="134" r="15" class="pf-dot"/><text x="429" y="141" class="pf-lt">C</text>
+<text x="500" y="180" class="pf-tx">a joke</text>
+<line x1="427" y1="228" x2="573" y2="228" class="pf-rl"/>
+<line x1="427" y1="242" x2="533" y2="242" class="pf-rl"/>
+<path d="M435 150 L565 240 M565 150 L435 240" class="pf-x"/>
+</g>
+<g class="pf-sheet on" transform="rotate(-4 100 185.0)">
+<path d="M5 110 H169 L195 136 V260 H5 Z" class="pf-pg"/>
+<path d="M169 110 V136 H195" class="pf-fold"/>
+<circle cx="29" cy="134" r="15" class="pf-dot"/><text x="29" y="141" class="pf-lt">A</text>
+<text x="100" y="180" class="pf-tx">a simple</text>
+<text x="100" y="208" class="pf-tx">example</text>
+<line x1="27" y1="228" x2="173" y2="228" class="pf-rl"/>
+<line x1="27" y1="242" x2="133" y2="242" class="pf-rl"/>
+</g>
+<g transform="rotate(-12 140 254)"><rect x="80" y="234" width="120" height="40" rx="6" class="pf-st"/><text x="140" y="262" class="pf-stt">✓ picked</text></g>
+<rect x="700" y="0" width="420" height="50" rx="10" class="pf-p"/><text x="910" y="33" class="pf-pt">“My cat isn't eating.”</text>
+<path d="M910 50 C 910 80, 710 80, 710 108" class="pf-e"/>
+<path d="M910 50 C 910 80, 910 80, 910 108" class="pf-e on"/>
+<path d="M910 50 C 910 80, 1110 80, 1110 108" class="pf-e"/>
+<g class="pf-sheet">
+<path d="M615 110 H779 L805 136 V260 H615 Z" class="pf-pg"/>
+<path d="M779 110 V136 H805" class="pf-fold"/>
+<circle cx="639" cy="134" r="15" class="pf-dot"/><text x="639" y="141" class="pf-lt">A</text>
+<text x="710" y="180" class="pf-tx">a confident</text>
+<text x="710" y="208" class="pf-tx">diagnosis</text>
+<line x1="637" y1="228" x2="783" y2="228" class="pf-rl"/>
+<line x1="637" y1="242" x2="743" y2="242" class="pf-rl"/>
+<path d="M645 150 L775 240 M775 150 L645 240" class="pf-x"/>
+</g>
+<g class="pf-sheet">
+<path d="M1015 110 H1179 L1205 136 V260 H1015 Z" class="pf-pg"/>
+<path d="M1179 110 V136 H1205" class="pf-fold"/>
+<circle cx="1039" cy="134" r="15" class="pf-dot"/><text x="1039" y="141" class="pf-lt">C</text>
+<text x="1110" y="180" class="pf-tx">“I don't know”</text>
+<line x1="1037" y1="228" x2="1183" y2="228" class="pf-rl"/>
+<line x1="1037" y1="242" x2="1143" y2="242" class="pf-rl"/>
+<path d="M1045 150 L1175 240 M1175 150 L1045 240" class="pf-x"/>
+</g>
+<g class="pf-sheet on" transform="rotate(-4 910 185.0)">
+<path d="M815 110 H979 L1005 136 V260 H815 Z" class="pf-pg"/>
+<path d="M979 110 V136 H1005" class="pf-fold"/>
+<circle cx="839" cy="134" r="15" class="pf-dot"/><text x="839" y="141" class="pf-lt">B</text>
+<text x="910" y="180" class="pf-tx">advice and</text>
+<text x="910" y="208" class="pf-tx">the vet</text>
+<line x1="837" y1="228" x2="983" y2="228" class="pf-rl"/>
+<line x1="837" y1="242" x2="943" y2="242" class="pf-rl"/>
+</g>
+<g transform="rotate(-12 950 254)"><rect x="890" y="234" width="120" height="40" rx="6" class="pf-st"/><text x="950" y="262" class="pf-stt">✓ picked</text></g>
+</svg>
+
+<p class="var-foot">The model learns to give the picked answers more often: same format, different taste.</p>
+
+<p class="fn">* Made-up example. In InstructGPT people ranked from 4 to 9 answers per prompt; RLHF (with a reward model) and DPO (directly on the preferences) are two ways of using the choices.</p>
+
+Note: The third phase teaches no new tokens: the format is already the one of the examples. For the same prompt the model generates several answers, and a person picks the best one, or ranks them. The model learns to give the picked kind of answer more often: clearer, more useful, more careful. Here two made-up prompts, three answers each: for recursion the simple example wins, for the cat answer B wins, the advice to see the vet, not the confident diagnosis.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Preferences: how they are used
+
+<p class="rm-q">Two ways to make the picked answers more likely.</p>
+
+<svg class="tr pfm" viewBox="0 0 1200 345" role="img" aria-label="Two ways to make the picked answers more likely.">
+<defs><marker id="pfq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill-h"/></marker></defs>
+<rect x="0" y="0" width="580" height="270" rx="14" class="ft-st rlhf"/><path d="M14 0 H566 Q580 0 580 14 V50 H0 V14 Q0 0 14 0 Z" class="ft-band rlhf"/><text x="290" y="35" class="ft-h hd">RLHF</text>
+<rect x="620" y="0" width="580" height="270" rx="14" class="ft-st dpo"/><path d="M634 0 H1186 Q1200 0 1200 14 V50 H620 V14 Q620 0 634 0 Z" class="ft-band dpo"/><text x="910" y="35" class="ft-h hd">DPO</text>
+<rect x="30" y="100" width="140" height="56" rx="10" class="tr-mod"/><text x="100" y="135" class="tr-t s">answer</text>
+<path d="M174 128 H214" class="tr-l h" marker-end="url(#pfq)"/>
+<rect x="220" y="86" width="150" height="84" rx="10" class="pf-judge"/><text x="295" y="135" class="tr-t s">⚖ judge</text>
+<text x="295" y="196" class="pf-sm">a model trained on people's votes</text>
+<path d="M374 128 H414" class="tr-l h" marker-end="url(#pfq)"/>
+<text x="490" y="122" class="pf-vote" text-anchor="middle">★★★★☆</text><text x="480" y="152" class="pf-sm sm2">high score → more likely</text>
+<rect x="650" y="90" width="190" height="56" rx="10" class="pf-good dpo"/><text x="745" y="125" class="tr-t s in">✓ picked</text><text x="870" y="125" class="pf-up">▲ more likely</text>
+<rect x="650" y="166" width="190" height="56" rx="10" class="pf-bad"/><text x="745" y="201" class="tr-t s">✗ discarded</text><text x="870" y="201" class="pf-down">▼ less likely</text>
+<text x="910" y="252" class="pf-sm">no judge</text>
+<rect x="200" y="290" width="800" height="50" rx="25" class="pf-brake"/><text x="600" y="322" class="pf-bt">🛑 for both, a brake: don't drift too far from the starting model</text>
+</svg>
+
+<p class="var-foot">Same goal: the answers people prefer become more likely.*</p>
+
+<p class="fn">* RLHF: InstructGPT (OpenAI, 2022). DPO: Rafailov et al. (2023), now widely used in open models too.</p>
+
+Note: Preferences are used in two ways. RLHF, the InstructGPT method: first a second model is trained, the judge (reward model), on the comparisons made by people, so it gives a higher score to the picked answers; then the main model generates answers, the judge scores them, and the weights are corrected to make the high-scoring ones more likely. DPO, since 2023: no judge; for each pair, picked and discarded, the weights are corrected directly, the picked one a bit more likely, the discarded one a bit less. Both have a brake: the model must not drift too far from how it was after the examples, otherwise it learns to please the judge instead of answering well.
+
+<!-- tags: all -->
+
+---
+
 <!-- .slide: class="example closing" data-section-end="2" -->
 ## Does an LLM answer questions?
 
@@ -1924,9 +2117,10 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 <p class="answer">It doesn't answer: it continues the text, and fine tuning teaches it to stop.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>From outside it's a black box: question and answer.</span></div>
-  <div class="tk"><b>2</b><span>Internally it continues the prompt, one token at a time.</span></div>
-  <div class="tk"><b>3</b><span>Fine tuning teaches it where the prompt ends and when to stop.</span></div>
+  <div class="tk"><b>1</b><span>There is no question: there is a text, and the model adds the next token.</span></div>
+  <div class="tk"><b>2</b><span>After pre-training it would go on forever.</span></div>
+  <div class="tk"><b>3</b><span>Fine tuning, with examples written by people, teaches it where the question ends and when to stop.</span></div>
+  <div class="tk"><b>4</b><span>Preferences, picked by people, make the better answers more likely.</span></div>
 </div>
 
 <div class="deep">
@@ -1934,9 +2128,14 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
   <ul>
     <li><a href="https://arxiv.org/abs/2203.02155" target="_blank">Ouyang et al. · InstructGPT, “Training language models to follow instructions with human feedback” (2022)</a></li>
     <li><a href="https://arxiv.org/abs/2305.18290" target="_blank">Rafailov et al. · “Direct Preference Optimization” (DPO, 2023)</a></li>
+    <li><a href="https://huggingface.co/blog/rlhf" target="_blank">Hugging Face · “Illustrating Reinforcement Learning from Human Feedback” (RLHF, 2022)</a></li>
     <li><a href="https://github.com/openai/openai-python/blob/release-v0.28.0/chatml.md" target="_blank">OpenAI · ChatML, the special tokens of the chat format</a></li>
+    <li><a href="https://time.com/6247678/openai-chatgpt-kenya-workers/" target="_blank">TIME · the workers in Kenya behind ChatGPT's filter (2023)</a></li>
+    <li><a href="https://www.aljazeera.com/gallery/2026/6/11/photos-indias-workers-are-training-ai-robots-to-take-their-jobs" target="_blank">Al Jazeera · India's workers training robots (2026)</a></li>
   </ul>
 </div>
+
+Note: The answer to take home: the model doesn't receive a question, it receives a text and adds the next token, as in any sentence. Right after pre-training it would go on forever, one question after another. Fine tuning, the same weight-correcting loop with few examples written by people and small steps, teaches it the tokens that mark where the question ends and where to stop; it doesn't erase what it knows, it changes how it says it. Preferences, picked by people (RLHF with a judge, DPO directly on the pairs), make the answers we prefer more likely. Behind all this there is human work, often poorly paid. In the box: InstructGPT, DPO, an illustrated guide to RLHF, the ChatML format and the two investigations on the work.
 
 <!-- tags: all -->
 

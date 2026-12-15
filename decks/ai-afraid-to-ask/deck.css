@@ -303,8 +303,8 @@
 .reveal .ft-d { fill: var(--text); font-size: 21px; font-weight: 700; text-anchor: middle; }
 .reveal .ft-s { fill: var(--muted); font-size: 19px; text-anchor: middle; }
 .reveal .ft-r { fill: var(--accent-2); font-size: 20px; font-weight: 700; text-anchor: middle; }
-.reveal .ft-h.in, .reveal .ft-d.in, .reveal .ft-s.in, .reveal .ft-r.in { fill: var(--bg); }
-.reveal .ft-link { stroke: var(--accent-2); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.reveal .ft-d.in, .reveal .ft-s.in { fill: var(--bg); }
+.reveal .ft-link { fill: none; stroke: var(--accent-2); stroke-width: 2.5; stroke-dasharray: 6 4; }
 .reveal svg.lx.cx { max-width: 880px; }  /* «Continua il testo»: viewBox stretto sul disegno, così è centrato */
 .reveal svg.lx.cw { max-width: 1120px; margin-top: 0.3em; }  /* «Context window» e «Compattazione»: la barra del contesto */
 .reveal .cw-frame { fill: none; stroke: var(--accent-2); stroke-width: 3; }
@@ -322,10 +322,8 @@
 .reveal .cw-spin { transform-box: fill-box; transform-origin: center; animation: cw-spin 1s linear infinite; }
 @keyframes cw-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .reveal .cw-spin { animation: none; } }
-/* «Fine tuning» (la fine del prompt): il modello base che non si ferma finisce nel chip «∞», rosso (--mark: l'errore);
+/* «Pre-addestramento» e «Fine tuning»: la scritta rossa (--mark: l'errore) sotto l'∞ (.lx-inf) del modello che non si ferma;
    sotto i token speciali la loro funzione («qui finisce la domanda», «qui si ferma») */
-.reveal .lx-chip.inf { fill: var(--mark); stroke: var(--mark); }
-.reveal .lx-tok.inf { fill: var(--bg); font-weight: 800; font-size: 28px; }
 .reveal .lx-n.bad { fill: var(--mark); font-weight: 700; }
 .reveal .lx-lab { fill: var(--text); font-size: 17px; font-weight: 700; text-anchor: middle; }
 /* Chiusura di ogni domanda, stessa struttura per tutte (su indicazione dell'autore): il titolo, poi una colonna di
@@ -1117,3 +1115,71 @@
 .reveal .nwp.one.mood.mood-bubble { position: absolute; left: 50%; top: -40px; transform: translateX(-50%); width: 640px; margin: 0; }
 .reveal .nwp.one.mood.mood-bubble .nw { padding: 0.4em 1.1em 0.5em; border: 3px solid var(--muted); border-radius: 14px; background: var(--node); font-size: 0.8em; }
 .reveal .nwp.one.mood.mood-bubble .nw-row { margin: 0.25em 0; }
+.reveal svg.lx.big { max-width: 1240px; margin: 1em auto 0.6em; } .reveal svg.lx.big .lx-tok { font-size: 24px; }  /* «Pre-addestramento» e «Fine tuning»: una riga per pagina, più grande */
+/* «Pre-addestramento»: le domande che si ripetono una sotto l'altra, sempre più tenui, e l'infinito grande e rosso */
+.reveal svg.lx.tall { max-width: 900px; margin: 0.4em auto 0; }
+.reveal svg.lx.tall .lx-tok { font-size: 24px; }
+.reveal .lx-chip.fade, .reveal .lx-tok.fade { opacity: 0.55; }
+.reveal .lx-dots { fill: var(--muted); font-size: 40px; font-weight: 700; }
+.reveal .lx-inf { fill: var(--mark); font-size: 170px; font-weight: 800; }
+/* «Come si fa il fine tuning»: il nome della fase in una fascia in alto, più grande (richiesta dell'autore) */
+.reveal .ft-band.b1 { fill: var(--muted); }
+.reveal .ft-band.b2 { fill: color-mix(in srgb, var(--accent-2) 65%, var(--text)); }
+.reveal .ft-band.b3 { fill: var(--accent-2); }
+.reveal .ft-h.hd { fill: var(--bg); font-size: 28px; }
+.reveal .ft-d.big { font-size: 26px; font-weight: 800; }
+.reveal .ft-s.it { font-style: italic; }
+.reveal .ft-r.ftb { fill: var(--accent-2); font-size: 21px; font-weight: 800; }  /* il risultato sotto il box, staccato, in un riquadro tratteggiato */
+.reveal .ft-res { fill: var(--bg); stroke: var(--accent-2); stroke-width: 2.5; stroke-dasharray: 7 5; }
+/* «Preferenze»: due prompt, tre risposte come fogli di carta (angolo piegato, righe); la scelta inclinata, bordo ottanio
+   e timbro verde «✓ scelta»; le scartate sbiadite, con una X rossa a matita */
+.reveal svg.pf { display: block; width: 100%; max-width: 1180px; margin: 0.6em auto 0.2em; overflow: visible; }
+.reveal .pf-p { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.reveal .pf-pt { font: 700 22px ui-monospace, monospace; fill: var(--text); text-anchor: middle; }
+.reveal .pf-e { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.reveal .pf-e.on { stroke: var(--accent-2); stroke-width: 4; stroke-dasharray: none; }
+.reveal .pf-pg { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
+.reveal .pf-fold { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.reveal .pf-dot { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.reveal .pf-lt { font: 800 18px var(--r-heading-font); fill: var(--muted); text-anchor: middle; }
+.reveal .pf-tx { font: 700 21px var(--r-main-font); fill: var(--text); text-anchor: middle; }
+.reveal .pf-rl { stroke: var(--muted); stroke-width: 2; opacity: 0.35; }
+.reveal .pf-sheet:not(.on) { opacity: 0.6; }
+.reveal .pf-x { fill: none; stroke: var(--mark); stroke-width: 3; stroke-linecap: round; opacity: 0.7; }
+.reveal .pf-sheet.on .pf-pg { stroke: var(--accent-2); stroke-width: 4; }
+.reveal .pf-sheet.on .pf-dot { fill: var(--accent-2); stroke: var(--accent-2); }
+.reveal .pf-sheet.on .pf-lt { fill: var(--bg); }
+.reveal .pf-st { fill: var(--bg); stroke: var(--ok); stroke-width: 3; }
+.reveal .pf-stt { font: 800 20px var(--r-main-font); fill: var(--ok); text-anchor: middle; }
+/* «Chi scrive gli esempi»: l'immagine (img/kenya.jpg, Gemini) e, dal Kenya sulla mappa, un cono verso tre dati */
+.reveal svg.ke { display: block; width: 100%; max-width: 1150px; margin: 0.2em auto 0; }
+.reveal .ke-cone { fill: color-mix(in srgb, var(--mark) 16%, transparent); }
+.reveal .ke-box { fill: var(--bg); stroke: var(--mark); stroke-width: 4; }
+.reveal .ke-pl { font: 700 20px var(--r-main-font); fill: var(--muted); }
+.reveal .ke-n { font: 800 54px var(--r-heading-font); fill: var(--mark); }
+.reveal .ke-l { font: 700 21px var(--r-main-font); fill: var(--text); }
+/* «Come si fa il fine tuning, in pratica»: il ciclo della domanda 1 in miniatura e tre differenze */
+.reveal svg.tr.ftp, .reveal svg.tr.pfm { max-width: 1180px; margin: 0.5em auto 0.2em; }
+.reveal .ft-h.hd.sm { font-size: 22px; }
+.reveal .ft-cl { font: 700 20px var(--r-main-font); fill: var(--text); }
+.reveal .ft-cl.c { text-anchor: middle; fill: var(--muted); }
+.reveal .ft-cl.c.on { fill: var(--accent-2); font-weight: 800; }
+.reveal .ft-step { fill: none; stroke: var(--muted); stroke-width: 8; }
+/* «Preferenze: come si usano»: RLHF (risposta → giudice → voto) e DPO (scelta più probabile, scartata meno); il freno */
+.reveal .pf-judge { fill: var(--bg); stroke: var(--accent-2); stroke-width: 3; }
+.reveal .pf-sm { font: 600 15px var(--r-main-font); fill: var(--muted); text-anchor: middle; }
+.reveal .pf-vote { font: 700 24px var(--r-main-font); fill: var(--accent-2); }
+.reveal .pf-good { fill: var(--accent-2); }
+.reveal .pf-bad { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.reveal .pf-up { font: 800 20px var(--r-main-font); fill: var(--ok); }
+.reveal .pf-down { font: 800 20px var(--r-main-font); fill: var(--mark); }
+.reveal .pf-brake { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.reveal .pf-bt { font: 700 20px var(--r-main-font); fill: var(--text); text-anchor: middle; }
+.reveal .ft-head { fill: var(--muted); }
+/* «Preferenze: come si usano»: DPO in magenta, per staccarlo da RLHF (ottanio) */
+.reveal .ft-band.dpo { fill: var(--magenta); }
+.reveal .ft-st.dpo { stroke: var(--magenta); }
+.reveal .pf-good.dpo { fill: var(--magenta); }
+.reveal .ft-band.rlhf { fill: var(--accent-2); }
+.reveal .ft-st.rlhf { stroke: var(--accent-2); }
+.reveal .pf-sm.sm2 { font-size: 13px; }
