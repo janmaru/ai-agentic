@@ -2164,23 +2164,25 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 
 <p class="rm-q">On its own, the model generates text: it estimates the arithmetic.</p>
 
-<svg class="ma" viewBox="0 0 1160 250" role="img" aria-label="Two rows. “2 + 2 = ?” goes into the LLM, which answers 4: right, it has seen it countless times in training. “48731 × 9267 = ?” goes into the LLM, which answers 451,583,977: wrong, it has never seen it and estimates it">
+<svg class="ma" viewBox="0 0 1200 310" role="img" aria-label="Two rows. “2 + 2 = ?” goes into the LLM, which answers 4: right, it has seen it countless times in training. “48731 × 9267 = ?” goes into the LLM, which answers 451,583,977: wrong, it has never seen it and estimates it">
 <defs><marker id="ma1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ma-f"/></marker></defs>
+<rect x="0" y="0" width="1200" height="120" rx="16" class="ma-row good"/>
 <rect x="20" y="20" width="290" height="80" rx="14" class="ma-in"/><text x="165" y="68" class="ma-m">2 + 2 = ?</text>
 <path d="M318 60 H372" class="ma-l" marker-end="url(#ma1)"/>
 <rect x="380" y="20" width="150" height="80" rx="14" class="ma-llm"/><text x="455" y="69" class="ma-t">LLM</text>
 <path d="M538 60 H592" class="ma-l" marker-end="url(#ma1)"/>
-<rect x="600" y="20" width="210" height="80" rx="14" class="ma-out"/><text x="705" y="68" class="ma-m">4</text>
+<rect x="600" y="20" width="210" height="80" rx="14" class="ma-out good"/><text x="705" y="68" class="ma-m">4</text>
 <text x="835" y="54" class="ma-v ok">✓ right</text><text x="835" y="82" class="ma-n">seen countless times in training</text>
-<rect x="20" y="150" width="290" height="80" rx="14" class="ma-in"/><text x="165" y="198" class="ma-m">48731 × 9267 = ?</text>
-<path d="M318 190 H372" class="ma-l" marker-end="url(#ma1)"/>
-<rect x="380" y="150" width="150" height="80" rx="14" class="ma-llm"/><text x="455" y="199" class="ma-t">LLM</text>
-<path d="M538 190 H592" class="ma-l" marker-end="url(#ma1)"/>
-<rect x="600" y="150" width="210" height="80" rx="14" class="ma-out"/><text x="705" y="198" class="ma-m">451,583,977*</text>
-<text x="835" y="184" class="ma-v ko">✗ wrong</text><text x="835" y="212" class="ma-n">never seen: it estimates it, digit by digit</text>
+<rect x="0" y="180" width="1200" height="120" rx="16" class="ma-row bad"/>
+<rect x="20" y="200" width="290" height="80" rx="14" class="ma-in"/><text x="165" y="248" class="ma-m">48731 × 9267 = ?</text>
+<path d="M318 240 H372" class="ma-l" marker-end="url(#ma1)"/>
+<rect x="380" y="200" width="150" height="80" rx="14" class="ma-llm"/><text x="455" y="249" class="ma-t">LLM</text>
+<path d="M538 240 H592" class="ma-l" marker-end="url(#ma1)"/>
+<rect x="600" y="200" width="210" height="80" rx="14" class="ma-out bad"/><text x="705" y="248" class="ma-m">451,583,977*</text>
+<text x="835" y="234" class="ma-v ko">✗ wrong</text><text x="835" y="262" class="ma-n">never seen: start and end right,</text><text x="835" y="284" class="ma-n">the middle made up</text>
 </svg>
 
-<p class="fn">* Example wrong answer. The right one is 451,590,177.</p>
+<p class="fn">* Example wrong answer. The right one is 451,590,177. With reasoning on it often gets there, writing out the steps.</p>
 
 <!-- tags: all -->
 
@@ -2245,11 +2247,11 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 ---
 
 <!-- .slide: class="real" -->
-## From LLM to agent
+## From LLM to Agent
 
 <p class="rm-q">An agent is a software system, not a smarter model.</p>
 
-<div class="ad"><div class="ad-card hot"><b>LLM</b><span>generates one token at a time and, thanks to fine tuning, can ask for a tool</span></div><div class="ad-plus">+</div><div class="ad-card loop"><b>Control loop</b><span>runs the model's requests and sends the result back, until it answers</span></div><div class="ad-plus">+</div><div class="ad-card tools"><b>Tools</b><span>deterministic programs: calculator, web search, code</span></div></div>
+<div class="ad"><div class="ad-card hot"><b>LLM</b><span>generates <strong>one token at a time</strong> and, thanks to <strong>fine tuning</strong>, can <strong>ask for a tool</strong></span></div><div class="ad-plus">+</div><div class="ad-card loop"><b>Control loop</b><span><strong>runs</strong> the model's requests and <strong>sends the result back</strong> into the context, <strong>until it answers</strong></span></div><div class="ad-plus">+</div><div class="ad-card tools"><b>Tools</b><span>ordinary programs: <strong>calculator</strong>, <strong>web search</strong>, <strong>code</strong></span></div></div>
 
 <!-- tags: all -->
 
@@ -2263,9 +2265,10 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 <p class="answer">Not on its own: it estimates. With a tool, yes: it asks, and a program computes.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>The model doesn't compute: it generates the most plausible number.</span></div>
-  <div class="tk"><b>2</b><span>Fine tuning teaches it to stop and ask for a tool.</span></div>
-  <div class="tk"><b>3</b><span>LLM + loop + tools = an agent.</span></div>
+  <div class="tk"><b>1</b><span>On its own it generates the number as text: for a calculation never seen, start and end right, the middle made up.</span></div>
+  <div class="tk"><b>2</b><span>Fine tuning teaches it to stop and ask for a tool, with special tokens.</span></div>
+  <div class="tk"><b>3</b><span>A program does the computation and sends the result back.</span></div>
+  <div class="tk"><b>4</b><span>LLM + control loop + tools = an agent: a software system, not a smarter model.</span></div>
 </div>
 
 <div class="deep">
@@ -2274,8 +2277,12 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
     <li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">Anthropic · “Building effective agents” (2024)</a></li>
     <li><a href="https://arxiv.org/abs/2302.04761" target="_blank">Schick et al. · “Toolformer” (2023)</a></li>
     <li><a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview" target="_blank">Anthropic · “Tool use” documentation</a></li>
+    <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank">Anthropic · “Tracing the thoughts of a large language model”: how it does arithmetic (2025)</a></li>
+    <li><a href="https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_1/" target="_blank">Meta · Llama 3.1, the special tokens for tools</a></li>
   </ul>
 </div>
+
+Note: The answer to take home: on its own an LLM doesn't compute, it generates the number like any text; for a calculation never seen it usually gets the start and the end right and makes up the middle (Anthropic's research shows two internal paths, one approximate and one precise on the last digits). Fine tuning teaches it to stop and ask for a tool with special tokens (in Llama 3.1 <|python_tag|> and <|eom_id|>); a program does the calculation and the result goes back into the context. LLM, control loop and tools together are an agent: a software system, not a smarter model. With reasoning on, recent models often reach the result on their own, writing out the steps. In the box: Anthropic on agents, Toolformer, the tool-use documentation, the research on arithmetic and the Llama 3.1 format.
 
 <!-- tags: all -->
 
@@ -2290,10 +2297,10 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 
 <div class="quotes">
   <div class="qt c0">“It thinks in English, then translates.”</div>
-  <div class="qt c3">“It answers worse in Italian.”</div>
+  <div class="qt c3">“It thinks in Italian, the language of the dolce stil novo.”</div>
 </div>
 
-Note: Two answers that go around on LinkedIn: the model thinks in English and translates, so it does worse in Italian. Ask the audience: who believes it? In the following pages we take them apart.
+Note: Two opposite answers: the model thinks in English and then translates (the speaker says into what), or it thinks in Italian, the language of the dolce stil novo. Ask the audience: who believes the first, who the second? In the following pages we take both apart.
 
 <!-- tags: all -->
 

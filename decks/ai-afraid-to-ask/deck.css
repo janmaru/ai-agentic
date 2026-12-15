@@ -364,17 +364,22 @@
 .reveal .ma-l.h { stroke: var(--accent-2); }
 .reveal .ma-f { fill: var(--muted); }
 .reveal .ma-fh { fill: var(--accent-2); }
-/* «Da LLM ad agente»: la definizione di Agentic AI (LLM + ciclo di controllo + strumenti) in tre carte; l'LLM ottanio
-   pieno, le altre neutre */
+/* «Da LLM ad Agente»: la definizione di Agentic AI (LLM + ciclo di controllo + strumenti) in tre carte con il nome in
+   una fascia: LLM ottanio, ciclo verde, strumenti nel colore del testo e tratteggiati */
 .reveal .ad { display: flex; align-items: stretch; gap: 0.5em; max-width: 1150px; margin: 0.8em auto 0; font-size: 0.66em; line-height: 1.35; }
-.reveal .ad-card { flex: 1; display: flex; flex-direction: column; gap: 0.5em; padding: 0.9em 1em; border: 3px solid var(--muted); border-radius: 16px; background: var(--bg); text-align: center; }
-.reveal .ad-card b { font-size: 1.15em; color: var(--accent-2); }
-.reveal .ad-card.hot { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
-.reveal .ad-card.hot b { color: var(--bg); }
-.reveal .ad-card.loop { background: var(--ok-soft); border-color: var(--ok); }  /* il ciclo: il terzo colore della palette (regola comune) */
-.reveal .ad-card.loop b { color: var(--ok); }
-.reveal .ad-card.tools { background: var(--surface); border-style: dashed; }  /* gli strumenti: come il programma di «Agency», tratteggiati */
-.reveal .ad-card.tools b { color: var(--text); }
+.reveal .ad-card { flex: 1; display: flex; flex-direction: column; border: 3px solid var(--muted); border-radius: 16px; background: var(--bg); text-align: center; overflow: hidden; }
+/* il nome in una fascia in alto, il testo sotto ben staccato (richiesta dell'autore) */
+.reveal .ad-card b { display: block; padding: 0.45em 0.6em; font-size: 1.15em; background: var(--muted); color: var(--bg); }
+.reveal .ad-card span { flex: 1; padding: 0.8em 1em 1em; }  /* il fondo riempie tutta la carta, anche quando il testo è più corto */
+.reveal .ad-card.hot { border-color: var(--accent-2); }
+.reveal .ad-card.hot b { background: var(--accent-2); }
+.reveal .ad-card.hot span { background: var(--accent-2-soft); }
+.reveal .ad-card.loop { border-color: var(--ok); }  /* il ciclo: il terzo colore della palette (regola comune) */
+.reveal .ad-card.loop b { background: var(--ok); }
+.reveal .ad-card.loop span { background: var(--ok-soft); }
+.reveal .ad-card.tools { border-style: dashed; }  /* gli strumenti: come il programma di «Agency», tratteggiati */
+.reveal .ad-card.tools b { background: var(--text); }
+.reveal .ad-card.tools span { background: var(--surface); }
 .reveal .ad-plus { align-self: center; font-size: 2.2em; font-weight: 700; color: var(--muted); }
 .reveal .ma-img { mix-blend-mode: multiply; }  /* «Agency»: l'utente generato con Gemini, fondo bianco che sparisce */
 .reveal .ma-t.sm { font-size: 21px; }
@@ -1183,3 +1188,10 @@
 .reveal .ft-band.rlhf { fill: var(--accent-2); }
 .reveal .ft-st.rlhf { stroke: var(--accent-2); }
 .reveal .pf-sm.sm2 { font-size: 13px; }
+/* «Senza strumenti»: le due operazioni staccate, ognuna in una fascia del suo esito (verde giusto, rosso sbagliato) */
+.reveal .ma-row.good { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2; }
+.reveal .ma-row.bad { fill: color-mix(in srgb, var(--mark) 10%, var(--bg)); stroke: var(--mark); stroke-width: 2; }
+.reveal .ma-out.good { stroke: var(--ok); stroke-width: 3.5; }
+.reveal .ma-out.bad { stroke: var(--mark); stroke-width: 3.5; }
+.reveal .ad-card span strong { font-weight: 800; color: var(--text); }  /* le parole chiave nella descrizione */
+.reveal svg.ma .ma-row ~ .ma-llm { fill: color-mix(in srgb, var(--accent-2) 18%, var(--bg)); }  /* «Senza strumenti»: l'LLM opaco, stesso colore sulle due fasce */

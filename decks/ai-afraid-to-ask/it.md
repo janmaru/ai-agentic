@@ -2162,23 +2162,25 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 
 <p class="rm-q">Da solo, il modello genera testo: i conti li stima.</p>
 
-<svg class="ma" viewBox="0 0 1160 250" role="img" aria-label="Due righe. «2 + 2 = ?» entra nell'LLM, che risponde 4: giusto, l'ha visto infinite volte nell'addestramento. «48731 × 9267 = ?» entra nell'LLM, che risponde 451.583.977: sbagliato, non l'ha mai visto e lo stima">
+<svg class="ma" viewBox="0 0 1200 310" role="img" aria-label="Due righe. «2 + 2 = ?» entra nell'LLM, che risponde 4: giusto, l'ha visto infinite volte nell'addestramento. «48731 × 9267 = ?» entra nell'LLM, che risponde 451.583.977: sbagliato, non l'ha mai visto e lo stima">
 <defs><marker id="ma1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ma-f"/></marker></defs>
+<rect x="0" y="0" width="1200" height="120" rx="16" class="ma-row good"/>
 <rect x="20" y="20" width="290" height="80" rx="14" class="ma-in"/><text x="165" y="68" class="ma-m">2 + 2 = ?</text>
 <path d="M318 60 H372" class="ma-l" marker-end="url(#ma1)"/>
 <rect x="380" y="20" width="150" height="80" rx="14" class="ma-llm"/><text x="455" y="69" class="ma-t">LLM</text>
 <path d="M538 60 H592" class="ma-l" marker-end="url(#ma1)"/>
-<rect x="600" y="20" width="210" height="80" rx="14" class="ma-out"/><text x="705" y="68" class="ma-m">4</text>
+<rect x="600" y="20" width="210" height="80" rx="14" class="ma-out good"/><text x="705" y="68" class="ma-m">4</text>
 <text x="835" y="54" class="ma-v ok">✓ giusto</text><text x="835" y="82" class="ma-n">visto infinite volte nell'addestramento</text>
-<rect x="20" y="150" width="290" height="80" rx="14" class="ma-in"/><text x="165" y="198" class="ma-m">48731 × 9267 = ?</text>
-<path d="M318 190 H372" class="ma-l" marker-end="url(#ma1)"/>
-<rect x="380" y="150" width="150" height="80" rx="14" class="ma-llm"/><text x="455" y="199" class="ma-t">LLM</text>
-<path d="M538 190 H592" class="ma-l" marker-end="url(#ma1)"/>
-<rect x="600" y="150" width="210" height="80" rx="14" class="ma-out"/><text x="705" y="198" class="ma-m">451.583.977*</text>
-<text x="835" y="184" class="ma-v ko">✗ sbagliato</text><text x="835" y="212" class="ma-n">mai visto: lo stima, cifra per cifra</text>
+<rect x="0" y="180" width="1200" height="120" rx="16" class="ma-row bad"/>
+<rect x="20" y="200" width="290" height="80" rx="14" class="ma-in"/><text x="165" y="248" class="ma-m">48731 × 9267 = ?</text>
+<path d="M318 240 H372" class="ma-l" marker-end="url(#ma1)"/>
+<rect x="380" y="200" width="150" height="80" rx="14" class="ma-llm"/><text x="455" y="249" class="ma-t">LLM</text>
+<path d="M538 240 H592" class="ma-l" marker-end="url(#ma1)"/>
+<rect x="600" y="200" width="210" height="80" rx="14" class="ma-out bad"/><text x="705" y="248" class="ma-m">451.583.977*</text>
+<text x="835" y="234" class="ma-v ko">✗ sbagliato</text><text x="835" y="262" class="ma-n">mai visto: inizio e fine giusti,</text><text x="835" y="284" class="ma-n">il mezzo inventato</text>
 </svg>
 
-<p class="fn">* Risposta sbagliata di esempio. Quella giusta è 451.590.177.</p>
+<p class="fn">* Risposta sbagliata di esempio. Quella giusta è 451.590.177. Con il ragionamento acceso spesso ci arriva, scrivendo i passaggi.</p>
 
 <!-- tags: all -->
 
@@ -2243,11 +2245,11 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 ---
 
 <!-- .slide: class="real" -->
-## Da LLM ad agente
+## Da LLM ad Agente
 
 <p class="rm-q">Un agente è un sistema software, non un modello più intelligente.</p>
 
-<div class="ad"><div class="ad-card hot"><b>LLM</b><span>genera un token alla volta e, grazie al fine tuning, sa chiedere uno strumento</span></div><div class="ad-plus">+</div><div class="ad-card loop"><b>Ciclo di controllo</b><span>esegue le richieste del modello e gli rimanda il risultato, finché non risponde</span></div><div class="ad-plus">+</div><div class="ad-card tools"><b>Strumenti</b><span>programmi deterministici: calcolatrice, ricerca web, codice</span></div></div>
+<div class="ad"><div class="ad-card hot"><b>LLM</b><span>genera <strong>un token alla volta</strong> e, grazie al <strong>fine tuning</strong>, sa <strong>chiedere uno strumento</strong></span></div><div class="ad-plus">+</div><div class="ad-card loop"><b>Ciclo di controllo</b><span><strong>esegue</strong> le richieste del modello e gli <strong>rimanda il risultato</strong> nel contesto, <strong>finché non risponde</strong></span></div><div class="ad-plus">+</div><div class="ad-card tools"><b>Strumenti</b><span>programmi normali: <strong>calcolatrice</strong>, <strong>ricerca web</strong>, <strong>codice</strong></span></div></div>
 
 <!-- tags: all -->
 
@@ -2261,9 +2263,10 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 <p class="answer">Da solo no: stima. Con uno strumento sì: lo chiede, e un programma calcola.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>Il modello non calcola: genera il numero più plausibile.</span></div>
-  <div class="tk"><b>2</b><span>Il fine tuning gli insegna a fermarsi e chiedere uno strumento.</span></div>
-  <div class="tk"><b>3</b><span>LLM + ciclo + strumenti = un agente.</span></div>
+  <div class="tk"><b>1</b><span>Da solo genera il numero come testo: per un conto mai visto, inizio e fine giusti, il mezzo inventato.</span></div>
+  <div class="tk"><b>2</b><span>Il fine tuning gli insegna a fermarsi e a chiedere uno strumento, con token speciali.</span></div>
+  <div class="tk"><b>3</b><span>Un programma esegue il calcolo e gli rimanda il risultato.</span></div>
+  <div class="tk"><b>4</b><span>LLM + ciclo di controllo + strumenti = un agente: un sistema software, non un modello più intelligente.</span></div>
 </div>
 
 <div class="deep">
@@ -2272,8 +2275,12 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
     <li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">Anthropic · «Building effective agents» (2024)</a></li>
     <li><a href="https://arxiv.org/abs/2302.04761" target="_blank">Schick et al. · «Toolformer» (2023)</a></li>
     <li><a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview" target="_blank">Anthropic · documentazione «Tool use»</a></li>
+    <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank">Anthropic · «Tracing the thoughts of a large language model»: come fa i conti (2025)</a></li>
+    <li><a href="https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_1/" target="_blank">Meta · Llama 3.1, i token speciali per gli strumenti</a></li>
   </ul>
 </div>
+
+Note: La risposta da portare a casa: da solo un LLM non calcola, genera il numero come qualsiasi testo; per un conto mai visto azzecca di solito l'inizio e la fine e inventa il mezzo (le ricerche di Anthropic mostrano due strade interne, una approssimativa e una precisa sulle ultime cifre). Il fine tuning gli insegna a fermarsi e chiedere uno strumento con token speciali (in Llama 3.1 <|python_tag|> e <|eom_id|>); un programma fa il conto e il risultato torna nel contesto. LLM, ciclo di controllo e strumenti insieme sono un agente: un sistema software, non un modello più intelligente. Con il ragionamento acceso, i modelli recenti spesso arrivano al risultato anche da soli, scrivendo i passaggi. Nel box: Anthropic sugli agenti, Toolformer, la documentazione sugli strumenti, la ricerca sui conti e il formato di Llama 3.1.
 
 <!-- tags: all -->
 
@@ -2288,10 +2295,10 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 
 <div class="quotes">
   <div class="qt c0">«Pensa in inglese, poi traduce.»</div>
-  <div class="qt c3">«In italiano risponde peggio.»</div>
+  <div class="qt c3">«Pensa in italiano, la lingua del dolce stil novo.»</div>
 </div>
 
-Note: Due risposte che circolano su LinkedIn: il modello pensa in inglese e traduce, e quindi in italiano rende meno. Chiedere al pubblico: chi lo pensa? Nelle pagine che seguono le smontiamo.
+Note: Due risposte opposte: il modello pensa in inglese e poi traduce (in cosa lo dice il relatore), oppure pensa in italiano, la lingua del dolce stil novo. Chiedere al pubblico: chi pensa la prima, chi la seconda? Nelle pagine che seguono le smontiamo tutte e due.
 
 <!-- tags: all -->
 
