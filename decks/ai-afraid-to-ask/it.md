@@ -1854,7 +1854,7 @@ Note: Il modello del ciclo della domanda 1, appena finito il pre-addestramento: 
 <!-- .slide: class="real" -->
 ## Fine tuning
 
-<p class="rm-q">Completa il primo: il modello impara dove fermarsi.</p>
+<p class="rm-q">Dopo il pre-addestramento: il modello impara dove fermarsi.</p>
 
 <svg class="lx big" viewBox="0 0 1390 150" role="img" aria-label="Dopo il fine tuning il prompt finisce con il token speciale &lt;|endofprompt|&gt;, qui finisce la domanda; il modello risponde «Forse è stanco.» e si ferma con &lt;|endoftext|&gt;">
 <defs><marker id="lx2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker></defs>
@@ -1934,7 +1934,7 @@ Note: Il modello del ciclo della domanda 1, appena finito il pre-addestramento: 
 ---
 
 <!-- .slide: class="real" -->
-## Chi scrive gli esempi?
+## Chi pulisce i dati?
 
 <svg class="ke" viewBox="-340 150 1492 560" role="img" aria-label="Dal Kenya sulla mappa si apre un cono verso tre dati: 1,32 dollari l'ora, 9 ore al giorno, 150-250 testi violenti a turno; accanto un giovane keniota davanti al computer, stanco e turbato">
 <image href="img/kenya.jpg" x="0" y="0" width="1152" height="864"><title>La sagoma dell'Africa con il Kenya in evidenza e, accanto, un giovane keniota stanco e turbato davanti a un computer, in un ufficio affollato</title></image>

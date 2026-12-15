@@ -1856,7 +1856,7 @@ Note: The model from the loop in question 1, right after pre-training: it has le
 <!-- .slide: class="real" -->
 ## Fine tuning
 
-<p class="rm-q">It completes the first: the model learns where to stop.</p>
+<p class="rm-q">After pre-training: the model learns where to stop.</p>
 
 <svg class="lx big" viewBox="0 0 1403 150" role="img" aria-label="After fine tuning the prompt ends with the special token &lt;|endofprompt|&gt;, where the question ends; the model answers “Maybe it's tired.” and stops with &lt;|endoftext|&gt;">
 <defs><marker id="lx2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lx-fill"/></marker></defs>
@@ -1936,7 +1936,7 @@ Note: The model from the loop in question 1, right after pre-training: it has le
 ---
 
 <!-- .slide: class="real" -->
-## Who writes the examples?
+## Who cleans the data?
 
 <svg class="ke" viewBox="-340 150 1492 560" role="img" aria-label="From Kenya on the map a cone opens towards three figures: 1.32 dollars an hour, 9 hours a day, 150-250 violent texts per shift; next to it a young Kenyan man at the computer, tired and troubled">
 <image href="img/kenya.jpg" x="0" y="0" width="1152" height="864"><title>The outline of Africa with Kenya highlighted and, next to it, a young Kenyan man, tired and troubled, at a computer in a crowded office</title></image>

@@ -1151,7 +1151,7 @@
 .reveal .pf-sheet.on .pf-lt { fill: var(--bg); }
 .reveal .pf-st { fill: var(--bg); stroke: var(--ok); stroke-width: 3; }
 .reveal .pf-stt { font: 800 20px var(--r-main-font); fill: var(--ok); text-anchor: middle; }
-/* «Chi scrive gli esempi»: l'immagine (img/kenya.jpg, Gemini) e, dal Kenya sulla mappa, un cono verso tre dati */
+/* «Chi pulisce i dati?»: l'immagine (img/kenya.jpg, Gemini) e, dal Kenya sulla mappa, un cono verso tre dati */
 .reveal svg.ke { display: block; width: 100%; max-width: 1150px; margin: 0.2em auto 0; }
 .reveal .ke-cone { fill: color-mix(in srgb, var(--mark) 16%, transparent); }
 .reveal .ke-box { fill: var(--bg); stroke: var(--mark); stroke-width: 4; }
