@@ -794,7 +794,7 @@
    alto, come la matrice di «Transformer»), una bordata ambra = la matrice della pagina prima; sotto la rete feed-forward */
 .reveal svg.lyr { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0.2em auto 0; }
 .reveal .lyr-ff { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
-.reveal .lyr-io { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 3; }  /* ingresso e uscita in verde, come «Deep learning» e «LLM» */
+.reveal .lyr-io { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }  /* ingresso e uscita su fondo bianco, come il prompt di «LLM (in azione)»: sul verde il testo non si leggeva (autore) */
 .reveal .lyr-l { fill: var(--text); stroke: var(--text); stroke-width: 2.5; }  /* layer nascosti scuri, come il transformer di «LLM» */
 .reveal .lyr-l.z { stroke: var(--meta); stroke-width: 5; }
 .reveal .lyr-t { font: 600 20px var(--r-main-font); fill: var(--text); }
@@ -862,7 +862,7 @@
 /* «LLM», versione compatta: a sinistra i token della frase (chip, l'esempio), al centro il modello dall'alto in basso
    (vettori, transformer chiuso e scuro, punteggi) in una cornice ottanio, a destra le barre delle probabilità
    (stanco piena); la freccia sotto riporta «stanco» al testo */
-.reveal svg.lc2 { display: block; width: 100%; max-width: 1060px; height: auto; margin: 0.3em auto 0; }
+.reveal svg.lc2 { display: block; width: 100%; max-width: 1060px; height: auto; max-height: 470px; margin: 0.1em auto 0; }  /* con il prompt in alto è più alto: non oltre 470 px, la nota resta in pagina */
 .reveal .lc2-chip { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2; }
 .reveal .lc2-w { font: 700 19px ui-monospace, monospace; fill: var(--text); }
 .reveal .lc2-m { fill: var(--node); stroke: var(--accent-2); stroke-width: 3; }
@@ -902,8 +902,7 @@
 /* «Transformer»: la riga di «gatto» segnata in ambra tratteggiato e un cono ambra tenue verso il riquadro del softmax (più piccolo) */
 .reveal .sm-rowmark { fill: none; stroke: var(--meta); stroke-width: 2.5; stroke-dasharray: 6 4; }
 .reveal .sm-cone { fill: color-mix(in srgb, var(--meta) 16%, transparent); }
-.reveal .lyr-cap { font: 700 13px var(--r-main-font); fill: var(--ok); }
-.reveal .lyr-cap.h { fill: var(--muted); font-size: 15px; }
+.reveal .lyr-cap { font: 700 15px var(--r-main-font); fill: var(--muted); }
 .reveal .lyr-br { stroke: var(--muted); stroke-width: 2; fill: none; }
 .reveal .sm-box ~ .att-side { font-size: 20px; }  /* le due righe sotto il softmax, più grandi nel riquadro rimpicciolito */
 /* «Context window»: a sinistra un terminale scuro (nessun prodotto: «contesto del modello») con la barra del contesto
@@ -952,12 +951,11 @@
 .reveal svg.cw.cmp .cw-thr { stroke-width: 5; }
 .reveal .cmp-br { fill: none; stroke: var(--muted); stroke-width: 2; }
 .reveal .cmp-max { font: 800 20px var(--r-main-font); fill: var(--muted); }  /* la graffa lunga quanto la barra: il massimo, 1M token */
-.reveal .fn b.acc { color: var(--accent-2); }  /* un dato da far notare nella nota («un vettore di 384 numeri») */
 
 /* «LLM (addestramento)», seconda pagina: un layer con le sue head, dentro una head le tre matrici W (grigio = casuali, come in «Embedding»),
    la matrice di attenzione in ambra tratteggiato (regola: l'attenzione è ambra) perché nasce solo dal testo */
-.reveal svg.wq { width: 1150px; max-width: 100%; height: auto; margin: 0.3em auto 0; display: block; }
-.reveal .wq-layer { fill: var(--accent-2); }
+.reveal svg.wq { width: 1150px; max-width: 100%; height: auto; margin: 0.3em auto 0; display: block; overflow: visible; }
+.reveal .wq-layer { fill: var(--text); }  /* scuro, non ottanio: l'ottanio pieno è la carta «altri pesi» */
 .reveal .wq-lt { font: 700 21px ui-monospace, monospace; fill: var(--bg); }
 .reveal .wq-x { font: 700 22px var(--r-main-font); fill: var(--muted); }
 .reveal .wq-z { stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
@@ -1046,3 +1044,90 @@
 .reveal .tr-l.back { stroke-width: 3.5; }
 .reveal .tr-br { fill: none; stroke: var(--accent-2); stroke-width: 2; }
 .reveal svg.tr.loop .tr-m.big { font-size: 26px; }
+/* la matrice di attenzione non è ancora il momento: una carta con il punto interrogativo appoggiata sull'angolo */
+.reveal .wq-card { fill: var(--meta); stroke: var(--meta); stroke-width: 3; }
+.reveal .wq-q { font: 800 44px var(--r-heading-font); fill: var(--bg); }
+/* «Prestare attenzione»: la carta della pagina prima, poi la frase con l'inciso (grigio, con la graffa «si salta») e
+   l'arco ambra da «stanco» a «gatto»; la frase in monospazio, così le posizioni dell'arco sono calcolabili */
+.reveal svg.att0 { display: block; width: 100%; max-width: 1150px; margin: 0.6em auto 0.2em; overflow: visible; }
+.reveal .at-s { font-family: ui-monospace, monospace; font-size: 29px; font-weight: 700; fill: var(--text); }
+.reveal .at-s .at-k { fill: var(--meta); font-weight: 700; }
+.reveal .at-s .at-i { fill: var(--muted); opacity: 0.75; }
+.reveal .at-arc { fill: none; stroke: var(--meta); stroke-width: 3.5; }
+.reveal .at-ah { fill: var(--meta); }
+.reveal .at-l { font: 700 20px var(--r-main-font); fill: var(--meta); }
+.reveal .at-br { fill: none; stroke: var(--muted); stroke-width: 2; }
+.reveal .at-il { font: 700 17px var(--r-main-font); fill: var(--muted); }
+.reveal .at-at { font: 700 19px var(--r-main-font); fill: var(--meta); }
+/* «LLM (addestramento)», preparazione: sotto il vettore «altri pesi» tratteggiato con la carta «?» ottanio piena
+   (le matrici W della pagina dopo; la carta ambra è invece l'attenzione) */
+.reveal .cut3 svg.tv-more { width: 170px; height: auto; overflow: visible; margin-top: 0.3em; }  /* la carta sul lato sinistro del riquadro: non copre la riga sopra */
+.reveal .tv-mbox { fill: none; stroke: var(--accent-2); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.reveal .tv-mt { font: 700 19px var(--r-main-font); fill: var(--accent-2); }
+.reveal .tv-card { fill: var(--accent-2); }
+.reveal .tv-q { font: 800 49px var(--r-heading-font); fill: var(--bg); }  /* tutte le carte «?» della stessa misura sulla slide (circa 48 × 67 px) */
+.reveal .wq-more { font: 800 21px var(--r-main-font); fill: var(--accent-2); paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }  /* «altri pesi»: la carta ottanio della pagina prima, sul riquadro dello zoom */
+/* «Embedding (fine addestramento)»: gatto e micio, i due vicini, nello stesso colore (blu, senza significato) nel
+   chip, nella striscia e nel punto dello spazio dei significati */
+.reveal .eb-c.near, .reveal .eb-p.near { fill: var(--blue); }
+.reveal .eb-tok.near { stroke: var(--blue); }
+/* «Un altro transformer»: il modello della demo (MiniLM, encoder tipo BERT) accanto all'LLM; a sinistra
+   l'addestramento (parole nascoste guardando prima e dopo, matrice piena contro triangolare; frasi vicine), a destra
+   cosa succede al testo della demo (riusa tr-* del ciclo dell'addestramento) */
+.reveal .mn-box { fill: var(--node); stroke: var(--muted); stroke-width: 2; }
+.reveal .mn-h { font: 800 21px var(--r-main-font); fill: var(--accent-2); }
+.reveal .mn-s { font: 800 19px var(--r-main-font); fill: var(--text); }
+.reveal .mn-n { font: 600 16px var(--r-main-font); fill: var(--muted); }
+.reveal .mn-n.h { fill: var(--accent-2); font-weight: 700; }
+.reveal .mn-a { font: 800 20px var(--r-main-font); fill: var(--accent-2); }
+.reveal .mn-b { font: 700 17px var(--r-main-font); fill: var(--text); text-anchor: middle; }
+.reveal .mn-chip { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
+.reveal .mn-chip.q { stroke: var(--accent-2); stroke-width: 3; stroke-dasharray: 6 4; }
+.reveal .mn-cell { fill: var(--meta); }  /* l'attenzione è ambra (regola del deck) */
+.reveal .mn-cell.dim { opacity: 0.55; }
+.reveal svg.tr.mini .tr-m.xs2 { font-size: 15px; }
+/* La carta blu «?» del modello della demo: appoggiata sul nome del modello in «Cercare per significato», sciolta in
+   «Un altro transformer» accanto a «MiniLM*» (le altre carte: ottanio «altri pesi», ambra «attenzione») */
+.reveal .q-ov { position: absolute; left: 0; top: 0; width: 400px; height: 260px; pointer-events: none; z-index: 5; overflow: visible; }  /* «che cos'è?» con la carta blu, vicino al titolo, e una freccia verso il modello */
+.reveal .qov-box { fill: var(--bg); stroke: var(--blue); stroke-width: 3; stroke-dasharray: 8 5; }
+.reveal .qov-t { font: 700 19px var(--r-main-font); fill: var(--blue); }
+.reveal .qov-card { fill: var(--blue); }
+.reveal .qov-q { font: 800 42px var(--r-heading-font); fill: var(--bg); }
+.reveal .qov-ar { fill: none; stroke: var(--blue); stroke-width: 3; }
+.reveal .qov-ah { fill: var(--blue); }
+.reveal .lc2-chip.more { stroke-dasharray: 5 4; }  /* «…»: il prompt continua */
+.reveal .lc2-q { font: 800 52px var(--r-heading-font); fill: var(--bg); }  /* la carta ambra «?» sullo zoom dell'attenzione: stessa misura delle altre (lo SVG è ridotto)  */
+/* «Ogni token costa»: tre manometri (arco ottanio fino al valore, lancetta scura, scala grigia); la goccia per
+   l'acqua; sul terzo il segno tratteggiato del 2030 */
+.reveal svg.gg { display: block; width: 100%; max-width: 1150px; margin: 0.4em auto 0.2em; overflow: visible; }
+.reveal .gg-bg { fill: none; stroke: var(--surface); stroke-width: 22; }
+.reveal .gg-on { fill: none; stroke: var(--accent-2); stroke-width: 22; }
+.reveal .gg-tick { stroke: var(--muted); stroke-width: 2.5; }
+.reveal .gg-needle { stroke: var(--text); stroke-width: 6; stroke-linecap: round; }
+.reveal .gg-hub { fill: var(--text); }
+.reveal .gg-lim { font: 600 15px var(--r-main-font); fill: var(--muted); }
+.reveal .gg-big { font: 800 40px var(--r-heading-font); fill: var(--accent-2); }
+.reveal .gg-u { font-size: 24px; }
+.reveal .gg-cap { font: 600 19px var(--r-main-font); fill: var(--text); }
+.reveal .gg-mark { stroke: var(--text); stroke-width: 3; stroke-dasharray: 5 4; }
+.reveal .gg-ml { font: 700 16px var(--r-main-font); fill: var(--text); }
+.reveal .gg-drop { fill: var(--blue); }
+.reveal .gg-dl { font: 700 17px var(--r-main-font); fill: var(--blue); }
+/* «Layer e head (in azione)»: la frase in ingresso in evidenza, la parola scelta in uscita ottanio in grassetto, come
+   in «LLM (in azione)» */
+.reveal .lyr-t.lyr-in { font-size: 24px; font-weight: 800; }
+.reveal .lyr-win { fill: var(--accent-2); font-weight: 900; font-size: 1.25em; }
+/* sopra i manometri: i loghi di Gemini e ChatGPT (Simple Icons, come in «I token misurano il costo?») e una fabbrica
+   con il camino che fuma per i data center, a un colore */
+.reveal .gg-ic { fill: var(--text); }
+.reveal .gg-win { fill: var(--bg); }
+.reveal .gg-smoke { fill: var(--muted); opacity: 0.6; }
+.reveal .gg-sea { fill: color-mix(in srgb, var(--blue) 14%, var(--bg)); }  /* sotto i manometri il «mare»: l'acqua che raffredda i data center */
+/* un colore per manometro (icona, arco e numero), gli stessi tre di «Large Language Model»: blu, ottanio, magenta,
+   senza significato */
+.reveal svg.gg .gg-c1 .gg-ic, .reveal svg.gg .gg-big.gg-c1 { fill: var(--blue); } .reveal svg.gg .gg-on.gg-c1 { stroke: var(--blue); }
+.reveal svg.gg .gg-c2 .gg-ic, .reveal svg.gg .gg-big.gg-c2 { fill: var(--accent-2); } .reveal svg.gg .gg-on.gg-c2 { stroke: var(--accent-2); }
+.reveal svg.gg .gg-c3 .gg-ic, .reveal svg.gg .gg-big.gg-c3 { fill: var(--magenta); } .reveal svg.gg .gg-on.gg-c3 { stroke: var(--magenta); }
+.reveal .tr-l.mn-arc { stroke: var(--meta); stroke-width: 3; }
+.reveal .mn-ah { fill: var(--meta); }
+.reveal .att-qc { font: 800 49px var(--r-heading-font); fill: var(--bg); }  /* la carta ambra «?» si ripete sulla matrice di attenzione */

@@ -43,7 +43,7 @@
 
 <p class="fn tip">💡 E l'output? È protetto dal diritto d'autore solo se è frutto del tuo lavoro intellettuale (legge italiana 132/2025).</p>
 
-Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pagine seguenti smontano. «È un ladro di parole»: le cause sul copyright (Bartz contro Anthropic, accordo da 1,5 miliardi per i libri scaricati da biblioteche pirata; Kadrey contro Meta, fair use) riguardano da dove vengono i dati; il testo dell'addestramento corregge i pesi, e di norma non ne resta una copia (pagina «Addestramento»), ma i testi molto ripetuti si possono memorizzare (GEMA contro OpenAI, Monaco 2025: testi di canzoni). «È l'Algoritmo che decide tutto»: come se qualcuno avesse scritto le regole; le trova la macchina negli esempi (pagina «Machine learning»). «È un motore di ricerca»: diversi utenti si aspettano accesso al web e memoria (WildChat, 11.429 conversazioni); un LLM fa una cosa sola, prevede il token successivo (pagine «LLM in uso (inferenza)» e «L'LLM in una slide»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
+Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pagine seguenti smontano. «È un ladro di parole»: le cause sul copyright (Bartz contro Anthropic, accordo da 1,5 miliardi per i libri scaricati da biblioteche pirata; Kadrey contro Meta, fair use) riguardano da dove vengono i dati; il testo dell'addestramento corregge i pesi, e di norma non ne resta una copia (pagina «Addestramento»), ma i testi molto ripetuti si possono memorizzare (GEMA contro OpenAI, Monaco 2025: testi di canzoni). «È l'Algoritmo che decide tutto»: come se qualcuno avesse scritto le regole; le trova la macchina negli esempi (pagina «Machine learning»). «È un motore di ricerca»: diversi utenti si aspettano accesso al web e memoria (WildChat, 11.429 conversazioni); un LLM fa una cosa sola, prevede il token successivo (pagine «LLM (in azione)» e «L'LLM in una slide»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
 
 <!-- tags: all -->
 
@@ -504,6 +504,7 @@ Note: Prima di vedere come si addestra e come si usa, la sigla. Large: grande pe
 <text x="334" y="84" class="tv-l">8.192</text><text x="334" y="108" class="tv-l">numeri</text>
 </svg>
     <div class="c3-pc"><span>all'inizio i pesi sono casuali</span></div>
+    <svg class="tv-more" viewBox="0 0 200 84" role="img" aria-label="Altri pesi, ancora da scoprire: una carta con il punto interrogativo"><rect x="4" y="22" width="186" height="56" rx="8" class="tv-mbox"/><text x="104" y="57" text-anchor="middle" class="tv-mt">altri pesi</text><g transform="rotate(-12 4 50)"><rect x="-24" y="10" width="56" height="79" rx="7" class="tv-card"/><text x="4" y="67" text-anchor="middle" class="tv-q">?</text></g></svg>
   </div>
 </div>
 
@@ -535,7 +536,7 @@ Note: Primo passo dell'addestramento. Prima di cominciare si decidono tre cose. 
 
 <p class="rm-q">In ogni head, tre matrici di pesi casuali: W<sub>Q</sub>, W<sub>K</sub>, W<sub>V</sub>.</p>
 
-<svg class="wq" viewBox="0 0 1200 390" role="img" aria-label="Il layer 1 con le sue 64 head (head 1, 2, 3, …, 64), e così per 80 layer; dentro la head 1 la matrice W_Q disegnata come rete: 8.192 numeri del vettore del token collegati ai 128 della query, ogni linea è un peso (una evidenziata, 0,8); la stessa rete in tabella è la griglia W_Q, con la stessa cella evidenziata; accanto W_K e W_V, uguali, per la key e il value; pesi casuali in grigio. Con un testo producono la matrice di attenzione, in ambra tratteggiato: non si salva, nasce dal testo">
+<svg class="wq" viewBox="0 0 1200 420" role="img" aria-label="Il layer 1 con le sue 64 head (head 1, 2, 3, …, 64), e così per 80 layer; dentro la head 1 la matrice W_Q disegnata come rete: 8.192 numeri del vettore del token collegati ai 128 della query, ogni linea è un peso (una evidenziata, 0,8); la stessa rete in tabella è la griglia W_Q, con la stessa cella evidenziata; accanto W_K e W_V, uguali, per la key e il value; pesi casuali in grigio. Con un testo producono la matrice di attenzione, in ambra tratteggiato: non si salva, nasce dal testo">
 <defs><marker id="wq-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="wq-ah"/></marker></defs>
 <rect x="0" y="4" width="160" height="50" rx="10" class="wq-layer"/><text x="80" y="37" text-anchor="middle" class="wq-lt">layer 1</text>
 <rect x="200" y="4" width="112" height="50" rx="10" class="eb-tok"/><text x="256" y="37" text-anchor="middle" class="eb-w">head 1</text>
@@ -546,6 +547,7 @@ Note: Primo passo dell'addestramento. Prima di cominciare si decidono tre cose. 
 <text x="850" y="37" class="wq-x">… × 80 layer</text>
 <path d="M200 54 L60 96 M312 54 L860 96" class="wq-z"/>
 <rect x="60" y="96" width="800" height="290" rx="14" class="wq-zone"/>
+<g transform="rotate(-12 60 382)"><rect x="35" y="347" width="50" height="70" rx="6" class="tv-card"/><text x="60" y="396" text-anchor="middle" class="wq-q">?</text></g><text x="96" y="410" class="wq-more">altri pesi</text>
 <text x="160" y="134" text-anchor="middle" class="wq-cl">vettore del token</text>
 <text x="330" y="134" text-anchor="middle" class="wq-cl">query</text>
 <line x1="160" y1="165" x2="330" y2="175" class="nn-edge"/>
@@ -672,16 +674,54 @@ Note: Primo passo dell'addestramento. Prima di cominciare si decidono tre cose. 
 <path d="M872 240 H962" class="wq-ar" marker-end="url(#wq-a)"/>
 <text x="917" y="226" text-anchor="middle" class="wq-ql">+ un testo</text>
 <rect x="975" y="165" width="150" height="150" rx="8" class="wq-att"/>
+<g transform="rotate(-12 978 168)"><rect x="953" y="133" width="50" height="70" rx="6" class="wq-card"/><text x="978" y="182" text-anchor="middle" class="wq-q">?</text></g>
 <text x="1050" y="236" text-anchor="middle" class="wq-at">matrice di</text>
 <text x="1050" y="262" text-anchor="middle" class="wq-at">attenzione</text>
 <text x="1050" y="350" text-anchor="middle" class="wq-as">non si salva: nasce dal testo</text>
 </svg>
 
-<p class="var-foot">Si salvano le matrici, non l'attenzione.</p>
+<p class="var-foot">Si salvano le matrici W, uguali per ogni testo; non l'attenzione, che cambia a ogni frase.</p>
 
 <p class="fn">* Llama 3 70B: <b>80 layer × 64 head = 5.120 head</b>; <b>8.192 / 64 = 128</b>. In Llama 3 le head <b>condividono K e V</b> a <b>gruppi di 8</b>.</p>
 
-Note: Sempre il primo passo: prima di partire. Dentro ogni layer ci sono 64 head, e ogni head ha tre matrici di pesi: W_Q, W_K, W_V. Ognuna trasforma il vettore di un token (8.192 numeri) in un vettore più corto, di 128 numeri (8.192 diviso 64 head): la query, la key e il value. All'inizio i numeri delle tre matrici sono casuali, come tutti gli altri pesi. La matrice di attenzione invece qui non c'è: nasce solo quando passa un testo, dalle query e dalle key dei suoi token, e cambia con ogni frase. Per questo l'addestramento salva le matrici W, non l'attenzione. 80 layer per 64 head fanno 5.120 head, ognuna con le sue tre matrici.
+Note: Sempre il primo passo: prima di partire. Dentro ogni layer ci sono 64 head, e ogni head ha tre matrici di pesi: W_Q, W_K, W_V. Ognuna trasforma il vettore di un token (8.192 numeri) in un vettore più corto, di 128 numeri (8.192 diviso 64 head): la query, la key e il value. All'inizio i numeri delle tre matrici sono casuali, come tutti gli altri pesi. La matrice di attenzione invece qui non c'è: nasce solo quando passa un testo, dalle query e dalle key dei suoi token, e cambia con ogni frase. Per questo l'addestramento salva le matrici W, non l'attenzione. 80 layer per 64 head fanno 5.120 head, ognuna con le sue tre matrici. A voce, sulla carta con il punto interrogativo: anche noi, quando costruiamo una frase con un inciso, per continuare dobbiamo tener conto di quello che è stato detto prima, del soggetto, del predicato, del complemento. «Il gatto, visto dal vicino, non salta perché è stanco»: per dire «stanco» bisogna ricordarsi del gatto, saltando l'inciso. È il lavoro della matrice di attenzione, che si vedrà con il transformer.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Prestare attenzione
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
+
+<svg class="att0" viewBox="0 0 1200 370" role="img" aria-label="La frase «Il gatto, visto dal vicino, non salta perché è stanco»: un arco ambra va da «stanco» a «gatto», saltando l'inciso in grigio. In alto la carta con il punto interrogativo della pagina prima">
+<defs><marker id="at-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="at-ah"/></marker></defs>
+<rect x="1030" y="6" width="130" height="120" rx="8" class="wq-att"/><text x="1095" y="62" text-anchor="middle" class="at-at">matrice di</text><text x="1095" y="86" text-anchor="middle" class="at-at">attenzione</text>
+<g transform="rotate(-12 1032 2)"><rect x="1007" y="-33" width="50" height="70" rx="6" class="wq-card"/><text x="1032" y="16" text-anchor="middle" class="wq-q">?</text></g>
+<text x="1095" y="150" text-anchor="middle" class="wq-as">nasce dal testo</text>
+<g transform="translate(0,70)"><path d="M1010 176 C 1010 60, 233 60, 233 172" class="at-arc" marker-end="url(#at-a)"/>
+<text x="622" y="76" text-anchor="middle" class="at-l">«stanco» guarda «gatto»</text>
+<text x="120" y="210" class="at-s" xml:space="preserve"><tspan>«Il </tspan><tspan class="at-k">gatto</tspan><tspan class="at-i">, visto dal vicino,</tspan><tspan> non salta perché è </tspan><tspan class="at-k">stanco</tspan><tspan>»</tspan></text>
+<path d="M294 228 V236 H591 V228" class="at-br"/>
+<text x="443" y="264" text-anchor="middle" class="at-il">l'inciso: si salta</text>
+</g>
+</svg>
+
+<p class="var-foot">Analisi logica: soggetto, predicato, complemento.</p>
+
+Note: Una parentesi prima del ciclo di addestramento: la carta con il punto interrogativo della pagina prima. Anche noi, quando costruiamo una frase con un inciso, per continuare dobbiamo tener conto di quello che è stato detto prima: il soggetto, il predicato, il complemento. Per dire «stanco» bisogna ricordarsi che si parla del gatto, saltando tutto l'inciso: il vicino non c'entra. La matrice di attenzione fa questo, per ogni token: decide quanto guardare ognuno dei token prima. Qui solo l'idea; i numeri e la matrice vera arrivano con il transformer.
 
 <!-- tags: all -->
 
@@ -776,29 +816,29 @@ Note: Secondo passo dell'addestramento: il ciclo. Andata: il testo entra, ogni t
 <text x="524" y="68" class="eb-more">…</text>
 <text x="160" y="99" class="eb-h">↓ addestramento</text>
 <path d="M160 140 V132 H518 V140" class="eb-br"/><text x="339" y="125" text-anchor="middle" class="eb-wl">ogni numero è un peso, salvato nel modello</text>
-<rect x="0" y="163" width="110" height="40" rx="10" class="eb-tok"/><text x="55" y="190" text-anchor="middle" class="eb-w">gatto</text><text x="124" y="191" class="eb-ar">→</text>
-<rect x="160" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.76"/>
+<rect x="0" y="163" width="110" height="40" rx="10" class="eb-tok near"/><text x="55" y="190" text-anchor="middle" class="eb-w">gatto</text><text x="124" y="191" class="eb-ar">→</text>
+<rect x="160" y="168" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.76"/>
 <text x="183.0" y="161" text-anchor="middle" class="eb-cn">0,37</text>
-<rect x="212" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.14"/>
+<rect x="212" y="168" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.14"/>
 <text x="235.0" y="161" text-anchor="middle" class="eb-cn">−1,24</text>
-<rect x="264" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.93"/>
+<rect x="264" y="168" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.93"/>
 <text x="287.0" y="161" text-anchor="middle" class="eb-cn">0,82</text>
-<rect x="316" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.67"/>
-<rect x="368" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.39"/>
-<rect x="420" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.96"/>
-<rect x="472" y="168" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.54"/>
+<rect x="316" y="168" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.67"/>
+<rect x="368" y="168" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.39"/>
+<rect x="420" y="168" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.96"/>
+<rect x="472" y="168" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.54"/>
 <text x="524" y="190" class="eb-more">…</text>
-<rect x="0" y="221" width="110" height="40" rx="10" class="eb-tok"/><text x="55" y="248" text-anchor="middle" class="eb-w">micio</text><text x="124" y="249" class="eb-ar">→</text>
-<rect x="160" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.75"/>
+<rect x="0" y="221" width="110" height="40" rx="10" class="eb-tok near"/><text x="55" y="248" text-anchor="middle" class="eb-w">micio</text><text x="124" y="249" class="eb-ar">→</text>
+<rect x="160" y="226" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.75"/>
 <text x="183.0" y="219" text-anchor="middle" class="eb-cn">0,35</text>
-<rect x="212" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.20"/>
+<rect x="212" y="226" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.20"/>
 <text x="235.0" y="219" text-anchor="middle" class="eb-cn">−1,10</text>
-<rect x="264" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.92"/>
+<rect x="264" y="226" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.92"/>
 <text x="287.0" y="219" text-anchor="middle" class="eb-cn">0,79</text>
-<rect x="316" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.69"/>
-<rect x="368" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.41"/>
-<rect x="420" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.94"/>
-<rect x="472" y="226" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.52"/>
+<rect x="316" y="226" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.69"/>
+<rect x="368" y="226" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.41"/>
+<rect x="420" y="226" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.94"/>
+<rect x="472" y="226" width="46" height="30" rx="5" class="eb-c near" fill-opacity="0.52"/>
 <text x="524" y="248" class="eb-more">…</text>
 <rect x="0" y="279" width="110" height="40" rx="10" class="eb-tok far"/><text x="55" y="306" text-anchor="middle" class="eb-w">fattura</text><text x="124" y="307" class="eb-ar">→</text>
 <rect x="160" y="284" width="46" height="30" rx="5" class="eb-c" fill-opacity="0.27"/>
@@ -816,8 +856,8 @@ Note: Secondo passo dell'addestramento: il ciclo. Andata: il testo entra, ogni t
 <ellipse cx="706" cy="188" rx="136" ry="86" class="eb-cl"/><ellipse cx="918" cy="280" rx="92" ry="40" class="eb-cl lt"/>
 <path d="M645 165 L705 215 L768 160 Z" class="eb-near"/><line x1="880" y1="265" x2="935" y2="290" class="eb-near"/>
 <text x="852" y="196" text-anchor="start" class="eb-nl">vicini</text>
-<circle cx="645" cy="165" r="8" class="eb-p"/><text x="645" y="149" text-anchor="middle" class="eb-pl">gatto</text>
-<circle cx="705" cy="215" r="8" class="eb-p"/><text x="705" y="245" text-anchor="middle" class="eb-pl">micio</text>
+<circle cx="645" cy="165" r="8" class="eb-p near"/><text x="645" y="149" text-anchor="middle" class="eb-pl">gatto</text>
+<circle cx="705" cy="215" r="8" class="eb-p near"/><text x="705" y="245" text-anchor="middle" class="eb-pl">micio</text>
 <circle cx="768" cy="160" r="8" class="eb-p"/><text x="768" y="144" text-anchor="middle" class="eb-pl">cane</text>
 <circle cx="880" cy="265" r="8" class="eb-p"/><text x="894" y="255" text-anchor="start" class="eb-pl">stanco</text>
 <circle cx="935" cy="290" r="8" class="eb-p"/><text x="949" y="280" text-anchor="start" class="eb-pl">pigro</text>
@@ -855,6 +895,8 @@ Note: Il modello ha una tabella: una riga per ogni token del vocabolario, e in o
 
 <p class="rm-q">Testi vicini, non lettere uguali: una parola, una frase, un paragrafo.</p>
 
+<div class="q-ovw"><svg class="q-ov" viewBox="0 0 400 260" aria-hidden="true"><defs><marker id="qov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qov-ah"/></marker></defs><path d="M170 106 C 70 130, 40 200, 108 232" class="qov-ar" marker-end="url(#qov)"/><rect x="166" y="66" width="146" height="38" rx="8" class="qov-box"/><text x="204" y="92" class="qov-t">che cos'è?</text><g transform="rotate(-12 166 66)"><rect x="142" y="33" width="48" height="67" rx="6" class="qov-card"/><text x="166" y="80" text-anchor="middle" class="qov-q">?</text></g></svg></div>
+
 <div class="sem" data-repo="Xenova/paraphrase-multilingual-MiniLM-L12-v2" data-dtype="q8" data-mb="118" data-name="MiniLM multilingue*">
   <span class="sem-q">macchina</span>
   <span class="sem-doc">Le polveri sottili superano i limiti in molte città del nord.</span>
@@ -867,9 +909,7 @@ Note: Il modello ha una tabella: una riga per ogni token del vocabolario, e in o
   <span class="sem-doc">La pioggia pulisce l'aria, ma solo per poche ore.</span>
 </div>
 
-<p class="fn tip">💡 Il vettore di un testo è la media dei vettori dei suoi token, dopo i layer; dentro l'LLM resta un vettore per <b>token</b>.</p>
-
-<p class="fn">* Modello di embedding già addestrato (paraphrase-multilingual-MiniLM-L12-v2, circa 118 MB): <b class="acc">un vettore di 384 numeri</b> per frase, vicinanza misurata con il coseno. Nessun addestramento nel browser: solo il calcolo dei vettori.</p>
+<p class="fn">* Modello di embedding già addestrato: paraphrase-multilingual-MiniLM-L12-v2, circa <b>118 MB</b>.</p>
 
 Note: Un esempio pratico dell'embedding appena visto. Il testo è un articolo sull'inquinamento in otto frasi, e non contiene mai «macchina» né «auto». La ricerca per parola (in SQL, WHERE frase LIKE '%macchina%') non trova niente: cerca solo quelle lettere. La ricerca per significato trasforma ogni frase e la query in un vettore, con un modello di embedding già addestrato che gira nel browser, e ordina le frasi per vicinanza: in cima il traffico dei veicoli diesel e i mezzi più vecchi. È così che funzionano i database vettoriali (pgvector, il tipo VECTOR di SQL Server 2025 e Azure SQL, Qdrant…) e il RAG. Qui il modello dà un vettore per frase, non per token. Premere «Scarica modello» prima della presentazione (circa 118 MB, poi resta nella cache del browser). Da provare anche: «aria pulita», «industria», «pedalare». Attenzione: la ricerca semantica dà sempre una classifica, anche quando nessuna frase è pertinente.
 
@@ -877,8 +917,170 @@ Note: Un esempio pratico dell'embedding appena visto. Il testo è un articolo su
 
 ---
 
+<!-- .slide: class="example real" -->
+## Un altro transformer
+
+<div class="ex-corner"><span>Demo</span></div>
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Le parole sono importanti!»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e on"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t on">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
+</svg>
+
+<div class="q-ovw"><svg class="q-ov" viewBox="0 0 400 260" aria-hidden="true"><defs><marker id="qov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="qov-ah"/></marker><marker id="mna" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="mn-ah"/></marker></defs><path d="M250 100 C 254 110, 254 116, 252 126" class="qov-ar" marker-end="url(#qov)"/><rect x="166" y="60" width="146" height="38" rx="8" class="qov-box"/><text x="204" y="86" class="qov-t">che cos'è?</text><g transform="rotate(-12 166 60)"><rect x="142" y="27" width="48" height="67" rx="6" class="qov-card"/><text x="166" y="74" text-anchor="middle" class="qov-q">?</text></g></svg></div>
+
+<p class="rm-q">MiniLM*, il modello della demo: tipo BERT, non tipo GPT.</p>
+
+<svg class="tr mini" viewBox="0 0 1200 400" role="img" aria-label="A sinistra l'addestramento, già fatto: uno, parole nascoste, «Il gatto ? sul tetto», il modello guarda le parole prima e dopo, senza maschera: la sua matrice di attenzione è piena, quella di un LLM è triangolare; due, frasi vicine, «Il traffico inquina» e «Traffic pollutes» hanno vettori vicini. A destra cosa succede con il testo della demo: una frase, i token, gli embedding di 384 numeri, 12 layer in cui ogni token guarda tutti, la media che dà un vettore per frase, il coseno con il vettore della query">
+<defs><marker id="mnm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tr-f"/></marker><marker id="mnh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tr-fh"/></marker></defs>
+<rect x="0" y="0" width="585" height="400" rx="16" class="mn-box"/>
+<text x="20" y="34" class="mn-h">addestramento (già fatto)</text>
+<text x="20" y="72" class="mn-s">① parole nascoste</text>
+<rect x="20" y="84" width="56" height="40" rx="8" class="mn-chip"/><text x="48" y="111" class="tr-m s">Il</text>
+<rect x="84" y="84" width="100" height="40" rx="8" class="mn-chip"/><text x="134" y="111" class="tr-m s">gatto</text>
+<rect x="192" y="84" width="76" height="40" rx="8" class="mn-chip q"/><text x="230" y="111" class="tr-m s">?</text>
+<rect x="276" y="84" width="62" height="40" rx="8" class="mn-chip"/><text x="307" y="111" class="tr-m s">sul</text>
+<rect x="346" y="84" width="80" height="40" rx="8" class="mn-chip"/><text x="386" y="111" class="tr-m s">tetto</text>
+<path d="M134 126 C 150 154, 210 154, 226 128" class="tr-l mn-arc" marker-end="url(#mna)"/>
+<path d="M307 126 C 290 154, 246 154, 234 128" class="tr-l mn-arc" marker-end="url(#mna)"/>
+<text x="438" y="111" class="mn-a">→ «dorme»</text>
+<text x="20" y="180" class="mn-n">guarda le parole prima e dopo: niente maschera</text>
+<rect x="80" y="196" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="310" y="196" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="94" y="196" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="108" y="196" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="122" y="196" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="136" y="196" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="80" y="210" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="310" y="210" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="94" y="210" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="324" y="210" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="108" y="210" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="122" y="210" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="136" y="210" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="80" y="224" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="310" y="224" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="94" y="224" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="324" y="224" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="108" y="224" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="338" y="224" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="122" y="224" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="136" y="224" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="80" y="238" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="310" y="238" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="94" y="238" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="324" y="238" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="108" y="238" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="338" y="238" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="122" y="238" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="352" y="238" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="136" y="238" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="80" y="252" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="310" y="252" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="94" y="252" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="324" y="252" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="108" y="252" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="338" y="252" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="122" y="252" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="352" y="252" width="12" height="12" rx="2" class="mn-cell dim"/>
+<rect x="136" y="252" width="12" height="12" rx="2" class="mn-cell"/>
+<rect x="366" y="252" width="12" height="12" rx="2" class="mn-cell dim"/>
+<text x="115" y="290" class="mn-n h" text-anchor="middle">MiniLM: tutti vedono tutti</text>
+<text x="345" y="290" class="mn-n" text-anchor="middle">LLM: solo le parole prima</text>
+<text x="20" y="320" class="mn-s">② frasi vicine</text>
+<rect x="20" y="330" width="230" height="40" rx="8" class="mn-chip"/><text x="135" y="356" class="tr-m xs2">«Il traffico inquina»</text>
+<text x="272" y="358" class="mn-a" text-anchor="middle">≈</text>
+<rect x="296" y="330" width="230" height="40" rx="8" class="mn-chip"/><text x="411" y="356" class="tr-m xs2">«Traffic pollutes»</text>
+<rect x="615" y="0" width="585" height="400" rx="16" class="mn-box"/>
+<text x="635" y="34" class="mn-h">con il tuo testo (la demo)</text>
+<rect x="635" y="52" width="300" height="40" rx="8" class="tr-in"/><text x="785" y="78" class="mn-b">una frase</text>
+<text x="950" y="78" class="mn-n">«Le fabbriche devono…»</text>
+<path d="M785 93 V104" class="tr-l" marker-end="url(#mnm)"/>
+<rect x="635" y="108" width="300" height="40" rx="8" class="tr-in"/><text x="785" y="134" class="mn-b">token</text>
+<text x="950" y="134" class="mn-n">fino a 128 token</text>
+<path d="M785 149 V160" class="tr-l" marker-end="url(#mnm)"/>
+<rect x="635" y="164" width="300" height="40" rx="8" class="tr-in"/><text x="785" y="190" class="mn-b">embedding: 384 numeri a token</text>
+<text x="950" y="190" class="mn-n">come nell'LLM</text>
+<path d="M785 205 V216" class="tr-l" marker-end="url(#mnm)"/>
+<rect x="635" y="220" width="300" height="40" rx="8" class="tr-mod"/><text x="785" y="246" class="mn-b">12 layer: ogni token guarda tutti</text>
+<text x="950" y="246" class="mn-n h">come nell'LLM, senza maschera</text>
+<path d="M785 261 V272" class="tr-l" marker-end="url(#mnm)"/>
+<rect x="635" y="276" width="300" height="40" rx="8" class="tr-mod"/><text x="785" y="302" class="mn-b">media → 1 vettore per frase</text>
+<text x="950" y="302" class="mn-n h">solo qui</text>
+<path d="M785 317 V328" class="tr-l" marker-end="url(#mnm)"/>
+<rect x="635" y="332" width="300" height="40" rx="8" class="tr-in"/><text x="785" y="358" class="mn-b">coseno con il vettore della query</text>
+<text x="950" y="358" class="mn-n h">il numero della demo</text>
+</svg>
+
+<p class="var-foot">Stesso transformer, compito diverso: l'LLM prevede il token dopo, MiniLM fa un vettore.</p>
+
+<p class="fn">* paraphrase-multilingual-MiniLM-L12-v2 (Reimers e Gurevych, 2019-2020): <b>12 layer</b>, <b>384 numeri</b> per vettore, circa <b>250.000 token</b>, fino a 128 per frase.</p>
+
+Note: Il modello della demo è anche lui un transformer, ma di un altro tipo. Gli LLM come GPT, Llama, Claude sono decoder: ogni token vede solo quelli prima (la maschera) e il compito è prevedere il token dopo. MiniLM è un encoder, come BERT: ogni token vede tutti gli altri, prima e dopo, e il risultato non è un token ma un vettore. È stato addestrato in due fasi, già fatte da altri: prima a indovinare parole nascoste in mezzo alla frase, poi su coppie di frasi con lo stesso significato, anche tradotte, perché abbiano vettori vicini. Nella demo ogni frase passa da token, embedding, 12 layer, e poi si fa la media dei vettori dei token: un vettore per frase. Il numero che vedete è il coseno tra quel vettore e quello della query. Legge al massimo 128 token: i testi lunghi si spezzano in pezzi, come nei database vettoriali.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## Dove resta il modello
+
+<div class="ex-corner"><span>Demo</span></div>
+
+<p class="rm-q devt-path">F12 → Application → Cache storage</p>
+
+<div class="devt">
+  <div class="devt-tabs"><span>Elements</span><span>Console</span><span>Sources</span><span>Network</span><span>Performance</span><span>Memory</span><span class="on">Application</span><span>Security</span></div>
+  <div class="devt-body">
+    <div class="devt-side">
+      <div class="devt-h">Application</div>
+      <div>Manifest</div>
+      <div>Service workers</div>
+      <div>Storage</div>
+      <div class="devt-h">Storage</div>
+      <div>▸ Local storage</div>
+      <div>▸ Session storage</div>
+      <div>▸ Extension storage</div>
+      <div>IndexedDB</div>
+      <div>▸ Cookies</div>
+      <div class="open">▾ Cache storage</div>
+      <div class="sel">transformers-cache - http://localhost:8000</div>
+      <div>Storage buckets</div>
+    </div>
+    <div class="devt-main">
+      <div class="devt-origin">http://localhost:8000</div>
+      <div class="devt-table">
+        <div class="devt-row devt-th"><span>#</span><span>Name</span><span>Content-Length</span></div>
+        <div class="devt-row"><span>0</span><span>/Xenova/paraphrase-multilingual-MiniLM-L12-v2/…/config.json</span><span>673</span></div>
+        <div class="devt-row hl"><span>1</span><span>/Xenova/paraphrase-multilingual-MiniLM-L12-v2/…/onnx/model_quantized.onnx</span><span>118308126</span></div>
+        <div class="devt-row"><span>2</span><span>/Xenova/paraphrase-multilingual-MiniLM-L12-v2/…/tokenizer.json</span><span>17082913</span></div>
+        <div class="devt-row"><span>3</span><span>/Xenova/paraphrase-multilingual-MiniLM-L12-v2/…/tokenizer_config.json</span><span>496</span></div>
+      </div>
+      <div class="devt-total">Total entries: 4</div>
+    </div>
+  </div>
+</div>
+
+<p class="below">Scaricato una volta, resta nel browser: lo ritrovano tutte le slide dello stesso indirizzo.*</p>
+
+<p class="fn">* F12 apre gli strumenti per sviluppatori (Chrome, Edge). Ogni indirizzo ha la sua cache: il deck inglese, su un'altra porta, lo riscarica.</p>
+
+Note: Aprire gli strumenti per sviluppatori con F12 (non F11: è lo schermo intero), scheda Application, a sinistra Cache storage, voce transformers-cache. Dentro ci sono i file del modello della demo scaricati da Hugging Face: quattro voci; il file grande, 118 MB, è il modello (onnx/model_quantized.onnx), tokenizer.json (17 MB) è il suo vocabolario. Resta lì anche chiudendo il browser, finché non si cancellano i dati del sito. La cache è per indirizzo: tutte le slide del deck servite da localhost:8000 la condividono, e ci finiscono anche i modelli delle demo che arrivano dopo; il deck inglese su localhost:8001 ha la sua. Se il pannello dice «No cache storage detected», clic destro su Cache storage → Refresh Caches.
+
+<!-- tags: all -->
+
+---
+
 <!-- .slide: class="real" -->
-## LLM in uso (inferenza)
+## LLM <span class="ttl-phase">(in azione)</span>
 
 <svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
@@ -895,15 +1097,18 @@ Note: Un esempio pratico dell'embedding appena visto. Il testo è un articolo su
 
 <p class="rm-q">Un solo compito: prevedere il token successivo. Poi ripetere.</p>
 
-<svg class="lc2" viewBox="-50 0 1154 480" role="img" aria-label="A sinistra i token di «Il gatto non salta perché è»; entrano nel modello, che dall'alto in basso ha il layer di ingresso (vettori: da token a vettori, verde), i layer nascosti (transformer, 80 layer, scatola chiusa) e il layer di uscita (punteggi: da vettori a punteggi, verde); a destra le probabilità: stanco 42%, pigro 21%, ferito 12%, vecchio 8%; una freccia torna al testo: «stanco» si aggiunge, e si ricomincia">
+<svg class="lc2" viewBox="-50 0 1154 590" role="img" aria-label="In alto il prompt «Il gatto non salta perché è …»; scende nel modello, che dall'alto in basso ha il layer di ingresso (vettori: da token a vettori, verde), i layer nascosti (transformer, 80 layer, scatola chiusa) e il layer di uscita (punteggi: da vettori a punteggi, verde); a destra le probabilità: stanco 42%, pigro 21%, ferito 12%, vecchio 8%; una freccia torna al prompt: «stanco» si aggiunge, e si ricomincia">
 <defs><marker id="lc2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ch6-ah"/></marker></defs>
-<rect x="0" y="40" width="290" height="190" rx="14" class="ch6-b"/><text x="145" y="78" text-anchor="middle" class="ch6-t">token</text><line x1="20" y1="94" x2="270" y2="94" class="ch6-sep"/>
-<rect x="47" y="114" width="44" height="40" rx="8" class="lc2-chip"/><text x="69" y="141" text-anchor="middle" class="lc2-w">Il</text>
-<rect x="99" y="114" width="80" height="40" rx="8" class="lc2-chip"/><text x="139" y="141" text-anchor="middle" class="lc2-w">gatto</text>
-<rect x="187" y="114" width="56" height="40" rx="8" class="lc2-chip"/><text x="215" y="141" text-anchor="middle" class="lc2-w">non</text>
-<rect x="35" y="168" width="80" height="40" rx="8" class="lc2-chip"/><text x="75" y="195" text-anchor="middle" class="lc2-w">salta</text>
-<rect x="123" y="168" width="92" height="40" rx="8" class="lc2-chip"/><text x="169" y="195" text-anchor="middle" class="lc2-w">perché</text>
-<rect x="223" y="168" width="32" height="40" rx="8" class="lc2-chip"/><text x="239" y="195" text-anchor="middle" class="lc2-w">è</text>
+<rect x="0" y="0" width="1100" height="76" rx="14" class="ch6-b"/><text x="22" y="45" class="ch6-t" text-anchor="start">prompt</text>
+<rect x="320" y="18" width="56" height="40" rx="8" class="lc2-chip"/><text x="348" y="45" text-anchor="middle" class="lc2-w">Il</text>
+<rect x="384" y="18" width="101" height="40" rx="8" class="lc2-chip"/><text x="434" y="45" text-anchor="middle" class="lc2-w">gatto</text>
+<rect x="492" y="18" width="71" height="40" rx="8" class="lc2-chip"/><text x="528" y="45" text-anchor="middle" class="lc2-w">non</text>
+<rect x="572" y="18" width="101" height="40" rx="8" class="lc2-chip"/><text x="622" y="45" text-anchor="middle" class="lc2-w">salta</text>
+<rect x="680" y="18" width="116" height="40" rx="8" class="lc2-chip"/><text x="738" y="45" text-anchor="middle" class="lc2-w">perché</text>
+<rect x="804" y="18" width="44" height="40" rx="8" class="lc2-chip"/><text x="826" y="45" text-anchor="middle" class="lc2-w">è</text>
+<rect x="856" y="18" width="44" height="40" rx="8" class="lc2-chip more"/><text x="878" y="45" text-anchor="middle" class="lc2-w">…</text>
+<line x1="515" y1="78" x2="515" y2="104" class="ch6-ar" marker-end="url(#lc2-a)"/>
+<g transform="translate(0,110)">
 <rect x="350" y="0" width="330" height="372" rx="16" class="lc2-m"/><text x="515" y="28" text-anchor="middle" class="ch6-bl">il modello</text>
 <rect x="376" y="44" width="278" height="92" rx="12" class="ch6-b io"/>
 <text x="390" y="64" class="lc2-cap io">ingresso</text>
@@ -917,7 +1122,6 @@ Note: Un esempio pratico dell'embedding appena visto. Il testo è un articolo su
 <rect x="376" y="264" width="278" height="92" rx="12" class="ch6-b io"/>
 <text x="390" y="284" class="lc2-cap io">uscita</text>
 <text x="515" y="314" text-anchor="middle" class="ch6-t io">punteggi</text><text x="515" y="341" text-anchor="middle" class="ch6-s io">da vettori a punteggi*</text>
-<path d="M292 90 H372" class="ch6-ar" marker-end="url(#lc2-a)"/>
 <path d="M656 310 H736" class="ch6-ar" marker-end="url(#lc2-a)"/>
 <rect x="740" y="190" width="360" height="190" rx="14" class="ch6-b"/><text x="920" y="226" text-anchor="middle" class="ch6-t">probabilità</text><line x1="760" y1="242" x2="1080" y2="242" class="ch6-sep"/>
 <text x="760" y="275" class="lc2-bw top">stanco</text><rect x="868" y="261" width="151" height="18" rx="5" class="lc2-bar top"/><text x="1027" y="276" class="lc2-bp top">42%</text>
@@ -925,7 +1129,7 @@ Note: Un esempio pratico dell'embedding appena visto. Il testo è un articolo su
 <text x="760" y="335" class="lc2-bw">ferito</text><rect x="868" y="321" width="43" height="18" rx="5" class="lc2-bar"/><text x="919" y="336" class="lc2-bp">12%</text>
 <text x="760" y="365" class="lc2-bw">vecchio</text><rect x="868" y="351" width="29" height="18" rx="5" class="lc2-bar"/><text x="905" y="366" class="lc2-bp">8%</text>
 <polygon points="376,233 376,246 280,452 280,266" class="lc2-cone"/>
-<rect x="40" y="266" width="240" height="186" rx="12" class="lc2-zb"/><text x="54" y="290" class="lc2-zt">un layer: l'attenzione</text>
+<rect x="40" y="266" width="240" height="186" rx="12" class="lc2-zb"/><g transform="rotate(-12 40 266)"><rect x="10" y="224" width="60" height="84" rx="7" class="wq-card"/><text x="40" y="285" text-anchor="middle" class="lc2-q">?</text></g><text x="78" y="290" class="lc2-zt">un layer: l'attenzione</text>
 <text x="128" y="317" text-anchor="end" class="lc2-mw">Il</text>
 <rect x="136" y="302" width="20" height="20" class="lyr-c" fill-opacity="1.00"/>
 <text x="128" y="339" text-anchor="end" class="lc2-mw">gatto</text>
@@ -954,8 +1158,9 @@ Note: Un esempio pratico dell'embedding appena visto. Il testo è un articolo su
 <rect x="224" y="412" width="20" height="20" class="lyr-c" fill-opacity="0.25"/>
 <rect x="246" y="412" width="20" height="20" class="lyr-c" fill-opacity="0.21"/>
 <rect x="133" y="409" width="136" height="26" rx="3" class="lc2-row"/>
-<path d="M920 382 V476 H-34 V135 H-6" class="ch6-ar" marker-end="url(#lc2-a)"/><text x="610" y="462" text-anchor="middle" class="ch6-loop">↺ scelta: «stanco» si aggiunge al testo, e si ricomincia</text>
-</svg>
+
+</g>
+<path d="M920 492 V576 H-34 V38 H-4" class="ch6-ar" marker-end="url(#lc2-a)"/><text x="610" y="572" text-anchor="middle" class="ch6-loop">↺ scelta: «stanco» si aggiunge al testo, e si ricomincia</text></svg>
 
 <p class="fn">* Llama 3 70B: 80 layer; un punteggio per ogni token del vocabolario (o200k_base: circa 200.000). Percentuali di esempio.</p>
 
@@ -966,7 +1171,7 @@ Note: Tutto il percorso di un LLM, con il transformer ancora chiuso. Il testo di
 ---
 
 <!-- .slide: class="real" -->
-## Transformer
+## Matrice di attenzione <span class="ttl-phase">(in azione)</span>
 
 <svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
@@ -984,6 +1189,7 @@ Note: Tutto il percorso di un LLM, con il transformer ancora chiuso. Il testo di
 <p class="rm-q">Attention: ogni parola pesa tutte quelle prima di lei.</p>
 
 <svg class="att" viewBox="0 0 1420 500" role="img" aria-label="Matrice di attenzione di «Il gatto non salta perché è stanco»: dalla query «stanco» partono linee verso ogni parola, più spesse dove il peso è alto (52% verso «gatto»); sotto, la matrice con i pesi in percentuale di ogni parola verso quelle prima di lei; a destra la riga di «gatto»: punteggi 1,15, 2,0, −∞, −∞ diventano con il softmax 30%, 70%, 0, 0">
+<g transform="rotate(-12 95 105)"><rect x="67" y="66" width="56" height="78" rx="7" class="wq-card"/><text x="95" y="123" text-anchor="middle" class="att-qc">?</text></g>
 <text x="917.0" y="18" class="att-ax" text-anchor="middle">query</text>
 <line x1="917.0" y1="66" x2="209.0" y2="150" class="att-q" stroke-width="1.4" stroke-opacity="0.40"/>
 <line x1="917.0" y1="66" x2="327.0" y2="150" class="att-q" stroke-width="7.2" stroke-opacity="1.00"/>
@@ -1123,7 +1329,7 @@ Note: Tutto il percorso di un LLM, con il transformer ancora chiuso. Il testo di
 ---
 
 <!-- .slide: class="real" -->
-## Layer e head
+## Layer e head <span class="ttl-phase">(in azione)</span>
 
 <svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: transformer, nelle ellissi di «Le parole sono importanti!»">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
@@ -1140,23 +1346,23 @@ Note: Tutto il percorso di un LLM, con il transformer ancora chiuso. Il testo di
 
 <p class="rm-q">Ogni layer ha le sue matrici di attenzione.</p>
 
-<svg class="lyr" viewBox="-24 0 1124 420" role="img" aria-label="A sinistra la pila dei layer: il testo «Il gatto non salta perché è» entra in basso, passa per il layer 1, il layer 2 e così via fino al layer 80, ed escono le probabilità, stanco 42%. A destra lo zoom su un layer: l'attenzione con 64 head, una matrice per head, una evidenziata (la matrice della pagina prima), poi la rete feed-forward">
+<svg class="lyr" viewBox="-24 0 1124 430" role="img" aria-label="In alto il testo in ingresso «Il gatto non salta perché è …»; a sinistra la pila dei layer: scende per il layer 1, il layer 2 e così via fino al layer 80, ed escono in basso le probabilità, stanco 42%. A destra lo zoom su un layer: l'attenzione con 64 head, una matrice per head, una evidenziata (la matrice della pagina prima), poi la rete feed-forward">
 <defs><marker id="lyr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="lyr-ah"/></marker></defs>
-<rect x="40" y="372" width="400" height="44" rx="10" class="lyr-io"/><text x="52" y="388" class="lyr-cap">ingresso</text><text x="262" y="401" text-anchor="middle" class="lyr-t">«Il gatto non salta perché è»</text>
-<rect x="40" y="10" width="400" height="44" rx="10" class="lyr-io"/><text x="52" y="26" class="lyr-cap">uscita</text><text x="262" y="39" text-anchor="middle" class="lyr-t">probabilità: stanco 42% …</text>
-<rect x="40" y="300" width="400" height="48" rx="10" class="lyr-l"/><text x="240" y="331" text-anchor="middle" class="lyr-t in">layer 1</text>
-<rect x="40" y="234" width="400" height="48" rx="10" class="lyr-l z"/><text x="240" y="265" text-anchor="middle" class="lyr-t in">layer 2</text>
-<text x="240" y="204" text-anchor="middle" class="lyr-dots">⋮</text>
-<rect x="40" y="102" width="400" height="48" rx="10" class="lyr-l"/><text x="240" y="133" text-anchor="middle" class="lyr-t in">layer 80</text>
-<path d="M30 102 H20 V348 H30" class="lyr-br"/><text x="12" y="225" text-anchor="middle" transform="rotate(-90 12 225)" class="lyr-cap h">layer nascosti</text>
-<line x1="240" y1="372" x2="240" y2="350" class="lyr-ar" marker-end="url(#lyr-a)"/>
-<line x1="240" y1="300" x2="240" y2="284" class="lyr-ar" marker-end="url(#lyr-a)"/>
-<line x1="240" y1="102" x2="240" y2="56" class="lyr-ar" marker-end="url(#lyr-a)"/>
-<line x1="240" y1="234" x2="240" y2="216" class="lyr-ar" marker-end="url(#lyr-a)"/>
-<line x1="240" y1="170" x2="240" y2="152" class="lyr-ar" marker-end="url(#lyr-a)"/>
-<path d="M440 234 L520 70" class="lyr-zl"/><path d="M440 282 L520 404" class="lyr-zl"/>
-<rect x="520" y="70" width="560" height="334" rx="14" class="lyr-zb"/><text x="540" y="98" class="lyr-zt">dentro un layer</text>
-<text x="800" y="132" text-anchor="middle" class="lyr-h">attenzione · 64 head</text>
+<rect x="-10" y="0" width="1090" height="50" rx="10" class="lyr-io"/><text x="4" y="18" class="lyr-cap">ingresso</text><text x="535" y="33" text-anchor="middle" class="lyr-t lyr-in">«Il gatto non salta perché è …»</text>
+<rect x="40" y="372" width="400" height="44" rx="10" class="lyr-io"/><text x="52" y="388" class="lyr-cap">uscita</text><text x="262" y="401" text-anchor="middle" class="lyr-t">probabilità: <tspan class="lyr-win">stanco</tspan> 42% …</text>
+<rect x="40" y="72" width="400" height="48" rx="10" class="lyr-l"/><text x="240" y="103" text-anchor="middle" class="lyr-t in">layer 1</text>
+<rect x="40" y="138" width="400" height="48" rx="10" class="lyr-l z"/><text x="240" y="169" text-anchor="middle" class="lyr-t in">layer 2</text>
+<text x="240" y="238" text-anchor="middle" class="lyr-dots">⋮</text>
+<rect x="40" y="270" width="400" height="48" rx="10" class="lyr-l"/><text x="240" y="301" text-anchor="middle" class="lyr-t in">layer 80</text>
+<path d="M30 72 H20 V318 H30" class="lyr-br"/><text x="12" y="195" text-anchor="middle" transform="rotate(-90 12 195)" class="lyr-cap">layer nascosti</text>
+<line x1="240" y1="52" x2="240" y2="70" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<line x1="240" y1="122" x2="240" y2="136" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<line x1="240" y1="320" x2="240" y2="370" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<line x1="240" y1="188" x2="240" y2="206" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<line x1="240" y1="250" x2="240" y2="268" class="lyr-ar" marker-end="url(#lyr-a)"/>
+<path d="M440 138 L520 76" class="lyr-zl"/><path d="M440 186 L520 410" class="lyr-zl"/>
+<rect x="520" y="76" width="560" height="334" rx="14" class="lyr-zb"/><text x="540" y="98" class="lyr-zt">dentro un layer</text>
+<text x="800" y="132" text-anchor="middle" class="lyr-h">matrice di attenzione · 64 head</text>
 <rect x="560" y="150" width="11" height="11" class="lyr-c" fill-opacity="1.00"/>
 <rect x="560" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.37"/>
 <rect x="572" y="162" width="11" height="11" class="lyr-c" fill-opacity="0.78"/>
@@ -1378,6 +1584,102 @@ Note: La context window è tutto il testo che il modello rilegge a ogni token: i
 <p class="var-foot">Un riassunto sceglie cosa tenere: ciò che deve restare sempre va in CLAUDE.md.*</p>
 
 <p class="fn">* Si rileggono da disco il CLAUDE.md della radice, la memoria e le regole senza <code>paths:</code>; dei file letti o modificati tornano i 5 più recenti (documentazione di Claude Code). Percentuale indicativa. 1M di token nei modelli recenti (Opus 4.7 e successivi, Sonnet 5 e successivi), 200.000 nei precedenti.</p>
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Ogni token costa
+
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
+<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
+<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
+<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
+<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
+<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
+<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
+<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
+<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
+</svg>
+
+<p class="rm-q">Una risposta di 500 token: 500 giri di tutti gli 80 layer, su GPU.</p>
+
+<svg class="gg" viewBox="0 0 1200 400" role="img" aria-label="Tre manometri. Primo: una richiesta di testo a Gemini, mediana, 0,24 wattora su una scala da 0 a 1, più 0,26 ml d'acqua. Secondo: una richiesta a ChatGPT, in media, 0,34 wattora. Terzo: i data center nel mondo nel 2025, 485 terawattora su una scala da 0 a 1.000, con il segno del 2030 a circa 950">
+<g transform="translate(176 0) scale(2)" class="gg-c1"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" class="gg-ic"/></g>
+<g transform="translate(576 0) scale(2)" class="gg-c2"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" class="gg-ic"/></g>
+<g transform="translate(976 2)" class="gg-fac gg-c3"><circle cx="36" cy="6" r="4" class="gg-smoke"/><circle cx="43" cy="2" r="3" class="gg-smoke"/><circle cx="30" cy="-1" r="2.5" class="gg-smoke"/><path d="M0 46 V26 L12 18 V26 L24 18 V26 L32 21 V12 H40 V46 Z" class="gg-ic"/><rect x="5" y="33" width="5" height="5" class="gg-win"/><rect x="15" y="33" width="5" height="5" class="gg-win"/><rect x="25" y="33" width="5" height="5" class="gg-win"/></g>
+<g transform="translate(0,35)">
+<path d="M80.0 170.0 A120 120 0 0 1 320.0 170.0" class="gg-bg"/>
+<path d="M80.0 170.0 A120 120 0 0 1 112.5 87.9" class="gg-on gg-c1"/>
+<line x1="104.0" y1="170.0" x2="120.0" y2="170.0" class="gg-tick"/>
+<line x1="108.7" y1="140.3" x2="118.2" y2="143.4" class="gg-tick"/>
+<line x1="122.3" y1="113.6" x2="130.4" y2="119.5" class="gg-tick"/>
+<line x1="143.6" y1="92.3" x2="149.5" y2="100.4" class="gg-tick"/>
+<line x1="170.3" y1="78.7" x2="173.4" y2="88.2" class="gg-tick"/>
+<line x1="200.0" y1="74.0" x2="200.0" y2="90.0" class="gg-tick"/>
+<line x1="229.7" y1="78.7" x2="226.6" y2="88.2" class="gg-tick"/>
+<line x1="256.4" y1="92.3" x2="250.5" y2="100.4" class="gg-tick"/>
+<line x1="277.7" y1="113.6" x2="269.6" y2="119.5" class="gg-tick"/>
+<line x1="291.3" y1="140.3" x2="281.8" y2="143.4" class="gg-tick"/>
+<line x1="296.0" y1="170.0" x2="280.0" y2="170.0" class="gg-tick"/>
+<line x1="200" y1="170" x2="134.4" y2="108.4" class="gg-needle"/><circle cx="200" cy="170" r="10" class="gg-hub"/>
+<text x="80" y="194" class="gg-lim" text-anchor="middle">0</text><text x="320" y="194" class="gg-lim" text-anchor="middle">1 Wh</text>
+<text x="200" y="228" class="gg-big gg-c1" text-anchor="middle">0,24<tspan class="gg-u"> Wh</tspan></text>
+<text x="200" y="258" class="gg-cap" text-anchor="middle">una richiesta di testo</text>
+<text x="200" y="282" class="gg-cap" text-anchor="middle">a Gemini, mediana*</text>
+
+<path d="M480.0 170.0 A120 120 0 0 1 720.0 170.0" class="gg-bg"/>
+<path d="M480.0 170.0 A120 120 0 0 1 542.2 64.8" class="gg-on gg-c2"/>
+<line x1="504.0" y1="170.0" x2="520.0" y2="170.0" class="gg-tick"/>
+<line x1="508.7" y1="140.3" x2="518.2" y2="143.4" class="gg-tick"/>
+<line x1="522.3" y1="113.6" x2="530.4" y2="119.5" class="gg-tick"/>
+<line x1="543.6" y1="92.3" x2="549.5" y2="100.4" class="gg-tick"/>
+<line x1="570.3" y1="78.7" x2="573.4" y2="88.2" class="gg-tick"/>
+<line x1="600.0" y1="74.0" x2="600.0" y2="90.0" class="gg-tick"/>
+<line x1="629.7" y1="78.7" x2="626.6" y2="88.2" class="gg-tick"/>
+<line x1="656.4" y1="92.3" x2="650.5" y2="100.4" class="gg-tick"/>
+<line x1="677.7" y1="113.6" x2="669.6" y2="119.5" class="gg-tick"/>
+<line x1="691.3" y1="140.3" x2="681.8" y2="143.4" class="gg-tick"/>
+<line x1="696.0" y1="170.0" x2="680.0" y2="170.0" class="gg-tick"/>
+<line x1="600" y1="170" x2="556.6" y2="91.1" class="gg-needle"/><circle cx="600" cy="170" r="10" class="gg-hub"/>
+<text x="480" y="194" class="gg-lim" text-anchor="middle">0</text><text x="720" y="194" class="gg-lim" text-anchor="middle">1 Wh</text>
+<text x="600" y="228" class="gg-big gg-c2" text-anchor="middle">0,34<tspan class="gg-u"> Wh</tspan></text>
+<text x="600" y="258" class="gg-cap" text-anchor="middle">una richiesta a ChatGPT,</text>
+<text x="600" y="282" class="gg-cap" text-anchor="middle">in media*</text>
+
+<path d="M880.0 170.0 A120 120 0 0 1 1120.0 170.0" class="gg-bg"/>
+<path d="M880.0 170.0 A120 120 0 0 1 994.3 50.1" class="gg-on gg-c3"/>
+<line x1="904.0" y1="170.0" x2="920.0" y2="170.0" class="gg-tick"/>
+<line x1="908.7" y1="140.3" x2="918.2" y2="143.4" class="gg-tick"/>
+<line x1="922.3" y1="113.6" x2="930.4" y2="119.5" class="gg-tick"/>
+<line x1="943.6" y1="92.3" x2="949.5" y2="100.4" class="gg-tick"/>
+<line x1="970.3" y1="78.7" x2="973.4" y2="88.2" class="gg-tick"/>
+<line x1="1000.0" y1="74.0" x2="1000.0" y2="90.0" class="gg-tick"/>
+<line x1="1029.7" y1="78.7" x2="1026.6" y2="88.2" class="gg-tick"/>
+<line x1="1056.4" y1="92.3" x2="1050.5" y2="100.4" class="gg-tick"/>
+<line x1="1077.7" y1="113.6" x2="1069.6" y2="119.5" class="gg-tick"/>
+<line x1="1091.3" y1="140.3" x2="1081.8" y2="143.4" class="gg-tick"/>
+<line x1="1096.0" y1="170.0" x2="1080.0" y2="170.0" class="gg-tick"/>
+<line x1="1132.4" y1="149.0" x2="1104.7" y2="153.4" class="gg-mark"/><text x="1148" y="147" class="gg-ml">2030: ~950</text>
+<line x1="1000" y1="170" x2="995.8" y2="80.1" class="gg-needle"/><circle cx="1000" cy="170" r="10" class="gg-hub"/>
+<text x="880" y="194" class="gg-lim" text-anchor="middle">0</text><text x="1120" y="194" class="gg-lim" text-anchor="middle">1.000 TWh</text>
+<text x="1000" y="228" class="gg-big gg-c3" text-anchor="middle">485<tspan class="gg-u"> TWh</tspan></text>
+<text x="1000" y="258" class="gg-cap" text-anchor="middle">i data center nel mondo,</text>
+<text x="1000" y="282" class="gg-cap" text-anchor="middle">2025 (+17% in un anno)*</text>
+
+
+</g>
+<g transform="translate(0,-20)"><path d="M0 372 Q 25 362, 50 372 Q 75 382, 100 372 Q 125 362, 150 372 Q 175 382, 200 372 Q 225 362, 250 372 Q 275 382, 300 372 Q 325 362, 350 372 Q 375 382, 400 372 Q 425 362, 450 372 Q 475 382, 500 372 Q 525 362, 550 372 Q 575 382, 600 372 Q 625 362, 650 372 Q 675 382, 700 372 Q 725 362, 750 372 Q 775 382, 800 372 Q 825 362, 850 372 Q 875 382, 900 372 Q 925 362, 950 372 Q 975 382, 1000 372 Q 1025 362, 1050 372 Q 1075 382, 1100 372 Q 1125 362, 1150 372 Q 1175 382, 1200 372 V420 H0 Z" class="gg-sea"/><path d="M84 368 C 70 386, 70 398, 84 398 C 98 398, 98 386, 84 368 Z" class="gg-drop"/><text x="108" y="404" class="gg-dl">+ 0,26 ml d'acqua a richiesta (Gemini): raffredda i data center*</text></g>
+</svg>
+
+<p class="var-foot">Poco per una risposta, tanto per miliardi di richieste al giorno.</p>
+
+<p class="fn">* Google (agosto 2025, dati di maggio, solo testo); OpenAI, Sam Altman (giugno 2025); IEA (aprile 2026): circa 3% dell'elettricità mondiale nel 2030.</p>
+
+Note: La conseguenza di quello che abbiamo visto con la matrice e i layer: a ogni token aggiunto il modello rifà tutto il calcolo, tutti gli 80 layer e le loro matrici di attenzione, su GPU (la KV cache evita di ricalcolare le righe vecchie, ma ogni token nuovo passa comunque per tutto il modello). Il modello addestrato non basta: per usarlo servono GPU accese, quindi elettricità, e acqua per raffreddare i data center. Una risposta costa poco: Google dichiara 0,24 Wh e 0,26 ml d'acqua per la richiesta di testo mediana a Gemini (circa nove secondi di televisione, cinque gocce); OpenAI 0,34 Wh per una richiesta media a ChatGPT. Ma moltiplicato per miliardi di richieste al giorno fa i 485 TWh dei data center nel 2025 secondo l'IEA (+17% in un anno; quelli per l'AI +50%), verso circa 950 TWh nel 2030, circa il 3% dell'elettricità mondiale. Rimando alla pagina 4: i token misurano anche questo. Più contesto vuol dire più calcolo (Context window). Sono dati dichiarati dalle aziende, con metodi loro.
 
 <!-- tags: all -->
 
@@ -2225,61 +2527,6 @@ Note: Il mito: il modello legge la parola lettera per lettera, come noi, e poi c
 <p class="fn">* Modelli da 360 milioni a 0,6 miliardi di parametri, scelti dal menu: prendono sempre il token più probabile. Domanda in inglese: in italiano modelli così piccoli divagano.</p>
 
 Note: Il modello gira nel browser, senza server: si sceglie dal menu in alto (Qwen2.5-0.5B risponde 2, Qwen3-0.6B «two», SmolLM2-360M 4). Premere «Scarica modello» prima della presentazione (480 MB per Qwen2.5), poi resta nella cache. Premere «Rispondi»: i token compaiono uno alla volta; Qwen2.5 risponde 2. Cliccare il token «2»: il 3 era il secondo candidato, con poco più del 20%. Non ha contato: ha scelto il numero più probabile.
-
-<!-- tags: all -->
-
----
-
-<!-- .slide: class="example real" -->
-## Dove resta il modello
-
-<div class="ex-corner"><span>Demo</span></div>
-
-<p class="rm-q devt-path">F12 → Application → Cache storage</p>
-
-<div class="devt">
-  <div class="devt-tabs"><span>Elements</span><span>Console</span><span>Sources</span><span>Network</span><span>Performance</span><span>Memory</span><span class="on">Application</span><span>Security</span></div>
-  <div class="devt-body">
-    <div class="devt-side">
-      <div class="devt-h">Application</div>
-      <div>Manifest</div>
-      <div>Service workers</div>
-      <div>Storage</div>
-      <div class="devt-h">Storage</div>
-      <div>▸ Local storage</div>
-      <div>▸ Session storage</div>
-      <div>▸ Extension storage</div>
-      <div>IndexedDB</div>
-      <div>▸ Cookies</div>
-      <div class="open">▾ Cache storage</div>
-      <div class="sel">transformers-cache - http://localhost:8000</div>
-      <div>Storage buckets</div>
-    </div>
-    <div class="devt-main">
-      <div class="devt-origin">http://localhost:8000</div>
-      <div class="devt-table">
-        <div class="devt-row devt-th"><span>#</span><span>Name</span><span>Content-Length</span></div>
-        <div class="devt-row"><span>0</span><span>/HuggingFaceTB/SmolLM2-360M-Instruct/…/config.json</span><span>846</span></div>
-        <div class="devt-row"><span>1</span><span>/HuggingFaceTB/SmolLM2-360M-Instruct/…/generation_config.json</span><span>132</span></div>
-        <div class="devt-row hl"><span>2</span><span>/HuggingFaceTB/SmolLM2-360M-Instruct/…/onnx/model_q4f16.onnx</span><span>272737275</span></div>
-        <div class="devt-row"><span>3</span><span>/HuggingFaceTB/SmolLM2-360M-Instruct/…/tokenizer.json</span><span>0</span></div>
-        <div class="devt-row"><span>4</span><span>/HuggingFaceTB/SmolLM2-360M-Instruct/…/tokenizer_config.json</span><span>0</span></div>
-        <div class="devt-row"><span>5</span><span>/onnx-community/Qwen2.5-0.5B-Instruct/…/config.json</span><span>678</span></div>
-        <div class="devt-row"><span>6</span><span>/onnx-community/Qwen2.5-0.5B-Instruct/…/generation_config.json</span><span>242</span></div>
-        <div class="devt-row hl"><span>7</span><span>/onnx-community/Qwen2.5-0.5B-Instruct/…/onnx/model_q4f16.onnx</span><span>483003582</span></div>
-        <div class="devt-row"><span>8</span><span>/onnx-community/Qwen2.5-0.5B-Instruct/…/tokenizer.json</span><span>0</span></div>
-        <div class="devt-row"><span>9</span><span>/onnx-community/Qwen2.5-0.5B-Instruct/…/tokenizer_config.json</span><span>0</span></div>
-      </div>
-      <div class="devt-total">Total entries: 10</div>
-    </div>
-  </div>
-</div>
-
-<p class="below">Scaricato una volta, resta nel browser: lo ritrovano tutte le slide dello stesso indirizzo.*</p>
-
-<p class="fn">* F12 apre gli strumenti per sviluppatori (Chrome, Edge). Ogni indirizzo ha la sua cache: il deck inglese, su un'altra porta, lo riscarica.</p>
-
-Note: Aprire gli strumenti per sviluppatori con F12 (non F11: è lo schermo intero), scheda Application, a sinistra Cache storage, voce transformers-cache. Dentro ci sono i file scaricati da Hugging Face, per ogni modello provato: qui SmolLM2-360M e Qwen2.5-0.5B, dieci voci; i file grandi (272 e 483 MB) sono i modelli. Resta lì anche chiudendo il browser, finché non si cancellano i dati del sito. La cache è per indirizzo: tutte le slide del deck servite da localhost:8000 la condividono; il deck inglese su localhost:8001 ha la sua.
 
 <!-- tags: all -->
 
