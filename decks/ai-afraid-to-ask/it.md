@@ -43,7 +43,7 @@
 
 <p class="fn tip">💡 E l'output? È protetto dal diritto d'autore solo se è frutto del tuo lavoro intellettuale (legge italiana 132/2025).</p>
 
-Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pagine seguenti smontano. «È un ladro di parole»: le cause sul copyright (Bartz contro Anthropic, accordo da 1,5 miliardi per i libri scaricati da biblioteche pirata; Kadrey contro Meta, fair use) riguardano da dove vengono i dati; il testo dell'addestramento corregge i pesi, e di norma non ne resta una copia (pagina «Addestramento»), ma i testi molto ripetuti si possono memorizzare (GEMA contro OpenAI, Monaco 2025: testi di canzoni). «È l'Algoritmo che decide tutto»: come se qualcuno avesse scritto le regole; le trova la macchina negli esempi (pagina «Machine learning»). «È un motore di ricerca»: diversi utenti si aspettano accesso al web e memoria (WildChat, 11.429 conversazioni); un LLM fa una cosa sola, prevede il token successivo (pagine «LLM (in azione)» e «L'LLM in una slide»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
+Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pagine seguenti smontano. «È un ladro di parole»: le cause sul copyright (Bartz contro Anthropic, accordo da 1,5 miliardi per i libri scaricati da biblioteche pirata; Kadrey contro Meta, fair use) riguardano da dove vengono i dati; il testo dell'addestramento corregge i pesi, e di norma non ne resta una copia (pagina «Addestramento»), ma i testi molto ripetuti si possono memorizzare (GEMA contro OpenAI, Monaco 2025: testi di canzoni). «È l'Algoritmo che decide tutto»: come se qualcuno avesse scritto le regole; le trova la macchina negli esempi (pagina «Machine learning»). «È un motore di ricerca»: diversi utenti si aspettano accesso al web e memoria (WildChat, 11.429 conversazioni); un LLM fa una cosa sola, prevede il token successivo (pagina «LLM (in azione)»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
 
 <!-- tags: all -->
 
@@ -67,7 +67,7 @@ Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pa
 
 <p class="fn">Token contati con o200k_base (OpenAI), come esempio.</p>
 
-Note: Da fuori l'LLM è una scatola: entra un testo, il prompt, ed esce un testo. Prima di aprirla serve una parola sola: token. Il modello non legge il testo come lo leggiamo noi, lo riceve tagliato in pezzi; quanto grandi lo decide chi costruisce il modello, e le pagine dopo mostrano i tre modi possibili.
+Note: Da fuori l'LLM è una scatola: entra un testo, il prompt, ed esce un testo. Prima di aprirla serve una parola sola: token. Il modello non legge il testo come lo leggiamo noi, lo riceve tagliato in pezzi; quanto grandi lo decide chi costruisce il modello, e le pagine dopo mostrano i tre modi possibili. Il titolo chiede anche del costo: per chi usa un LLM da fuori, i token sono l'unità di misura del conto. Con le API si paga a milioni di token, e quelli in uscita costano di più di quelli in ingresso; negli abbonamenti il prezzo è fisso, ma i limiti di utilizzo sono tetti di token. La stessa frase non costa uguale dappertutto: ogni modello la taglia a modo suo.
 
 <!-- tags: all -->
 
@@ -512,7 +512,7 @@ Note: Prima di vedere come si addestra e come si usa, la sigla. Large: grande pe
 
 <p class="fn">* Llama 3 (Meta, 2024): vocabolario di <b>128.256 token</b>; nel modello 70B, <b>80 layer</b>, <b>64 head</b> per layer, <b>8.192 numeri</b> per vettore, circa <b>70 miliardi di pesi</b>. <b>8.192 = 64 head × 128 numeri</b>: il vettore si divide fra le head; è una <b>potenza di 2</b>, comoda per i calcoli sulla <b>GPU</b>.</p>
 
-Note: Primo passo dell'addestramento. Prima di cominciare si decidono tre cose. Il vocabolario: l'elenco dei token, i frammenti visti nelle pagine dei token; in Llama 3 sono 128.256 e non cambiano più. Le dimensioni del transformer: quanti layer (80 in Llama 3 70B), quante head in ogni layer (64) e quanti numeri ha ogni vettore (8.192); anche queste sono scelte di progetto, fisse. I pesi: tutti i numeri che il modello userà per calcolare, circa 70 miliardi; all'inizio sono casuali, tutti, non solo gli embedding. Con i pesi casuali il modello prevede il token successivo a caso: l'addestramento serve a correggerli.
+Note: Primo passo dell'addestramento: la preparazione. Prima di addestrare si decidono tre cose. Il vocabolario: l'elenco dei token, i frammenti visti nelle pagine dei token; in Llama 3 sono 128.256 e non cambiano più. Le dimensioni del transformer: quanti layer (80 in Llama 3 70B), quante head in ogni layer (64) e quanti numeri ha ogni vettore (8.192); anche queste sono scelte di progetto, fisse. I pesi: tutti i numeri che il modello userà per calcolare, circa 70 miliardi; all'inizio sono casuali, tutti, non solo gli embedding. Con i pesi casuali il modello prevede il token successivo a caso: l'addestramento serve a correggerli.
 
 <!-- tags: all -->
 
@@ -576,7 +576,7 @@ Note: Primo passo dell'addestramento. Prima di cominciare si decidono tre cose. 
 <text x="330" y="368" text-anchor="middle" class="wq-cs">128</text>
 <path d="M366 240 H420" class="wq-ar" marker-end="url(#wq-a)"/>
 <text x="393" y="226" text-anchor="middle" class="wq-cs">in tabella</text>
-<text x="502" y="134" text-anchor="middle" class="wq-n">W<tspan class="wq-sub" dy="6">Q</tspan><tspan class="wq-nm" dy="-6"> query</tspan></text>
+<text x="502" y="134" text-anchor="middle" class="wq-n">W<tspan class="wq-sub" dy="6">Q</tspan><tspan class="wq-nm" dy="-6"> pesi per la query</tspan></text>
 <rect x="440" y="150" width="18" height="18" rx="3" class="eb-c dim" opacity="0.3"/>
 <rect x="461" y="150" width="18" height="18" rx="3" class="eb-c dim" opacity="0.75"/>
 <rect x="482" y="150" width="18" height="18" rx="3" class="eb-c dim" opacity="0.4"/>
@@ -628,7 +628,7 @@ Note: Primo passo dell'addestramento. Prima di cominciare si decidono tre cose. 
 <text x="432" y="187" class="wq-w" text-anchor="end">0,8</text>
 <text x="502" y="345" text-anchor="middle" class="wq-cs">ogni cella è un peso:</text>
 <text x="502" y="370" text-anchor="middle" class="wq-cs">8.192 × 128, casuali*</text>
-<text x="758" y="140" text-anchor="middle" class="wq-n sm">W<tspan class="wq-sub" dy="5">K</tspan><tspan class="wq-nm" dy="-5"> key</tspan></text>
+<text x="758" y="140" text-anchor="middle" class="wq-n sm">W<tspan class="wq-sub" dy="5">K</tspan><tspan class="wq-nm" dy="-5"> pesi per la key</tspan></text>
 <rect x="720" y="152" width="13" height="13" rx="3" class="eb-c dim" opacity="0.67"/>
 <rect x="736" y="152" width="13" height="13" rx="3" class="eb-c dim" opacity="0.46"/>
 <rect x="752" y="152" width="13" height="13" rx="3" class="eb-c dim" opacity="0.75"/>
@@ -649,7 +649,7 @@ Note: Primo passo dell'addestramento. Prima di cominciare si decidono tre cose. 
 <rect x="752" y="200" width="13" height="13" rx="3" class="eb-c dim" opacity="0.67"/>
 <rect x="768" y="200" width="13" height="13" rx="3" class="eb-c dim" opacity="0.35"/>
 <rect x="784" y="200" width="13" height="13" rx="3" class="eb-c dim" opacity="0.75"/>
-<text x="758" y="250" text-anchor="middle" class="wq-n sm">W<tspan class="wq-sub" dy="5">V</tspan><tspan class="wq-nm" dy="-5"> value</tspan></text>
+<text x="758" y="250" text-anchor="middle" class="wq-n sm">W<tspan class="wq-sub" dy="5">V</tspan><tspan class="wq-nm" dy="-5"> pesi per il value</tspan></text>
 <rect x="720" y="262" width="13" height="13" rx="3" class="eb-c dim" opacity="0.6"/>
 <rect x="736" y="262" width="13" height="13" rx="3" class="eb-c dim" opacity="0.67"/>
 <rect x="752" y="262" width="13" height="13" rx="3" class="eb-c dim" opacity="0.46"/>
@@ -684,7 +684,7 @@ Note: Primo passo dell'addestramento. Prima di cominciare si decidono tre cose. 
 
 <p class="fn">* Llama 3 70B: <b>80 layer × 64 head = 5.120 head</b>; <b>8.192 / 64 = 128</b>. In Llama 3 le head <b>condividono K e V</b> a <b>gruppi di 8</b>.</p>
 
-Note: Sempre il primo passo: prima di partire. Dentro ogni layer ci sono 64 head, e ogni head ha tre matrici di pesi: W_Q, W_K, W_V. Ognuna trasforma il vettore di un token (8.192 numeri) in un vettore più corto, di 128 numeri (8.192 diviso 64 head): la query, la key e il value. All'inizio i numeri delle tre matrici sono casuali, come tutti gli altri pesi. La matrice di attenzione invece qui non c'è: nasce solo quando passa un testo, dalle query e dalle key dei suoi token, e cambia con ogni frase. Per questo l'addestramento salva le matrici W, non l'attenzione. 80 layer per 64 head fanno 5.120 head, ognuna con le sue tre matrici. A voce, sulla carta con il punto interrogativo: anche noi, quando costruiamo una frase con un inciso, per continuare dobbiamo tener conto di quello che è stato detto prima, del soggetto, del predicato, del complemento. «Il gatto, visto dal vicino, non salta perché è stanco»: per dire «stanco» bisogna ricordarsi del gatto, saltando l'inciso. È il lavoro della matrice di attenzione, che si vedrà con il transformer.
+Note: Sempre la preparazione. Dentro ogni layer ci sono 64 head, e ogni head ha tre matrici di pesi: W_Q, W_K, W_V. Ognuna trasforma il vettore di un token (8.192 numeri) in un vettore più corto, di 128 numeri (8.192 diviso 64 head): la query, la key e il value. All'inizio i numeri delle tre matrici sono casuali, come tutti gli altri pesi. La matrice di attenzione invece qui non c'è: nasce solo quando passa un testo, dalle query e dalle key dei suoi token, e cambia con ogni frase. Per questo l'addestramento salva le matrici W, non l'attenzione. 80 layer per 64 head fanno 5.120 head, ognuna con le sue tre matrici. A voce, sulla carta con il punto interrogativo: anche noi, quando costruiamo una frase con un inciso, per continuare dobbiamo tener conto di quello che è stato detto prima, del soggetto, del predicato, del complemento. «Il gatto, visto dal vicino, non salta perché è stanco»: per dire «stanco» bisogna ricordarsi del gatto, saltando l'inciso. È il lavoro della matrice di attenzione, che si vedrà con il transformer.
 
 <!-- tags: all -->
 
@@ -776,7 +776,7 @@ Note: Una parentesi prima del ciclo di addestramento: la carta con il punto inte
 
 <p class="fn">* Llama 3 (Meta, 2024): oltre <b>15.000 miliardi di token</b> di addestramento.</p>
 
-Note: Secondo passo dell'addestramento: il ciclo. Andata: il testo entra, ogni token prende il suo vettore (all'inizio casuale), passa per le matrici W_Q, W_K, W_V di tutti gli 80 layer, e il modello prevede il token successivo, qui «pigro». La parola vera era «stanco»: c'è un errore. Ritorno: l'errore torna indietro attraverso tutti i layer e l'ottimizzatore corregge un poco tutti i pesi che hanno contribuito, le matrici W e i vettori dei token di quella frase. Ogni correzione dipende dalla frase: per questo gatto e micio, che compaiono in frasi simili, finiscono vicini. Poi si ricomincia con la frase dopo, per migliaia di miliardi di token. Le matrici di attenzione e query, key, value non si correggono: si ricalcolano ogni volta dalle W aggiornate.
+Note: Secondo passo dell'addestramento: il ciclo. Andata: il testo entra, ogni token prende la sua riga dalla tabella degli embedding, che sta all'ingresso, prima del layer 1 (all'inizio casuale); il vettore passa di layer in layer, dal layer 1 all'80, sempre di 8.192 numeri, e ogni layer ha le sue matrici W_Q, W_K, W_V; e il modello prevede il token successivo, qui «pigro». La parola vera era «stanco»: c'è un errore. Ritorno: l'errore torna indietro dal layer 80 al layer 1 e l'ottimizzatore corregge un poco tutti i pesi che hanno contribuito, le matrici W e i vettori dei token di quella frase. Ogni correzione dipende dalla frase: per questo gatto e micio, che compaiono in frasi simili, finiscono vicini. Poi si ricomincia con la frase dopo, per migliaia di miliardi di token. Le matrici di attenzione e query, key, value non si correggono: si ricalcolano ogni volta dalle W aggiornate.
 
 <!-- tags: all -->
 
@@ -1605,7 +1605,7 @@ Note: La context window è tutto il testo che il modello rilegge a ogni token: i
 <text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
 </svg>
 
-<p class="rm-q">Una risposta di 500 token: 500 giri di tutti gli 80 layer, su GPU.</p>
+<p class="rm-q">Una risposta di 500 token: 500 giri di tutto il modello, su GPU.</p>
 
 <svg class="gg" viewBox="0 0 1200 400" role="img" aria-label="Tre manometri. Primo: una richiesta di testo a Gemini, mediana, 0,24 wattora su una scala da 0 a 1, più 0,26 ml d'acqua. Secondo: una richiesta a ChatGPT, in media, 0,34 wattora. Terzo: i data center nel mondo nel 2025, 485 terawattora su una scala da 0 a 1.000, con il segno del 2030 a circa 950">
 <g transform="translate(176 0) scale(2)" class="gg-c1"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" class="gg-ic"/></g>
@@ -1679,80 +1679,27 @@ Note: La context window è tutto il testo che il modello rilegge a ogni token: i
 
 <p class="fn">* Google (agosto 2025, dati di maggio, solo testo); OpenAI, Sam Altman (giugno 2025); IEA (aprile 2026): circa 3% dell'elettricità mondiale nel 2030.</p>
 
-Note: La conseguenza di quello che abbiamo visto con la matrice e i layer: a ogni token aggiunto il modello rifà tutto il calcolo, tutti gli 80 layer e le loro matrici di attenzione, su GPU (la KV cache evita di ricalcolare le righe vecchie, ma ogni token nuovo passa comunque per tutto il modello). Il modello addestrato non basta: per usarlo servono GPU accese, quindi elettricità, e acqua per raffreddare i data center. Una risposta costa poco: Google dichiara 0,24 Wh e 0,26 ml d'acqua per la richiesta di testo mediana a Gemini (circa nove secondi di televisione, cinque gocce); OpenAI 0,34 Wh per una richiesta media a ChatGPT. Ma moltiplicato per miliardi di richieste al giorno fa i 485 TWh dei data center nel 2025 secondo l'IEA (+17% in un anno; quelli per l'AI +50%), verso circa 950 TWh nel 2030, circa il 3% dell'elettricità mondiale. Rimando alla pagina 4: i token misurano anche questo. Più contesto vuol dire più calcolo (Context window). Sono dati dichiarati dalle aziende, con metodi loro.
+Note: La conseguenza di quello che abbiamo visto con la matrice e i layer: a ogni token aggiunto il modello rifà tutto il calcolo, tutti i layer e le loro matrici di attenzione (80 in Llama 3 70B; per Gemini e ChatGPT non è pubblico), su GPU (la KV cache evita di ricalcolare le righe vecchie, ma ogni token nuovo passa comunque per tutto il modello). Il modello addestrato non basta: per usarlo servono GPU accese, quindi elettricità, e acqua per raffreddare i data center. Una risposta costa poco: Google dichiara 0,24 Wh e 0,26 ml d'acqua per la richiesta di testo mediana a Gemini (circa nove secondi di televisione, cinque gocce); OpenAI 0,34 Wh per una richiesta media a ChatGPT. Ma moltiplicato per miliardi di richieste al giorno fa i 485 TWh dei data center nel 2025 secondo l'IEA (+17% in un anno; quelli per l'AI +50%), verso circa 950 TWh nel 2030, circa il 3% dell'elettricità mondiale. Rimando alla pagina 4: i token misurano anche questo. Più contesto vuol dire più calcolo (Context window). Sono dati dichiarati dalle aziende, con metodi loro.
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: class="real" -->
-## L'LLM in una slide
+## Come vi sentite?
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: LLM, nelle ellissi di «Le parole sono importanti!»">
-<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
-<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
-<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
-<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
-<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
-<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
-<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
-<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
-<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
-<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
-</svg>
+<div class="mood-scene">
+<img src="img/pubblico.jpg" alt="Sei sviluppatori seduti in fila alla fine di una lunga presentazione: chi si strofina gli occhi, chi sbadiglia, chi si regge la testa; uno solo, al centro, sorride sveglio" class="mood-img">
+<div class="nwp one mood mood-bubble">
+  <div class="nw">
+    <div class="nw-in">Il pubblico, dopo tante slide, è <span class="nw-gap"></span></div>
+    <div class="nw-row top"><code>stanco</code><span class="nw-bar" style="--p:100"></span><b>87%</b></div>
+    <div class="nw-row"><code>confuso</code><span class="nw-bar" style="--p:10"></span><b>9%</b></div>
+    <div class="nw-row"><code>illuminato</code><span class="nw-bar" style="--p:5"></span><b>4%</b></div>
+  </div>
+</div>
+</div>
 
-<p class="rm-q">Vettori dal training, attenzione ricalcolata a ogni token.</p>
-
-<svg class="tx" viewBox="0 0 1200 330" role="img" aria-label="I token di «Il gatto non salta perché è»; sotto ognuno il suo vettore, che viene dal training; sotto ancora l'attenzione di «è» verso ogni token, più forte verso «gatto» (48%), da cui le probabilità del token successivo: stanco 42%, pigro 21%, ferito 12%">
-<defs><marker id="tx-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tx-fm"/></marker></defs>
-<rect x="230" y="20" width="64" height="44" rx="8" class="tx-chip"/><text x="262.0" y="49" class="tx-tok">Il</text>
-<rect x="252.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.57"/>
-<rect x="252.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.64"/>
-<rect x="252.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.90"/>
-<rect x="252.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.58"/>
-<rect x="230" y="228" width="64" height="44" rx="6" class="tx-a" fill-opacity="0.17"/><text x="262.0" y="257" class="tx-w">3%</text>
-<rect x="306" y="20" width="92" height="44" rx="8" class="tx-chip"/><text x="352.0" y="49" class="tx-tok">gatto</text>
-<rect x="342.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.61"/>
-<rect x="342.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.66"/>
-<rect x="342.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.38"/>
-<rect x="342.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.61"/>
-<rect x="306" y="228" width="92" height="44" rx="6" class="tx-a" fill-opacity="1.00"/><text x="352.0" y="257" class="tx-w in">48%</text>
-<rect x="410" y="20" width="66" height="44" rx="8" class="tx-chip"/><text x="443.0" y="49" class="tx-tok">non</text>
-<rect x="433.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.69"/>
-<rect x="433.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.81"/>
-<rect x="433.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.32"/>
-<rect x="433.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.46"/>
-<rect x="410" y="228" width="66" height="44" rx="6" class="tx-a" fill-opacity="0.32"/><text x="443.0" y="257" class="tx-w">10%</text>
-<rect x="488" y="20" width="92" height="44" rx="8" class="tx-chip"/><text x="534.0" y="49" class="tx-tok">salta</text>
-<rect x="524.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.31"/>
-<rect x="524.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.82"/>
-<rect x="524.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.74"/>
-<rect x="524.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.28"/>
-<rect x="488" y="228" width="92" height="44" rx="6" class="tx-a" fill-opacity="0.41"/><text x="534.0" y="257" class="tx-w">14%</text>
-<rect x="592" y="20" width="105" height="44" rx="8" class="tx-chip"/><text x="644.5" y="49" class="tx-tok">perché</text>
-<rect x="634.5" y="86" width="20" height="22" class="tx-v" style="opacity:0.94"/>
-<rect x="634.5" y="112" width="20" height="22" class="tx-v" style="opacity:0.93"/>
-<rect x="634.5" y="138" width="20" height="22" class="tx-v" style="opacity:0.71"/>
-<rect x="634.5" y="164" width="20" height="22" class="tx-v" style="opacity:0.68"/>
-<rect x="592" y="228" width="105" height="44" rx="6" class="tx-a" fill-opacity="0.43"/><text x="644.5" y="257" class="tx-w">15%</text>
-<rect x="709" y="20" width="64" height="44" rx="8" class="tx-chip q"/><text x="741.0" y="49" class="tx-tok q">è</text>
-<rect x="731.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.36"/>
-<rect x="731.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.26"/>
-<rect x="731.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.62"/>
-<rect x="731.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.29"/>
-<rect x="709" y="228" width="64" height="44" rx="6" class="tx-a" fill-opacity="0.32"/><text x="741.0" y="257" class="tx-w">10%</text>
-<text x="214" y="130" class="tx-l">vettori*</text><text x="214" y="154" class="tx-ls">dal training, fissi</text>
-<text x="214" y="248" class="tx-l at">attenzione di «è»</text><text x="214" y="272" class="tx-ls at">ricalcolata a ogni token</text>
-<path d="M783 250 H833" class="tx-arr" marker-end="url(#tx-m)"/>
-<text x="843" y="194" class="tx-h">probabilità</text>
-<text x="843" y="228" class="tx-c hi">stanco</text><rect x="947" y="214" width="109" height="18" rx="5" class="tx-bar hi"/><text x="1064" y="229" class="tx-pp hi">42%</text>
-<text x="843" y="262" class="tx-c">pigro</text><rect x="947" y="248" width="55" height="18" rx="5" class="tx-bar"/><text x="1010" y="263" class="tx-pp">21%</text>
-<text x="843" y="296" class="tx-c">ferito</text><rect x="947" y="282" width="31" height="18" rx="5" class="tx-bar"/><text x="986" y="297" class="tx-pp">12%</text>
-</svg>
-
-<p class="lx-loop">↺ «stanco» si aggiunge al testo: l'attenzione si ricalcola, e si ricomincia</p>
-
-<p class="fn">* Vettori di 4 numeri come esempio: in Llama 3 70B sono 8.192. Pesi dell'attenzione e percentuali di esempio.</p>
+Note: Una pausa per sdrammatizzare, dopo circa 24 pagine dense. Lo stesso riquadro delle probabilità di «LLM (in azione)» e «Un dado truccato», ma sul pubblico: «stanco» è la parola che il gatto ha usato per tutta la domanda. Chiedere davvero come si sentono, poi la chiusura. Immagine generata con Gemini sul prompt dell'assistente, il riquadro con le probabilità è HTML.
 
 <!-- tags: all -->
 
@@ -1763,13 +1710,13 @@ Note: La conseguenza di quello che abbiamo visto con la matrice e i layer: a ogn
 
 <div class="ex-corner q"><span>Risposta 1</span></div>
 
-<p class="answer">Un modello addestrato su enormi quantità di testo per prevedere la parola successiva.</p>
+<p class="answer">Un modello addestrato su enormi quantità di testi che prevede il token successivo.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>È una rete neurale.</span></div>
-  <div class="tk"><b>2</b><span>Impara da enormi quantità di testo: web pubblico, libri, codice.*</span></div>
-  <div class="tk"><b>3</b><span>Un solo compito: il token successivo, un giro alla volta.</span></div>
-  <div class="tk"><b>4</b><span>Per scegliere la parola successiva osserva tutto il testo pregresso e ripete l'operazione ad ogni parola.</span></div>
+  <div class="tk"><b>1</b><span>È una rete neurale: un transformer.</span></div>
+  <div class="tk"><b>2</b><span>Impara da enormi quantità di testo, partendo da pesi casuali: sbaglia, l'errore torna indietro e corregge vettori e matrici.*</span></div>
+  <div class="tk"><b>3</b><span>Fa una cosa sola: prevede il token successivo, un giro alla volta.</span></div>
+  <div class="tk"><b>4</b><span>Per sceglierlo presta attenzione a tutto il testo precedente.</span></div>
 </div>
 
 <p class="fn">* Llama 3: oltre 15.000 miliardi di token da fonti pubbliche (Meta, 2024).</p>
@@ -1781,13 +1728,11 @@ Note: La conseguenza di quello che abbiamo visto con la matrice e i layer: a ogn
     <li><a href="https://ai.meta.com/blog/meta-llama-3/" target="_blank">Meta · «Introducing Meta Llama 3» (2024)</a></li>
     <li><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank">Karpathy · «Intro to Large Language Models» (video, 2023)</a></li>
     <li><a href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank">3Blue1Brown · «But what is a GPT?» (video, 2024)</a></li>
-    <li><a href="https://arxiv.org/abs/2510.25662" target="_blank">O'Brien et al. · i fraintendimenti degli utenti, da WildChat (2025)</a></li>
-    <li><a href="https://doi.org/10.1016/S0004-3702(01)00129-1" target="_blank">Campbell, Hoane, Hsu · «Deep Blue» (2002)</a></li>
-    <li><a href="https://doi.org/10.1126/science.aar6404" target="_blank">Silver et al. · AlphaZero, «Science» (2018)</a></li>
+    <li><a href="https://arxiv.org/abs/1908.10084" target="_blank">Reimers, Gurevych · «Sentence-BERT» (2019)</a></li>
   </ul>
 </div>
 
-Note: La risposta da portare a casa, anche per un cliente: un LLM è un caso particolare di deep learning, quindi di machine learning, quindi di AI; fa una cosa sola, prevedere il token successivo, e la ripete fino alla fine della risposta. Quello che sa sta nei pesi, compresso con perdita, e si ferma al cutoff: per i fatti recenti o precisi serve dargli i documenti nel contesto. Nel box: l'articolo del transformer, i numeri di Llama 3, e due video che lo spiegano bene a chi sviluppa.
+Note: La risposta da portare a casa, anche per un cliente: un LLM è un caso particolare di deep learning, quindi di machine learning, quindi di AI; è una rete neurale, un transformer. Impara da enormi quantità di testo partendo da pesi casuali: sbaglia la parola, l'errore torna indietro dal layer 80 al layer 1 e corregge le matrici W e i vettori dei token; alla fine i pesi si salvano. In uso fa una cosa sola, prevedere il token successivo, e la ripete fino alla fine della risposta; per sceglierlo, a ogni token l'attenzione rilegge tutto il testo prima. Quello che sa sta nei pesi, compresso con perdita, e si ferma al cutoff: per i fatti recenti o precisi serve dargli i documenti nel contesto. Nel box: l'articolo del transformer, i numeri di Llama 3, due video che lo spiegano bene a chi sviluppa, e le fonti delle demo.
 
 <!-- tags: all -->
 

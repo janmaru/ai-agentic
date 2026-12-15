@@ -293,30 +293,6 @@
    seg-row): da fuori si vedono solo domanda, risposta e interfaccia; più spazio sotto per l'interfaccia */
 .reveal .cli-frame.bb { margin-bottom: 4.2em; }
 .reveal .cli-frame.bb .agent-io.wide { width: 9.5em; font-size: 0.75em; }
-/* «L'LLM in una slide»: i token del testo; sotto, il vettore di ognuno (4 numeri di esempio, grigio: fissati dal
-   training); sotto ancora la riga dell'attenzione dell'ultimo token (ottanio, più scura dove il peso è alto, come la
-   matrice di «Transformer»: si ricalcola a ogni token nuovo); a destra le probabilità del token successivo */
-.reveal svg.tx { display: block; width: 100%; max-width: 1100px; margin: 0.2em auto 0; overflow: visible; }
-.reveal .tx-h { fill: var(--accent-2); font-size: 20px; font-weight: 700; }
-.reveal .tx-chip { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
-.reveal .tx-chip.q { stroke: var(--accent-2); stroke-width: 3.5; }
-.reveal .tx-tok { fill: var(--text); font-family: ui-monospace, monospace; font-size: 21px; text-anchor: middle; }
-.reveal .tx-tok.q { font-weight: 700; }
-.reveal .tx-w { fill: var(--text); font-size: 19px; font-weight: 700; text-anchor: middle; }
-.reveal .tx-w.in { fill: var(--bg); }
-.reveal .tx-a { fill: var(--meta); }
-.reveal .tx-l { fill: var(--text); font-size: 20px; font-weight: 700; text-anchor: end; }
-.reveal .tx-ls { fill: var(--muted); font-size: 17px; text-anchor: end; }
-.reveal .tx-l.at, .reveal .tx-ls.at { fill: var(--meta); }
-.reveal .tx-v { fill: var(--muted); }
-.reveal .tx-arr { fill: none; stroke: var(--muted); stroke-width: 3; }
-.reveal .tx-fm { fill: var(--muted); }
-.reveal .tx-c { fill: var(--muted); font-family: ui-monospace, monospace; font-size: 19px; }
-.reveal .tx-c.hi { fill: var(--text); font-weight: 700; }
-.reveal .tx-bar { fill: var(--accent-2-soft); }
-.reveal .tx-bar.hi { fill: var(--accent-2); }
-.reveal .tx-pp { fill: var(--muted); font-size: 16px; font-weight: 600; }
-.reveal .tx-pp.hi { fill: var(--text); font-weight: 800; }
 /* «Come si fa il fine tuning»: tre fasi (pre-addestramento, esempi, preferenze), la seconda ottanio piena (il messaggio
    della pagina); sotto un esempio della fase 2 con i chip di «Fine tuning» (lx-*), l'errore contato solo sulla risposta */
 .reveal svg.lx.ft { max-width: 1160px; }
@@ -1131,3 +1107,13 @@
 .reveal .tr-l.mn-arc { stroke: var(--meta); stroke-width: 3; }
 .reveal .mn-ah { fill: var(--meta); }
 .reveal .att-qc { font: 800 49px var(--r-heading-font); fill: var(--bg); }  /* la carta ambra «?» si ripete sulla matrice di attenzione */
+/* «Come vi sentite?»: la pausa, lo stesso riquadro delle probabilità di «LLM (in azione)» sul pubblico; etichette più
+   larghe («illuminato», «enlightened») */
+.reveal .nwp.one.mood .nw-row { grid-template-columns: 7em 1fr 3em; }
+/* «Come vi sentite?»: il gruppo di persone stanche (img/pubblico.jpg, Gemini) e sopra, nello spazio bianco, il
+   riquadro con le probabilità, senza punta: nessuno sta parlando (autore) */
+.reveal .mood-scene { position: relative; width: 820px; margin: 0 auto; }
+.reveal .mood-scene .mood-img { display: block; width: 100%; height: auto; margin: 70px 0 0; }  /* più in basso: aria fra il riquadro e le teste */
+.reveal .nwp.one.mood.mood-bubble { position: absolute; left: 50%; top: -40px; transform: translateX(-50%); width: 640px; margin: 0; }
+.reveal .nwp.one.mood.mood-bubble .nw { padding: 0.4em 1.1em 0.5em; border: 3px solid var(--muted); border-radius: 14px; background: var(--node); font-size: 0.8em; }
+.reveal .nwp.one.mood.mood-bubble .nw-row { margin: 0.25em 0; }

@@ -45,7 +45,7 @@
 
 <p class="fn tip">💡 And the output? It's protected by copyright only if it's the result of your intellectual work (Italian law 132/2025).</p>
 
-Note: Three phrases that go around on LinkedIn and in comments, three misconceptions that the following pages take apart. “It's a word thief”: the copyright cases (Bartz v. Anthropic, a $1.5 billion settlement for books downloaded from pirate libraries; Kadrey v. Meta, fair use) are about where the data comes from; the training text corrects the weights, and as a rule no copy of it remains (page “Training”), but very repeated texts can be memorized (GEMA v. OpenAI, Munich 2025: song lyrics). “The Algorithm is the boss”: as if someone had written the rules; the machine finds them in the examples (page “Machine learning”). “It's a search engine”: several users expect web access and memory (WildChat, 11,429 conversations); an LLM does one thing only, it predicts the next token (pages “LLM (in action)” and “The LLM in one slide”). Ask the audience: which of the three have you heard, or said, to a client?
+Note: Three phrases that go around on LinkedIn and in comments, three misconceptions that the following pages take apart. “It's a word thief”: the copyright cases (Bartz v. Anthropic, a $1.5 billion settlement for books downloaded from pirate libraries; Kadrey v. Meta, fair use) are about where the data comes from; the training text corrects the weights, and as a rule no copy of it remains (page “Training”), but very repeated texts can be memorized (GEMA v. OpenAI, Munich 2025: song lyrics). “The Algorithm is the boss”: as if someone had written the rules; the machine finds them in the examples (page “Machine learning”). “It's a search engine”: several users expect web access and memory (WildChat, 11,429 conversations); an LLM does one thing only, it predicts the next token (page “LLM (in action)”). Ask the audience: which of the three have you heard, or said, to a client?
 
 <!-- tags: all -->
 
@@ -69,7 +69,7 @@ Note: Three phrases that go around on LinkedIn and in comments, three misconcept
 
 <p class="fn">Tokens counted with o200k_base (OpenAI), as an example.</p>
 
-Note: From the outside the LLM is a box: a text goes in, the prompt, and a text comes out. Before opening it we need just one word: token. The model doesn't read text the way we do, it receives it cut into pieces; how big they are is decided by whoever builds the model, and the next pages show the three possible ways.
+Note: From the outside the LLM is a box: a text goes in, the prompt, and a text comes out. Before opening it we need just one word: token. The model doesn't read text the way we do, it receives it cut into pieces; how big they are is decided by whoever builds the model, and the next pages show the three possible ways. The title also asks about cost: for whoever uses an LLM from the outside, tokens are the unit of the bill. With the APIs you pay per million tokens, and output tokens cost more than input ones; with subscriptions the price is fixed, but the usage limits are token caps. The same sentence doesn't cost the same everywhere: each model cuts it its own way.
 
 <!-- tags: all -->
 
@@ -514,7 +514,7 @@ Note: Before seeing how it is trained and how it is used, the acronym. Large: la
 
 <p class="fn">* Llama 3 (Meta, 2024): vocabulary of <b>128,256 tokens</b>; in the 70B model, <b>80 layers</b>, <b>64 heads</b> per layer, <b>8,192 numbers</b> per vector, about <b>70 billion weights</b>. <b>8,192 = 64 heads × 128 numbers</b>: the vector is split among the heads; it is a <b>power of 2</b>, convenient for <b>GPUs</b>.</p>
 
-Note: First step of training. Before starting, three things are decided. The vocabulary: the list of tokens, the fragments seen on the token pages; in Llama 3 there are 128,256 and they never change. The transformer dimensions: how many layers (80 in Llama 3 70B), how many heads in each layer (64) and how many numbers each vector has (8,192); these are design choices too, fixed. The weights: all the numbers the model will use to compute, about 70 billion; at the start they are random, all of them, not only the embeddings. With random weights the model predicts the next token at random: training is there to correct them.
+Note: First step of training: the setup. Before training, three things are decided. The vocabulary: the list of tokens, the fragments seen on the token pages; in Llama 3 there are 128,256 and they never change. The transformer dimensions: how many layers (80 in Llama 3 70B), how many heads in each layer (64) and how many numbers each vector has (8,192); these are design choices too, fixed. The weights: all the numbers the model will use to compute, about 70 billion; at the start they are random, all of them, not only the embeddings. With random weights the model predicts the next token at random: training is there to correct them.
 
 <!-- tags: all -->
 
@@ -578,7 +578,7 @@ Note: First step of training. Before starting, three things are decided. The voc
 <text x="330" y="368" text-anchor="middle" class="wq-cs">128</text>
 <path d="M366 240 H420" class="wq-ar" marker-end="url(#wq-a)"/>
 <text x="393" y="226" text-anchor="middle" class="wq-cs">as a table</text>
-<text x="502" y="134" text-anchor="middle" class="wq-n">W<tspan class="wq-sub" dy="6">Q</tspan><tspan class="wq-nm" dy="-6"> query</tspan></text>
+<text x="502" y="134" text-anchor="middle" class="wq-n">W<tspan class="wq-sub" dy="6">Q</tspan><tspan class="wq-nm" dy="-6"> weights for the query</tspan></text>
 <rect x="440" y="150" width="18" height="18" rx="3" class="eb-c dim" opacity="0.3"/>
 <rect x="461" y="150" width="18" height="18" rx="3" class="eb-c dim" opacity="0.75"/>
 <rect x="482" y="150" width="18" height="18" rx="3" class="eb-c dim" opacity="0.4"/>
@@ -630,7 +630,7 @@ Note: First step of training. Before starting, three things are decided. The voc
 <text x="432" y="187" class="wq-w" text-anchor="end">0.8</text>
 <text x="502" y="345" text-anchor="middle" class="wq-cs">each cell is a weight:</text>
 <text x="502" y="370" text-anchor="middle" class="wq-cs">8,192 × 128, random*</text>
-<text x="758" y="140" text-anchor="middle" class="wq-n sm">W<tspan class="wq-sub" dy="5">K</tspan><tspan class="wq-nm" dy="-5"> key</tspan></text>
+<text x="758" y="140" text-anchor="middle" class="wq-n sm">W<tspan class="wq-sub" dy="5">K</tspan><tspan class="wq-nm" dy="-5"> weights for the key</tspan></text>
 <rect x="720" y="152" width="13" height="13" rx="3" class="eb-c dim" opacity="0.67"/>
 <rect x="736" y="152" width="13" height="13" rx="3" class="eb-c dim" opacity="0.46"/>
 <rect x="752" y="152" width="13" height="13" rx="3" class="eb-c dim" opacity="0.75"/>
@@ -651,7 +651,7 @@ Note: First step of training. Before starting, three things are decided. The voc
 <rect x="752" y="200" width="13" height="13" rx="3" class="eb-c dim" opacity="0.67"/>
 <rect x="768" y="200" width="13" height="13" rx="3" class="eb-c dim" opacity="0.35"/>
 <rect x="784" y="200" width="13" height="13" rx="3" class="eb-c dim" opacity="0.75"/>
-<text x="758" y="250" text-anchor="middle" class="wq-n sm">W<tspan class="wq-sub" dy="5">V</tspan><tspan class="wq-nm" dy="-5"> value</tspan></text>
+<text x="758" y="250" text-anchor="middle" class="wq-n sm">W<tspan class="wq-sub" dy="5">V</tspan><tspan class="wq-nm" dy="-5"> weights for the value</tspan></text>
 <rect x="720" y="262" width="13" height="13" rx="3" class="eb-c dim" opacity="0.6"/>
 <rect x="736" y="262" width="13" height="13" rx="3" class="eb-c dim" opacity="0.67"/>
 <rect x="752" y="262" width="13" height="13" rx="3" class="eb-c dim" opacity="0.46"/>
@@ -686,7 +686,7 @@ Note: First step of training. Before starting, three things are decided. The voc
 
 <p class="fn">* Llama 3 70B: <b>80 layers × 64 heads = 5,120 heads</b>; <b>8,192 / 64 = 128</b>. In Llama 3 the heads <b>share K and V</b> in <b>groups of 8</b>.</p>
 
-Note: Still the first step: before starting. Inside each layer there are 64 heads, and each head has three weight matrices: W_Q, W_K, W_V. Each one turns a token's vector (8,192 numbers) into a shorter vector of 128 numbers (8,192 divided by 64 heads): the query, the key and the value. At the start the numbers of the three matrices are random, like all the other weights. The attention matrix, instead, is not here: it only comes when a text passes through, from the queries and keys of its tokens, and it changes with every sentence. That is why training saves the W matrices, not the attention. 80 layers times 64 heads make 5,120 heads, each with its three matrices. Out loud, on the card with the question mark: we too, when we build a sentence with an aside, must keep track of what was said before to go on, the subject, the verb, the object. “The cat, seen by the neighbour, doesn't jump because it's tired”: to say “tired” you must remember the cat, skipping the aside. That is the job of the attention matrix, which comes with the transformer.
+Note: Still the setup. Inside each layer there are 64 heads, and each head has three weight matrices: W_Q, W_K, W_V. Each one turns a token's vector (8,192 numbers) into a shorter vector of 128 numbers (8,192 divided by 64 heads): the query, the key and the value. At the start the numbers of the three matrices are random, like all the other weights. The attention matrix, instead, is not here: it only comes when a text passes through, from the queries and keys of its tokens, and it changes with every sentence. That is why training saves the W matrices, not the attention. 80 layers times 64 heads make 5,120 heads, each with its three matrices. Out loud, on the card with the question mark: we too, when we build a sentence with an aside, must keep track of what was said before to go on, the subject, the verb, the object. “The cat, seen by the neighbour, doesn't jump because it's tired”: to say “tired” you must remember the cat, skipping the aside. That is the job of the attention matrix, which comes with the transformer.
 
 <!-- tags: all -->
 
@@ -778,7 +778,7 @@ Note: An aside before the training loop: the card with the question mark from th
 
 <p class="fn">* Llama 3 (Meta, 2024): over <b>15 trillion tokens</b> of training.</p>
 
-Note: Second step of training: the loop. Forward: the text goes in, each token takes its vector (random at the start), goes through the W_Q, W_K, W_V matrices of all 80 layers, and the model predicts the next token, here “lazy”. The true word was “tired”: there is an error. Backward: the error goes back through all the layers and the optimizer corrects a little all the weights that contributed, the W matrices and the vectors of the tokens of that sentence. Each correction depends on the sentence: that is why cat and kitty, which appear in similar sentences, end up close. Then it starts again with the next sentence, for trillions of tokens. The attention matrices and query, key, value are not corrected: they are recomputed every time from the updated W.
+Note: Second step of training: the loop. Forward: the text goes in, each token takes its row from the embedding table, which sits at the input, before layer 1 (random at the start); the vector goes from layer to layer, from layer 1 to 80, always 8,192 numbers, and each layer has its own W_Q, W_K, W_V matrices; and the model predicts the next token, here “lazy”. The true word was “tired”: there is an error. Backward: the error goes back from layer 80 to layer 1 and the optimizer corrects a little all the weights that contributed, the W matrices and the vectors of the tokens of that sentence. Each correction depends on the sentence: that is why cat and kitty, which appear in similar sentences, end up close. Then it starts again with the next sentence, for trillions of tokens. The attention matrices and query, key, value are not corrected: they are recomputed every time from the updated W.
 
 <!-- tags: all -->
 
@@ -1592,7 +1592,7 @@ Note: The context window is all the text the model rereads at every token: instr
 ---
 
 <!-- .slide: class="real" -->
-## Every token costs
+## Every token has a cost
 
 <svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: LLM, in the ellipses of “Words matter!”">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
@@ -1607,7 +1607,7 @@ Note: The context window is all the text the model rereads at every token: instr
 <text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
 </svg>
 
-<p class="rm-q">An answer of 500 tokens: 500 runs through all 80 layers, on GPUs.</p>
+<p class="rm-q">An answer of 500 tokens: 500 runs through the whole model, on GPUs.</p>
 
 <svg class="gg" viewBox="0 0 1200 400" role="img" aria-label="Three gauges. First: one Gemini text request, median, 0.24 watt-hours on a 0 to 1 scale, plus 0.26 ml of water. Second: one ChatGPT request, on average, 0.34 watt-hours. Third: data centres worldwide in 2025, 485 terawatt-hours on a 0 to 1,000 scale, with the 2030 mark at about 950">
 <g transform="translate(176 0) scale(2)" class="gg-c1"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" class="gg-ic"/></g>
@@ -1681,80 +1681,27 @@ Note: The context window is all the text the model rereads at every token: instr
 
 <p class="fn">* Google (August 2025, May data, text only); OpenAI, Sam Altman (June 2025); IEA (April 2026): about 3% of world electricity in 2030.</p>
 
-Note: The consequence of what we saw with the matrix and the layers: for every added token the model redoes the whole computation, all 80 layers and their attention matrices, on GPUs (the KV cache avoids recomputing the old rows, but every new token still goes through the whole model). A trained model is not enough: using it takes GPUs switched on, so electricity, and water to cool the data centres. One answer costs little: Google states 0.24 Wh and 0.26 ml of water for the median Gemini text request (about nine seconds of TV, five drops); OpenAI 0.34 Wh for an average ChatGPT request. But multiplied by billions of requests a day it makes the 485 TWh of data centres in 2025 according to the IEA (+17% in a year; those for AI +50%), towards about 950 TWh in 2030, about 3% of world electricity. Back to page 4: tokens measure this too. More context means more computation (Context window). These are figures stated by the companies, with their own methods.
+Note: The consequence of what we saw with the matrix and the layers: for every added token the model redoes the whole computation, all the layers and their attention matrices (80 in Llama 3 70B; for Gemini and ChatGPT it is not public), on GPUs (the KV cache avoids recomputing the old rows, but every new token still goes through the whole model). A trained model is not enough: using it takes GPUs switched on, so electricity, and water to cool the data centres. One answer costs little: Google states 0.24 Wh and 0.26 ml of water for the median Gemini text request (about nine seconds of TV, five drops); OpenAI 0.34 Wh for an average ChatGPT request. But multiplied by billions of requests a day it makes the 485 TWh of data centres in 2025 according to the IEA (+17% in a year; those for AI +50%), towards about 950 TWh in 2030, about 3% of world electricity. Back to page 4: tokens measure this too. More context means more computation (Context window). These are figures stated by the companies, with their own methods.
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: class="real" -->
-## The LLM in one slide
+## How are you feeling?
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: LLM, in the ellipses of “Words matter!”">
-<ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
-<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
-<ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
-<ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
-<ellipse cx="200" cy="224" rx="64" ry="26" class="where-e on"/>
-<text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
-<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
-<text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
-<text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
-<text x="200" y="231" text-anchor="middle" class="where-t on">LLM</text>
-</svg>
+<div class="mood-scene">
+<img src="img/pubblico.jpg" alt="Six developers sitting in a row at the end of a long talk: one rubs his eyes, one yawns, one holds her head; only one, in the middle, is awake and smiling" class="mood-img">
+<div class="nwp one mood mood-bubble">
+  <div class="nw">
+    <div class="nw-in">After so many slides, the audience is <span class="nw-gap"></span></div>
+    <div class="nw-row top"><code>tired</code><span class="nw-bar" style="--p:100"></span><b>87%</b></div>
+    <div class="nw-row"><code>confused</code><span class="nw-bar" style="--p:10"></span><b>9%</b></div>
+    <div class="nw-row"><code>enlightened</code><span class="nw-bar" style="--p:5"></span><b>4%</b></div>
+  </div>
+</div>
+</div>
 
-<p class="rm-q">Vectors from training, attention recomputed at every token.</p>
-
-<svg class="tx" viewBox="0 0 1200 330" role="img" aria-label="The tokens of “The cat doesn't jump because it's”; below each one its vector, which comes from training; further below the attention of “it's” towards each token, strongest towards “cat” (48%), from which the probabilities of the next token: tired 42%, lazy 21%, hurt 12%">
-<defs><marker id="tx-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="tx-fm"/></marker></defs>
-<rect x="230" y="20" width="66" height="44" rx="8" class="tx-chip"/><text x="263.0" y="49" class="tx-tok">The</text>
-<rect x="253.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.57"/>
-<rect x="253.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.64"/>
-<rect x="253.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.90"/>
-<rect x="253.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.58"/>
-<rect x="230" y="228" width="66" height="44" rx="6" class="tx-a" fill-opacity="0.17"/><text x="263.0" y="257" class="tx-w">3%</text>
-<rect x="308" y="20" width="66" height="44" rx="8" class="tx-chip"/><text x="341.0" y="49" class="tx-tok">cat</text>
-<rect x="331.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.61"/>
-<rect x="331.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.66"/>
-<rect x="331.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.38"/>
-<rect x="331.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.61"/>
-<rect x="308" y="228" width="66" height="44" rx="6" class="tx-a" fill-opacity="1.00"/><text x="341.0" y="257" class="tx-w in">48%</text>
-<rect x="386" y="20" width="118" height="44" rx="8" class="tx-chip"/><text x="445.0" y="49" class="tx-tok">doesn't</text>
-<rect x="435.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.69"/>
-<rect x="435.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.81"/>
-<rect x="435.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.32"/>
-<rect x="435.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.46"/>
-<rect x="386" y="228" width="118" height="44" rx="6" class="tx-a" fill-opacity="0.32"/><text x="445.0" y="257" class="tx-w">10%</text>
-<rect x="516" y="20" width="79" height="44" rx="8" class="tx-chip"/><text x="555.5" y="49" class="tx-tok">jump</text>
-<rect x="545.5" y="86" width="20" height="22" class="tx-v" style="opacity:0.31"/>
-<rect x="545.5" y="112" width="20" height="22" class="tx-v" style="opacity:0.82"/>
-<rect x="545.5" y="138" width="20" height="22" class="tx-v" style="opacity:0.74"/>
-<rect x="545.5" y="164" width="20" height="22" class="tx-v" style="opacity:0.28"/>
-<rect x="516" y="228" width="79" height="44" rx="6" class="tx-a" fill-opacity="0.41"/><text x="555.5" y="257" class="tx-w">14%</text>
-<rect x="607" y="20" width="118" height="44" rx="8" class="tx-chip"/><text x="666.0" y="49" class="tx-tok">because</text>
-<rect x="656.0" y="86" width="20" height="22" class="tx-v" style="opacity:0.94"/>
-<rect x="656.0" y="112" width="20" height="22" class="tx-v" style="opacity:0.93"/>
-<rect x="656.0" y="138" width="20" height="22" class="tx-v" style="opacity:0.71"/>
-<rect x="656.0" y="164" width="20" height="22" class="tx-v" style="opacity:0.68"/>
-<rect x="607" y="228" width="118" height="44" rx="6" class="tx-a" fill-opacity="0.43"/><text x="666.0" y="257" class="tx-w">15%</text>
-<rect x="737" y="20" width="79" height="44" rx="8" class="tx-chip q"/><text x="776.5" y="49" class="tx-tok q">it's</text>
-<rect x="766.5" y="86" width="20" height="22" class="tx-v" style="opacity:0.36"/>
-<rect x="766.5" y="112" width="20" height="22" class="tx-v" style="opacity:0.26"/>
-<rect x="766.5" y="138" width="20" height="22" class="tx-v" style="opacity:0.62"/>
-<rect x="766.5" y="164" width="20" height="22" class="tx-v" style="opacity:0.29"/>
-<rect x="737" y="228" width="79" height="44" rx="6" class="tx-a" fill-opacity="0.32"/><text x="776.5" y="257" class="tx-w">10%</text>
-<text x="214" y="130" class="tx-l">vectors*</text><text x="214" y="154" class="tx-ls">from training, fixed</text>
-<text x="214" y="248" class="tx-l at">attention of “it's”</text><text x="214" y="272" class="tx-ls at">recomputed at every token</text>
-<path d="M826 250 H876" class="tx-arr" marker-end="url(#tx-m)"/>
-<text x="886" y="194" class="tx-h">probabilities</text>
-<text x="886" y="228" class="tx-c hi">tired</text><rect x="990" y="214" width="109" height="18" rx="5" class="tx-bar hi"/><text x="1107" y="229" class="tx-pp hi">42%</text>
-<text x="886" y="262" class="tx-c">lazy</text><rect x="990" y="248" width="55" height="18" rx="5" class="tx-bar"/><text x="1053" y="263" class="tx-pp">21%</text>
-<text x="886" y="296" class="tx-c">hurt</text><rect x="990" y="282" width="31" height="18" rx="5" class="tx-bar"/><text x="1029" y="297" class="tx-pp">12%</text>
-</svg>
-
-<p class="lx-loop">↺ “tired” is appended to the text: attention is recomputed, and it starts again</p>
-
-<p class="fn">* 4-number vectors as an example: in Llama 3 70B they have 8,192. Attention weights and percentages are examples.</p>
+Note: A break to lighten things up, after about 24 dense pages. The same probability box as “LLM (in action)” and “A loaded die”, but about the audience: “tired” is the word the cat has used for the whole question. Really ask how they feel, then the closing. Image generated with Gemini from the assistant's prompt, the probability box is HTML.
 
 <!-- tags: all -->
 
@@ -1765,13 +1712,13 @@ Note: The consequence of what we saw with the matrix and the layers: for every a
 
 <div class="ex-corner q"><span>Answer 1</span></div>
 
-<p class="answer">A model trained on huge amounts of text to predict the next word.</p>
+<p class="answer">A model trained on huge amounts of text that predicts the next token.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>It is a neural network.</span></div>
-  <div class="tk"><b>2</b><span>It learns from huge amounts of text: public web, books, code.*</span></div>
-  <div class="tk"><b>3</b><span>A single task: the next token, one turn at a time.</span></div>
-  <div class="tk"><b>4</b><span>To choose the next word it looks at all the preceding text and repeats the operation at every word.</span></div>
+  <div class="tk"><b>1</b><span>It is a neural network: a transformer.</span></div>
+  <div class="tk"><b>2</b><span>It learns from huge amounts of text, starting from random weights: it gets it wrong, the error goes back and corrects vectors and matrices.*</span></div>
+  <div class="tk"><b>3</b><span>It does one thing only: it predicts the next token, one turn at a time.</span></div>
+  <div class="tk"><b>4</b><span>To choose it, it pays attention to all the preceding text.</span></div>
 </div>
 
 <p class="fn">* Llama 3: over 15 trillion tokens from public sources (Meta, 2024).</p>
@@ -1783,13 +1730,11 @@ Note: The consequence of what we saw with the matrix and the layers: for every a
     <li><a href="https://ai.meta.com/blog/meta-llama-3/" target="_blank">Meta · “Introducing Meta Llama 3” (2024)</a></li>
     <li><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank">Karpathy · “Intro to Large Language Models” (video, 2023)</a></li>
     <li><a href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank">3Blue1Brown · “But what is a GPT?” (video, 2024)</a></li>
-    <li><a href="https://arxiv.org/abs/2510.25662" target="_blank">O'Brien et al. · user misconceptions, from WildChat (2025)</a></li>
-    <li><a href="https://doi.org/10.1016/S0004-3702(01)00129-1" target="_blank">Campbell, Hoane, Hsu · “Deep Blue” (2002)</a></li>
-    <li><a href="https://doi.org/10.1126/science.aar6404" target="_blank">Silver et al. · AlphaZero, “Science” (2018)</a></li>
+    <li><a href="https://arxiv.org/abs/1908.10084" target="_blank">Reimers, Gurevych · “Sentence-BERT” (2019)</a></li>
   </ul>
 </div>
 
-Note: The answer to take home, also for a client: an LLM is a special case of deep learning, hence of machine learning, hence of AI; it does one thing, predicting the next token, and repeats it until the end of the answer. What it knows is in the weights, lossily compressed, and stops at the cutoff: for recent or precise facts you need to give it the documents in the context. In the box: the transformer paper, the Llama 3 figures, and two videos that explain it well to developers.
+Note: The answer to take home, also for a client: an LLM is a special case of deep learning, hence of machine learning, hence of AI; it is a neural network, a transformer. It learns from huge amounts of text starting from random weights: it gets the word wrong, the error goes back from layer 80 to layer 1 and corrects the W matrices and the token vectors; at the end the weights are saved. In use it does one thing only, predicting the next token, and repeats it until the end of the answer; to choose it, at every token attention rereads all the text before. What it knows is in the weights, lossily compressed, and stops at the cutoff: for recent or precise facts you need to give it the documents in the context. In the box: the transformer paper, the Llama 3 figures, two videos that explain it well to developers, and the sources of the demos.
 
 <!-- tags: all -->
 
