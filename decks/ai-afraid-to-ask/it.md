@@ -2355,7 +2355,7 @@ Note: Il mito nasce da un'esperienza vera, la nostra. Quando impariamo una lingu
 <!-- .slide: class="real" -->
 ## Un'esperienza per ogni lingua
 
-<p class="rm-q">Lo stesso concetto, vissuto in più lingue.</p>
+<p class="rm-q">Lo stesso concetto, vissuto in più lingue.*</p>
 
 <svg class="xp" viewBox="0 0 1190 330" role="img" aria-label="Più esperienze in lingue diverse portano allo stesso concetto, per la persona fluente e per l'LLM">
 <defs><marker id="xp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="xp-ah"/></marker></defs>
@@ -2389,7 +2389,128 @@ Note: Il mito nasce da un'esperienza vera, la nostra. Quando impariamo una lingu
 
 <p class="var-foot">Sembra ridondante. È ciò che rende fluenti.</p>
 
+<p class="fn">* Kroll e Stewart (1994): chi è fluente va dalla parola al concetto, senza passare dalla lingua madre.</p>
+
 Note: L'idea di fondo: si arriva sempre al concetto, ma con una duplicazione dell'esperienza. Chi parla bene una seconda lingua ci ha vissuto (all'estero, con amici, con un partner): ha esperienze sensoriali e relazionali in quella lingua, che non ha nella lingua madre, e dalla parola va dritto al concetto senza tradurre (modello gerarchico rivisto, Kroll e Stewart, 1994). L'LLM è uguale: è addestrato sugli stessi concetti scritti in italiano, in inglese, in cinese. Sembra uno spreco, basterebbe tradurre; invece è proprio questa ridondanza che rende fluenti, le persone e il modello.
+
+<!-- tags: all -->
+
+
+---
+
+<!-- .slide: class="real" -->
+## Il ponte inglese
+
+<p class="rm-q">Nei vecchi traduttori il mito era vero: si passava dall'inglese.</p>
+
+<p class="mt-lab">Google Translate, fino al 2016 · a frasi*</p>
+<div class="pipe wide lab-pipe">
+  <div class="pipe-step">Testo<br><span class="key">in portoghese</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Traduce<br><span class="key">a pezzi</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Ponte<br><span class="key">in inglese</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Traduce<br><span class="key">a pezzi</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Testo<br><span class="key">in spagnolo</span></div>
+</div>
+
+<p class="fn">* Traduzione statistica a frasi (phrase-based): tra due lingue con pochi testi in comune si passava dall'inglese (<b>pivot</b>).</p>
+
+Note: BOZZA. Il mito della pagina «Il mito della traduzione» descrive bene i traduttori di prima: Google Translate è nato nel 2006 a frasi (statistico, phrase-based): spezzava la frase in pezzi e li traduceva quasi uno per uno, e tra due lingue senza abbastanza testi in comune passava dall'inglese (pivot), per esempio russo→inglese→spagnolo. Fonte: Wu et al. 2016 (arXiv 1609.08144), blog di Google Research sul passaggio alla rete neurale.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Dal 2016: la rete neurale
+
+<p class="rm-q">Cambia tutto: un solo modello, con un nucleo indipendente dalla lingua.*</p>
+
+<svg class="xp" viewBox="0 0 1190 300" role="img" aria-label="Addestrato su portoghese-inglese e inglese-spagnolo, il modello passa da un nucleo comune e traduce anche portoghese-spagnolo, mai visto">
+<defs><marker id="zs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="xp-ah"/></marker></defs>
+<text x="0" y="40" class="xp-tag">addestrato su</text>
+<rect x="0" y="60" width="330" height="64" rx="12" class="xp-chip"/>
+<text x="20" y="88" class="xp-main">portoghese → inglese</text>
+<text x="20" y="112" class="xp-sub">esempi tradotti</text>
+<line x1="330" y1="92" x2="440" y2="150" class="xp-ln" marker-end="url(#zs-a)"/>
+<rect x="0" y="190" width="330" height="64" rx="12" class="xp-chip"/>
+<text x="20" y="218" class="xp-main">inglese → spagnolo</text>
+<text x="20" y="242" class="xp-sub">esempi tradotti</text>
+<line x1="330" y1="222" x2="440" y2="166" class="xp-ln" marker-end="url(#zs-a)"/>
+<rect x="446" y="103" width="300" height="110" rx="14" class="xp-c"/>
+<text x="596" y="152" class="xp-ct" text-anchor="middle">un nucleo comune</text>
+<text x="596" y="184" class="xp-ct sm" text-anchor="middle">indipendente dalla lingua</text>
+<line x1="746" y1="158" x2="854" y2="158" class="xp-ln" marker-end="url(#zs-a)"/>
+<text x="860" y="106" class="xp-tag">traduce anche</text>
+<rect x="860" y="126" width="330" height="64" rx="12" class="xp-chip"/>
+<text x="880" y="154" class="xp-main">portoghese → spagnolo</text>
+<text x="880" y="178" class="xp-sub">mai visto in addestramento</text>
+</svg>
+
+<p class="var-foot">Traduce coppie di lingue mai viste insieme: il significato sta nella rete, non in una lingua.</p>
+
+<p class="fn">* Johnson et al. (Google, 2016): addestrato su portoghese→inglese e inglese→spagnolo, traduce portoghese→spagnolo; dentro, una rappresentazione comune alle lingue (<b>interlingua</b>).</p>
+
+Note: BOZZA. Nel 2016 Google Translate passa alla rete neurale (GNMT, settembre 2016: errori ridotti in media del 60% sulle frasi semplici). A novembre 2016 Google mostra un modello unico per molte lingue: addestrato con esempi portoghese→inglese e inglese→spagnolo, traduce anche portoghese→spagnolo, una coppia che non ha mai visto (zero-shot). Il segno, per gli autori, è che dentro la rete c'è una rappresentazione del significato comune alle lingue, un nucleo indipendente dalla lingua (gli autori la chiamano interlingua). È la stessa idea di «Un'esperienza per ogni lingua»: si arriva al concetto, non a un'altra lingua. Fonti: Wu et al. 2016 (arXiv 1609.08144), Johnson et al. 2016 (arXiv 1611.04558).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Encoder e decoder
+
+<p class="rm-q">Il transformer è nato per tradurre: legge tutta la frase, poi scrive.*</p>
+
+<div class="pipe wide lab-pipe">
+  <div class="pipe-step">«Ho una fame<br>da lupi.»</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">Encoder<br><span class="key">legge<br>tutta la frase</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">vettori<br><span class="key">il significato</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">Decoder<br><span class="key">scrive un token<br>alla volta</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">«I'm<br>starving.»</div>
+</div>
+
+<p class="below">Addestrato su coppie di frasi già tradotte: sa fare solo questo.</p>
+
+<p class="below">Un LLM tiene solo il decoder: continua il testo, come nella domanda 2.</p>
+
+<p class="fn">* Vaswani et al. (2017): il primo transformer traduceva inglese→tedesco e inglese→francese. Oggi così: <b>NLLB-200</b> di Meta (2022, 200 lingue in un modello), OPUS-MT.</p>
+
+Note: BOZZA. I traduttori dedicati sono transformer con due parti: l'encoder legge tutta la frase di partenza (guarda prima e dopo, senza maschera, come MiniLM della domanda 1), il decoder scrive la traduzione un token alla volta guardando ciò che ha letto l'encoder. Si addestrano su corpora paralleli, frase e traduzione. Sono più piccoli di un LLM, non conversano e non seguono istruzioni. Un LLM come GPT o Claude ha solo il decoder: traduce perché ha letto testi in molte lingue, anche tradotti, non perché è addestrato a farlo. Dal 12/12/2025 Google Translate usa anche Gemini per la traduzione di testi (prima in USA e India, verso circa 20 lingue). Fonti: Vaswani et al. 2017; Meta, «No Language Left Behind» (2022, Nature 2024); blog di Google, dicembre 2025.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Gli agenti che traducono
+
+<p class="rm-q">Un LLM in più passi: traduce, si rilegge, corregge.*</p>
+
+<div class="pipe wide lab-pipe">
+  <div class="pipe-step">Testo<br><span class="key">da tradurre</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">LLM<br><span class="key">traduce</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">LLM<br><span class="key">rilegge e critica</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">LLM<br><span class="key">corregge</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Traduzione</div>
+</div>
+
+<p class="below">Il modello è lo stesso: cambia il programma intorno, come nella domanda 3.</p>
+
+<p class="fn">* translation-agent, Andrew Ng (2024, open source). Esistono anche LLM rifiniti per tradurre: <b>DeepL</b> (2024), <b>Tower</b> di Unbabel (2024, da Llama 2), <b>TranslateGemma</b> di Google (2026, da Gemma 3).</p>
+
+Note: BOZZA. Un «agente che traduce» di solito non è un modello nuovo: è un LLM chiamato più volte da un programma, come l'agente della domanda 3. Nel progetto di Andrew Ng (giugno 2024) i passi sono tre, in sequenza: traduci, critica la tua traduzione e suggerisci miglioramenti, riscrivi; il tono, la variante regionale e un glossario si passano nel prompt. Ng stesso dice che a volte è al livello dei servizi commerciali, a volte peggio. In parallelo, i traduttori passano agli LLM: DeepL ha annunciato a luglio 2024 un LLM suo, fatto solo per tradurre; Unbabel ha rifinito Llama 2 sulla traduzione (Tower); Google a gennaio 2026 ha pubblicato TranslateGemma (4B, 12B, 27B, 55 lingue). Fonti: github.com/andrewyng/translation-agent; comunicato DeepL del 17/07/2024; Alves et al. 2024 (arXiv 2402.17733); blog di Google, gennaio 2026.
 
 <!-- tags: all -->
 
@@ -2407,7 +2528,7 @@ Note: L'idea di fondo: si arriva sempre al concetto, ma con una duplicazione del
 
 <p class="var-foot">Il duplicato è l'esperienza, non il cervello.</p>
 
-Note: Riconcilia con la pagina prima: lo stesso concetto, raggiunto da ogni lingua con le sue esperienze. Per le persone sono i ricordi: tornano meglio nella lingua in cui sono stati vissuti (Marian e Neisser, 2000), le parolacce colpiscono di più nella lingua madre (Harris, Ayçiçeği e Gleason, 2003), certe parole vissute non si traducono (Pavlenko, 2005). Ma la rete è una sola: ad alta competenza le lingue usano in gran parte la stessa rete (Perani e Abutalebi, 2005). Per l'LLM è il training: un solo modello, addestrato su testi di ogni lingua, con concetti in gran parte condivisi (Anthropic, 2025).
+Note: Riconcilia con «Un'esperienza per ogni lingua»: lo stesso concetto, raggiunto da ogni lingua con le sue esperienze. Per le persone sono i ricordi: tornano meglio nella lingua in cui sono stati vissuti (Marian e Neisser, 2000), le parolacce colpiscono di più nella lingua madre (Harris, Ayçiçeği e Gleason, 2003), certe parole vissute non si traducono (Pavlenko, 2005). Ma la rete è una sola: ad alta competenza le lingue usano in gran parte la stessa rete (Perani e Abutalebi, 2005). Per l'LLM è il training: un solo modello, addestrato su testi di ogni lingua, con concetti in gran parte condivisi (Anthropic, 2025).
 
 <!-- tags: all -->
 

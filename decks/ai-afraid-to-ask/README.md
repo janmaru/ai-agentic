@@ -34,17 +34,17 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
    Slide fatte: pag. 40-45.
 4. **In che lingua pensa un LLM?**
    Non traduce un output inglese: genera direttamente token italiani. L'addestramento però è fatto per lo più su testo inglese, e l'italiano costa più token per frase. Le ricerche di interpretabilità trovano concetti in parte comuni a tutte le lingue, e in alcuni modelli gli strati intermedi sono «vicini all'inglese»: la risposta giusta è sfumata. Dà per scontato cos'è un token (domanda 1) e spiega come si costruisce il vocabolario (byte, UTF-8).
-   Mostrare: la stessa frase in italiano e in inglese tokenizzata, con il numero di token.
+   Mostrare: la stessa frase in italiano e in inglese tokenizzata, con il numero di token. E i traduttori (bozza, pag. 50-53): il ponte inglese dei vecchi traduttori, la rete neurale dal 2016 (coppie mai viste, un nucleo indipendente dalla lingua), encoder e decoder, gli agenti che traducono.
 5. **Quante «r» in strawberry?**
    Non vede le lettere, vede i token (subito dopo la domanda 4, che li ha spiegati).
-   Mostrare: il mito (legge le lettere e conta male); la prova dal vivo con un modello piccolo nel browser (Qwen2.5-0.5B risponde 2) (dove resta il modello è nella domanda 1); cosa vede il modello (domanda in token di Qwen2.5: « strawberry» = 72600; tabella di tre tokenizer); lettera per lettera (ogni «r» è il token 435); come lo fa oggi Gemini (scrive un programma). Slide fatte: pag. 57-63.
+   Mostrare: il mito (legge le lettere e conta male); la prova dal vivo con un modello piccolo nel browser (Qwen2.5-0.5B risponde 2) (dove resta il modello è nella domanda 1); cosa vede il modello (domanda in token di Qwen2.5: « strawberry» = 72600; tabella di tre tokenizer); lettera per lettera (ogni «r» è il token 435); come lo fa oggi Gemini (scrive un programma). Slide fatte: pag. 61-67.
 6. **Una domanda, risposte diverse?**
    Sceglie ogni token a sorte tra i più probabili: campionamento e temperatura.
-   Slide fatte: pag. 64-72, con «E in Claude?» (pag. 69, la temperatura tolta dall'API) e la demo della temperatura nel browser (pag. 70); l'effort è passato alla domanda 7.
+   Slide fatte: pag. 68-76, con «E in Claude?» (pag. 73, la temperatura tolta dall'API) e la demo della temperatura nel browser (pag. 74); l'effort è passato alla domanda 7.
 7. **Quando un LLM «pensa», pensa davvero?**
    Reasoning e thinking: altri token generati prima della risposta. Qui anche il mito del «pappagallo stocastico» (Bender et al., 2021, spesso attribuito a Chomsky), tolto dalla domanda 1: è legato a «questi sistemi sono intelligenti?».
    Spunti: «È solo autocomplete» fa credere che non possa astrarre o pianificare, ma per predire bene costruisce rappresentazioni interne complesse; «Pensa e capisce» fa credere che abbia intenzioni e coscienza, ma simula coerenza linguistica senza esperienza né comprensione umana.
-   Slide fatte: pag. 73-84 (apertura, «Il pappagallo stocastico», chain of thought, effort, «Cosa cambia con l'effort», demo dell'effort con Qwen3, «Regole o esempi», «Hinton: capisce», «Chomsky: non capisce», «Le lingue impossibili, alla prova», «Pensa davvero?», chiusura). Il pappagallo stocastico è tra le reazioni dell'apertura (pag. 73).
+   Slide fatte: pag. 77-88 (apertura, «Il pappagallo stocastico», chain of thought, effort, «Cosa cambia con l'effort», demo dell'effort con Qwen3, «Regole o esempi», «Hinton: capisce», «Chomsky: non capisce», «Le lingue impossibili, alla prova», «Pensa davvero?», chiusura). Il pappagallo stocastico è tra le reazioni dell'apertura (pag. 77).
 8. **Perché un LLM inventa?**
    E con tanta sicurezza? Le allucinazioni: genera il testo più plausibile, non quello vero. Mito d'apertura: i prompt che chiedono al modello di «non sbagliare» (cambiano lo stile, non la verità).
 9. **Un LLM si ricorda di me?**

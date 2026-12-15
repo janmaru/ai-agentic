@@ -1195,3 +1195,7 @@
 .reveal .ma-out.bad { stroke: var(--mark); stroke-width: 3.5; }
 .reveal .ad-card span strong { font-weight: 800; color: var(--text); }  /* le parole chiave nella descrizione */
 .reveal svg.ma .ma-row ~ .ma-llm { fill: color-mix(in srgb, var(--accent-2) 18%, var(--bg)); }  /* «Senza strumenti»: l'LLM opaco, stesso colore sulle due fasce */
+
+/* «Il ponte inglese»: etichetta sopra il flusso */
+.reveal p.mt-lab { margin: 0.7em 0 -0.4em; font-size: 0.6em; font-weight: 700; color: var(--text); }
+.reveal .xp-ct.sm { font-size: 19px; font-weight: 500; }  /* «Dal 2016: la rete neurale»: seconda riga dentro il nucleo */
