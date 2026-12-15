@@ -14,6 +14,7 @@ revealjs:
   hash: true
   hashOneBasedIndex: true   # l'URL conta da 1 come l'etichetta in alto: #/6 è la pag. 6
   transition: slide
+  scrollActivationWidth: null   # niente vista a scorrimento sotto i 435 px: sul telefono in verticale la slide resta intera, rimpicciolita
   width: 1280
   height: 720
   mermaid:
