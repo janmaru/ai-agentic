@@ -1731,6 +1731,9 @@ Note: A break to lighten things up, after about 24 dense pages. The same probabi
     <li><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank">Karpathy · “Intro to Large Language Models” (video, 2023)</a></li>
     <li><a href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank">3Blue1Brown · “But what is a GPT?” (video, 2024)</a></li>
     <li><a href="https://arxiv.org/abs/1908.10084" target="_blank">Reimers, Gurevych · “Sentence-BERT” (2019)</a></li>
+    <li><a href="https://arxiv.org/abs/2510.25662" target="_blank">O'Brien et al. · user misconceptions, from WildChat (2025)</a></li>
+    <li><a href="https://doi.org/10.1016/S0004-3702(01)00129-1" target="_blank">Campbell, Hoane, Hsu · “Deep Blue” (2002)</a></li>
+    <li><a href="https://doi.org/10.1126/science.aar6404" target="_blank">Silver et al. · AlphaZero, “Science” (2018)</a></li>
   </ul>
 </div>
 
