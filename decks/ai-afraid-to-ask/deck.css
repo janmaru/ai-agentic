@@ -15,6 +15,11 @@
   --ok-soft: rgba(21, 128, 61, 0.18);
   --meta: #B45309;        /* ambra, per la fascia «Metafora» (5.0) */
   --mark: #DC2626;        /* rosso (4.8) */
+  --tint-myth: #F7F3FE;   /* fondi pieni al 6% sul bianco: viola (il mito), grigio (neutro), ottanio (il meccanismo) */
+  --tint-neutral: #F5F5F6;
+  --tint-mech: #F0F7F8;
+  --blue: #1D4ED8;        /* blu (6.7) e magenta (6.0): senza significato, solo per distinguere voci dello stesso peso */
+  --magenta: #BE185D;
 }
 
 /* «In che lingua pensa?» e le pagine dopo: in questo deck l'accento viola è il mito e l'ottanio
@@ -723,7 +728,7 @@
 .reveal .parrot-row .parrot { border-left: 0; border-radius: 14px; padding: 1.2em 1.6em 1.3em; }
 .reveal .parrot .pr-q { font-size: 0.9em; line-height: 1.45; }
 .reveal .parrot .pr-w { margin-top: 0.8em; }
-/* «Input, output» (domanda 1): la scatola nera di «Black box» senza l'interfaccia, quindi senza lo spazio sotto */
+/* «I token misurano il costo?» (domanda 1): la scatola nera di «Black box» senza l'interfaccia, quindi senza lo spazio sotto */
 .reveal .cli-frame.bb.plain { margin-bottom: 0.6em; }
 .reveal .cli-frame.bb.plain .agent-core.black { flex: 0 0 5em; }
 /* «Parola, carattere, frammento»: la stessa frase in tre colonne, sinistra, centro, destra (parola, carattere,
@@ -753,7 +758,7 @@
 .reveal .lkp .n { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); font-weight: 700; }
 .reveal .lkp .a { text-align: center; font-size: 0.9em; font-weight: 700; color: var(--accent-2); line-height: 1; }
 
-/* «Input, output»: le etichette «prompt» e «output» sopra le frasi, staccate */
+/* «I token misurano il costo?»: le etichette «prompt» e «output» sopra le frasi, staccate */
 /* come l'intestazione di una CLI: nome a sinistra, in disparte; a destra i token, come il contatore di Claude Code
    (↑ inviati, ↓ ricevuti), in un'etichetta ottanio piena che si vede da lontano */
 .reveal .cli-frame.bb.plain .io-l { display: flex; justify-content: space-between; align-items: center; gap: 1em; margin: -0.2em 0 0.5em; padding: 0 0 0.35em 0.3em; border-bottom: 2px dashed var(--muted); font-family: ui-monospace, monospace; font-size: 0.72em; color: var(--muted); }
@@ -763,7 +768,7 @@
    (Google AI Mode); gli altri riquadri si allungano da soli alla stessa altezza */
 .reveal .quotes .qt .qt-c { display: block; margin-top: 0.6em; font-size: 0.62em; font-weight: 400; opacity: 0.9; }
 /* il totale dei token (prompt + output) sotto la scatola LLM, stessa etichetta ottanio; più spazio sotto nella cornice */
-.reveal .cli-frame.bb.plain { padding-bottom: 2.2em; }
+.reveal .cli-frame.bb.plain { padding-bottom: 4.4em; }
 .reveal .cli-frame.bb.plain .io-sum { position: absolute; top: calc(100% + 0.5em); left: 50%; transform: translateX(-50%); font-family: ui-monospace, monospace; font-size: 0.62em; }
 /* «Parola, carattere, frammento»: in fondo a ogni colonna, sotto un trattino, la stessa parola nuova (da «Perché token e
    non parole?» di Agentic AI): per parola diventa [UNK] (rosso tratteggiato), per carattere e per frammento si scrive */
@@ -847,7 +852,7 @@
 .reveal .eb-nl { font: 700 16px var(--r-main-font); fill: var(--accent-2); }
 /* «Deep learning»: i layer di ingresso e di uscita evidenziati da un rettangolo verde (il terzo colore), i layer nascosti restano ottanio */
 .reveal .dl-io { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 3; }
-/* «LLM»: nei riquadri con la frase d'esempio (token, probabilità) un filo tratteggiato separa il nome dalla frase, come nei riquadri di «Input, output» */
+/* «LLM»: nei riquadri con la frase d'esempio (token, probabilità) un filo tratteggiato separa il nome dalla frase, come nei riquadri di «I token misurano il costo?» */
 .reveal .ch6-sep { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
 /* «Embedding», versione con le strisce: in alto il vettore all'inizio (casuale, grigio tratteggiato), poi l'addestramento
    e i vettori imparati come strisce di quadratini (ottanio più scuro = numero più alto; gatto e micio quasi uguali);
@@ -1002,3 +1007,31 @@
 .reveal .mlt-c { fill: none; stroke: var(--accent-2); stroke-width: 3.5; stroke-linejoin: round; }
 .reveal .mlt-ar { fill: none; stroke: var(--muted); stroke-width: 3; }
 .reveal .mlt-ah { fill: var(--muted); }
+/* «I token misurano il costo?»: sotto il totale dei token, una freccia e i loghi degli LLM che il pubblico conosce
+   (ChatGPT, Claude, Gemini, Llama), a un colore, da Simple Icons (CC0); niente etichette */
+.reveal .cli-frame.bb.plain .llm-logos { position: absolute; top: calc(100% + 2.3em); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 0.55em; }
+.reveal .cli-frame.bb.plain .llm-logos .ll-ar { position: absolute; top: -1.15em; left: 50%; transform: translateX(-50%); font-size: 0.8em; font-weight: 700; color: var(--muted); line-height: 1; }
+.reveal .cli-frame.bb.plain .llm-logos svg { width: 1.15em; height: 1.15em; fill: var(--text); }
+/* «Parola, carattere, frammento»: al posto del grigio uguale per tutte, un fondo pieno molto leggero (6%) nel colore
+   del suo significato: parola viola (il mito: il modello legge parole), carattere grigio (neutro), frammento ottanio
+   (il meccanismo reale) */
+.reveal .cut3.tint .c3:nth-child(1) { background: var(--tint-myth); }
+.reveal .cut3.tint .c3:nth-child(2) { background: var(--tint-neutral); }
+.reveal .cut3.tint .c3:nth-child(3) { background: var(--tint-mech); }
+/* «Large Language Model»: la sigla in tre colonne, la lettera grande in ottanio, la parola inglese, in italiano la
+   traduzione, sotto cosa vuol dire (solo rimandi a ciò che si è già visto) */
+.reveal .llm3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; max-width: 1100px; margin: 0.6em auto 0.3em; }
+.reveal .llm3 .l3 { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.2em; padding: 0.5em 0.9em 0.8em; border: 3px solid var(--t); border-radius: 14px; background: color-mix(in srgb, var(--t) 6%, var(--bg)); }
+.reveal .llm3 .l3 b { font-size: 2.4em; line-height: 1; color: var(--t); }
+.reveal .llm3 .l3-w { font-size: 0.9em; font-weight: 700; color: var(--text); }
+.reveal .llm3 .l3-g { font-size: 0.6em; font-style: italic; color: var(--muted); }
+.reveal .llm3 .l3-d { margin-top: 0.4em; font-size: 0.62em; line-height: 1.35; color: var(--text); }
+/* le tre colonne in tre colori diversi, dello stesso peso (sono tutte meccanismo: nessuna conta meno): blu, ottanio,
+   magenta, sul bordo e sulla lettera, con il fondo appena tinto (6%) */
+.reveal .llm3 .l3:nth-child(1) { --t: var(--blue); }
+.reveal .llm3 .l3:nth-child(2) { --t: var(--accent-2); }
+.reveal .llm3 .l3:nth-child(3) { --t: var(--magenta); }
+/* le iniziali del titolo negli stessi tre colori delle colonne */
+.reveal h2 .ini-b { color: var(--blue); }
+.reveal h2 .ini-t { color: var(--accent-2); }
+.reveal h2 .ini-m { color: var(--magenta); }
