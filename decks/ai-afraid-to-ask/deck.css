@@ -413,21 +413,17 @@
 .reveal section.toc .path.agenda.two > div:nth-child(6n) { border-bottom: 0; }
 /* le domande ancora da fare: grigie e senza link */
 .reveal section.toc .path.agenda .todo, .reveal section.toc .path.agenda .todo b { color: var(--muted); }
-/* «Addestramento»: in alto il calcolo (passaggio in avanti), uguale in addestramento e in uso: token → vettore → layer
-   con l'attention (ottanio pieno) → 200.000 punteggi → softmax → «stanco 42%» (ottanio pieno); sotto due rami:
-   addestramento (previsione sbagliata in rosso, parola vera in verde, errore rosso pieno, l'ottimizzatore corregge tutti
-   i pesi) e uso (pesi fermi) */
+/* «LLM (addestramento)», il ciclo: andata (frase → embedding → layer 1 … 80 → previsione sbagliata in
+   rosso, parola vera in verde, errore rosso pieno) e la freccia ottanio del ritorno, che corregge le W e la riga
+   dell'embedding */
 .reveal svg.tr { display: block; width: 100%; max-width: 1150px; margin: 0.2em auto 0; overflow: visible; }
-.reveal .tr-h { fill: var(--accent-2); font-size: 21px; font-weight: 800; }
 .reveal .tr-in { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
 .reveal .tr-mod { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 3; }
 .reveal .tr-bad { fill: var(--bg); stroke: var(--mark); stroke-width: 2.5; }
 .reveal .tr-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2.5; }
 .reveal .tr-err { fill: var(--mark); }
-.reveal .tr-lay, .reveal .tr-win { fill: var(--accent-2); }
 .reveal .tr-m { fill: var(--text); font-family: ui-monospace, monospace; font-size: 21px; text-anchor: middle; }
 .reveal .tr-m.s { font-size: 19px; }
-.reveal .tr-m.xs { font-size: 16px; }
 .reveal .tr-t { fill: var(--accent-2); font-size: 24px; font-weight: 800; text-anchor: middle; }
 .reveal .tr-t.s { font-size: 20px; }
 .reveal .tr-err + .tr-t, .reveal .tr-t.in { fill: var(--bg); }
@@ -437,14 +433,7 @@
 .reveal .tr-l { fill: none; stroke: var(--muted); stroke-width: 2.5; }
 .reveal .tr-l.h { stroke: var(--accent-2); stroke-width: 3; }
 .reveal .tr-f { fill: var(--muted); } .reveal .tr-fh { fill: var(--accent-2); }
-.reveal .tr-v { fill: var(--muted); }
-.reveal .tr-sc { fill: var(--accent-2-soft); }
-.reveal .tr-sc.hi { fill: var(--accent-2); }
 .reveal .tr-dots { fill: var(--muted); font-size: 22px; font-weight: 700; }
-.reveal .tr-sep { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 6; }
-.reveal .tr-box { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 5; }
-.reveal .tr-box.a { stroke: var(--accent-2); stroke-dasharray: none; }
-.reveal .tr-u { fill: var(--text); font-size: 19px; font-weight: 600; }
 .reveal .tr-n.fx { font-size: 17px; }
 
 
@@ -1021,13 +1010,19 @@
 /* «Large Language Model»: la sigla in tre colonne, la lettera grande in ottanio, la parola inglese, in italiano la
    traduzione, sotto cosa vuol dire (solo rimandi a ciò che si è già visto) */
 .reveal .llm3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; max-width: 1100px; margin: 0.6em auto 0.3em; }
-.reveal .llm3 .l3 { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.2em; padding: 0.5em 0.9em 0.8em; border: 3px solid var(--t); border-radius: 14px; background: color-mix(in srgb, var(--t) 6%, var(--bg)); }
-.reveal .llm3 .l3 b { font-size: 2.4em; line-height: 1; color: var(--t); }
+.reveal .llm3 .l3 { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.2em; padding: 0 0.6em; }
+/* ogni lettera su un cubetto da bambini, visto di tre quarti: davanti chiaro con la lettera piena, sopra e di lato
+   due toni più scuri dello stesso colore */
+.reveal .llm3 svg.cube { width: 175px; height: auto; margin-bottom: 0.2em; }
+.reveal .llm3 .cb-front { fill: color-mix(in srgb, var(--t) 8%, var(--bg)); stroke: var(--t); stroke-width: 3; }
+.reveal .llm3 .cb-top { fill: color-mix(in srgb, var(--t) 40%, var(--bg)); stroke: var(--t); stroke-width: 3; stroke-linejoin: round; }
+.reveal .llm3 .cb-side { fill: color-mix(in srgb, var(--t) 70%, var(--bg)); stroke: var(--t); stroke-width: 3; stroke-linejoin: round; }
+.reveal .llm3 .cb-l { font: 800 112px var(--r-heading-font); fill: var(--t); }
 .reveal .llm3 .l3-w { font-size: 0.9em; font-weight: 700; color: var(--text); }
 .reveal .llm3 .l3-g { font-size: 0.6em; font-style: italic; color: var(--muted); }
 .reveal .llm3 .l3-d { margin-top: 0.4em; font-size: 0.62em; line-height: 1.35; color: var(--text); }
 /* le tre colonne in tre colori diversi, dello stesso peso (sono tutte meccanismo: nessuna conta meno): blu, ottanio,
-   magenta, sul bordo e sulla lettera, con il fondo appena tinto (6%) */
+   magenta, sul cubetto e sulla lettera */
 .reveal .llm3 .l3:nth-child(1) { --t: var(--blue); }
 .reveal .llm3 .l3:nth-child(2) { --t: var(--accent-2); }
 .reveal .llm3 .l3:nth-child(3) { --t: var(--magenta); }
@@ -1035,3 +1030,19 @@
 .reveal h2 .ini-b { color: var(--blue); }
 .reveal h2 .ini-t { color: var(--accent-2); }
 .reveal h2 .ini-m { color: var(--magenta); }
+/* «LLM (addestramento)», le matrici W: W_Q disegnata come i collegamenti di «Deep learning» (nodi del vettore del token
+   a sinistra, della query a destra, ogni linea un peso, una evidenziata in ottanio con il suo valore), poi la stessa
+   rete «in tabella», la griglia con la stessa cella in ottanio; W_K e W_V più piccole */
+.reveal .wq-node { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.reveal svg.wq .nn-edge { stroke-width: 1.5; }
+.reveal .wq-hot { stroke: var(--accent-2); stroke-width: 3.5; }
+.reveal .wq-hc { fill: var(--accent-2); }
+.reveal .wq-w { font: 700 20px var(--r-main-font); fill: var(--accent-2); paint-order: stroke; stroke: var(--node); stroke-width: 6px; }
+.reveal .wq-cl { font: 700 18px var(--r-main-font); fill: var(--text); }
+.reveal .wq-cs { font: 700 16px var(--r-main-font); fill: var(--muted); }
+.reveal .wq-n.sm { font-size: 21px; }
+.reveal .wq-nm { font-size: 0.72em; font-weight: 700; fill: var(--muted); }
+.reveal .tr-sub { font-size: 14px; }
+.reveal .tr-l.back { stroke-width: 3.5; }
+.reveal .tr-br { fill: none; stroke: var(--accent-2); stroke-width: 2; }
+.reveal svg.tr.loop .tr-m.big { font-size: 26px; }
