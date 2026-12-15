@@ -24,15 +24,15 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
    AI, machine learning, deep learning, transformer e LLM stanno uno dentro l'altro, non sono sinonimi. Un LLM fa una cosa sola: prevede il token successivo, un giro alla volta; per sceglierlo, i vettori dei token (dal training) passano per l'attenzione, che si ricalcola a ogni token.
    Mostrare: prima i token, in tre pagine (pag. 4-6): la scatola nera con i token di prompt e output contati come in una CLI (i token misurano il costo) e i loghi degli LLM più noti; la stessa frase tagliata per parola, per carattere e per frammento, con pro e contro; il token come numero del vocabolario. Poi gli insiemi annidati con l'NLP («Le parole sono importanti!»); due AI che giocano a scacchi, Deep Blue (cerca) e AlphaZero (impara); la programmazione classica (il dev scrive il programma, il computer lo esegue) e il machine learning (dati e risposte attese, trial and error con costo e ottimizzatore, il modello); deep learning (layer di ingresso, nascosti, di uscita); la sigla LLM, lettera per lettera, su tre cubetti (Large, Language, Model: prevede il token successivo); l'addestramento dell'LLM, passo 1 (vocabolario, dimensioni del transformer, pesi casuali; in ogni head le matrici W_Q, W_K, W_V, disegnate come collegamenti, la matrice di attenzione nasce dal testo); prestare attenzione (l'inciso che si salta, come nell'analisi logica); il ciclo dell'addestramento (andata attraverso gli 80 layer, la parola sbagliata, l'errore che torna indietro e corregge le W di ogni layer e il vettore del token); l'embedding a fine addestramento (da numeri casuali a vettori imparati, vicini e lontani); la ricerca semantica dal vivo (LIKE contro vicinanza, con un modello di embedding nel browser); un altro transformer, MiniLM (encoder tipo BERT: niente maschera, un vettore per frase); dove resta il modello (la cache del browser); l'LLM in azione, come catena (il prompt in alto, vettori, transformer, punteggi, probabilità, scelta); la matrice di attenzione in azione (maschera e softmax); layer e head in azione; la context window come un terminale (contesto, memoria della GPU, calcolo) e la compattazione, con Claude Code come esempio; ogni token costa (GPU, energia e acqua, con tre manometri); una pausa, «Come vi sentite?».
    Spunto: «È un database / una biblioteca» fa credere che recuperi fatti archiviati; in realtà comprime pattern statistici nei pesi e genera testo probabile.
-2. **Risponde alle domande?**
+2. **Un LLM risponde alle domande?**
    Da fuori è una scatola nera: una domanda entra, una risposta esce, e l'interfaccia (chat, app, API) definisce come viene gestita la domanda. In realtà non risponde: continua il testo un token alla volta; il fine tuning gli insegna dove finisce il prompt, e quando fermarsi.
    Mostrare: la scatola nera; il testo che continua; il fine tuning (la fine del prompt); come si fa il fine tuning (pre-addestramento, esempi, preferenze). Slide fatte: pag. 29-34.
    Spunto: «È come Google» fa credere che cerchi risposte su fonti reali; in realtà predice token, e la ricerca web è uno strumento esterno agganciato dopo.
-3. **Sa fare una moltiplicazione?**
+3. **Un LLM sa fare una moltiplicazione?**
    Da solo no: stima il numero più plausibile (2 + 2 sì, 48731 × 9267 no). Con uno strumento sì: il fine tuning gli insegna a fermarsi e chiederlo, un programma calcola. Un agente è LLM + ciclo di controllo + strumenti. Assorbe «LLM e agente sono la stessa cosa?» e «L'agente esegue il codice?».
    Spunto: «Un agente è un collega» fa credere che abbia autonomia e giudizio; in realtà è un ciclo orchestrato tra un modello probabilistico e strumenti deterministici.
    Slide fatte: pag. 35-40.
-4. **In che lingua pensa?**
+4. **In che lingua pensa un LLM?**
    Non traduce un output inglese: genera direttamente token italiani. L'addestramento però è fatto per lo più su testo inglese, e l'italiano costa più token per frase. Le ricerche di interpretabilità trovano concetti in parte comuni a tutte le lingue, e in alcuni modelli gli strati intermedi sono «vicini all'inglese»: la risposta giusta è sfumata. Dà per scontato cos'è un token (domanda 1) e spiega come si costruisce il vocabolario (byte, UTF-8).
    Mostrare: la stessa frase in italiano e in inglese tokenizzata, con il numero di token.
 5. **Quante «r» in strawberry?**
@@ -41,13 +41,13 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
 6. **Una domanda, risposte diverse?**
    Sceglie ogni token a sorte tra i più probabili: campionamento e temperatura.
    Slide fatte: pag. 59-67, con «E in Claude?» (pag. 64, la temperatura tolta dall'API) e la demo della temperatura nel browser (pag. 65); l'effort è passato alla domanda 7.
-7. **Quando «pensa», pensa davvero?**
+7. **Quando un LLM «pensa», pensa davvero?**
    Reasoning e thinking: altri token generati prima della risposta. Qui anche il mito del «pappagallo stocastico» (Bender et al., 2021, spesso attribuito a Chomsky), tolto dalla domanda 1: è legato a «questi sistemi sono intelligenti?».
    Spunti: «È solo autocomplete» fa credere che non possa astrarre o pianificare, ma per predire bene costruisce rappresentazioni interne complesse; «Pensa e capisce» fa credere che abbia intenzioni e coscienza, ma simula coerenza linguistica senza esperienza né comprensione umana.
    Slide fatte: pag. 68-79 (apertura, «Il pappagallo stocastico», chain of thought, effort, «Cosa cambia con l'effort», demo dell'effort con Qwen3, «Regole o esempi», «Hinton: capisce», «Chomsky: non capisce», «Le lingue impossibili, alla prova», «Pensa davvero?», chiusura). Il pappagallo stocastico è tra le reazioni dell'apertura (pag. 68).
-8. **Perché inventa?**
+8. **Perché un LLM inventa?**
    E con tanta sicurezza? Le allucinazioni: genera il testo più plausibile, non quello vero. Mito d'apertura: i prompt che chiedono al modello di «non sbagliare» (cambiano lo stile, non la verità).
-9. **Si ricorda di me?**
+9. **Un LLM si ricorda di me?**
    Impara da quello che gli scrivo? No: ogni chiamata parte da zero e la «memoria» è il contesto che il software gli rimanda a ogni messaggio; mentre lo usi i pesi sono fissi, impara solo in un nuovo addestramento.
    Spunto: «Impara parlando con te» fa credere che aggiorni il proprio cervello in chat; in realtà è stateless: la memoria è contesto rimandato a ogni messaggio o uno storage esterno.
 10. **Più parametri, più intelligenza?**

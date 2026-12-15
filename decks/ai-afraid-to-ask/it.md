@@ -11,14 +11,14 @@
 
 <div class="path agenda two">
   <div><b>01</b><a href="#/d1">Che cos'è un LLM?</a></div>
-  <div><b>02</b><a href="#/d2">Risponde alle domande?</a></div>
-  <div><b>03</b><a href="#/d3">Sa fare una moltiplicazione?</a></div>
-  <div><b>04</b><a href="#/d4">In che lingua pensa?</a></div>
+  <div><b>02</b><a href="#/d2">Un LLM risponde alle domande?</a></div>
+  <div><b>03</b><a href="#/d3">Un LLM sa fare una moltiplicazione?</a></div>
+  <div><b>04</b><a href="#/d4">In che lingua pensa un LLM?</a></div>
   <div><b>05</b><a href="#/d5">Quante «r» in strawberry?</a></div>
   <div><b>06</b><a href="#/d6">Una domanda, risposte diverse?</a></div>
-  <div><b>07</b><a href="#/d7">Quando «pensa», pensa davvero?</a></div>
-  <div class="todo"><b>08</b><span>Perché inventa?</span></div>
-  <div class="todo"><b>09</b><span>Si ricorda di me?</span></div>
+  <div><b>07</b><a href="#/d7">Quando un LLM «pensa», pensa davvero?</a></div>
+  <div class="todo"><b>08</b><span>Perché un LLM inventa?</span></div>
+  <div class="todo"><b>09</b><span>Un LLM si ricorda di me?</span></div>
   <div class="todo"><b>10</b><span>Più parametri, più intelligenza?</span></div>
   <div class="todo"><b>11</b><span>«Per favore» serve?</span></div>
   <div class="todo"><b>12</b><span>Dove finiscono i miei dati?</span></div>
@@ -1741,8 +1741,8 @@ Note: La risposta da portare a casa, anche per un cliente: un LLM è un caso par
 
 ---
 
-<!-- .slide: id="d2" class="example q-open" data-section="2 · Risponde alle domande?" -->
-## Risponde alle domande?
+<!-- .slide: id="d2" class="example q-open" data-section="2 · Un LLM risponde alle domande?" -->
+## Un LLM risponde alle domande?
 
 <div class="ex-corner q"><span>Domanda 2</span></div>
 
@@ -1907,7 +1907,7 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 ---
 
 <!-- .slide: class="example closing" data-section-end="2" -->
-## Risponde alle domande?
+## Un LLM risponde alle domande?
 
 <div class="ex-corner q"><span>Risposta 2</span></div>
 
@@ -1932,8 +1932,8 @@ Note: Due frasi che circolano: il modello «risponde» come una persona, o «è 
 
 ---
 
-<!-- .slide: id="d3" class="example q-open" data-section="3 · Sa fare una moltiplicazione?" -->
-## Sa fare una moltiplicazione?
+<!-- .slide: id="d3" class="example q-open" data-section="3 · Un LLM sa fare una moltiplicazione?" -->
+## Un LLM sa fare una moltiplicazione?
 
 <div class="ex-corner q"><span>Domanda 3</span></div>
 
@@ -2047,7 +2047,7 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 ---
 
 <!-- .slide: class="example closing" data-section-end="3" -->
-## Sa fare una moltiplicazione?
+## Un LLM sa fare una moltiplicazione?
 
 <div class="ex-corner q"><span>Risposta 3</span></div>
 
@@ -2072,8 +2072,8 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 
 ---
 
-<!-- .slide: id="d4" class="example q-open" data-section="4 · In che lingua pensa?" -->
-## In che lingua pensa?
+<!-- .slide: id="d4" class="example q-open" data-section="4 · In che lingua pensa un LLM?" -->
+## In che lingua pensa un LLM?
 
 <div class="ex-corner q"><span>Domanda 4</span></div>
 
@@ -2390,7 +2390,7 @@ Note: L'esperimento è della ricerca di Anthropic «Tracing the thoughts of a la
 ---
 
 <!-- .slide: class="example closing" data-section-end="4" -->
-## In che lingua pensa?
+## In che lingua pensa un LLM?
 
 <div class="ex-corner q"><span>Risposta 4</span></div>
 
@@ -2827,8 +2827,8 @@ Note: La risposta da portare a casa: il modello non ricorda e non decide, estrae
 ---
 
 
-<!-- .slide: id="d7" class="example q-open" data-section="7 · Quando «pensa», pensa davvero?" -->
-## Quando «pensa», pensa davvero?
+<!-- .slide: id="d7" class="example q-open" data-section="7 · Quando un LLM «pensa», pensa davvero?" -->
+## Quando un LLM «pensa», pensa davvero?
 
 <div class="ex-corner q"><span>Domanda 7</span></div>
 
@@ -3077,7 +3077,7 @@ Note: Due misure. Anthropic (2025) ha nascosto nelle domande un indizio sulla ri
 
 
 <!-- .slide: class="example closing" data-section-end="7" -->
-## Quando «pensa», pensa davvero?
+## Quando un LLM «pensa», pensa davvero?
 
 <div class="ex-corner q"><span>Risposta 7</span></div>
 

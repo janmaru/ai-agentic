@@ -13,14 +13,14 @@
 
 <div class="path agenda two">
   <div><b>01</b><a href="#/d1">What is an LLM?</a></div>
-  <div><b>02</b><a href="#/d2">Does it answer questions?</a></div>
-  <div><b>03</b><a href="#/d3">Can it multiply?</a></div>
-  <div><b>04</b><a href="#/d4">What language does it think in?</a></div>
+  <div><b>02</b><a href="#/d2">Does an LLM answer questions?</a></div>
+  <div><b>03</b><a href="#/d3">Can an LLM multiply?</a></div>
+  <div><b>04</b><a href="#/d4">What language does an LLM think in?</a></div>
   <div><b>05</b><a href="#/d5">How many r's in strawberry?</a></div>
   <div><b>06</b><a href="#/d6">One question, different answers?</a></div>
-  <div><b>07</b><a href="#/d7">When it “thinks”, does it really think?</a></div>
-  <div class="todo"><b>08</b><span>Why does it make things up?</span></div>
-  <div class="todo"><b>09</b><span>Does it remember me?</span></div>
+  <div><b>07</b><a href="#/d7">When an LLM “thinks”, does it really think?</a></div>
+  <div class="todo"><b>08</b><span>Why does an LLM make things up?</span></div>
+  <div class="todo"><b>09</b><span>Does an LLM remember me?</span></div>
   <div class="todo"><b>10</b><span>More parameters, more intelligence?</span></div>
   <div class="todo"><b>11</b><span>Does “please” help?</span></div>
   <div class="todo"><b>12</b><span>Where does my data go?</span></div>
@@ -1743,8 +1743,8 @@ Note: The answer to take home, also for a client: an LLM is a special case of de
 
 ---
 
-<!-- .slide: id="d2" class="example q-open" data-section="2 · Does it answer questions?" -->
-## Does it answer questions?
+<!-- .slide: id="d2" class="example q-open" data-section="2 · Does an LLM answer questions?" -->
+## Does an LLM answer questions?
 
 <div class="ex-corner q"><span>Question 2</span></div>
 
@@ -1917,7 +1917,7 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 ---
 
 <!-- .slide: class="example closing" data-section-end="2" -->
-## Does it answer questions?
+## Does an LLM answer questions?
 
 <div class="ex-corner q"><span>Answer 2</span></div>
 
@@ -1942,8 +1942,8 @@ Note: Two phrases that go around: the model “answers” like a person, or “i
 
 ---
 
-<!-- .slide: id="d3" class="example q-open" data-section="3 · Can it multiply?" -->
-## Can it multiply?
+<!-- .slide: id="d3" class="example q-open" data-section="3 · Can an LLM multiply?" -->
+## Can an LLM multiply?
 
 <div class="ex-corner q"><span>Question 3</span></div>
 
@@ -2057,7 +2057,7 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 ---
 
 <!-- .slide: class="example closing" data-section-end="3" -->
-## Can it multiply?
+## Can an LLM multiply?
 
 <div class="ex-corner q"><span>Answer 3</span></div>
 
@@ -2082,8 +2082,8 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 
 ---
 
-<!-- .slide: id="d4" class="example q-open" data-section="4 · What language does it think in?" -->
-## What language does it think in?
+<!-- .slide: id="d4" class="example q-open" data-section="4 · What language does an LLM think in?" -->
+## What language does an LLM think in?
 
 <div class="ex-corner q"><span>Question 4</span></div>
 
@@ -2400,7 +2400,7 @@ Note: The experiment comes from Anthropic's research “Tracing the thoughts of 
 ---
 
 <!-- .slide: class="example closing" data-section-end="4" -->
-## What language does it think in?
+## What language does an LLM think in?
 
 <div class="ex-corner q"><span>Answer 4</span></div>
 
@@ -2837,8 +2837,8 @@ Note: The takeaway: the model does not remember and does not decide, it draws. F
 ---
 
 
-<!-- .slide: id="d7" class="example q-open" data-section="7 · When it “thinks”, does it really think?" -->
-## When it “thinks”, does it really think?
+<!-- .slide: id="d7" class="example q-open" data-section="7 · When an LLM “thinks”, does it really think?" -->
+## When an LLM “thinks”, does it really think?
 
 <div class="ex-corner q"><span>Question 7</span></div>
 
@@ -3087,7 +3087,7 @@ Note: Two measurements. Anthropic (2025) hid a hint about the answer in the ques
 
 
 <!-- .slide: class="example closing" data-section-end="7" -->
-## When it “thinks”, does it really think?
+## When an LLM “thinks”, does it really think?
 
 <div class="ex-corner q"><span>Answer 7</span></div>
 
