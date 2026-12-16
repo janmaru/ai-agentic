@@ -146,9 +146,9 @@ Note: In newspapers, on social media and in meetings these words are swapped all
 ---
 
 <!-- .slide: class="real" -->
-## Words matter!
+## Words matter!*
 
-<svg class="nest" viewBox="0 0 1120 480" role="img" aria-label="Sets one inside the other: AI, machine learning, deep learning, transformer, LLM; a dashed shape, NLP, crosses the levels from the top right and contains the LLM; an arrow: tokens are born here">
+<svg class="nest" viewBox="0 0 1120 480" role="img" aria-label="Sets one inside the other: AI, machine learning, deep learning, transformer, LLM; a tilted dashed ellipse, NLP, crosses the levels from the top right and contains the LLM; an arrow: tokens are born here">
 <ellipse cx="560" cy="242" rx="556" ry="232" class="nest-b"/>
 <text x="560" y="48" text-anchor="middle" class="nest-n">AI</text>
 <text x="560" y="74" text-anchor="middle" class="nest-d">systems that learn, reason or decide</text>
@@ -160,21 +160,20 @@ Note: In newspapers, on social media and in meetings these words are swapped all
 <text x="560" y="250" text-anchor="middle" class="nest-d">multilayer neural networks</text>
 <ellipse cx="560" cy="374" rx="320" ry="100" class="nest-b"/>
 <defs><pattern id="nlp-h" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" class="nest-hatch"/></pattern></defs>
-<path d="M760 371 L880 165 Q905 110 960 110 Q1040 112 1035 175 L812 410 A252 64 0 1 1 760 371 Z" class="nest-nlpf"/>
-<text x="560" y="312" text-anchor="middle" class="nest-n">Transformer*</text>
+<ellipse cx="885" cy="293" rx="211" ry="62" transform="rotate(-51.1 885 293)" class="nest-nlpf"/>
+<text x="560" y="312" text-anchor="middle" class="nest-n">Transformer</text>
 <text x="560" y="338" text-anchor="middle" class="nest-d">architectures where tokens weigh each other</text>
 <ellipse cx="560" cy="418" rx="240" ry="56" class="nest-hot"/>
-<text x="560" y="410" text-anchor="middle" class="nest-n hot">LLM</text>
-<text x="560" y="440" text-anchor="middle" class="nest-d hot">models that predict the next token</text>
-<path d="M760 371 L880 165 Q905 110 960 110 Q1040 112 1035 175 L812 410 A252 64 0 1 1 760 371 Z" class="nest-nlp"/>
-<text x="958" y="158" text-anchor="middle" class="nest-n nlp">NLP</text>
-<text x="872" y="284" text-anchor="middle" transform="rotate(-59.8 872 284)" class="nest-nlpt">Natural Language Processing</text>
+<text x="560" y="400" text-anchor="middle" class="nest-n hot">LLM</text>
+<text x="560" y="425" text-anchor="middle" class="nest-d hot">models that predict</text><text x="560" y="449" text-anchor="middle" class="nest-d hot">the next token</text>
+<ellipse cx="885" cy="293" rx="211" ry="62" transform="rotate(-51.1 885 293)" class="nest-nlp"/>
+<g transform="rotate(-51.1 898 277)"><rect x="708" y="260" width="380" height="32" rx="10" class="nest-nlpbg"/><text x="898" y="283" text-anchor="middle" class="nest-n nlp nlp-in">Natural Language Processing – NLP</text></g>
 <defs><marker id="nlp-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="nest-nlpm"/></marker></defs>
 <text x="1112" y="30" text-anchor="end" class="nest-tok">tokens are born here</text>
-<path d="M1062 42 Q1058 92 986 106" class="nest-arr" marker-end="url(#nlp-m)"/>
+<path d="M1062 42 Q1064 92 1016 118" class="nest-arr" marker-end="url(#nlp-m)"/>
 </svg>
 
-<p class="fn">* 2017, Vaswani et al. · “Attention Is All You Need”: the paper that introduced the transformer.</p>
+<div class="pn"><img src="img/pallanuoto.jpg" alt="A water polo player in a pool stretches his arm towards the ball"><p class="fn">* Nanni Moretti,<br>“Palombella rossa” (1989).</p></div>
 
 Note: Words matter (Nanni Moretti, “Palombella rossa”, 1989): they are not synonyms, each term sits inside the previous one. NLP, natural language processing, is a field of AI that crosses the levels: rule-based (grammars, regular expressions), statistical (n-grams, spam filters), with neural networks (word2vec), with transformers (BERT); the LLM sits entirely inside it, and the tokenization of the previous pages comes from there. AI is the whole field, including systems with hand-written rules (expert systems, classic chess engines). Machine learning: the program derives the rules from examples instead of being given them. Deep learning: machine learning with neural networks of many layers. Transformer: the architecture proposed by Google in 2017 (“Attention Is All You Need”), behind GPT, Claude, Gemini, Llama; its core is the attention mechanism: for each token the model computes how much each of the other tokens in the context weighs (the attention matrix), so “the” in “The cat climbed onto the” looks mostly at “cat” and “climbed”. LLM: a very large transformer, trained on a huge amount of text with a single task, predicting the next token. A computer vision model is deep learning but not an LLM; a classic spam filter is machine learning but not deep learning.
 

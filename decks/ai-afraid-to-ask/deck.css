@@ -154,20 +154,21 @@
 /* «Le parole sono importanti!»: ellissi annidate AI ⊃ machine learning ⊃ deep learning ⊃ transformer ⊃ LLM, con il fondo
    in comune e nome e descrizione nella fascia in alto di ognuna; i contenitori neutri, l'LLM (il messaggio) ottanio pieno */
 .reveal svg.nest { display: block; width: 100%; max-width: 1120px; margin: 0.3em auto 0; }
+.reveal section:has(.pn) svg.nest { max-width: 1040px; margin-left: 60px; }  /* il centro delle ellissi sotto «sono» del titolo */  /* «Le parole sono importanti!»: le ellissi a sinistra, a destra la citazione con l'immagine */
 .reveal .nest-b { fill: var(--bg); stroke: var(--muted); stroke-width: 2; }
 .reveal .nest-hot { fill: var(--accent-2); }
 .reveal .nest-n { font: 800 26px var(--r-main-font); fill: var(--text); }
 .reveal .nest-d { font: 500 19px var(--r-main-font); fill: var(--muted); }
 .reveal .nest-n.hot, .reveal .nest-d.hot { fill: var(--bg); }
 /* l'NLP: un campo dell'AI che attraversa i livelli (forma tratteggiata verde, il terzo colore) e contiene l'LLM */
-.reveal .nest-nlp { fill: none; stroke: var(--ok); stroke-width: 3; stroke-dasharray: 9 6; }
-.reveal .nest-nlpf { fill: url(#nlp-h); stroke: none; }  /* l'interno dell'NLP: righe oblique verdi, più leggere del pieno dell'LLM (disegnate sotto l'LLM e le scritte) */
-.reveal .nest-hatch { stroke: var(--ok); stroke-width: 2.5; stroke-opacity: 0.4; }
-.reveal .nest-n.nlp { fill: var(--ok); }
-.reveal .nest-nlpt { font: 800 17px var(--r-main-font); fill: var(--ok); paint-order: stroke; stroke: var(--bg); stroke-width: 5; stroke-linejoin: round; }
-.reveal .nest-tok { font: 700 19px var(--r-main-font); fill: var(--ok); }
-.reveal .nest-arr { fill: none; stroke: var(--ok); stroke-width: 3; }
-.reveal .nest-nlpm { fill: var(--ok); }
+.reveal .nest-nlp { fill: none; stroke: var(--magenta); stroke-width: 3; stroke-dasharray: 9 6; }
+.reveal .nest-nlpf { fill: url(#nlp-h); stroke: none; }  /* l'interno dell'NLP: righe oblique magenta, più leggere del pieno dell'LLM (disegnate sotto l'LLM e le scritte) */  /* magenta: il verde si confondeva con l'ottanio dell'LLM (richiesta dell'autore) */
+.reveal .nest-hatch { stroke: var(--magenta); stroke-width: 2.5; stroke-opacity: 0.4; }
+.reveal .nest-n.nlp { fill: var(--magenta); }
+.reveal .nest-nlpt { font: 800 17px var(--r-main-font); fill: var(--magenta); paint-order: stroke; stroke: var(--bg); stroke-width: 5; stroke-linejoin: round; }
+.reveal .nest-tok { font: 700 19px var(--r-main-font); fill: var(--magenta); }
+.reveal .nest-arr { fill: none; stroke: var(--magenta); stroke-width: 3; }
+.reveal .nest-nlpm { fill: var(--magenta); }
 /* «Che cos'è un LLM?», apertura: tre frasi che circolano, come citazioni piene. Tre toni di viola per
    distinguerle (scelta dell'autore): restano il mito. Mescolati dalle variabili della palette, nessun colore a mano */
 .reveal .quotes { display: flex; justify-content: center; gap: 0.6em; margin: 0.8em auto 0; max-width: 1180px; }
@@ -1472,7 +1473,7 @@
 .reveal svg.ld-link { position: absolute; left: 0; top: -60px; width: 530px; height: 120px; overflow: visible; pointer-events: none; }  /* dalla riga «stanco» al token nella frase */
 .reveal .ld-lp { fill: none; stroke: var(--accent-2); stroke-width: 3; }
 .reveal .ld-ah { fill: var(--accent-2); }
-/* «Tutti sinonimi?»: i termini che si scambiano come bolle di grandezze e colori diversi, senza descrizioni (sono nelle note) */
+/* «Non solo LLM»: i nomi con cui si parla di un LLM come palloncini di grandezze e colori diversi, senza descrizioni (sono nelle note) */
 .reveal svg.bubs { display: block; width: 100%; max-width: 760px; margin: -0.5em auto 0; }
 .reveal .bub ellipse { fill: color-mix(in srgb, var(--bc) 22%, var(--bg)); stroke: var(--bc); stroke-width: 4; }  /* palloncini legati a funi che si riuniscono in un mazzo */
 .reveal .bub ellipse.bh { fill: var(--bg); stroke: none; opacity: 0.7; }
@@ -1485,15 +1486,19 @@
 .reveal .bub.c3 { --bc: var(--accent); }
 .reveal .bub.c4 { --bc: var(--blue); }
 .reveal .bub.c5 { --bc: var(--meta); }
-.reveal .bub.c6 { --bc: var(--ok); }
 .reveal p.fn.ld-pfn { margin: 0.2em 90px 0 auto; width: 520px; text-align: right; }  /* «LLM»: la nota sulle percentuali di esempio sparisce con la tabella */
-.reveal .bub.llm { --bc: var(--accent-2); }  /* «Non solo LLM»: l'LLM al centro, il più grande, l'unico pieno, con un alone tratteggiato */
-.reveal .bub.llm ellipse { fill: var(--accent-2); }
-.reveal .bub.llm .halo { fill: none; stroke: var(--accent-2); stroke-width: 3; stroke-dasharray: 10 8; }  /* solo sopra: non tocca le funi */
-.reveal .bub.llm ellipse.bh { fill: var(--bg); opacity: 0.35; }
-.reveal .bub.llm text { fill: var(--bg); font-size: 46px; }
+.reveal .bub.llm { --bc: var(--accent-2); }  /* «Non solo LLM»: la fune dell'LLM; il palloncino è l'immagine (sotto) */
 .reveal .bub.c6 { --bc: var(--text); }
 .reveal .bub.c7 { --bc: color-mix(in srgb, var(--blue) 55%, var(--accent-2)); }
 /* «Non solo LLM»: il palloncino LLM con la fiamma è un'immagine generata con Gemini (img/palloncino-llm.jpg, eccezione chiesta dall'autore:
    stile luminoso, non a linee, e la scritta «LLM» nell'immagine); il fondo bianco sparisce con mix-blend-mode */
 .reveal .bub .fl-img { mix-blend-mode: multiply; }
+/* «Le parole sono importanti!»: in basso a destra la citazione di «Palombella rossa», con sopra il pallanuotista (immagine generata);
+   il fondo bianco sparisce con mix-blend-mode, la palla si appoggia al testo */
+.reveal .pn { position: absolute; right: -15px; bottom: 30px; width: 190px; text-align: right; }
+.reveal .pn img { width: 140px; margin-left: auto !important; }
+.reveal .pn img { display: block; width: 100%; height: auto; margin: 0 0 -6px; mix-blend-mode: multiply; }
+.reveal .pn p.fn { margin: 0; text-align: right; font-size: 0.34em; }  /* più piccola delle descrizioni nelle ellissi: è una nota */
+.reveal .nest-nlpbg { fill: var(--bg); stroke: var(--magenta); stroke-width: 1.5; }  /* «Le parole sono importanti!»: NLP e il nome per esteso dentro l'ellisse, su un riquadro bianco sopra le righe */
+.reveal .nest-n.nlp.nlp-in { font-size: 19px; font-weight: 800; }  /* stessa intensità dei titoli delle ellissi */
+.reveal .nest-nlpt.nlp-in { font-size: 15px; stroke: none; }
