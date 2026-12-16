@@ -1702,26 +1702,6 @@ Note: The consequence of what we saw with the matrix and the layers: for every a
 
 ---
 
-## How are you feeling?
-
-<div class="mood-scene">
-<img src="img/pubblico.jpg" alt="Six developers sitting in a row at the end of a long talk: one rubs his eyes, one yawns, one holds her head; only one, in the middle, is awake and smiling" class="mood-img">
-<div class="nwp one mood mood-bubble">
-  <div class="nw">
-    <div class="nw-in">After so many slides, the audience is <span class="nw-gap"></span></div>
-    <div class="nw-row top"><code>tired</code><span class="nw-bar" style="--p:100"></span><b>87%</b></div>
-    <div class="nw-row"><code>confused</code><span class="nw-bar" style="--p:10"></span><b>9%</b></div>
-    <div class="nw-row"><code>enlightened</code><span class="nw-bar" style="--p:5"></span><b>4%</b></div>
-  </div>
-</div>
-</div>
-
-Note: A break to lighten things up, after about 24 dense pages. The same probability box as “LLM (in action)” and “A loaded die”, but about the audience: “tired” is the word the cat has used for the whole question. Really ask how they feel, then the closing. Image generated with Gemini from the assistant's prompt, the probability box is HTML.
-
-<!-- tags: all -->
-
----
-
 <!-- .slide: class="example closing" data-section-end="1" -->
 ## What is an LLM?
 
@@ -1753,6 +1733,29 @@ Note: A break to lighten things up, after about 24 dense pages. The same probabi
 </div>
 
 Note: The answer to take home, also for a client: an LLM is a special case of deep learning, hence of machine learning, hence of AI; it is a neural network, a transformer. It learns from huge amounts of text starting from random weights: it gets the word wrong, the error goes back from layer 80 to layer 1 and corrects the W matrices and the token vectors; at the end the weights are saved. In use it does one thing only, predicting the next token, and repeats it until the end of the answer; to choose it, at every token attention rereads all the text before. What it knows is in the weights, lossily compressed, and stops at the cutoff: for recent or precise facts you need to give it the documents in the context. In the box: the transformer paper, the Llama 3 figures, two videos that explain it well to developers, Sentence-BERT (the semantic search model), the WildChat study on user misconceptions (the opening reactions) and the two papers on Deep Blue and AlphaZero (the “AI” page).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example" -->
+## How are you feeling?
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+<div class="mood-scene">
+<img src="img/pubblico.jpg" alt="Six developers sitting in a row at the end of a long talk: one rubs his eyes, one yawns, one holds her head; only one, in the middle, is awake and smiling" class="mood-img">
+<div class="nwp one mood mood-bubble">
+  <div class="nw">
+    <div class="nw-in">After so many slides, the audience is <span class="nw-gap"></span></div>
+    <div class="nw-row top"><code>tired</code><span class="nw-bar" style="--p:100"></span><b>87%</b></div>
+    <div class="nw-row"><code>confused</code><span class="nw-bar" style="--p:10"></span><b>9%</b></div>
+    <div class="nw-row"><code>enlightened</code><span class="nw-bar" style="--p:5"></span><b>4%</b></div>
+  </div>
+</div>
+</div>
+
+Note: A break to lighten things up, after about 24 dense pages. The same probability box as “LLM (in action)” and “A loaded die”, but about the audience: “tired” is the word the cat has used for the whole question. After answer 1: really ask how they feel and open the floor to questions (the “Q&A” band), then question 2. Image generated with Gemini from the assistant's prompt, the probability box is HTML.
 
 <!-- tags: all -->
 
@@ -2156,6 +2159,17 @@ Note: The answer to take home: the model doesn't receive a question, it receives
 
 ---
 
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+
+<!-- tags: all -->
+
+
+---
+
 <!-- .slide: id="d3" class="example q-open" data-section="3 · Can an LLM multiply?" -->
 ## Can an LLM multiply?
 
@@ -2300,6 +2314,17 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 Note: The answer to take home: on its own an LLM doesn't compute, it generates the number like any text; for a calculation never seen it usually gets the start and the end right and makes up the middle (Anthropic's research shows two internal paths, one approximate and one precise on the last digits). Fine tuning teaches it to stop and ask for a tool with special tokens (in Llama 3.1 <|python_tag|> and <|eom_id|>); a program does the calculation and the result goes back into the context. LLM, control loop and tools together are an agent: a software system, not a smarter model. With reasoning on, recent models often reach the result on their own, writing out the steps. In the box: Anthropic on agents, Toolformer, the tool-use documentation, the research on arithmetic and the Llama 3.1 format.
 
 <!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+
+<!-- tags: all -->
+
 
 ---
 
@@ -2782,6 +2807,17 @@ Note: The answer to take home, also for a client: the model doesn't translate, i
 
 ---
 
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+
+<!-- tags: all -->
+
+
+---
+
 <!-- .slide: id="d5" class="example q-open" data-section="5 · How many r's in strawberry?" -->
 ## How many <span class="r-hl">r</span>'s in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y?
 
@@ -2943,6 +2979,17 @@ Note: Gemini does not infer the count from the tokens: it writes four lines of P
 Note: The takeaway: it is not a counting flaw, it is the way text enters the model. Qwen, in the demo, receives “ strawberry” as a single number, 72600, because the space is part of the piece; it does not see the three r's and does not count them: it picks the most likely number, 2, with 3 in second place. Written with separate letters, each r is the same token, 435, and it can be counted. In everyday work: for tasks on letters (counting, reversing, checking spelling) have the model write the word letter by letter, or use code.
 
 <!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+
+<!-- tags: all -->
+
 
 ---
 
@@ -3185,6 +3232,17 @@ Note: Temperature 0 should always mean the same answer. Thinking Machines sent t
 Note: The takeaway: the model does not remember and does not decide, it draws. For repeatable answers, for example in a test or an automated process, lower the temperature; for ideas and creative texts, raise it. And even at 0 it is better not to count on online services being perfectly identical.
 
 <!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+
+<!-- tags: all -->
+
 
 ---
 
@@ -3467,6 +3525,17 @@ Note: Two measurements. Anthropic (2025) hid a hint about the answer in the ques
 Note: The takeaway: when a model “thinks”, it writes. They are tokens like the others, written before the answer, that help it above all on multi-step problems. Effort decides how many to write: more effort costs more and does not always improve things, especially on simple questions. And what the model writes in its reasoning is not necessarily what guided the answer: read it with caution.
 
 <!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+
+<!-- tags: all -->
+
 
 ---
 

@@ -1502,3 +1502,5 @@
 .reveal .nest-nlpbg { fill: var(--bg); stroke: var(--magenta); stroke-width: 1.5; }  /* «Le parole sono importanti!»: NLP e il nome per esteso dentro l'ellisse, su un riquadro bianco sopra le righe */
 .reveal .nest-n.nlp.nlp-in { font-size: 19px; font-weight: 800; }  /* stessa intensità dei titoli delle ellissi */
 .reveal .nest-nlpt.nlp-in { font-size: 15px; stroke: none; }
+.reveal .ex-corner.qa span { background: var(--magenta); }  /* «Q&A» dopo ogni risposta: magenta, non i colori della pagina (viola e ottanio; regola sulle fasce) */
+.reveal section.example .mood-scene { margin-top: 70px; }  /* «Come vi sentite?» con la fascia «Q&A» (classe example, contenuto centrato in verticale): riquadro staccato dal titolo */

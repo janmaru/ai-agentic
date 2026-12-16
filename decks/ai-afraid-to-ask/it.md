@@ -1700,26 +1700,6 @@ Note: La conseguenza di quello che abbiamo visto con la matrice e i layer: a ogn
 
 ---
 
-## Come vi sentite?
-
-<div class="mood-scene">
-<img src="img/pubblico.jpg" alt="Sei sviluppatori seduti in fila alla fine di una lunga presentazione: chi si strofina gli occhi, chi sbadiglia, chi si regge la testa; uno solo, al centro, sorride sveglio" class="mood-img">
-<div class="nwp one mood mood-bubble">
-  <div class="nw">
-    <div class="nw-in">Il pubblico, dopo tante slide, è <span class="nw-gap"></span></div>
-    <div class="nw-row top"><code>stanco</code><span class="nw-bar" style="--p:100"></span><b>87%</b></div>
-    <div class="nw-row"><code>confuso</code><span class="nw-bar" style="--p:10"></span><b>9%</b></div>
-    <div class="nw-row"><code>illuminato</code><span class="nw-bar" style="--p:5"></span><b>4%</b></div>
-  </div>
-</div>
-</div>
-
-Note: Una pausa per sdrammatizzare, dopo circa 24 pagine dense. Lo stesso riquadro delle probabilità di «LLM (in azione)» e «Un dado truccato», ma sul pubblico: «stanco» è la parola che il gatto ha usato per tutta la domanda. Chiedere davvero come si sentono, poi la chiusura. Immagine generata con Gemini sul prompt dell'assistente, il riquadro con le probabilità è HTML.
-
-<!-- tags: all -->
-
----
-
 <!-- .slide: class="example closing" data-section-end="1" -->
 ## Che cos'è un LLM?
 
@@ -1751,6 +1731,29 @@ Note: Una pausa per sdrammatizzare, dopo circa 24 pagine dense. Lo stesso riquad
 </div>
 
 Note: La risposta da portare a casa, anche per un cliente: un LLM è un caso particolare di deep learning, quindi di machine learning, quindi di AI; è una rete neurale, un transformer. Impara da enormi quantità di testo partendo da pesi casuali: sbaglia la parola, l'errore torna indietro dal layer 80 al layer 1 e corregge le matrici W e i vettori dei token; alla fine i pesi si salvano. In uso fa una cosa sola, prevedere il token successivo, e la ripete fino alla fine della risposta; per sceglierlo, a ogni token l'attenzione rilegge tutto il testo prima. Quello che sa sta nei pesi, compresso con perdita, e si ferma al cutoff: per i fatti recenti o precisi serve dargli i documenti nel contesto. Nel box: l'articolo del transformer, i numeri di Llama 3, due video che lo spiegano bene a chi sviluppa, Sentence-BERT (il modello della ricerca semantica), lo studio WildChat sui fraintendimenti degli utenti (le reazioni dell'apertura) e i due articoli su Deep Blue e AlphaZero (la pagina «AI»).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example" -->
+## Come vi sentite?
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+<div class="mood-scene">
+<img src="img/pubblico.jpg" alt="Sei sviluppatori seduti in fila alla fine di una lunga presentazione: chi si strofina gli occhi, chi sbadiglia, chi si regge la testa; uno solo, al centro, sorride sveglio" class="mood-img">
+<div class="nwp one mood mood-bubble">
+  <div class="nw">
+    <div class="nw-in">Il pubblico, dopo tante slide, è <span class="nw-gap"></span></div>
+    <div class="nw-row top"><code>stanco</code><span class="nw-bar" style="--p:100"></span><b>87%</b></div>
+    <div class="nw-row"><code>confuso</code><span class="nw-bar" style="--p:10"></span><b>9%</b></div>
+    <div class="nw-row"><code>illuminato</code><span class="nw-bar" style="--p:5"></span><b>4%</b></div>
+  </div>
+</div>
+</div>
+
+Note: Una pausa per sdrammatizzare, dopo circa 24 pagine dense. Lo stesso riquadro delle probabilità di «LLM (in azione)» e «Un dado truccato», ma sul pubblico: «stanco» è la parola che il gatto ha usato per tutta la domanda. Dopo la risposta 1: chiedere davvero come si sentono e aprire alle domande (fascia «Q&A»), poi la domanda 2. Immagine generata con Gemini sul prompt dell'assistente, il riquadro con le probabilità è HTML.
 
 <!-- tags: all -->
 
@@ -2154,6 +2157,17 @@ Note: La risposta da portare a casa: il modello non riceve una domanda, riceve u
 
 ---
 
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
+
+
+---
+
 <!-- .slide: id="d3" class="example q-open" data-section="3 · Un LLM sa fare una moltiplicazione?" -->
 ## Un LLM sa fare una moltiplicazione?
 
@@ -2298,6 +2312,17 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 Note: La risposta da portare a casa: da solo un LLM non calcola, genera il numero come qualsiasi testo; per un conto mai visto azzecca di solito l'inizio e la fine e inventa il mezzo (le ricerche di Anthropic mostrano due strade interne, una approssimativa e una precisa sulle ultime cifre). Il fine tuning gli insegna a fermarsi e chiedere uno strumento con token speciali (in Llama 3.1 <|python_tag|> e <|eom_id|>); un programma fa il conto e il risultato torna nel contesto. LLM, ciclo di controllo e strumenti insieme sono un agente: un sistema software, non un modello più intelligente. Con il ragionamento acceso, i modelli recenti spesso arrivano al risultato anche da soli, scrivendo i passaggi. Nel box: Anthropic sugli agenti, Toolformer, la documentazione sugli strumenti, la ricerca sui conti e il formato di Llama 3.1.
 
 <!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
+
 
 ---
 
@@ -2780,6 +2805,17 @@ Note: La risposta da portare a casa, anche per un cliente: il modello non traduc
 
 ---
 
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
+
+
+---
+
 <!-- .slide: id="d5" class="example q-open" data-section="5 · Quante «r» in strawberry?" -->
 ## Quante «<span class="r-hl">r</span>» in st<span class="r-hl">r</span>awbe<span class="r-hl">rr</span>y?
 
@@ -2941,6 +2977,17 @@ Note: Gemini non deduce il conteggio dai token: scrive quattro righe di Python c
 Note: La risposta da portare a casa: non è un difetto di conteggio, è il modo in cui il testo entra nel modello. Qwen, nella demo, riceve « strawberry» come un numero solo, 72600, perché lo spazio fa parte del pezzo; non vede le tre «r» e non le conta: sceglie il numero più probabile, 2, con il 3 al secondo posto. Scritta con le lettere separate, ogni «r» è lo stesso token, 435, e si può contare. Nel lavoro di tutti i giorni: per compiti sulle lettere (contare, invertire, controllare la grafia) far scrivere la parola lettera per lettera o usare codice.
 
 <!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
+
 
 ---
 
@@ -3183,6 +3230,17 @@ Note: Temperatura 0 dovrebbe dire sempre la stessa risposta. Thinking Machines h
 Note: La risposta da portare a casa: il modello non ricorda e non decide, estrae. Per avere risposte ripetibili, ad esempio in un test o in un processo automatico, si abbassa la temperatura; per idee e testi creativi la si alza. E anche a 0 conviene non contare su un'uguaglianza perfetta dei servizi online.
 
 <!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
+
 
 ---
 
@@ -3465,6 +3523,17 @@ Note: Due misure. Anthropic (2025) ha nascosto nelle domande un indizio sulla ri
 Note: La risposta da portare a casa: quando un modello «pensa», scrive. Sono token come gli altri, scritti prima della risposta, che la aiutano soprattutto nei problemi a più passaggi. L'effort decide quanti scriverne: più effort costa di più e non sempre migliora, soprattutto sulle domande semplici. E quello che il modello scrive nel ragionamento non è per forza ciò che ha guidato la risposta: va letto con prudenza.
 
 <!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
+
 
 ---
 
