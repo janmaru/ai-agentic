@@ -2,7 +2,8 @@
 
 Gli intervalli sono numeri di pagina, che partono da 1 come l'URL (#/N = pag. N, hashOneBasedIndex).
 Le sezioni iniziano alle copertine «# N. Titolo»;
-l'ultima finisce prima della slide finale «# Grazie» («# Thank you» nel deck inglese).
+l'ultima finisce prima della slide finale: «# Grazie» («# Thank you» nel deck inglese)
+o una slide con la classe `final` (`<!-- .slide: class="… final" -->`).
 Vale per entrambe le lingue di ogni deck che ha un navigator con gli intervalli. Regola in .claude/rules/slides.md.
 """
 
@@ -13,7 +14,7 @@ import pytest
 from conftest import DECKS, ROOT
 
 SEPARATOR = re.compile(r"\r?\n\r?\n---\r?\n\r?\n")
-FINAL = re.compile(r"#\s+(Grazie|Thank you)")
+FINAL = re.compile(r'#\s+(Grazie|Thank you)|<!-- \.slide: class="[^"]*\bfinal\b')
 
 
 def _real_ranges(slides):

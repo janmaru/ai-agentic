@@ -3482,6 +3482,31 @@ Note: The lab closes the session: we build a small character-level GPT from scra
 
 ---
 
-# Thank you
+<!-- .slide: class="real final" -->
+## How this presentation is made
+
+<p class="rm-q">Text in Markdown, shown by the browser.</p>
+
+<div class="pipe wide lab-pipe">
+  <div class="pipe-step">Markdown<br><span class="key">it.md · en.md</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">deck.py<br><span class="key">configuration and colors</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">mkslides<br><span class="key">static HTML</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">reveal.js<br><span class="key">in the browser</span></div>
+</div>
+
+<p class="below">The demos: <b>Transformers.js</b> runs the models in the browser, the live windows call <b>claude -p</b>.</p>
+<p class="below">Written and reviewed with <b>Claude Code</b>; checks with pytest and headless Chrome.</p>
+
+<div class="deep">
+  <span class="deep-tab">The code</span>
+  <ul>
+    <li><a href="https://github.com/janmaru/ai-agentic" target="_blank">On GitHub: slides, demos and notebook</a></li>
+  </ul>
+</div>
+
+Note: In place of "Thank you": how the deck is made. Bilingual Markdown; scripts/deck.py merges the shared configuration with the deck's own and applies the palette colors; mkslides (Python) generates the static site; reveal.js 5.2 shows it. Our own plugins also run in the browser (page number, language, demos). The local demos use Transformers.js 3.8.1 (MiniLM, Qwen2.5-0.5B, Qwen3); the live windows go through demo/live_server.py, which calls claude -p with the login, not the API. The lab is a Jupyter notebook.
 
 <!-- tags: all -->

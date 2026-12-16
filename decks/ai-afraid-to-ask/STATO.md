@@ -244,6 +244,8 @@ Da aggiornare a fine di ogni sessione di lavoro. Cosa contiene: `README.md`; nar
 - Note del relatore delle pag. 50-53 segnate «BOZZA», con le fonti. La nota di «Ricordi e training» (ora pag. 54) dice «Riconcilia con «Un'esperienza per ogni lingua»» invece di «con la pagina prima».
 - Da decidere con l'autore: le pag. 52-53; l'etichetta `mt-lab` della pag. 50 (testo scuro, centrata) è diversa dalle `xp-tag` delle pag. 49 e 51 (maiuscole, ottanio); se aggiungere i traduttori alla chiusura (pag. 60) o ad «Approfondisci».
 
+**Pagina finale (16/12, richiesta dell'autore):** «Grazie» sostituita da «Come è fatta questa presentazione» / «How this presentation is made» (pag. 90, titolo ottanio, classe `final`): «Testo in Markdown, mostrato dal browser.»; flusso Markdown (it.md · en.md) → deck.py (configurazione e colori) → mkslides (HTML statico, ottanio pieno) → reveal.js (nel browser); due righe sulle demo (Transformers.js, claude -p) e sul lavoro (Claude Code, pytest, Chrome headless); riquadro «Il codice» con il link al repository su GitHub. `tests/test_section_ranges.py` e la regola in `.claude/rules/slides.md` riconoscono come fine dell'ultima sezione anche una slide con la classe `final`.
+
 ## Aperti
 
 - **Rimando in avanti da togliere alla prossima revisione** (regola «solo rimandi all'indietro», 14/12): pag. 69 «E in Claude?», «Si regola invece quanto ragiona: l'effort, nella domanda 7.».
