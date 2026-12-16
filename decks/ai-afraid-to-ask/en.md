@@ -78,6 +78,23 @@ Note: From the outside the LLM is a black box: a question goes in, the prompt, a
 ---
 
 <!-- .slide: class="real" -->
+## Token
+
+<p class="rm-q">The model doesn't see the text: it sees numbers, one per piece.</p>
+
+<div class="lkp" style="--n:6"><span class="lkp-l">text</span><span class="t">The</span><span class="t">␣cat</span><span class="t">␣sun</span><span class="t">bath</span><span class="t">es</span><span class="t">.</span><span class="lkp-l v">vocabulary*</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="lkp-l">the model receives</span><span class="n">976</span><span class="n">9059</span><span class="n">7334</span><span class="n">137354</span><span class="n">268</span><span class="n">13</span></div>
+
+<div class="tube-row"><svg class="tube2" viewBox="0 0 540 270" role="img" aria-label="A toothpaste tube with “token” on the band at the end; the definition next to it"><defs><linearGradient id="tb2-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-s0"/><stop offset="0.32" class="tb2-s1"/><stop offset="0.55" class="tb2-s1"/><stop offset="1" class="tb2-s2"/></linearGradient><linearGradient id="tb2-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-o0"/><stop offset="0.35" class="tb2-o1"/><stop offset="1" class="tb2-o2"/></linearGradient></defs><g transform="translate(28 196) rotate(-15)"><path d="M70,-24 C88,-24 92,-34 105,-34 L470,-62 L470,62 L105,34 C92,34 88,24 70,24 Z" fill="url(#tb2-g)" class="tb2-body"/><polygon points="340,-52 470,-62 470,62 340,52" class="tb2-band"/><polygon points="340,-52 470,-62 470,62 340,52" fill="url(#tb2-o)"/><rect x="469" y="-65" width="16" height="130" rx="3" class="tb2-seal"/><line x1="472" y1="-58" x2="484" y2="-58" class="tb2-sr"/><line x1="472" y1="-50" x2="484" y2="-50" class="tb2-sr"/><line x1="472" y1="-42" x2="484" y2="-42" class="tb2-sr"/><line x1="472" y1="-34" x2="484" y2="-34" class="tb2-sr"/><line x1="472" y1="-26" x2="484" y2="-26" class="tb2-sr"/><line x1="472" y1="-18" x2="484" y2="-18" class="tb2-sr"/><line x1="472" y1="-10" x2="484" y2="-10" class="tb2-sr"/><line x1="472" y1="-2" x2="484" y2="-2" class="tb2-sr"/><line x1="472" y1="6" x2="484" y2="6" class="tb2-sr"/><line x1="472" y1="14" x2="484" y2="14" class="tb2-sr"/><line x1="472" y1="22" x2="484" y2="22" class="tb2-sr"/><line x1="472" y1="30" x2="484" y2="30" class="tb2-sr"/><line x1="472" y1="38" x2="484" y2="38" class="tb2-sr"/><line x1="472" y1="46" x2="484" y2="46" class="tb2-sr"/><line x1="472" y1="54" x2="484" y2="54" class="tb2-sr"/><rect x="0" y="-28" width="72" height="56" rx="7" fill="url(#tb2-g)" class="tb2-cap"/><line x1="8" y1="-27" x2="8" y2="27" class="tb2-rib"/><line x1="14" y1="-27" x2="14" y2="27" class="tb2-rib"/><line x1="20" y1="-27" x2="20" y2="27" class="tb2-rib"/><line x1="26" y1="-27" x2="26" y2="27" class="tb2-rib"/><line x1="32" y1="-27" x2="32" y2="27" class="tb2-rib"/><line x1="38" y1="-27" x2="38" y2="27" class="tb2-rib"/><line x1="44" y1="-27" x2="44" y2="27" class="tb2-rib"/><line x1="50" y1="-27" x2="50" y2="27" class="tb2-rib"/><line x1="56" y1="-27" x2="56" y2="27" class="tb2-rib"/><line x1="62" y1="-27" x2="62" y2="27" class="tb2-rib"/><text x="405" y="12" text-anchor="middle" class="tb2-w">token</text></g></svg><p class="tube-def">The smallest unit the text is split into. <b>It isn't split further</b>: for the model it is one piece, with one number.</p></div>
+
+<p class="fn">* Vocabulary o200k_base (OpenAI): 200,019 pieces, each with its own number; measured with tiktoken.</p>
+
+Note: The vocabulary is a fixed list of pieces of text, each with its own number: o200k_base has 200,019 of them, including the special tokens at the end (like &lt;|endofprompt|&gt;, which we see in question 2). The text is cut into pieces, each piece is looked up in the list, and the model only receives the sequence of numbers: 976, 9059, 7334, 137354, 268, 13.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Word, character, subword
 
 <div class="cut3 tint">
@@ -109,23 +126,6 @@ Note: From the outside the LLM is a black box: a question goes in, the prompt, a
 <p class="fn">* Subwords of o200k_base (OpenAI), about 200,000. ␣ = space: it is part of the token.</p>
 
 Note: The same sentence cut in three ways. By word: 4 pieces, but the vocabulary must contain every word of every language, with all its forms (sunbathe, sunbathes, sunbathing…), and a word that isn't there becomes [UNK], “unknown”. By character: 18 pieces, the vocabulary is tiny (in the Shakespeare GPT lab it is 100 symbols), but sequences are long and the model has to learn from scratch that c-a-t is a cat. By subword: 6 pieces, frequent words stay whole, the others are built from smaller recurring pieces (roots, prefixes, suffixes); the vocabulary is learned from the training texts, so how efficient it is depends on those texts (we'll see it in question 4). It is the choice of every LLM today. Subwords measured with tiktoken (o200k_base).
-
-<!-- tags: all -->
-
----
-
-<!-- .slide: class="real" -->
-## Token
-
-<p class="rm-q">The model doesn't see the text: it sees numbers, one per piece.</p>
-
-<div class="lkp" style="--n:6"><span class="lkp-l">text</span><span class="t">The</span><span class="t">␣cat</span><span class="t">␣sun</span><span class="t">bath</span><span class="t">es</span><span class="t">.</span><span class="lkp-l v">vocabulary*</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="lkp-l">the model receives</span><span class="n">976</span><span class="n">9059</span><span class="n">7334</span><span class="n">137354</span><span class="n">268</span><span class="n">13</span></div>
-
-<p class="fn">* Vocabulary o200k_base (OpenAI): 200,019 pieces, each with its own number; measured with tiktoken.</p>
-
-<p class="fn">For simplicity I will use <b>word</b>, <b>subword</b>, <b>token</b> and <b>text</b> interchangeably.</p>
-
-Note: The vocabulary is a fixed list of pieces of text, each with its own number: o200k_base has 200,019 of them, including the special tokens at the end (like &lt;|endofprompt|&gt;, which we see in question 2). The text is cut into pieces, each piece is looked up in the list, and the model only receives the sequence of numbers: 976, 9059, 7334, 137354, 268, 13. From here on, for simplicity, word, subword, token and text are used interchangeably; in questions 4 and 5 the difference matters, and we go back to the real pieces.
 
 <!-- tags: all -->
 

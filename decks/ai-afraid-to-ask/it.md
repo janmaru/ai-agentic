@@ -76,6 +76,23 @@ Note: Da fuori l'LLM è una scatola nera: entra una domanda, il prompt, ed esce 
 ---
 
 <!-- .slide: class="real" -->
+## Token
+
+<p class="rm-q">Il modello non vede il testo: vede numeri, uno per pezzo.</p>
+
+<div class="lkp" style="--n:6"><span class="lkp-l">testo</span><span class="t">Il</span><span class="t">␣gat</span><span class="t">to</span><span class="t">␣dorm</span><span class="t">e</span><span class="t">.</span><span class="lkp-l v">vocabolario*</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="lkp-l">il modello riceve</span><span class="n">8438</span><span class="n">31975</span><span class="n">935</span><span class="n">22870</span><span class="n">68</span><span class="n">13</span></div>
+
+<div class="tube-row"><svg class="tube2" viewBox="0 0 540 270" role="img" aria-label="Un tubetto di dentifricio con «token» sulla fascia in fondo; accanto la definizione"><defs><linearGradient id="tb2-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-s0"/><stop offset="0.32" class="tb2-s1"/><stop offset="0.55" class="tb2-s1"/><stop offset="1" class="tb2-s2"/></linearGradient><linearGradient id="tb2-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-o0"/><stop offset="0.35" class="tb2-o1"/><stop offset="1" class="tb2-o2"/></linearGradient></defs><g transform="translate(28 196) rotate(-15)"><path d="M70,-24 C88,-24 92,-34 105,-34 L470,-62 L470,62 L105,34 C92,34 88,24 70,24 Z" fill="url(#tb2-g)" class="tb2-body"/><polygon points="340,-52 470,-62 470,62 340,52" class="tb2-band"/><polygon points="340,-52 470,-62 470,62 340,52" fill="url(#tb2-o)"/><rect x="469" y="-65" width="16" height="130" rx="3" class="tb2-seal"/><line x1="472" y1="-58" x2="484" y2="-58" class="tb2-sr"/><line x1="472" y1="-50" x2="484" y2="-50" class="tb2-sr"/><line x1="472" y1="-42" x2="484" y2="-42" class="tb2-sr"/><line x1="472" y1="-34" x2="484" y2="-34" class="tb2-sr"/><line x1="472" y1="-26" x2="484" y2="-26" class="tb2-sr"/><line x1="472" y1="-18" x2="484" y2="-18" class="tb2-sr"/><line x1="472" y1="-10" x2="484" y2="-10" class="tb2-sr"/><line x1="472" y1="-2" x2="484" y2="-2" class="tb2-sr"/><line x1="472" y1="6" x2="484" y2="6" class="tb2-sr"/><line x1="472" y1="14" x2="484" y2="14" class="tb2-sr"/><line x1="472" y1="22" x2="484" y2="22" class="tb2-sr"/><line x1="472" y1="30" x2="484" y2="30" class="tb2-sr"/><line x1="472" y1="38" x2="484" y2="38" class="tb2-sr"/><line x1="472" y1="46" x2="484" y2="46" class="tb2-sr"/><line x1="472" y1="54" x2="484" y2="54" class="tb2-sr"/><rect x="0" y="-28" width="72" height="56" rx="7" fill="url(#tb2-g)" class="tb2-cap"/><line x1="8" y1="-27" x2="8" y2="27" class="tb2-rib"/><line x1="14" y1="-27" x2="14" y2="27" class="tb2-rib"/><line x1="20" y1="-27" x2="20" y2="27" class="tb2-rib"/><line x1="26" y1="-27" x2="26" y2="27" class="tb2-rib"/><line x1="32" y1="-27" x2="32" y2="27" class="tb2-rib"/><line x1="38" y1="-27" x2="38" y2="27" class="tb2-rib"/><line x1="44" y1="-27" x2="44" y2="27" class="tb2-rib"/><line x1="50" y1="-27" x2="50" y2="27" class="tb2-rib"/><line x1="56" y1="-27" x2="56" y2="27" class="tb2-rib"/><line x1="62" y1="-27" x2="62" y2="27" class="tb2-rib"/><text x="405" y="12" text-anchor="middle" class="tb2-w">token</text></g></svg><p class="tube-def">L'unità minima in cui si divide il testo. <b>Non si divide oltre</b>: per il modello è un pezzo solo, con un solo numero.</p></div>
+
+<p class="fn">* Vocabolario o200k_base (OpenAI): 200.019 pezzi, ognuno con il suo numero; misurato con tiktoken.</p>
+
+Note: Il vocabolario è una lista fissa di pezzi di testo, ognuno con il suo numero: o200k_base ne ha 200.019, compresi i token speciali in fondo (come &lt;|endofprompt|&gt;, che vediamo nella domanda 2). Il testo si taglia in pezzi, ogni pezzo si cerca nella lista, e al modello arriva solo la sequenza dei numeri: 8438, 31975, 935, 22870, 68, 13.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Parola, carattere, frammento
 
 <div class="cut3 tint">
@@ -107,23 +124,6 @@ Note: Da fuori l'LLM è una scatola nera: entra una domanda, il prompt, ed esce 
 <p class="fn">* Frammenti di o200k_base (OpenAI), circa 200.000. ␣ = spazio: fa parte del token.</p>
 
 Note: La stessa frase tagliata in tre modi. Per parola: 4 pezzi, ma il vocabolario deve contenere ogni parola di ogni lingua, con tutte le sue forme (dorme, dormono, dormiva…), e una parola che non c'è diventa [UNK], «sconosciuta». Per carattere: 15 pezzi, il vocabolario è piccolissimo (nel lab Shakespeare GPT sono 100 simboli), ma le sequenze sono lunghe e il modello deve imparare da zero che g-a-t-t-o è un gatto. Per frammento: 6 pezzi, le parole frequenti restano intere, le altre si compongono da pezzi più piccoli che si ripetono (radici, desinenze); il vocabolario si impara dai testi di addestramento, quindi quanto è efficiente dipende da quei testi (lo vediamo nella domanda 4). È la scelta di tutti gli LLM di oggi. Frammenti misurati con tiktoken (o200k_base).
-
-<!-- tags: all -->
-
----
-
-<!-- .slide: class="real" -->
-## Token
-
-<p class="rm-q">Il modello non vede il testo: vede numeri, uno per pezzo.</p>
-
-<div class="lkp" style="--n:6"><span class="lkp-l">testo</span><span class="t">Il</span><span class="t">␣gat</span><span class="t">to</span><span class="t">␣dorm</span><span class="t">e</span><span class="t">.</span><span class="lkp-l v">vocabolario*</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="lkp-l">il modello riceve</span><span class="n">8438</span><span class="n">31975</span><span class="n">935</span><span class="n">22870</span><span class="n">68</span><span class="n">13</span></div>
-
-<p class="fn">* Vocabolario o200k_base (OpenAI): 200.019 pezzi, ognuno con il suo numero; misurato con tiktoken.</p>
-
-<p class="fn">Per semplicità userò in modo intercambiabile <b>parola</b>, <b>frammento</b>, <b>token</b> e <b>testo</b>.</p>
-
-Note: Il vocabolario è una lista fissa di pezzi di testo, ognuno con il suo numero: o200k_base ne ha 200.019, compresi i token speciali in fondo (come &lt;|endofprompt|&gt;, che vediamo nella domanda 2). Il testo si taglia in pezzi, ogni pezzo si cerca nella lista, e al modello arriva solo la sequenza dei numeri: 8438, 31975, 935, 22870, 68, 13. Da qui in avanti, per semplicità, parola, frammento, token e testo si usano in modo intercambiabile; nelle domande 4 e 5 la differenza conta, e torniamo ai pezzi veri.
 
 <!-- tags: all -->
 
