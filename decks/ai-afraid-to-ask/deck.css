@@ -1400,3 +1400,90 @@
 .reveal .tube-def b { color: var(--meta); }
 .reveal .tb-t { font: 600 23px var(--r-main-font); fill: var(--bg); }
 .reveal .lkp .t { font-weight: 800; }  /* «Token»: il testo nei quadratini in grassetto, si legge la frase */
+/* «Parola, carattere, frammento»: una slide sola a passi (classe steps), tre passaggi uno sopra l'altro nello stesso posto: Parola,
+   Carattere, Frammento. In ogni passaggio il nome in grande, la stessa frase in riquadri grandi (tutti uguali: anche il punto è un token),
+   il numero di token, i pro e i contro (✓ verde, ✗ rosso) e l'esempio di quel taglio; al passaggio Frammento la riga in fondo e la nota */
+.reveal .spl { display: grid; margin-top: 0.2em; }
+.reveal .spl > .sp-l { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 0.35em; }
+.reveal .sp-h { margin: 0.15em 0 0; font-size: 1.7em; font-weight: 700; color: var(--text); }  /* come nel video: sopra «Token», sotto la frase il tipo di token (Parola, Carattere, Frammento) */
+.reveal .tok-chips.sp-chips { justify-content: center; gap: 0.25em; min-height: 2.2em; align-items: center; }
+.reveal .tok-chips.sp-chips span { padding: 0.15em 0.45em; border: 3px solid color-mix(in srgb, var(--accent-2) 35%, var(--bg)); border-radius: 14px; background: color-mix(in srgb, var(--accent-2) 14%, var(--bg)); color: var(--text); font-size: 1.15em; font-weight: 700; box-shadow: 0 3px 8px color-mix(in srgb, var(--text) 18%, transparent); white-space: pre; }
+.reveal .tok-chips.sp-chips.sm { gap: 0.14em; }
+.reveal .tok-chips.sp-chips.sm span { padding-left: 0.22em; padding-right: 0.22em; }  /* stessa altezza e stesso carattere degli altri passaggi: cambia solo il margine laterale */
+.reveal .sp-row { position: relative; display: flex; justify-content: center; }
+.reveal .sp-row { position: static; }
+.reveal .spl > .sp-l { position: relative; }
+.reveal .sp-n { position: absolute; left: calc(50% + 4.2em); top: -3em; white-space: nowrap; font-size: 0.7em; color: var(--muted); }  /* il numero di token accanto al titolo «Token», nello stesso punto in tutti i passaggi, con la freccia obliqua verso la frase */
+.reveal .sp-ar { display: inline-block; margin-right: 0.15em; font-size: 1.5em; font-weight: 700; color: var(--accent-2); transform: translateY(0.35em); }
+.reveal .sp-n b { font-size: 1.5em; color: var(--accent-2); }
+.reveal .sp-pc { box-sizing: border-box; width: 720px; display: grid; grid-template-rows: repeat(3, 1.9em); align-items: center; justify-items: start; margin: 0.4em auto 0; font-size: 0.46em; font-weight: 700; }  /* pro e contro in colonna, tre righe alla stessa altezza in tutti i passaggi */
+.reveal .sp-pc .ok { color: var(--ok); }
+.reveal .sp-pc .ko { color: var(--mark); }
+.reveal .sp-pc code { color: inherit; }
+.reveal .sp-ex { display: flex; justify-content: center; align-items: center; gap: 0.15em; font-size: 0.7em; }
+.reveal .sp-ex span { padding: 0.12em 0.35em; border: 2px solid var(--muted); border-radius: 6px; background: var(--bg); color: var(--text); }
+.reveal .sp-ex span.ch { padding: 0.12em 0.2em; }
+.reveal .sp-ex span.arr { border: 0; background: none; padding: 0 0.1em; }
+.reveal .sp-ex span.unk { border: 2px dashed var(--mark); color: var(--mark); font-weight: 700; }
+.reveal .sp-ex span.fr { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+.reveal .sp-foot { align-self: stretch; margin-top: 0.2em; text-align: center; }
+.reveal .sp-foot .var-foot { margin: 0.3em 0 0; }
+.reveal .tok-chips.sp-chips span.on { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }  /* come nel video: chiari tutti i token, scuri quelli della parola «gatto» */
+.reveal .sp-h.w { color: var(--blue); }     /* un colore per taglio: Parola blu, Carattere magenta, Frammento ambra */
+.reveal .sp-h.c { color: var(--magenta); }
+.reveal .sp-h.f { color: var(--meta); }
+.reveal .sp-pc .ex { display: flex; align-items: center; gap: 0.35em; }  /* tre righe in ogni passaggio: 1 il ✓, 2 il ✗, 3 la parola nuova e come la taglia */
+.reveal .sp-pc .sp-ex { font-size: 1.15em; font-weight: 400; }
+.reveal .sp-ex span.lab, .reveal .sp-ex span.w, .reveal .sp-ex span.arr { border: 0; background: none; padding: 0 0.15em 0 0; font-weight: 700; color: inherit; }  /* la riga 3 nel colore del suo segno: verde se ✓, rosso se ✗ */
+.reveal .sp-pc .sp-ex { font-size: 1em; font-weight: 700; }
+.reveal .sp-pc .sp-ex span.w { color: var(--text); }  /* la parola nuova (smartworkando) sempre nel colore del testo, non verde né rossa */
+.reveal .sp-ex span.ch { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }  /* le lettere come i frammenti: i token dell'output pieni */
+.reveal .sp-n.w b { color: var(--blue); }     /* il numero di token nel colore del passaggio */
+.reveal .sp-n.c b { color: var(--magenta); }
+.reveal .sp-n.f b { color: var(--meta); }
+.reveal .sp-l .sp-fn { align-self: center; box-sizing: border-box; width: 720px; margin: 0.5em auto 0; padding: 0; text-align: justify; font-size: 0.46em; }  /* la nota allineata alle righe sopra, giustificata a destra e a sinistra */  /* la nota sul vocabolario, nello stesso punto in tutti i passaggi */
+.reveal .sp-fn b { color: var(--text); }  /* le parole principali della nota in grassetto */
+/* «LLM»: la definizione in grande, sotto la domanda che entra nella scatola e la risposta che esce un token alla volta (un clic per token),
+   con i riquadri chiari di «Parola, carattere, frammento» */
+.reveal .ld-def { margin: 0.3em 0 1em; font-size: 1.05em; font-weight: 600; color: var(--text); }
+.reveal .ld-def b { color: var(--accent-2); }
+.reveal .ld-row { display: flex; align-items: center; justify-content: center; gap: 0.35em; }
+.reveal .ld-q { font-size: 0.85em; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.reveal .ld-ar { font-size: 1em; font-weight: 700; color: var(--muted); }
+.reveal .ld-box { padding: 0.9em 1em; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 0.9em; font-weight: 700; }
+.reveal .tok-chips.ld-out { min-width: 9em; justify-content: flex-start; flex-wrap: nowrap; gap: 0.2em; }
+.reveal .tok-chips.ld-out span { font-size: 0.9em; padding: 0.18em 0.4em; background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+.reveal p.fn.ld-fn { margin-top: 0.8em; text-align: center; }
+.reveal .var-foot .bb-tx { color: var(--accent); }    /* «Magic Black Box»: testo e numeri in due colori diversi */
+.reveal .var-foot .bb-nu { color: var(--accent-2); }
+/* «LLM»: dopo «Forse è» compare la distribuzione del token successivo (percentuali di esempio): candidati con la barra, il primo pieno */
+.reveal .ld-dist { width: 520px; margin: 0.7em 0 0 auto; margin-right: 90px; padding: 0.4em 0.8em; border: 2px solid var(--muted); border-radius: 12px; font-size: 0.5em; text-align: left; }
+.reveal .ld-dh { margin-bottom: 0.3em; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85em; }
+.reveal .ld-c { display: grid; grid-template-columns: 6em 1fr 3em; align-items: center; column-gap: 0.6em; padding: 0.15em 0; }
+.reveal .ld-c > b { padding: 0.05em 0.4em; border: 2px solid color-mix(in srgb, var(--accent-2) 35%, var(--bg)); border-radius: 8px; background: color-mix(in srgb, var(--accent-2) 14%, var(--bg)); font-family: ui-monospace, monospace; text-align: center; }
+.reveal .ld-c > i { display: block; height: 0.8em; width: calc(var(--p) * 1%); border-radius: 6px; background: color-mix(in srgb, var(--muted) 40%, var(--bg)); }
+.reveal .ld-c > span { font-weight: 700; color: var(--muted); }
+.reveal .ld-c.on > b { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+.reveal .ld-c.on > i { background: var(--accent-2); }
+.reveal .ld-c.on > span { color: var(--accent-2); }
+.reveal .ex-corner.lab span { background: var(--magenta); }  /* «Parola, carattere, frammento»: la fascia non prende l'ottanio dei token, che domina la pagina (regola sulle fasce) */
+.reveal .ld-sub { margin: -0.6em 0 0.9em; font-size: 0.62em; color: var(--muted); }  /* «LLM»: legge tutto il testo, scrive un token alla volta */
+.reveal .ld-dist { position: relative; }
+.reveal svg.ld-link { position: absolute; left: 0; top: -60px; width: 530px; height: 120px; overflow: visible; pointer-events: none; }  /* dalla riga «stanco» al token nella frase */
+.reveal .ld-lp { fill: none; stroke: var(--accent-2); stroke-width: 3; }
+.reveal .ld-ah { fill: var(--accent-2); }
+/* «Tutti sinonimi?»: i termini che si scambiano come bolle di grandezze e colori diversi, senza descrizioni (sono nelle note) */
+.reveal svg.bubs { display: block; width: 100%; max-width: 1000px; margin: 0.2em auto 0; }
+.reveal .bub ellipse { fill: color-mix(in srgb, var(--bc) 22%, var(--bg)); stroke: var(--bc); stroke-width: 4; }  /* palloncini legati a funi che si riuniscono in un mazzo */
+.reveal .bub ellipse.bh { fill: var(--bg); stroke: none; opacity: 0.7; }
+.reveal .bub .bk { fill: var(--bc); }
+.reveal .bub .bs { fill: none; stroke: color-mix(in srgb, var(--bc) 60%, var(--muted)); stroke-width: 2; }
+.reveal .bkn { fill: var(--muted); }
+.reveal .bub text { font: 800 30px var(--r-main-font); fill: var(--bc); }
+.reveal .bub.c1 { --bc: var(--accent-2); }
+.reveal .bub.c2 { --bc: var(--magenta); }
+.reveal .bub.c3 { --bc: var(--accent); }
+.reveal .bub.c4 { --bc: var(--blue); }
+.reveal .bub.c5 { --bc: var(--meta); }
+.reveal .bub.c6 { --bc: var(--ok); }
+.reveal p.fn.ld-pfn { margin: 0.2em 90px 0 auto; width: 520px; text-align: right; }  /* «LLM»: la nota sulle percentuali di esempio sparisce con la tabella */

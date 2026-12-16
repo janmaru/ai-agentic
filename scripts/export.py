@@ -11,7 +11,9 @@ Uso: scripts/export.py FORMATO DESTINAZIONE [LINGUA] [DECK] [PAGINE]
                 anche insieme (`1-3,7`); default tutte
 
 Genera il sito con `make build DECK=…`, lo serve in locale e fotografa ogni pagina a 1280×720, con tutte
-le transizioni (fragment) già mostrate. Un solo browser headless (Playwright, con il Chrome di sistema)
+le transizioni (fragment) già mostrate. Una slide «a passi» (classe `steps`, `<!-- .slide: class="… steps" -->`),
+dove ogni transizione sostituisce la precedente, esce invece in più pagine, una per passaggio: lo stato iniziale
+e poi uno dopo ogni clic. Con PASSI=tutti nell'ambiente (`make export … PASSI=tutti`) si fa così per ogni slide. Un solo browser headless (Playwright, con il Chrome di sistema)
 e più schede in parallelo: ogni scheda carica il deck una volta e poi passa di pagina in pagina
 cambiando l'indirizzo (#/N), come con le frecce. Il risultato va in
 DESTINAZIONE: `DECK-LINGUA.pdf` o `DECK-LINGUA.zip` con `pag-001.png`, …
@@ -39,6 +41,7 @@ SEP = re.compile(r"\r?\n\r?\n---\r?\n\r?\n")  # uguale a `separator` di shared/m
 FORMATS = ("pdf", "zip")
 TABS = 4  # schede in parallelo nello stesso browser: ognuna tiene in memoria un deck intero
 SETTLE_MS = 300  # dopo il cambio di pagina: decorazioni, etichetta della pagina e immagini si assestano
+ALL_STEPS = os.environ.get("PASSI") == "tutti"  # ogni slide una pagina per passaggio, non solo quelle con la classe `steps`
 
 
 def browser() -> str:
@@ -68,17 +71,30 @@ async def shoot(context, base: str, pages: list[int], work: Path, progress) -> N
     # networkidle: anche i disegni degli angoli (immagini dentro SVG) sono già scaricati
     await tab.goto(f"{base}#/{pages[0]}", wait_until="networkidle")
     await tab.wait_for_function("window.Reveal && Reveal.isReady()")
+    # Niente animazione dei fragment: le schede in secondo piano non fanno avanzare le transizioni CSS e la foto
+    # usciva con i fragment ancora trasparenti (succedeva con più pagine esportate insieme)
+    await tab.add_style_tag(content=".reveal .slides .fragment { transition: none !important; }")
     for n in pages:
         # Pagina N (l'URL conta da 1), poi tutti i fragment uno per uno, come i clic: lo stato finale della slide
         await tab.evaluate(f"location.hash = '#/{n}'")
         await tab.wait_for_function(f"Reveal.getIndices().h === {n - 1}")
-        await tab.evaluate("(() => { while (Reveal.nextFragment()) {} })()")
-        await tab.evaluate(
-            "Promise.all([document.fonts.ready, ...[...Reveal.getCurrentSlide().querySelectorAll('img')]"
-            ".map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; }))])"
+        # Ogni stato si raggiunge direttamente con Reveal.slide(pagina, 0, indice): -1 = nessuna transizione, poi gli
+        # indici dei fragment della slide, in ordine (non sempre da 0). Non con nextFragment(): sulla prima pagina di
+        # una scheda (aperta con goto) a volte non rispondeva e la foto usciva senza transizioni
+        idx = await tab.evaluate(
+            "[...new Set([...Reveal.getCurrentSlide().querySelectorAll('.fragment')]"
+            ".map(f => parseInt(f.dataset.fragmentIndex || '0')))].sort((a, b) => a - b)"
         )
-        await tab.wait_for_timeout(SETTLE_MS)
-        await tab.screenshot(path=str(work / f"pag-{n:03d}.png"))
+        if ALL_STEPS or await tab.evaluate("Reveal.getCurrentSlide().classList.contains('steps')"):
+            # Slide a passi: una foto per lo stato iniziale e una dopo ogni clic (pag-006-00, pag-006-01, …)
+            for step, f in enumerate([-1] + idx):
+                await tab.evaluate(f"Reveal.slide({n - 1}, 0, {f})")
+                await tab.wait_for_timeout(SETTLE_MS)
+                await tab.screenshot(path=str(work / f"pag-{n:03d}-{step:02d}.png"))
+        else:
+            await tab.evaluate(f"Reveal.slide({n - 1}, 0, {idx[-1] if idx else -1})")
+            await tab.wait_for_timeout(SETTLE_MS)
+            await tab.screenshot(path=str(work / f"pag-{n:03d}.png"))
         progress()
     await tab.close()
 
@@ -152,7 +168,8 @@ def main(fmt: str, dest: str, lang: str = "it", deck: str = "agentic-ai", spec: 
     os.environ["TMPDIR"] = str(work)
     try:
         asyncio.run(snap_all(bin_, base, nums, work, lang))
-        pngs = [work / f"pag-{n:03d}.png" for n in nums]
+        # Per ogni pagina la sua foto, o le sue foto in ordine se è a passi
+        pngs = [q for n in nums for q in sorted(work.glob(f"pag-{n:03d}*.png"))]
         if fmt == "zip":
             target = out_dir / f"{deck}-{lang}.zip"
             with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:

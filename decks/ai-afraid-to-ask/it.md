@@ -53,7 +53,7 @@ Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pa
 <!-- .slide: class="real" -->
 ## Magic Black Box
 
-<p class="rm-q">Domanda e risposta.</p>
+<p class="rm-q">Una scatola magica che risponde a tutto.</p>
 
 <div class="cli-frame bb plain">
   <div class="agent">
@@ -65,7 +65,7 @@ Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pa
   </div>
 </div>
 
-<p class="var-foot fragment" data-fragment-index="1">Ma un LLM capisce solo numeri.*</p>
+<p class="var-foot fragment" data-fragment-index="1">I modelli non comprendono il <span class="bb-tx">testo</span>:<br>comprendono solo <span class="bb-nu">numeri</span>.*</p>
 
 <p class="fn fragment" data-fragment-index="1">* Sono i numeri veri che GPT-4o usa per queste due frasi.</p>
 
@@ -78,11 +78,11 @@ Note: Da fuori l'LLM è una scatola nera: entra una domanda, il prompt, ed esce 
 <!-- .slide: class="real" -->
 ## Token
 
-<p class="rm-q">Il modello non vede il testo: vede numeri, uno per pezzo.</p>
+<p class="rm-q">Il modello non vede il testo: vede numeri, uno per token.</p>
 
 <div class="lkp" style="--n:6"><span class="lkp-l">testo</span><span class="t">Il</span><span class="t">␣gat</span><span class="t">to</span><span class="t">␣dorm</span><span class="t">e</span><span class="t">.</span><span class="lkp-l v">vocabolario*</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="lkp-l">il modello riceve</span><span class="n">8438</span><span class="n">31975</span><span class="n">935</span><span class="n">22870</span><span class="n">68</span><span class="n">13</span></div>
 
-<div class="tube-row"><svg class="tube2" viewBox="0 0 540 270" role="img" aria-label="Un tubetto di dentifricio con «token» sulla fascia in fondo; accanto la definizione"><defs><linearGradient id="tb2-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-s0"/><stop offset="0.32" class="tb2-s1"/><stop offset="0.55" class="tb2-s1"/><stop offset="1" class="tb2-s2"/></linearGradient><linearGradient id="tb2-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-o0"/><stop offset="0.35" class="tb2-o1"/><stop offset="1" class="tb2-o2"/></linearGradient></defs><g transform="translate(28 196) rotate(-15)"><path d="M70,-24 C88,-24 92,-34 105,-34 L470,-62 L470,62 L105,34 C92,34 88,24 70,24 Z" fill="url(#tb2-g)" class="tb2-body"/><polygon points="340,-52 470,-62 470,62 340,52" class="tb2-band"/><polygon points="340,-52 470,-62 470,62 340,52" fill="url(#tb2-o)"/><rect x="469" y="-65" width="16" height="130" rx="3" class="tb2-seal"/><line x1="472" y1="-58" x2="484" y2="-58" class="tb2-sr"/><line x1="472" y1="-50" x2="484" y2="-50" class="tb2-sr"/><line x1="472" y1="-42" x2="484" y2="-42" class="tb2-sr"/><line x1="472" y1="-34" x2="484" y2="-34" class="tb2-sr"/><line x1="472" y1="-26" x2="484" y2="-26" class="tb2-sr"/><line x1="472" y1="-18" x2="484" y2="-18" class="tb2-sr"/><line x1="472" y1="-10" x2="484" y2="-10" class="tb2-sr"/><line x1="472" y1="-2" x2="484" y2="-2" class="tb2-sr"/><line x1="472" y1="6" x2="484" y2="6" class="tb2-sr"/><line x1="472" y1="14" x2="484" y2="14" class="tb2-sr"/><line x1="472" y1="22" x2="484" y2="22" class="tb2-sr"/><line x1="472" y1="30" x2="484" y2="30" class="tb2-sr"/><line x1="472" y1="38" x2="484" y2="38" class="tb2-sr"/><line x1="472" y1="46" x2="484" y2="46" class="tb2-sr"/><line x1="472" y1="54" x2="484" y2="54" class="tb2-sr"/><rect x="0" y="-28" width="72" height="56" rx="7" fill="url(#tb2-g)" class="tb2-cap"/><line x1="8" y1="-27" x2="8" y2="27" class="tb2-rib"/><line x1="14" y1="-27" x2="14" y2="27" class="tb2-rib"/><line x1="20" y1="-27" x2="20" y2="27" class="tb2-rib"/><line x1="26" y1="-27" x2="26" y2="27" class="tb2-rib"/><line x1="32" y1="-27" x2="32" y2="27" class="tb2-rib"/><line x1="38" y1="-27" x2="38" y2="27" class="tb2-rib"/><line x1="44" y1="-27" x2="44" y2="27" class="tb2-rib"/><line x1="50" y1="-27" x2="50" y2="27" class="tb2-rib"/><line x1="56" y1="-27" x2="56" y2="27" class="tb2-rib"/><line x1="62" y1="-27" x2="62" y2="27" class="tb2-rib"/><text x="405" y="12" text-anchor="middle" class="tb2-w">token</text></g></svg><p class="tube-def">L'unità minima in cui si divide il testo. <b>Non si divide oltre</b>: per il modello è un pezzo solo, con un solo numero.</p></div>
+<div class="tube-row"><svg class="tube2" viewBox="0 0 540 270" role="img" aria-label="Un tubetto di dentifricio con «token» sulla fascia in fondo; accanto la definizione"><defs><linearGradient id="tb2-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-s0"/><stop offset="0.32" class="tb2-s1"/><stop offset="0.55" class="tb2-s1"/><stop offset="1" class="tb2-s2"/></linearGradient><linearGradient id="tb2-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-o0"/><stop offset="0.35" class="tb2-o1"/><stop offset="1" class="tb2-o2"/></linearGradient></defs><g transform="translate(28 196) rotate(-15)"><path d="M70,-24 C88,-24 92,-34 105,-34 L470,-62 L470,62 L105,34 C92,34 88,24 70,24 Z" fill="url(#tb2-g)" class="tb2-body"/><polygon points="340,-52 470,-62 470,62 340,52" class="tb2-band"/><polygon points="340,-52 470,-62 470,62 340,52" fill="url(#tb2-o)"/><rect x="469" y="-65" width="16" height="130" rx="3" class="tb2-seal"/><line x1="472" y1="-58" x2="484" y2="-58" class="tb2-sr"/><line x1="472" y1="-50" x2="484" y2="-50" class="tb2-sr"/><line x1="472" y1="-42" x2="484" y2="-42" class="tb2-sr"/><line x1="472" y1="-34" x2="484" y2="-34" class="tb2-sr"/><line x1="472" y1="-26" x2="484" y2="-26" class="tb2-sr"/><line x1="472" y1="-18" x2="484" y2="-18" class="tb2-sr"/><line x1="472" y1="-10" x2="484" y2="-10" class="tb2-sr"/><line x1="472" y1="-2" x2="484" y2="-2" class="tb2-sr"/><line x1="472" y1="6" x2="484" y2="6" class="tb2-sr"/><line x1="472" y1="14" x2="484" y2="14" class="tb2-sr"/><line x1="472" y1="22" x2="484" y2="22" class="tb2-sr"/><line x1="472" y1="30" x2="484" y2="30" class="tb2-sr"/><line x1="472" y1="38" x2="484" y2="38" class="tb2-sr"/><line x1="472" y1="46" x2="484" y2="46" class="tb2-sr"/><line x1="472" y1="54" x2="484" y2="54" class="tb2-sr"/><rect x="0" y="-28" width="72" height="56" rx="7" fill="url(#tb2-g)" class="tb2-cap"/><line x1="8" y1="-27" x2="8" y2="27" class="tb2-rib"/><line x1="14" y1="-27" x2="14" y2="27" class="tb2-rib"/><line x1="20" y1="-27" x2="20" y2="27" class="tb2-rib"/><line x1="26" y1="-27" x2="26" y2="27" class="tb2-rib"/><line x1="32" y1="-27" x2="32" y2="27" class="tb2-rib"/><line x1="38" y1="-27" x2="38" y2="27" class="tb2-rib"/><line x1="44" y1="-27" x2="44" y2="27" class="tb2-rib"/><line x1="50" y1="-27" x2="50" y2="27" class="tb2-rib"/><line x1="56" y1="-27" x2="56" y2="27" class="tb2-rib"/><line x1="62" y1="-27" x2="62" y2="27" class="tb2-rib"/><text x="405" y="12" text-anchor="middle" class="tb2-w">token</text></g></svg><p class="tube-def">L'unità minima in cui si divide il testo. Per il modello è un <b>atomo indivisibile</b> associato a un solo numero.</p></div>
 
 <p class="fn">* Vocabolario o200k_base (OpenAI): 200.019 pezzi, ognuno con il suo numero; misurato con tiktoken.</p>
 
@@ -92,40 +92,52 @@ Note: Il vocabolario è una lista fissa di pezzi di testo, ognuno con il suo num
 
 ---
 
-<!-- .slide: class="real" -->
-## Parola, carattere, frammento
+<!-- .slide: class="real steps example" -->
+## Token
 
-<div class="cut3 tint">
-  <div class="c3">
-    <div class="c3-h">Parola</div>
-    <div class="tok-chips"><span>Il</span><span>gatto</span><span>dorme</span><span>.</span></div>
-    <div class="c3-n"><b>4</b> token</div>
-    <div class="c3-pc"><span class="ok">✓ semplice, leggibile</span><span class="ko">✗ vocabolario enorme</span><span class="ko">✗ parola nuova →&nbsp;<code>[UNK]</code></span></div>
-    <div class="c3-ex"><span class="w">smartworkando</span><span class="arr">→</span><span class="unk">[UNK]</span></div>
-  </div>
-  <div class="c3">
-    <div class="c3-h">Carattere</div>
-    <div class="tok-chips"><span>I</span><span>l</span><span>␣</span><span>g</span><span>a</span><span>t</span><span>t</span><span>o</span><span>␣</span><span>d</span><span>o</span><span>r</span><span>m</span><span>e</span><span>.</span></div>
-    <div class="c3-n"><b>15</b> token</div>
-    <div class="c3-pc"><span class="ok">✓ vocabolario piccolo (lab: 100 simboli)</span><span class="ko">✗ sequenze lunghe</span><span class="ko">✗ una lettera non dice niente</span></div>
-    <div class="c3-ex"><span class="ch">s</span><span class="ch">m</span><span class="ch">a</span><span class="ch">r</span><span class="ch">t</span><span class="ch">w</span><span class="ch">o</span><span class="ch">r</span><span class="ch">k</span><span class="ch">a</span><span class="ch">n</span><span class="ch">d</span><span class="ch">o</span></div>
-  </div>
-  <div class="c3 on">
-    <div class="c3-h">Frammento</div>
-    <div class="tok-chips"><span>Il</span><span>␣gat</span><span>to</span><span>␣dorm</span><span>e</span><span>.</span></div>
-    <div class="c3-n"><b>6</b> token</div>
-    <div class="c3-pc"><span class="ok">✓ radici in comune (gat·to, dorm·e); nessuna parola fuori</span><span class="ko">✗ i pezzi dipendono dai testi di addestramento</span></div>
-    <div class="c3-ex"><span class="fr">smart</span><span class="fr">work</span><span class="fr">ando</span></div>
-  </div>
+<div class="ex-corner lab fragment current-visible" data-fragment-index="1"><span>Lab</span></div>
+
+<div class="spl">
+  <div class="sp-l fragment fade-out" data-fragment-index="1"><div class="sp-row"><div class="tok-chips sp-chips"><span>Il</span><span class="on">gatto</span><span>dorme</span><span>.</span></div><div class="sp-n w"><span class="sp-ar">↙</span><b>4</b> token</div></div><div class="sp-h w">Parola</div><div class="sp-pc"><span class="ok">✓ semplice, leggibile</span><span class="ko">✗ vocabolario enorme: ogni forma flessa è un token a sé*</span><span class="ko ex">✗ <span class="sp-ex"><span class="lab">parola nuova:</span><span class="w">smartworkando</span><span class="arr">→</span><span class="unk">[UNK]</span></span></span></div><p class="fn sp-fn">* Qui il <b>vocabolario</b> è l'elenco dei token, non un dizionario: dove il dizionario ha solo «dormire», qui servono <b>dorme, dormono, dormiva…</b></p></div>
+  <div class="sp-l fragment current-visible" data-fragment-index="1"><div class="sp-row"><div class="tok-chips sp-chips sm"><span>I</span><span>l</span><span>␣</span><span class="on">g</span><span class="on">a</span><span class="on">t</span><span class="on">t</span><span class="on">o</span><span>␣</span><span>d</span><span>o</span><span>r</span><span>m</span><span>e</span><span>.</span></div><div class="sp-n c"><span class="sp-ar">↙</span><b>15</b> token</div></div><div class="sp-h c">Carattere</div><div class="sp-pc"><span class="ok">✓ vocabolario piccolo: 100 simboli*</span><span class="ko">✗ sequenze lunghe: una lettera da sola non dice niente</span><span class="ok ex">✓ <span class="sp-ex"><span class="lab">parola nuova:</span><span class="w">smartworkando</span><span class="arr">→</span><span class="ch">s</span><span class="ch">m</span><span class="ch">a</span><span class="ch">r</span><span class="ch">t</span><span class="ch">w</span><span class="ch">o</span><span class="ch">r</span><span class="ch">k</span><span class="ch">a</span><span class="ch">n</span><span class="ch">d</span><span class="ch">o</span></span></span></div><p class="fn sp-fn">* Il vocabolario del <b>lab Shakespeare GPT</b>, che taglia per carattere.</p></div>
+  <div class="sp-l fragment" data-fragment-index="2"><div class="sp-row"><div class="tok-chips sp-chips"><span>Il</span><span class="on">␣gat</span><span class="on">to</span><span>␣dorm</span><span>e</span><span>.</span></div><div class="sp-n f"><span class="sp-ar">↙</span><b>6</b> token</div></div><div class="sp-h f">Frammento</div><div class="sp-pc"><span class="ok">✓ vocabolario: circa 200.000 frammenti*</span><span class="ko">✗ i pezzi dipendono dai testi di addestramento</span><span class="ok ex">✓ <span class="sp-ex"><span class="lab">parola nuova:</span><span class="w">smartworkando</span><span class="arr">→</span><span class="fr">smart</span><span class="fr">work</span><span class="fr">ando</span></span></span></div><p class="fn sp-fn">* <b>o200k_base</b> di OpenAI (GPT-4o): <b>GPT, Claude e Llama</b> usano tutti i frammenti. Il simbolo <b>␣</b> è lo spazio, che fa parte del token.</p></div>
 </div>
-
-<p class="var-foot">GPT, Claude, Llama usano i frammenti.*</p>
-
-<p class="fn">* Frammenti di o200k_base (OpenAI), circa 200.000. ␣ = spazio: fa parte del token.</p>
 
 Note: La stessa frase tagliata in tre modi. Per parola: 4 pezzi, ma il vocabolario deve contenere ogni parola di ogni lingua, con tutte le sue forme (dorme, dormono, dormiva…), e una parola che non c'è diventa [UNK], «sconosciuta». Per carattere: 15 pezzi, il vocabolario è piccolissimo (nel lab Shakespeare GPT sono 100 simboli), ma le sequenze sono lunghe e il modello deve imparare da zero che g-a-t-t-o è un gatto. Per frammento: 6 pezzi, le parole frequenti restano intere, le altre si compongono da pezzi più piccoli che si ripetono (radici, desinenze); il vocabolario si impara dai testi di addestramento, quindi quanto è efficiente dipende da quei testi (lo vediamo nella domanda 4). È la scelta di tutti gli LLM di oggi. Frammenti misurati con tiktoken (o200k_base).
 
 <!-- tags: all -->
+
+---
+
+<!-- .slide: class="real steps" -->
+## LLM
+
+<p class="ld-def">Un modello che <b>prevede il token successivo</b>.</p>
+
+<p class="ld-sub">Legge tutto il testo, scrive un token alla volta.</p>
+
+<div class="ld-row"><div class="ld-q">«Perché il gatto non salta?»</div><div class="ld-ar">→</div><div class="ld-box">LLM</div><div class="ld-ar">→</div><div class="tok-chips sp-chips ld-out"><span class="fragment" data-fragment-index="1">Forse</span><span class="fragment" data-fragment-index="2">␣è</span><span class="fragment" data-fragment-index="4">␣stanco</span><span class="fragment" data-fragment-index="5">.</span></div></div>
+
+<div class="ld-wrap fragment fade-out" data-fragment-index="5"><div class="ld-dist fragment" data-fragment-index="3"><svg class="ld-link fragment current-visible" data-fragment-index="4" viewBox="0 0 530 120" aria-hidden="true"><defs><marker id="ld-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ld-ah"/></marker></defs><path d="M70,70 C70,40 410,66 410,24" class="ld-lp" marker-end="url(#ld-a)"/></svg><div class="ld-c on"><b>stanco</b><i style="--p:62"></i><span>62%*</span></div><div class="ld-c"><b>malato</b><i style="--p:18"></i><span>18%</span></div><div class="ld-c"><b>pigro</b><i style="--p:9"></i><span>9%</span></div><div class="ld-c"><b>offeso</b><i style="--p:5"></i><span>5%</span></div></div><p class="fn ld-pfn fragment" data-fragment-index="3">* Percentuali di esempio, per mostrare l'idea.</p></div>
+
+<p class="fn ld-fn">Il token può essere una parola, un frammento o un carattere: dipende dal tokenizzatore (qui, per semplicità, parole intere).</p>
+
+Note: La definizione, senza ancora il come: un LLM calcola il token successivo. La risposta non esce tutta insieme ma un token alla volta (qui, per semplicità, a parole intere: «Forse», « è», « stanco», «.»; i token veri di GPT-4o sono sei, For·se·␣è·␣st·anco·.), uno per clic. Come lo calcola (addestramento, attenzione) lo vediamo nelle pagine seguenti. Dopo «Forse è» compare la distribuzione del token successivo: il modello dà una probabilità a ogni candidato (qui percentuali di esempio: stanco 62%, malato 18%, pigro 9%, offeso 5%) e ne viene scelto uno; perché non sempre il primo è la domanda 6.
+
+<!-- tags: all -->
+
+
+---
+
+<!-- .slide: class="real" -->
+## Tutti sinonimi?
+
+<svg class="bubs" viewBox="0 0 1180 545" role="img" aria-label="Assistente AI, Chatbot, AI generativa, Agente AI, Modello, LLM"><g class="bub c1"><path d="M115,354 L600,525" class="bs"/></g><g class="bub c2"><path d="M310,244 L600,525" class="bs"/></g><g class="bub c3"><path d="M520,345 L600,525" class="bs"/></g><g class="bub c4"><path d="M740,242 L600,525" class="bs"/></g><g class="bub c5"><path d="M930,322 L600,525" class="bs"/></g><g class="bub c6"><path d="M1100,234 L600,525" class="bs"/></g><g class="bub c1"><ellipse cx="115" cy="230" rx="105" ry="112"/><path d="M106,354 L115,340 L124,354 Z" class="bk"/><ellipse cx="73" cy="180" rx="17" ry="27" class="bh"/><text x="115" y="240" text-anchor="middle">Assistente AI</text></g><g class="bub c2"><ellipse cx="310" cy="140" rx="85" ry="92"/><path d="M301,244 L310,230 L319,244 Z" class="bk"/><ellipse cx="276" cy="99" rx="14" ry="22" class="bh"/><text x="310" y="150" text-anchor="middle">Chatbot</text></g><g class="bub c3"><ellipse cx="520" cy="215" rx="112" ry="118"/><path d="M511,345 L520,331 L529,345 Z" class="bk"/><ellipse cx="475" cy="162" rx="18" ry="28" class="bh"/><text x="520" y="225" text-anchor="middle">AI generativa</text></g><g class="bub c4"><ellipse cx="740" cy="130" rx="95" ry="100"/><path d="M731,242 L740,228 L749,242 Z" class="bk"/><ellipse cx="702" cy="85" rx="15" ry="24" class="bh"/><text x="740" y="140" text-anchor="middle">Agente AI</text></g><g class="bub c5"><ellipse cx="930" cy="215" rx="88" ry="95"/><path d="M921,322 L930,308 L939,322 Z" class="bk"/><ellipse cx="895" cy="172" rx="14" ry="23" class="bh"/><text x="930" y="225" text-anchor="middle">Modello</text></g><g class="bub c6"><ellipse cx="1100" cy="140" rx="76" ry="82"/><path d="M1091,234 L1100,220 L1109,234 Z" class="bk"/><ellipse cx="1070" cy="103" rx="12" ry="20" class="bh"/><text x="1100" y="150" text-anchor="middle">LLM</text></g><circle cx="600" cy="525" r="7" class="bkn"/></svg>
+
+Note: Nei giornali, sui social e nelle riunioni queste parole si scambiano di continuo: «l'AI», «ChatGPT», «il chatbot», «l'agente» indicano la stessa cosa. Non sono sinonimi: l'LLM è il modello; l'AI generativa è la famiglia più ampia (anche immagini e audio); modello fondazionale è il termine di Stanford per un modello generale da adattare, oggi quasi sempre un LLM; il chatbot è l'interfaccia che conversa; l'assistente fa azioni semplici su richiesta; l'agente ha un ciclo di controllo e degli strumenti e porta a termine un compito. Il lavoro del consulente: parlare la lingua del cliente, ma quando si progetta con gli specialisti usare i termini giusti.
+
+<!-- tags: all -->
+
 
 ---
 
@@ -450,7 +462,7 @@ Note: Le parole sono importanti (Nanni Moretti, «Palombella rossa», 1989): non
   <div class="l3"><svg class="cube" viewBox="0 0 200 192" aria-hidden="true"><path d="M8 48 L46 12 H190 L152 48 Z" class="cb-top"/><path d="M152 48 L190 12 V150 L152 186 Z" class="cb-side"/><rect x="8" y="48" width="144" height="138" rx="4" class="cb-front"/><text x="80" y="160" text-anchor="middle" class="cb-l">M</text></svg><span class="l3-w">Model</span><span class="l3-g">modello</span><span class="l3-d">regole imparate dai dati, non scritte dal dev</span></div>
 </div>
 
-<p class="var-foot">Dato un testo, prevede il token successivo.</p>
+<p class="var-foot">Come abbiamo visto: dato un testo, prevede il token successivo.</p>
 
 <p class="fn">* Llama 3 (Meta, 2024): circa 70 miliardi di pesi nel modello 70B, addestrato su oltre 15.000 miliardi di token.</p>
 

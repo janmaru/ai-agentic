@@ -29,9 +29,9 @@ new-deck:         ## crea un deck vuoto e bilingue: make new-deck NAME=nome
 	@test -n "$(NAME)" || { echo "Manca NAME: il nome del deck (es. make new-deck NAME=claude-code-101)" >&2; exit 1; }
 	$(PY) scripts/deck.py new $(NAME)
 
-export:           ## export a deck: make export [DECK=nome] FORMAT=pdf|zip DEST=folder [LINGUA=it|en] [PAGINE=1-10|1,3,4] (pdf = one file, zip = numbered PNG snapshots; PAGINE: pages to export, default all)
+export:           ## export a deck: make export [DECK=nome] FORMAT=pdf|zip DEST=folder [LINGUA=it|en] [PAGINE=1-10|1,3,4] [PASSI=tutti] (pdf = one file, zip = numbered PNG snapshots; PAGINE: pages to export, default all; slides with class steps come out one page per step, PASSI=tutti does it for every slide)
 	@test -n "$(DEST)" || { echo "Manca DEST: la cartella dove scrivere l'export (es. make export FORMAT=pdf DEST=../export)" >&2; exit 1; }
-	$(PY) scripts/export.py $(FORMAT) "$(DEST)" $(or $(LINGUA),it) $(DECK) $(PAGINE)
+	PASSI=$(PASSI) $(PY) scripts/export.py $(FORMAT) "$(DEST)" $(or $(LINGUA),it) $(DECK) $(PAGINE)
 
 test:             ## offline tests: demo tools + build e coerenza di tutti i deck
 	$(PY) -m pytest -q tests

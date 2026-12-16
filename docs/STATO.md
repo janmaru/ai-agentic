@@ -58,6 +58,8 @@ Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.y
 
 **Slide finale «Fine» (16/12):** in `shared/lang.js` il titolo della slide finale (`thanks`) accetta anche «Fine» / «The end», oltre a «Grazie» / «Thank you», tutto il titolo (`^…$`): l'etichetta in alto mostra solo la pagina.
 
+**Export a passi (16/12):** `scripts/export.py` fotografa una slide con la classe `steps` una volta per passaggio (`pag-006-00.png`, `pag-006-01.png`, …; nel PDF una pagina per passaggio); le altre come prima, nello stato finale. `make export … PASSI=tutti` lo fa per ogni slide. Ogni stato si raggiunge con `Reveal.slide(pagina, 0, indice)` (gli indici veri dei fragment, non sempre da 0) e senza animazione dei fragment: con più schede in parallelo quelle in secondo piano non facevano avanzare le transizioni CSS e la foto usciva senza fragment (es. il cono di «Magic Black Box»). Regola in `.claude/rules/slides.md`.
+
 ## Aperti
 
 - Un deck nuovo usa tutti i plugin di `shared/mkslides.yml`, anche `LiveDemo` (innocuo senza finestre live): per spegnerne uno, `deck.yml` deve riscrivere tutta la lista `plugins`.

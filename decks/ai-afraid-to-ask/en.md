@@ -55,7 +55,7 @@ Note: Three phrases that go around on LinkedIn and in comments, three misconcept
 <!-- .slide: class="real" -->
 ## Magic Black Box
 
-<p class="rm-q">Question and answer.</p>
+<p class="rm-q">A magic box that answers everything.</p>
 
 <div class="cli-frame bb plain">
   <div class="agent">
@@ -67,7 +67,7 @@ Note: Three phrases that go around on LinkedIn and in comments, three misconcept
   </div>
 </div>
 
-<p class="var-foot fragment" data-fragment-index="1">But an LLM only understands numbers.*</p>
+<p class="var-foot fragment" data-fragment-index="1">Models don't understand <span class="bb-tx">text</span>:<br>they only understand <span class="bb-nu">numbers</span>.*</p>
 
 <p class="fn fragment" data-fragment-index="1">* These are the real numbers GPT-4o uses for these two sentences.</p>
 
@@ -80,11 +80,11 @@ Note: From the outside the LLM is a black box: a question goes in, the prompt, a
 <!-- .slide: class="real" -->
 ## Token
 
-<p class="rm-q">The model doesn't see the text: it sees numbers, one per piece.</p>
+<p class="rm-q">The model doesn't see the text: it sees numbers, one per token.</p>
 
 <div class="lkp" style="--n:6"><span class="lkp-l">text</span><span class="t">The</span><span class="t">␣cat</span><span class="t">␣sun</span><span class="t">bath</span><span class="t">es</span><span class="t">.</span><span class="lkp-l v">vocabulary*</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="a">↓</span><span class="lkp-l">the model receives</span><span class="n">976</span><span class="n">9059</span><span class="n">7334</span><span class="n">137354</span><span class="n">268</span><span class="n">13</span></div>
 
-<div class="tube-row"><svg class="tube2" viewBox="0 0 540 270" role="img" aria-label="A toothpaste tube with “token” on the band at the end; the definition next to it"><defs><linearGradient id="tb2-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-s0"/><stop offset="0.32" class="tb2-s1"/><stop offset="0.55" class="tb2-s1"/><stop offset="1" class="tb2-s2"/></linearGradient><linearGradient id="tb2-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-o0"/><stop offset="0.35" class="tb2-o1"/><stop offset="1" class="tb2-o2"/></linearGradient></defs><g transform="translate(28 196) rotate(-15)"><path d="M70,-24 C88,-24 92,-34 105,-34 L470,-62 L470,62 L105,34 C92,34 88,24 70,24 Z" fill="url(#tb2-g)" class="tb2-body"/><polygon points="340,-52 470,-62 470,62 340,52" class="tb2-band"/><polygon points="340,-52 470,-62 470,62 340,52" fill="url(#tb2-o)"/><rect x="469" y="-65" width="16" height="130" rx="3" class="tb2-seal"/><line x1="472" y1="-58" x2="484" y2="-58" class="tb2-sr"/><line x1="472" y1="-50" x2="484" y2="-50" class="tb2-sr"/><line x1="472" y1="-42" x2="484" y2="-42" class="tb2-sr"/><line x1="472" y1="-34" x2="484" y2="-34" class="tb2-sr"/><line x1="472" y1="-26" x2="484" y2="-26" class="tb2-sr"/><line x1="472" y1="-18" x2="484" y2="-18" class="tb2-sr"/><line x1="472" y1="-10" x2="484" y2="-10" class="tb2-sr"/><line x1="472" y1="-2" x2="484" y2="-2" class="tb2-sr"/><line x1="472" y1="6" x2="484" y2="6" class="tb2-sr"/><line x1="472" y1="14" x2="484" y2="14" class="tb2-sr"/><line x1="472" y1="22" x2="484" y2="22" class="tb2-sr"/><line x1="472" y1="30" x2="484" y2="30" class="tb2-sr"/><line x1="472" y1="38" x2="484" y2="38" class="tb2-sr"/><line x1="472" y1="46" x2="484" y2="46" class="tb2-sr"/><line x1="472" y1="54" x2="484" y2="54" class="tb2-sr"/><rect x="0" y="-28" width="72" height="56" rx="7" fill="url(#tb2-g)" class="tb2-cap"/><line x1="8" y1="-27" x2="8" y2="27" class="tb2-rib"/><line x1="14" y1="-27" x2="14" y2="27" class="tb2-rib"/><line x1="20" y1="-27" x2="20" y2="27" class="tb2-rib"/><line x1="26" y1="-27" x2="26" y2="27" class="tb2-rib"/><line x1="32" y1="-27" x2="32" y2="27" class="tb2-rib"/><line x1="38" y1="-27" x2="38" y2="27" class="tb2-rib"/><line x1="44" y1="-27" x2="44" y2="27" class="tb2-rib"/><line x1="50" y1="-27" x2="50" y2="27" class="tb2-rib"/><line x1="56" y1="-27" x2="56" y2="27" class="tb2-rib"/><line x1="62" y1="-27" x2="62" y2="27" class="tb2-rib"/><text x="405" y="12" text-anchor="middle" class="tb2-w">token</text></g></svg><p class="tube-def">The smallest unit the text is split into. <b>It isn't split further</b>: for the model it is one piece, with one number.</p></div>
+<div class="tube-row"><svg class="tube2" viewBox="0 0 540 270" role="img" aria-label="A toothpaste tube with “token” on the band at the end; the definition next to it"><defs><linearGradient id="tb2-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-s0"/><stop offset="0.32" class="tb2-s1"/><stop offset="0.55" class="tb2-s1"/><stop offset="1" class="tb2-s2"/></linearGradient><linearGradient id="tb2-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tb2-o0"/><stop offset="0.35" class="tb2-o1"/><stop offset="1" class="tb2-o2"/></linearGradient></defs><g transform="translate(28 196) rotate(-15)"><path d="M70,-24 C88,-24 92,-34 105,-34 L470,-62 L470,62 L105,34 C92,34 88,24 70,24 Z" fill="url(#tb2-g)" class="tb2-body"/><polygon points="340,-52 470,-62 470,62 340,52" class="tb2-band"/><polygon points="340,-52 470,-62 470,62 340,52" fill="url(#tb2-o)"/><rect x="469" y="-65" width="16" height="130" rx="3" class="tb2-seal"/><line x1="472" y1="-58" x2="484" y2="-58" class="tb2-sr"/><line x1="472" y1="-50" x2="484" y2="-50" class="tb2-sr"/><line x1="472" y1="-42" x2="484" y2="-42" class="tb2-sr"/><line x1="472" y1="-34" x2="484" y2="-34" class="tb2-sr"/><line x1="472" y1="-26" x2="484" y2="-26" class="tb2-sr"/><line x1="472" y1="-18" x2="484" y2="-18" class="tb2-sr"/><line x1="472" y1="-10" x2="484" y2="-10" class="tb2-sr"/><line x1="472" y1="-2" x2="484" y2="-2" class="tb2-sr"/><line x1="472" y1="6" x2="484" y2="6" class="tb2-sr"/><line x1="472" y1="14" x2="484" y2="14" class="tb2-sr"/><line x1="472" y1="22" x2="484" y2="22" class="tb2-sr"/><line x1="472" y1="30" x2="484" y2="30" class="tb2-sr"/><line x1="472" y1="38" x2="484" y2="38" class="tb2-sr"/><line x1="472" y1="46" x2="484" y2="46" class="tb2-sr"/><line x1="472" y1="54" x2="484" y2="54" class="tb2-sr"/><rect x="0" y="-28" width="72" height="56" rx="7" fill="url(#tb2-g)" class="tb2-cap"/><line x1="8" y1="-27" x2="8" y2="27" class="tb2-rib"/><line x1="14" y1="-27" x2="14" y2="27" class="tb2-rib"/><line x1="20" y1="-27" x2="20" y2="27" class="tb2-rib"/><line x1="26" y1="-27" x2="26" y2="27" class="tb2-rib"/><line x1="32" y1="-27" x2="32" y2="27" class="tb2-rib"/><line x1="38" y1="-27" x2="38" y2="27" class="tb2-rib"/><line x1="44" y1="-27" x2="44" y2="27" class="tb2-rib"/><line x1="50" y1="-27" x2="50" y2="27" class="tb2-rib"/><line x1="56" y1="-27" x2="56" y2="27" class="tb2-rib"/><line x1="62" y1="-27" x2="62" y2="27" class="tb2-rib"/><text x="405" y="12" text-anchor="middle" class="tb2-w">token</text></g></svg><p class="tube-def">The smallest unit the text is split into. For the model it is an <b>indivisible atom</b> tied to a single number.</p></div>
 
 <p class="fn">* Vocabulary o200k_base (OpenAI): 200,019 pieces, each with its own number; measured with tiktoken.</p>
 
@@ -94,40 +94,52 @@ Note: The vocabulary is a fixed list of pieces of text, each with its own number
 
 ---
 
-<!-- .slide: class="real" -->
-## Word, character, subword
+<!-- .slide: class="real steps example" -->
+## Token
 
-<div class="cut3 tint">
-  <div class="c3">
-    <div class="c3-h">Word</div>
-    <div class="tok-chips"><span>The</span><span>cat</span><span>sunbathes</span><span>.</span></div>
-    <div class="c3-n"><b>4</b> tokens</div>
-    <div class="c3-pc"><span class="ok">✓ simple, readable</span><span class="ko">✗ huge vocabulary</span><span class="ko">✗ unseen word →&nbsp;<code>[UNK]</code></span></div>
-    <div class="c3-ex"><span class="w">doomscrolling</span><span class="arr">→</span><span class="unk">[UNK]</span></div>
-  </div>
-  <div class="c3">
-    <div class="c3-h">Character</div>
-    <div class="tok-chips"><span>T</span><span>h</span><span>e</span><span>␣</span><span>c</span><span>a</span><span>t</span><span>␣</span><span>s</span><span>u</span><span>n</span><span>b</span><span>a</span><span>t</span><span>h</span><span>e</span><span>s</span><span>.</span></div>
-    <div class="c3-n"><b>18</b> tokens</div>
-    <div class="c3-pc"><span class="ok">✓ small vocabulary (lab: 100 symbols)</span><span class="ko">✗ long sequences</span><span class="ko">✗ a letter says nothing</span></div>
-    <div class="c3-ex"><span class="ch">d</span><span class="ch">o</span><span class="ch">o</span><span class="ch">m</span><span class="ch">s</span><span class="ch">c</span><span class="ch">r</span><span class="ch">o</span><span class="ch">l</span><span class="ch">l</span><span class="ch">i</span><span class="ch">n</span><span class="ch">g</span></div>
-  </div>
-  <div class="c3 on">
-    <div class="c3-h">Subword</div>
-    <div class="tok-chips"><span>The</span><span>␣cat</span><span>␣sun</span><span>bath</span><span>es</span><span>.</span></div>
-    <div class="c3-n"><b>6</b> tokens</div>
-    <div class="c3-pc"><span class="ok">✓ shared roots (sun·bath·es); no word left out</span><span class="ko">✗ the pieces depend on the training texts</span></div>
-    <div class="c3-ex"><span class="fr">doom</span><span class="fr">scroll</span><span class="fr">ing</span></div>
-  </div>
+<div class="ex-corner lab fragment current-visible" data-fragment-index="1"><span>Lab</span></div>
+
+<div class="spl">
+  <div class="sp-l fragment fade-out" data-fragment-index="1"><div class="sp-row"><div class="tok-chips sp-chips"><span>The</span><span class="on">cat</span><span>sunbathes</span><span>.</span></div><div class="sp-n w"><span class="sp-ar">↙</span><b>4</b> tokens</div></div><div class="sp-h w">Word</div><div class="sp-pc"><span class="ok">✓ simple, readable</span><span class="ko">✗ huge vocabulary: every inflected form is a separate token*</span><span class="ko ex">✗ <span class="sp-ex"><span class="lab">new word:</span><span class="w">doomscrolling</span><span class="arr">→</span><span class="unk">[UNK]</span></span></span></div><p class="fn sp-fn">* Here the <b>vocabulary</b> is the list of tokens, not a dictionary: where the dictionary has only “sunbathe”, here you need <b>sunbathes, sunbathed, sunbathing…</b></p></div>
+  <div class="sp-l fragment current-visible" data-fragment-index="1"><div class="sp-row"><div class="tok-chips sp-chips sm"><span>T</span><span>h</span><span>e</span><span>␣</span><span class="on">c</span><span class="on">a</span><span class="on">t</span><span>␣</span><span>s</span><span>u</span><span>n</span><span>b</span><span>a</span><span>t</span><span>h</span><span>e</span><span>s</span><span>.</span></div><div class="sp-n c"><span class="sp-ar">↙</span><b>18</b> tokens</div></div><div class="sp-h c">Character</div><div class="sp-pc"><span class="ok">✓ small vocabulary: 100 symbols*</span><span class="ko">✗ long sequences: a letter alone says nothing</span><span class="ok ex">✓ <span class="sp-ex"><span class="lab">new word:</span><span class="w">doomscrolling</span><span class="arr">→</span><span class="ch">d</span><span class="ch">o</span><span class="ch">o</span><span class="ch">m</span><span class="ch">s</span><span class="ch">c</span><span class="ch">r</span><span class="ch">o</span><span class="ch">l</span><span class="ch">l</span><span class="ch">i</span><span class="ch">n</span><span class="ch">g</span></span></span></div><p class="fn sp-fn">* The vocabulary of the <b>Shakespeare GPT lab</b>, which cuts by character.</p></div>
+  <div class="sp-l fragment" data-fragment-index="2"><div class="sp-row"><div class="tok-chips sp-chips"><span>The</span><span class="on">␣cat</span><span>␣sun</span><span>bath</span><span>es</span><span>.</span></div><div class="sp-n f"><span class="sp-ar">↙</span><b>6</b> tokens</div></div><div class="sp-h f">Subword</div><div class="sp-pc"><span class="ok">✓ vocabulary: about 200,000 subwords*</span><span class="ko">✗ the pieces depend on the training texts</span><span class="ok ex">✓ <span class="sp-ex"><span class="lab">new word:</span><span class="w">doomscrolling</span><span class="arr">→</span><span class="fr">doom</span><span class="fr">scroll</span><span class="fr">ing</span></span></span></div><p class="fn sp-fn">* <b>o200k_base</b> by OpenAI (GPT-4o): <b>GPT, Claude and Llama</b> all use subwords. <b>␣</b> is the space, which is part of the token.</p></div>
 </div>
-
-<p class="var-foot">GPT, Claude, Llama use subwords.*</p>
-
-<p class="fn">* Subwords of o200k_base (OpenAI), about 200,000. ␣ = space: it is part of the token.</p>
 
 Note: The same sentence cut in three ways. By word: 4 pieces, but the vocabulary must contain every word of every language, with all its forms (sunbathe, sunbathes, sunbathing…), and a word that isn't there becomes [UNK], “unknown”. By character: 18 pieces, the vocabulary is tiny (in the Shakespeare GPT lab it is 100 symbols), but sequences are long and the model has to learn from scratch that c-a-t is a cat. By subword: 6 pieces, frequent words stay whole, the others are built from smaller recurring pieces (roots, prefixes, suffixes); the vocabulary is learned from the training texts, so how efficient it is depends on those texts (we'll see it in question 4). It is the choice of every LLM today. Subwords measured with tiktoken (o200k_base).
 
 <!-- tags: all -->
+
+---
+
+<!-- .slide: class="real steps" -->
+## LLM
+
+<p class="ld-def">A model that <b>predicts the next token</b>.</p>
+
+<p class="ld-sub">It reads the whole text, it writes one token at a time.</p>
+
+<div class="ld-row"><div class="ld-q">“Why doesn't the cat jump?”</div><div class="ld-ar">→</div><div class="ld-box">LLM</div><div class="ld-ar">→</div><div class="tok-chips sp-chips ld-out"><span class="fragment" data-fragment-index="1">Maybe</span><span class="fragment" data-fragment-index="2">␣it's</span><span class="fragment" data-fragment-index="4">␣tired</span><span class="fragment" data-fragment-index="5">.</span></div></div>
+
+<div class="ld-wrap fragment fade-out" data-fragment-index="5"><div class="ld-dist fragment" data-fragment-index="3"><svg class="ld-link fragment current-visible" data-fragment-index="4" viewBox="0 0 530 120" aria-hidden="true"><defs><marker id="ld-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ld-ah"/></marker></defs><path d="M70,70 C70,40 445,66 445,24" class="ld-lp" marker-end="url(#ld-a)"/></svg><div class="ld-c on"><b>tired</b><i style="--p:62"></i><span>62%*</span></div><div class="ld-c"><b>sick</b><i style="--p:18"></i><span>18%</span></div><div class="ld-c"><b>lazy</b><i style="--p:9"></i><span>9%</span></div><div class="ld-c"><b>upset</b><i style="--p:5"></i><span>5%</span></div></div><p class="fn ld-pfn fragment" data-fragment-index="3">* Example percentages, to show the idea.</p></div>
+
+<p class="fn ld-fn">The token can be a word, a subword or a character: it depends on the tokenizer (here, whole words).</p>
+
+Note: The definition, without the how yet: an LLM computes the next token. The answer doesn't come out all at once but one token at a time (here, for simplicity, as whole words: “Maybe”, “ it's”, “ tired”, “.”, which are also GPT-4o's real tokens), one per click. How it computes it (training, attention) we see in the following pages. After “Maybe it's” the distribution of the next token appears: the model gives each candidate a probability (here example percentages: tired 62%, sick 18%, lazy 9%, upset 5%) and one is chosen; why not always the first is question 6.
+
+<!-- tags: all -->
+
+
+---
+
+<!-- .slide: class="real" -->
+## All synonyms?
+
+<svg class="bubs" viewBox="0 0 1180 545" role="img" aria-label="AI assistant, Chatbot, Generative AI, AI agent, Model, LLM"><g class="bub c1"><path d="M115,354 L600,525" class="bs"/></g><g class="bub c2"><path d="M310,244 L600,525" class="bs"/></g><g class="bub c3"><path d="M520,345 L600,525" class="bs"/></g><g class="bub c4"><path d="M740,242 L600,525" class="bs"/></g><g class="bub c5"><path d="M930,322 L600,525" class="bs"/></g><g class="bub c6"><path d="M1100,234 L600,525" class="bs"/></g><g class="bub c1"><ellipse cx="115" cy="230" rx="105" ry="112"/><path d="M106,354 L115,340 L124,354 Z" class="bk"/><ellipse cx="73" cy="180" rx="17" ry="27" class="bh"/><text x="115" y="240" text-anchor="middle">AI assistant</text></g><g class="bub c2"><ellipse cx="310" cy="140" rx="85" ry="92"/><path d="M301,244 L310,230 L319,244 Z" class="bk"/><ellipse cx="276" cy="99" rx="14" ry="22" class="bh"/><text x="310" y="150" text-anchor="middle">Chatbot</text></g><g class="bub c3"><ellipse cx="520" cy="215" rx="112" ry="118"/><path d="M511,345 L520,331 L529,345 Z" class="bk"/><ellipse cx="475" cy="162" rx="18" ry="28" class="bh"/><text x="520" y="225" text-anchor="middle">Generative AI</text></g><g class="bub c4"><ellipse cx="740" cy="130" rx="95" ry="100"/><path d="M731,242 L740,228 L749,242 Z" class="bk"/><ellipse cx="702" cy="85" rx="15" ry="24" class="bh"/><text x="740" y="140" text-anchor="middle">AI agent</text></g><g class="bub c5"><ellipse cx="930" cy="215" rx="88" ry="95"/><path d="M921,322 L930,308 L939,322 Z" class="bk"/><ellipse cx="895" cy="172" rx="14" ry="23" class="bh"/><text x="930" y="225" text-anchor="middle">Model</text></g><g class="bub c6"><ellipse cx="1100" cy="140" rx="76" ry="82"/><path d="M1091,234 L1100,220 L1109,234 Z" class="bk"/><ellipse cx="1070" cy="103" rx="12" ry="20" class="bh"/><text x="1100" y="150" text-anchor="middle">LLM</text></g><circle cx="600" cy="525" r="7" class="bkn"/></svg>
+
+Note: In newspapers, on social media and in meetings these words are swapped all the time: “AI”, “ChatGPT”, “the chatbot”, “the agent” mean the same thing. They are not synonyms: the LLM is the model; generative AI is the wider family (images and audio too); foundation model is Stanford's term for a general model to be adapted, today almost always an LLM; the chatbot is the interface that converses; the assistant does simple actions on request; the agent has a control loop and tools and completes a task. The consultant's job: speak the client's language, but use the right terms when designing with specialists.
+
+<!-- tags: all -->
+
 
 ---
 
@@ -452,7 +464,7 @@ Note: Words matter (Nanni Moretti, “Palombella rossa”, 1989): they are not s
   <div class="l3"><svg class="cube" viewBox="0 0 200 192" aria-hidden="true"><path d="M8 48 L46 12 H190 L152 48 Z" class="cb-top"/><path d="M152 48 L190 12 V150 L152 186 Z" class="cb-side"/><rect x="8" y="48" width="144" height="138" rx="4" class="cb-front"/><text x="80" y="160" text-anchor="middle" class="cb-l">M</text></svg><span class="l3-w">Model</span><span class="l3-d">rules learned from data, not written by the dev</span></div>
 </div>
 
-<p class="var-foot">Given a text, it predicts the next token.</p>
+<p class="var-foot">As we have seen: given a text, it predicts the next token.</p>
 
 <p class="fn">* Llama 3 (Meta, 2024): about 70 billion weights in the 70B model, trained on over 15 trillion tokens.</p>
 
