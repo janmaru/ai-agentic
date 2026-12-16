@@ -10,6 +10,15 @@
             "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-review.sh"
           }
         ]
+      },
+      {
+        "matcher": "Artifact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-artifact.sh"
+          }
+        ]
       }
     ]
   }

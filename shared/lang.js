@@ -4,8 +4,8 @@
    slide (`#/N/F`): in sviluppo italiano su :8000 e inglese su :8001, nella build `site/` e
    `site/en/`. Il testo delle etichette sta in `window.I18N`, usato anche da pagenum.js. */
 window.I18N = {
-  it: { page: 'pag.', thanks: /^Grazie/ },
-  en: { page: 'p.', thanks: /^Thank you/ },
+  it: { page: 'pag.', thanks: /^(Grazie|Fine)$/ },
+  en: { page: 'p.', thanks: /^(Thank you|The end)$/ },
 };
 
 window.Lang = {

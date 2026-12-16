@@ -24,6 +24,7 @@
   <div class="todo"><b>10</b><span>More parameters, more intelligence?</span></div>
   <div class="todo"><b>11</b><span>Does “please” help?</span></div>
   <div class="todo"><b>12</b><span>Where does my data go?</span></div>
+  <div class="ap"><b>13</b><a href="#/stack"><span>Appendix:</span> the presentation stack</a></div>
 </div>
 
 <!-- tags: all -->
@@ -3482,31 +3483,168 @@ Note: The lab closes the session: we build a small character-level GPT from scra
 
 ---
 
-<!-- .slide: class="real final" -->
-## How this presentation is made
+<!-- .slide: class="real final" id="stack" data-section="Appendix" -->
+## The presentation stack
 
-<p class="rm-q">Text in Markdown, shown by the browser.</p>
+<p class="rm-q">Two parts: how the agents work, and what the slides are made with.</p>
 
-<div class="pipe wide lab-pipe">
-  <div class="pipe-step">Markdown<br><span class="key">it.md · en.md</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">deck.py<br><span class="key">configuration and colors</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step mech">mkslides<br><span class="key">static HTML</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">reveal.js<br><span class="key">in the browser</span></div>
+<div class="ad st-two"><div class="ad-card st-h"><b>The agent harness</b><ul class="st-l"><li><strong>Rules</strong><div><code>CLAUDE.md</code> and <code>.claude/rules/</code>: how slides are written, for every deck and for this one</div></li><li><strong>Agents</strong><div><code>slide-reviewer</code>: a second agent reviews every change before the commit</div></li><li><strong>Hooks</strong><div><code>check-review.sh</code>: blocks the commit if the review has not passed</div></li><li><strong>Skills</strong><div>ready-made procedures: resume the work, check the slides, take screenshots</div></li></ul></div><div class="ad-card st-e"><b>The slide engine</b><ul class="st-l"><li><strong>reveal.js</strong><div>makes the slides in the browser: transitions, speaker notes, plugins</div></li><li><strong>Markdown</strong><div>the text, in <code>it.md</code> and <code>en.md</code>, with HTML and SVG for the drawings</div></li><li><strong>mkslides</strong><div>in Python: generates the static site from the Markdown, with <code>make build</code></div></li><li><strong>Demos</strong><div><code>Transformers.js</code>: models in the browser; <code>claude -p</code>: the live windows</div></li></ul></div></div>
+
+<div class="deep st-deep">
+  <span class="deep-tab">Links</span>
+  <div class="st-links">
+    <b>The code</b><span><a href="https://github.com/janmaru/ai-agentic" target="_blank">GitHub: slides, demos, notebook</a></span>
+    <b>Harness</b><span><a href="https://code.claude.com/docs/en/overview" target="_blank">Claude Code</a> · <a href="https://code.claude.com/docs/en/memory" target="_blank">CLAUDE.md</a> · <a href="https://code.claude.com/docs/en/sub-agents" target="_blank">agents</a> · <a href="https://code.claude.com/docs/en/hooks" target="_blank">hooks</a> · <a href="https://code.claude.com/docs/en/skills" target="_blank">skills</a></span>
+    <b>Engine</b><span><a href="https://revealjs.com" target="_blank">reveal.js</a> · <a href="https://github.com/MartenBE/mkslides" target="_blank">mkslides</a> · <a href="https://huggingface.co/docs/transformers.js" target="_blank">Transformers.js</a> · <a href="https://mermaid.js.org" target="_blank">Mermaid</a> · <a href="https://highlightjs.org" target="_blank">highlight.js</a></span>
+  </div>
 </div>
 
-<p class="below">The demos: <b>Transformers.js</b> runs the models in the browser, the live windows call <b>claude -p</b>.</p>
-<p class="below">Written and reviewed with <b>Claude Code</b>; checks with pytest and headless Chrome.</p>
+Note: The stack has two parts: with agents, the harness is part of it too. The harness is everything around Claude Code so that it works on the deck the way the author wants: instructions, rules, a reviewer agent, an automatic check before the commit, reusable procedures. The slide engine is the technology of the presentation: text, generator, browser.
 
-<div class="deep">
-  <span class="deep-tab">The code</span>
-  <ul>
-    <li><a href="https://github.com/janmaru/ai-agentic" target="_blank">On GitHub: slides, demos and notebook</a></li>
-  </ul>
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## The .claude folder
+
+<p class="rm-q">What Claude Code reads before touching a slide.</p>
+
+<div class="ft">
+  <code><i class="l0">ai-agentic/</i></code><span></span>
+  <code>├─ CLAUDE.md</code><span>the repository rules, read at every session</span>
+  <code>├─ <i class="l1">.claude/</i></code><span></span>
+  <code>│  ├─ settings.json</code><span>turns on the hook before every commit</span>
+  <code>│  ├─ <i class="l2">rules/</i></code><span></span>
+  <code>│  │  ├─ slides.md</code><span>rules for all decks</span>
+  <code>│  │  ├─ <i class="l3">decks/</i>ai-afraid-to-ask.md</code><span>rules for this deck</span>
+  <code>│  │  └─ demo.md</code><span>rules for the demos</span>
+  <code>│  ├─ <i class="l2">agents/</i>slide-reviewer.md</code><span>the reviewer: a second agent</span>
+  <code class="on">│  ├─ <i class="l2">hooks/</i>check-review.sh</code><span class="on">blocks the commit without a review</span>
+  <code>│  └─ <i class="l2">skills/</i></code><span>riprendi · slide-check · slide-screenshot</span>
+  <code>└─ <i class="l1">decks/</i><i class="l2">ai-afraid-to-ask/</i>STATO.md</code><span>where we are, from one session to the next</span>
 </div>
 
-Note: In place of "Thank you": how the deck is made. Bilingual Markdown; scripts/deck.py merges the shared configuration with the deck's own and applies the palette colors; mkslides (Python) generates the static site; reveal.js 5.2 shows it. Our own plugins also run in the browser (page number, language, demos). The local demos use Transformers.js 3.8.1 (MiniLM, Qwen2.5-0.5B, Qwen3); the live windows go through demo/live_server.py, which calls claude -p with the login, not the API. The lab is a Jupyter notebook.
+Note: CLAUDE.md is at the root: what to read before working, build and test before the commit, "do only what is written". The rules in .claude/rules start with the paths they apply to (paths): slides.md for all decks, decks/NAME.md for one deck, demo.md for the demos. slide-reviewer has limited tools (Read, Glob, Grep, Bash) and uses two skills, slide-check (the checklist) and slide-screenshot. The hook is in .claude/settings.json: before every commit it runs check-review.sh. Skills are instructions Claude loads when needed: riprendi ("resume") reads STATO, NARRAZIONE and README and restarts make serve. STATO.md and NARRAZIONE.md exist for the engine (docs/) and for each deck. Outside the repository there is also Claude Code's memory (MEMORY.md), with the author's preferences.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## How a change goes through
+
+<p class="rm-q">Who does what, from the request to the push.</p>
+
+<svg class="wf" viewBox="0 0 1190 448" role="img" aria-label="The workflow of a change, in four lanes: author, Claude Code, slide-reviewer, hook">
+  <defs><marker id="wf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="wf-ah"/></marker></defs>
+  <rect class="wf-lane c1" x="0" y="2" width="1190" height="96" rx="10"/>
+  <rect class="wf-lane c2" x="0" y="102" width="1190" height="112" rx="10"/>
+  <rect class="wf-lane c3" x="0" y="218" width="1190" height="112" rx="10"/>
+  <rect class="wf-lane c4" x="0" y="334" width="1190" height="112" rx="10"/>
+  <rect class="wf-lh c1" x="0" y="2" width="160" height="96" rx="10"/>
+  <rect class="wf-lh c2" x="0" y="102" width="160" height="112" rx="10"/>
+  <rect class="wf-lh c3" x="0" y="218" width="160" height="112" rx="10"/>
+  <rect class="wf-lh c4" x="0" y="334" width="160" height="112" rx="10"/>
+  <text class="wf-lt" x="80" y="57" text-anchor="middle">Author</text>
+  <text class="wf-lt" x="80" y="165" text-anchor="middle">Claude Code</text>
+  <text class="wf-lt" x="80" y="270" text-anchor="middle">slide-reviewer</text>
+  <text class="wf-ls" x="80" y="294" text-anchor="middle">another agent</text>
+  <text class="wf-lt" x="80" y="386" text-anchor="middle">Hook</text>
+  <text class="wf-ls" x="80" y="410" text-anchor="middle">check-review.sh</text>
+  <rect class="wf-n c1" x="185" y="16" width="190" height="68" rx="12"/>
+  <text class="wf-m" x="280" y="45" text-anchor="middle">asks</text><text class="wf-s" x="280" y="70" text-anchor="middle">for a change</text>
+  <rect class="wf-n c2" x="180" y="124" width="200" height="68" rx="12"/>
+  <text class="wf-m" x="280" y="153" text-anchor="middle">edits</text><text class="wf-s" x="280" y="178" text-anchor="middle">it.md and en.md</text>
+  <rect class="wf-n c2" x="430" y="124" width="190" height="68" rx="12"/>
+  <text class="wf-m" x="525" y="153" text-anchor="middle">screenshot</text><text class="wf-s" x="525" y="178" text-anchor="middle">headless Chrome</text>
+  <polygon class="wf-d c3" points="650,228 730,274 650,320 570,274"/>
+  <text class="wf-dt c3" x="650" y="280" text-anchor="middle">all good?</text>
+  <rect class="wf-n c3" x="765" y="240" width="210" height="68" rx="12"/>
+  <text class="wf-m" x="870" y="269" text-anchor="middle">records</text><text class="wf-s" x="870" y="294" text-anchor="middle">the deck's hash</text>
+  <rect class="wf-n c2" x="765" y="124" width="210" height="68" rx="12"/>
+  <text class="wf-m" x="870" y="153" text-anchor="middle">build and test</text><text class="wf-s" x="870" y="178" text-anchor="middle">then the commit</text>
+  <polygon class="wf-d on" points="1000,340 1090,390 1000,440 910,390"/>
+  <text class="wf-dt on" x="1000" y="385" text-anchor="middle">same</text><text class="wf-dt on" x="1000" y="406" text-anchor="middle">hash?</text>
+  <rect class="wf-n c2" x="1030" y="124" width="150" height="68" rx="12"/>
+  <text class="wf-m" x="1105" y="153" text-anchor="middle">push</text><text class="wf-s" x="1105" y="178" text-anchor="middle">to GitHub</text>
+  <path class="wf-ln" d="M280,84 V122" marker-end="url(#wf-a)"/>
+  <path class="wf-ln" d="M380,158 H428" marker-end="url(#wf-a)"/>
+  <path class="wf-ln" d="M620,158 H650 V226" marker-end="url(#wf-a)"/>
+  <path class="wf-ln no" d="M570,274 H280 V194" marker-end="url(#wf-a)"/>
+  <path class="wf-ln" d="M730,274 H763" marker-end="url(#wf-a)"/>
+  <path class="wf-ln" d="M870,240 V194" marker-end="url(#wf-a)"/>
+  <path class="wf-ln" d="M975,158 H1000 V338" marker-end="url(#wf-a)"/>
+  <path class="wf-ln" d="M1090,390 H1140 V194" marker-end="url(#wf-a)"/>
+  <path class="wf-ln no" d="M910,390 H650 V322" marker-end="url(#wf-a)"/>
+  <text class="wf-yn no" x="556" y="264" text-anchor="end">no: fix it</text>
+  <text class="wf-yn" x="747" y="264" text-anchor="middle">yes</text>
+  <text class="wf-yn" x="1115" y="380" text-anchor="middle">yes</text>
+  <text class="wf-yn no" x="896" y="380" text-anchor="end">no: blocked, review again</text>
+</svg>
+
+Note: The reviewer works only on the changed slides: the deck rules, fidelity between Italian and English, text spilling off the slide, with screenshots. If everything is fine it runs scripts/review-ok.sh, which records the hash of the deck files (SHA-256: it changes if even a comma changes). The hook recomputes the hash before every commit: if the decks changed after the review, it exits with an error and Claude Code cannot commit. Then make build and make test (pytest) and the push to GitHub.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## The slide engine
+
+<p class="rm-q">Write the text, generate the site, the browser shows it.</p>
+
+<div class="mt3">
+  <div class="mt3-c c1"><b>Write</b><ul><li><strong>it.md · en.md</strong>the text, <b>one file per language</b>: a slide is the block between two <code>---</code> lines</li><li><strong>HTML and SVG</strong><b>the drawings</b>, written inside the text: <b>HTML</b> for boxes and columns, <b>SVG</b> for shapes and arrows</li><li><strong>deck.css</strong>the deck's <b>style</b> and <b>palette</b></li></ul></div>
+  <div class="mt3-a"><span>sources</span></div>
+  <div class="mt3-c c2"><b>Generate</b><ul><li><strong>make</strong><b>the project's commands</b>, each with a <b>short name</b>: <code>serve</code>, <code>build</code>, <code>test</code>, <code>export</code></li><li><strong>deck.py</strong>prepares <b>one folder per language</b> with the <b>reveal.js configuration</b> (format, transitions, plugins), <b>copies the CSS colors</b> for the Mermaid diagrams and, with <code>make serve</code>, <b>updates the page</b> at every change</li><li><strong>mkslides</strong><b>the engine</b> that turns the md <b>into a site</b>: one <code>index.html</code> per language, with the Markdown inside, <b>not the slides yet</b></li></ul></div>
+  <div class="mt3-a"><span>index.html<br>with the Markdown</span></div>
+  <div class="mt3-c c3"><b>Show</b><ul><li><strong>reveal.js</strong>when the page opens its <b>Markdown plugin</b> cuts the text at the <code>---</code> and <b>makes the slides</b>, one <code>&amp;lt;section&amp;gt;</code> each; then it <b>shows them</b>, with transitions and notes</li><li><strong>highlight.js · Mermaid</strong><b>color the code</b> and <b>draw the diagrams</b> written as text</li><li><strong>our plugins</strong><b>JavaScript scripts</b> in <code>shared/</code>: language switch, section and page at the top, corner drawings, code colors, demo windows</li><li><strong>Transformers.js</strong><b>AI models in the browser</b>: Qwen2.5-0.5B, Qwen3-0.6B and SmolLM2-360M (<b>generate text</b>), multilingual MiniLM (<b>embeddings</b>)</li></ul></div>
+</div>
+
+Note: Three phases. Write: the slides in Markdown, in Italian and English, with pieces of HTML and SVG for the drawings; the deck's style (deck.css) and the shared engine (shared/: theme and scripts). Generate: make build runs scripts/deck.py, which prepares a folder per language, and mkslides, which writes the static site (site/ai-afraid-to-ask, English in /en): HTML, CSS, JavaScript and images. Show: reveal.js with its plugins (highlight.js for code, Mermaid for diagrams, math, search) and ours (page number, language, decorations, code colors, demos); Transformers.js runs the small models.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## From text to page
+
+<p class="rm-q">The page still contains the Markdown: the slides are born when it opens.</p>
+
+<div class="bf">
+  <div class="bf-p c2"><b>index.html, written by mkslides</b><pre><code class="nohighlight" data-noescape><span class="t">&amp;lt;section data-markdown&amp;gt;</span>
+    <span class="t">&amp;lt;textarea data-template&amp;gt;</span>
+        ## From text to page
+&amp;nbsp;
+        <span class="t">&amp;lt;p class="rm-q"&amp;gt;</span>The page still contains…<span class="t">&amp;lt;/p&amp;gt;</span>
+&amp;nbsp;
+        N&amp;#111;te: mkslides writes…
+&amp;nbsp;
+        <span class="s">&amp;#45;&amp;#45;&amp;#45;</span>
+&amp;nbsp;
+        # The end
+    <span class="t">&amp;lt;/textarea&amp;gt;</span>
+<span class="t">&amp;lt;/section&amp;gt;</span></code></pre></div>
+  <div class="bf-a"><span>reveal.js<br>when it opens</span></div>
+  <div class="bf-p c3"><b>in the browser, after reveal.js</b><pre><code class="nohighlight" data-noescape><span class="t">&amp;lt;section&amp;gt;</span>
+    <span class="t">&amp;lt;h2&amp;gt;</span>From text to page<span class="t">&amp;lt;/h2&amp;gt;</span>
+    <span class="t">&amp;lt;p class="rm-q"&amp;gt;</span>The page still contains…<span class="t">&amp;lt;/p&amp;gt;</span>
+    <span class="t">&amp;lt;aside class="notes"&amp;gt;</span>mkslides writes…<span class="t">&amp;lt;/aside&amp;gt;</span>
+<span class="t">&amp;lt;/section&amp;gt;</span>
+<span class="t">&amp;lt;section&amp;gt;</span>
+    <span class="t">&amp;lt;h1&amp;gt;</span>The end<span class="t">&amp;lt;/h1&amp;gt;</span>
+<span class="t">&amp;lt;/section&amp;gt;</span></code></pre></div>
+</div>
+<ol class="bf-s"><li>cuts the text at every <code>---</code> between blank lines: one piece per slide</li><li>converts each piece from Markdown to HTML: <code>##</code> becomes <code>&amp;lt;h2&amp;gt;</code></li><li>the lines after “Note:” go into the speaker notes; each piece becomes a <code>&amp;lt;section&amp;gt;</code></li></ol>
+
+Note: mkslides is a Python program: it copies reveal.js and our scripts and puts the whole Markdown text into index.html, as it is, inside a textarea: there is no slide in the file yet. When the page opens, the reveal.js Markdown plugin cuts the text at every --- between blank lines, converts each piece to HTML (with marked), puts the lines after “Note:” into the speaker notes (aside class="notes") and creates one section per piece: those are the slides. On the left a piece of index.html, on the right the same piece in the browser, shortened.
+
+<!-- tags: all -->
+
+---
+
+# The end
 
 <!-- tags: all -->

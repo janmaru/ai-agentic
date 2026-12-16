@@ -389,7 +389,7 @@
 .reveal section.toc .path.agenda b { color: var(--accent-2); }
 .reveal section.toc .path.agenda.two { display: grid; grid-template-rows: repeat(6, auto); grid-template-columns: 1fr 1fr; grid-auto-flow: column; column-gap: 2.2em; max-width: 1200px; }
 .reveal section.toc .path.agenda.two > div { font-size: 0.68em; }
-.reveal section.toc .path.agenda.two > div:nth-child(6n) { border-bottom: 0; }
+.reveal section.toc .path.agenda.two > div:nth-child(6) { border-bottom: 0; }
 /* le domande ancora da fare: grigie e senza link */
 .reveal section.toc .path.agenda .todo, .reveal section.toc .path.agenda .todo b { color: var(--muted); }
 /* «LLM (addestramento)», il ciclo: andata (frase → embedding → layer 1 … 80 → previsione sbagliata in
@@ -1199,3 +1199,104 @@
 /* «Il ponte inglese»: etichetta sopra il flusso */
 .reveal p.mt-lab { margin: 0.7em 0 -0.4em; font-size: 0.6em; font-weight: 700; color: var(--text); }
 .reveal .xp-ct.sm { font-size: 19px; font-weight: 500; }  /* «Dal 2016: la rete neurale»: seconda riga dentro il nucleo */
+/* «Dal testo alla pagina»: il pezzo vero di index.html, più stretto del codice di Gemini */
+.reveal .pipe-step code { color: inherit; font-weight: 700; }  /* «Dal testo alla pagina»: il --- leggibile anche nel passo ottanio pieno */
+/* Indice: sotto le domande, la voce delle pagine finali sullo stack, larga quanto le due colonne */
+/* «Di che cosa parleremo»: la voce 13, l'appendice, nella seconda colonna sotto la 12; «Appendice:» in grigio */
+.reveal section.toc .path.agenda.two > div:nth-child(-n+6) { grid-column: 1; }
+.reveal section.toc .path.agenda.two > div:nth-child(n+7) { grid-column: 2; }
+.reveal section.toc .path.agenda.two > div.ap { grid-row: 7; }
+.reveal section.toc .path.agenda .ap a > span { color: var(--muted); }
+.reveal .deep.st-deep { box-sizing: border-box; width: auto; max-width: 1178px; margin: 1.6em auto 0; }  /* «Lo stack della presentazione»: «Link» largo quanto la slide, come «Approfondisci» nelle chiusure */
+.reveal .ad.st-two { margin-top: 1em; gap: 1em; }  /* «Lo stack della presentazione»: le due parti, harness e motore, con le carte di «Da LLM ad agente» */
+/* «La cartella .claude»: l'albero delle cartelle, a destra a che cosa serve ogni file */
+.reveal .ft { display: grid; grid-template-columns: auto 1fr; column-gap: 1.6em; max-width: 1132px; margin: 0.5em auto 0; padding: 0.6em 1.2em; font-size: 0.5em; line-height: 1.55; text-align: left; border: 3px solid var(--muted); border-radius: 12px; }
+.reveal .ft > code { font-family: ui-monospace, monospace; font-weight: 700; white-space: pre; color: var(--text); background: none; }
+.reveal .ft > span { color: var(--muted); }
+.reveal .ft > .on { color: var(--accent-2); font-weight: 700; }  /* l'hook: il controllo che non si salta */
+/* «Come passa una modifica»: il workflow a corsie (autore, Claude Code, slide-reviewer, hook), con le decisioni e i ritorni */
+.reveal svg.wf { display: block; width: 100%; max-width: 1190px; margin: 0.5em auto 0; }
+/* «Come passa una modifica»: un colore per corsia, cioè per chi agisce (richiesta dell'autore): autore magenta, Claude Code viola (come
+   l'harness della pagina prima), slide-reviewer blu (come agents/ nell'albero), hook ottanio (come la riga dell'hook); etichetta piena,
+   corsia tenue, bordo dei box nel colore della corsia */
+.reveal svg.wf .c1 { --lc: var(--magenta); }
+.reveal svg.wf .c2 { --lc: var(--accent); }
+.reveal svg.wf .c3 { --lc: var(--blue); }
+.reveal svg.wf .c4 { --lc: var(--accent-2); }
+.reveal .wf-lane { fill: color-mix(in srgb, var(--lc) 7%, var(--bg)); }
+.reveal .wf-lh { fill: var(--lc); }
+.reveal .wf-lt { font: 700 20px var(--r-main-font); fill: var(--bg); }
+.reveal .wf-ls { font: 500 15px var(--r-main-font); fill: var(--bg); }
+.reveal .wf-n { fill: var(--bg); stroke: var(--lc); stroke-width: 2.5; }
+.reveal .wf-m { font: 700 20px var(--r-main-font); fill: var(--text); }
+.reveal .wf-s { font: 500 16px var(--r-main-font); fill: var(--muted); }
+.reveal .wf-d { fill: var(--bg); stroke: var(--accent-2); stroke-width: 3; }
+.reveal .wf-d.c3 { stroke: var(--lc); }
+.reveal .wf-d.on { fill: var(--accent-2); }
+.reveal .wf-dt { font: 700 17px var(--r-main-font); fill: var(--accent-2); }
+.reveal .wf-dt.on { fill: var(--bg); }
+.reveal .wf-dt.c3 { fill: var(--lc); }
+.reveal .wf-ln { fill: none; stroke: var(--text); stroke-width: 2.2; }
+.reveal .wf-ln.no { stroke-dasharray: 7 5; }  /* i ritorni indietro, tratteggiati */
+.reveal .wf-ah { fill: var(--text); }
+.reveal .wf-yn { font: 700 16px var(--r-main-font); fill: var(--text); }
+/* «Lo stack della presentazione»: le due carte con l'intestazione nei due colori della palette (harness viola, motore ottanio), dentro un elenco
+   «parola chiave + descrizione»; sotto, «Link» su tre righe (codice, harness, motore) */
+.reveal .ad.st-two { font-size: 0.5em; margin-top: 0.7em; }
+.reveal .ad-card.st-h { border-color: var(--accent); }
+.reveal .ad-card.st-h b { background: var(--accent); }
+.reveal .ad-card.st-e { border-color: var(--accent-2); }
+.reveal .ad-card.st-e b { background: var(--accent-2); }
+.reveal .st-two ul.st-l { flex: 1; list-style: none; margin: 0; padding: 0.3em 1em 0.5em; text-align: left; }
+.reveal .st-two ul.st-l li { display: grid; grid-template-columns: 5.4em 1fr; column-gap: 0.6em; padding: 0.3em 0; border-bottom: 1px solid color-mix(in srgb, var(--muted) 25%, transparent); }
+.reveal .st-two ul.st-l li:last-child { border-bottom: 0; }
+.reveal .st-h ul.st-l strong { color: var(--accent); }
+.reveal .st-e ul.st-l strong { color: var(--accent-2); }
+.reveal .st-two ul.st-l code { display: inline; white-space: nowrap; font-size: 0.92em; color: var(--text); background: var(--surface); padding: 0 0.2em; border-radius: 4px; }
+.reveal .st-links { display: grid; grid-template-columns: auto 1fr; column-gap: 1.2em; row-gap: 0.25em; font-size: 0.52em; line-height: 1.45; }
+.reveal .st-links b { color: var(--text); }
+.reveal .deep.st-deep:has(.st-links) { margin-top: 1.3em; padding-top: 0.6em; padding-bottom: 0.5em; }
+/* «La cartella .claude»: le cartelle colorate per livello (stesso livello, stesso colore; richiesta dell'autore): radice nel colore del testo,
+   poi viola, blu e magenta (colori senza significato nel deck); i file nel colore del testo; la riga dell'hook tutta in ottanio */
+.reveal .ft > code i { font-style: normal; }
+.reveal .ft > code i.l1 { color: var(--accent); }
+.reveal .ft > code i.l2 { color: var(--blue); }
+.reveal .ft > code i.l3 { color: var(--magenta); }
+.reveal .ft > code.on i { color: inherit; }
+/* «Il motore delle slide»: tre fasi da sinistra a destra, un colore per fase (scrivi viola, genera blu, mostra ottanio), ogni voce con
+   che cosa fa; tra le fasi una freccia con quello che passa (i sorgenti, poi il sito statico) */
+.reveal .mt3 { display: flex; align-items: stretch; max-width: 1200px; margin: 0.4em auto 0; font-size: 0.44em; line-height: 1.3; text-align: left; }
+.reveal .mt3-c { flex: 1; display: flex; flex-direction: column; border: 3px solid var(--lc); border-radius: 14px; overflow: hidden; background: var(--bg); }
+.reveal .mt3-c.c1 { --lc: var(--accent); }
+.reveal .mt3-c.c2 { --lc: var(--blue); }
+.reveal .mt3-c.c3 { --lc: var(--accent-2); flex: 1.15; }
+.reveal .mt3-c > b { padding: 0.4em 0.8em; background: var(--lc); color: var(--bg); text-align: center; font-size: 1.15em; text-transform: uppercase; letter-spacing: 0.06em; }
+.reveal .mt3-c ul { list-style: none; margin: 0; padding: 0.3em 0.9em 0.5em; }
+.reveal .mt3-c li { padding: 0.25em 0; border-bottom: 1px solid color-mix(in srgb, var(--lc) 25%, transparent); }
+.reveal .mt3-c li:last-child { border-bottom: 0; }
+.reveal .mt3-c li strong { display: block; color: var(--lc); }
+.reveal .mt3-c code { white-space: nowrap; font-size: 0.92em; color: var(--text); background: var(--surface); padding: 0 0.2em; border-radius: 4px; }
+.reveal .mt3-a { flex: 0 0 5em; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--muted); font-size: 0.85em; font-weight: 700; }
+.reveal .mt3-a::after { content: "→"; font-size: 2.4em; line-height: 1; color: var(--text); }
+/* «Dal testo alla pagina»: prima e dopo; a sinistra index.html come lo scrive mkslides (blu, come «Genera»), a destra le slide che reveal.js
+   ne ricava nel browser (ottanio, come «Mostra»); sotto i tre passi. Nel codice `---` e «Note:» sono entità HTML: scritti per esteso
+   spezzerebbero la slide o finirebbero nelle note */
+.reveal .bf { display: flex; align-items: stretch; max-width: 1180px; margin: 0.5em auto 0; text-align: left; }
+.reveal .bf-p { flex: 1; min-width: 0; display: flex; flex-direction: column; border: 3px solid var(--lc); border-radius: 14px; overflow: hidden; background: var(--bg); }
+.reveal .bf-p.c2 { --lc: var(--blue); }
+.reveal .bf-p.c3 { --lc: var(--accent-2); }
+.reveal .bf-p > b { padding: 0.3em 0.8em; background: var(--lc); color: var(--bg); text-align: center; font-size: 0.5em; }
+.reveal .bf-p pre { flex: 1; width: auto; margin: 0; box-shadow: none; font-size: 0.4em; line-height: 1.45; }
+.reveal .bf-p pre code { display: block; height: 100%; box-sizing: border-box; padding: 0.7em 1em; max-height: none; background: var(--surface); color: var(--text); white-space: pre; }
+.reveal .bf-p .t { color: var(--lc); font-weight: 700; }
+.reveal .bf-p .s { color: var(--mark); font-weight: 700; }
+.reveal .bf-a { flex: 0 0 5.4em; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--muted); font-size: 0.42em; font-weight: 700; }
+.reveal .bf-a::after { content: "→"; font-size: 2.6em; line-height: 1; color: var(--text); }
+.reveal ol.bf-s { display: flex; gap: 1.2em; max-width: 1180px; margin: 0.6em auto 0; padding: 0; list-style: none; counter-reset: bf; font-size: 0.44em; line-height: 1.35; text-align: left; }
+.reveal ol.bf-s li { flex: 1; counter-increment: bf; padding-left: 2em; position: relative; }
+.reveal ol.bf-s li::before { content: counter(bf); position: absolute; left: 0; top: 0; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--accent-2); color: var(--bg); font-weight: 700; text-align: center; line-height: 1.5em; }
+.reveal ol.bf-s code { font-size: 0.92em; color: var(--text); background: var(--surface); padding: 0 0.2em; border-radius: 4px; white-space: nowrap; }
+.reveal .mt3-c li b { font-weight: 800; color: var(--text); }  /* «Il motore delle slide»: le parole chiave delle descrizioni */
+.reveal .mt3-a { flex-basis: 6.6em; padding: 0 0.7em; }  /* più aria intorno a «index.html con il Markdown»; lo spazio viene da «Scrivi», che ha il testo più corto */
+.reveal .mt3-c.c1 { flex: 0.82; }
+.reveal .bf-a { flex-basis: 7.4em; padding: 0 0.8em; }  /* aria intorno a «reveal.js all'apertura», come le frecce di «Il motore delle slide» */

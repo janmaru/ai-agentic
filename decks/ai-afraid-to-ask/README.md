@@ -16,7 +16,7 @@ Cosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `
 
 ## Scaletta
 
-Tutte le domande della scaletta sono elencate nella pag. 2 delle slide («Di che cosa parleremo»), in due colonne: quelle fatte con il link, quelle da fare in grigio; si aggiorna quando cambia la scaletta o una domanda è fatta.
+Tutte le domande della scaletta sono elencate nella pag. 2 delle slide («Di che cosa parleremo»), in due colonne: quelle fatte con il link, quelle da fare in grigio; si aggiorna quando cambia la scaletta o una domanda è fatta. In fondo alla seconda colonna, sotto la 12, la voce «13 Appendice: lo stack della presentazione» («Appendice:» in grigio), con il link alle pagine finali (pag. 90-94, etichetta «Appendice» in alto a sinistra): l'harness degli agenti (la cartella .claude, come passa una modifica) e il motore delle slide (scrivi, genera, mostra; dal testo alla pagina); con gli agenti, anche l'harness fa parte dello stack. Chiude la slide «Fine» (pag. 95).
 
 Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrare.
 

@@ -54,6 +54,10 @@ Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.y
 
 **Telefono in verticale (15/12):** reveal.js 5.2 sotto i 435 px di larghezza passava da solo alla vista a scorrimento (le slide una sotto l'altra, tagliate: segnalato dall'autore sulla pag. 3 dal telefono). In `shared/mkslides.yml` `scrollActivationWidth: null`: la slide resta intera e rimpicciolita. Provato in Chrome headless a 390 × 844 (emulazione mobile).
 
+**Artefatto solo dopo il push (16/12):** nuovo hook `.claude/hooks/check-artifact.sh`, PreToolUse sul tool Artifact: blocca la pubblicazione di un deck (`site/`) con modifiche non committate in `decks/` o `shared/`, o con commit non pushati. Regola in `.claude/rules/slides.md`.
+
+**Slide finale «Fine» (16/12):** in `shared/lang.js` il titolo della slide finale (`thanks`) accetta anche «Fine» / «The end», oltre a «Grazie» / «Thank you», tutto il titolo (`^…$`): l'etichetta in alto mostra solo la pagina.
+
 ## Aperti
 
 - Un deck nuovo usa tutti i plugin di `shared/mkslides.yml`, anche `LiveDemo` (innocuo senza finestre live): per spegnerne uno, `deck.yml` deve riscrivere tutta la lista `plugins`.
