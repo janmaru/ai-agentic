@@ -735,9 +735,7 @@
 /* Apertura della domanda 1: sotto «È un motore di ricerca.» una riga di commento, più piccola, nel riquadro
    (Google AI Mode); gli altri riquadri si allungano da soli alla stessa altezza */
 .reveal .quotes .qt .qt-c { display: block; margin-top: 0.6em; font-size: 0.62em; font-weight: 400; opacity: 0.9; }
-/* il totale dei token (prompt + output) sotto la scatola LLM, stessa etichetta ottanio; più spazio sotto nella cornice */
-.reveal .cli-frame.bb.plain { padding-bottom: 4.4em; }
-.reveal .cli-frame.bb.plain .io-sum { position: absolute; top: calc(100% + 0.5em); left: 50%; transform: translateX(-50%); font-family: ui-monospace, monospace; font-size: 0.62em; }
+.reveal .cli-frame.bb.plain { padding-bottom: 0.9em; }
 /* «Parola, carattere, frammento»: in fondo a ogni colonna, sotto un trattino, la stessa parola nuova (da «Perché token e
    non parole?» di Agentic AI): per parola diventa [UNK] (rosso tratteggiato), per carattere e per frammento si scrive */
 .reveal .cut3 .c3 { justify-content: flex-start; }
@@ -973,9 +971,9 @@
 .reveal .mlt-c { fill: none; stroke: var(--accent-2); stroke-width: 3.5; stroke-linejoin: round; }
 .reveal .mlt-ar { fill: none; stroke: var(--muted); stroke-width: 3; }
 .reveal .mlt-ah { fill: var(--muted); }
-/* «I token misurano il costo?»: sotto il totale dei token, una freccia e i loghi degli LLM che il pubblico conosce
+/* «Magic Black Box»: sotto la scatola, una freccia e i loghi degli LLM che il pubblico conosce
    (ChatGPT, Claude, Gemini, Llama), a un colore, da Simple Icons (CC0); niente etichette */
-.reveal .cli-frame.bb.plain .llm-logos { position: absolute; top: calc(100% + 2.3em); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 0.55em; }
+.reveal .cli-frame.bb.plain .llm-logos { position: absolute; top: calc(100% + 1.1em); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 0.55em; }
 .reveal .cli-frame.bb.plain .llm-logos .ll-ar { position: absolute; top: -1.15em; left: 50%; transform: translateX(-50%); font-size: 0.8em; font-weight: 700; color: var(--muted); line-height: 1; }
 .reveal .cli-frame.bb.plain .llm-logos svg { width: 1.15em; height: 1.15em; fill: var(--text); }
 /* «Parola, carattere, frammento»: al posto del grigio uguale per tutte, un fondo pieno molto leggero (6%) nel colore
@@ -1300,3 +1298,85 @@
 .reveal .mt3-a { flex-basis: 6.6em; padding: 0 0.7em; }  /* più aria intorno a «index.html con il Markdown»; lo spazio viene da «Scrivi», che ha il testo più corto */
 .reveal .mt3-c.c1 { flex: 0.82; }
 .reveal .bf-a { flex-basis: 7.4em; padding: 0 0.8em; }  /* aria intorno a «reveal.js all'apertura», come le frecce di «Il motore delle slide» */
+/* «Da dove nasce il mito»: la frase italiana come titolo comune, sotto due carte affiancate; chi inizia in viola (come «Traduce», il percorso
+   del mito), chi è fluente in ottanio (il meccanismo vero); sotto la frase inglese, piccolo, perché esce così */
+.reveal .fl-it { display: table; margin: 0.9em auto 0; padding: 0.15em 1em; border: 2px solid color-mix(in srgb, var(--muted) 55%, transparent); border-radius: 12px; background: var(--surface); font-size: 0.8em; font-weight: 700; color: var(--text); }  /* in cornice, con due frecce verso le carte */
+.reveal svg.fl-ar { display: block; width: 100%; max-width: 920px; height: auto; margin: 0 auto; }
+.reveal svg.fl-ar path.fl-b, .reveal svg.fl-ar path.fl-f { fill: none; stroke-width: 3; stroke-linecap: round; }  /* curve, ognuna nel colore della carta dove arriva */
+.reveal svg.fl-ar path.fl-b { stroke: var(--accent); }
+.reveal svg.fl-ar path.fl-f { stroke: var(--accent-2); }
+.reveal svg.fl-ar .fl-hb { fill: var(--accent); }
+.reveal svg.fl-ar .fl-hf { fill: var(--accent-2); }
+.reveal .ad.fl { max-width: 920px; margin-top: -0.25em; gap: 0.9em; font-size: 0.7em; }
+.reveal .ad-card.fl-b { border-color: var(--accent); }
+.reveal .ad-card.fl-b b { background: var(--accent); }
+.reveal .ad-card.fl-f { border-color: var(--accent-2); }
+.reveal .ad-card.fl-f b { background: var(--accent-2); }
+.reveal .ad.fl .ad-card span { padding: 0.4em 0.9em 0.5em; }
+.reveal .ad.fl .ad-card b { padding: 0.3em 0.6em; }
+.reveal .ad.fl .ad-card span strong { font-size: 1.1em; }
+.reveal .ad-card.fl-b span strong { color: var(--accent); }
+.reveal .ad-card.fl-f span strong { color: var(--accent-2); }
+.reveal .ad.fl small { font-size: 0.75em; color: var(--muted); }
+/* «Un'esperienza per ogni lingua»: un colore per lingua, uguale a sinistra (persona fluente) e a destra (LLM): italiano magenta, inglese blu,
+   cinese ambra; chip con bordo e fondo tenue, frecce nel colore della lingua da cui partono; «il concetto» resta l'unico pieno, ottanio */
+.reveal svg.xp .it { --xc: var(--magenta); }
+.reveal svg.xp .en { --xc: var(--blue); }
+.reveal svg.xp .zh { --xc: var(--meta); }
+.reveal .xp-chip.it, .reveal .xp-chip.en, .reveal .xp-chip.zh { fill: color-mix(in srgb, var(--xc) 12%, var(--bg)); stroke: var(--xc); }
+.reveal .xp-ln.it, .reveal .xp-ln.en, .reveal .xp-ln.zh { stroke: var(--xc); }
+.reveal .xp-ah.it, .reveal .xp-ah.en, .reveal .xp-ah.zh { fill: var(--xc); }
+/* Pin badge (regola del deck): che cosa tratta la pagina, in alto a sinistra, nella stessa posizione della mappa «sei qui» (svg.where):
+   nello sfondo della slide (pin-bg), a 56 px dall'alto e 18 da sinistra, alto almeno metà della mappa. Due badge nella domanda 4:
+   «Cervello umano» («Da dove nasce il mito», «Un'esperienza per ogni lingua») e «Macchina» («Il ponte inglese», «Dal 2016: la rete
+   neurale»): l'esperienza umana contro l'interpretazione della macchina. Colore del testo: segnale di struttura, come la fascia «Domanda N» */
+.reveal .pin-badge { position: absolute; top: 56px; left: 18px; box-sizing: border-box; height: 44px; display: flex; align-items: center; gap: 10px; margin: 0; padding: 0 18px 0 12px; border: 2px solid var(--text); border-radius: 999px; background: var(--bg); color: var(--text); font-size: 20px; font-weight: 700; line-height: 1; }
+.reveal .pin-badge svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.reveal .pin-badge.human svg { color: var(--accent); }    /* l'icona nel colore delle figure (viola): il cervello umano */
+.reveal .pin-badge.machine svg { color: var(--accent-2); }  /* l'icona nel colore degli oggetti rigidi (ottanio): la macchina */
+/* «Il ponte inglese»: il testo in blu, la traduzione a pezzi in ottanio (il meccanismo statistico), il ponte resta viola pieno */
+.reveal .pipe-step.txt { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, var(--bg)); }
+.reveal .pipe-step.trs { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 10%, var(--bg)); }
+.reveal img.bridge-img { display: block; width: 400px; height: 250px; object-fit: cover; object-position: 50% 85%; margin: 0.2em auto 0.4em; }  /* «Il ponte inglese»: il ponte (immagine generata), sotto il sottotitolo, sopra la catena */
+/* «Dal 2016: la rete neurale»: «portoghese → spagnolo» dentro uno scoppio da fumetto (immagine di riferimento dell'autore): raggi e puntini
+   ambra, punte rosse con il bordo scuro, nuvola bianca con il testo */
+.reveal .bm-ray { stroke: var(--meta); stroke-width: 3; opacity: 0.45; }
+.reveal .bm-dot { fill: var(--mark); opacity: 0.55; }
+.reveal .bm-burst { fill: var(--mark); stroke: var(--text); stroke-width: 5; stroke-linejoin: miter; }
+.reveal .bm-ce { fill: var(--text); stroke: var(--text); stroke-width: 10; }
+.reveal .bm-cf { fill: var(--bg); }
+.reveal .bm-main { font: 800 27px var(--r-main-font); fill: var(--text); }
+.reveal .bm-sub { font: 700 15px var(--r-main-font); fill: var(--mark); }
+.reveal .bm-tag { font: 800 16px var(--r-main-font); fill: var(--mark); text-transform: uppercase; letter-spacing: 0.06em; }
+.reveal .xp-tag.bm-out { fill: var(--mark); }  /* «traduce anche» sopra lo scoppio, «mai visto in addestramento» sotto: nella nuvola solo le due lingue */
+.reveal .bm-below { font: 700 18px var(--r-main-font); fill: var(--mark); }
+/* «Dentro il modello»: una lente sul centro della rete, con un cono verso il riquadro «Rappresentazione condivisa · come si osserva»
+   (le attivazioni, non i pesi; le caratteristiche e la prova spegnendole; più il modello è grande, più è condivisa) */
+.reveal svg.nn2.lens { max-width: 900px; }
+.reveal .ln-cone { fill: var(--accent-2); opacity: 0.08; }
+.reveal .ln-box { fill: var(--bg); stroke: var(--accent-2); stroke-width: 2.5; }
+.reveal .ln-t { font: 800 21px var(--r-main-font); fill: var(--accent-2); text-transform: uppercase; letter-spacing: 0.05em; }
+.reveal .ln-l { font: 500 20px var(--r-main-font); fill: var(--text); }
+.reveal .ln-g { fill: color-mix(in srgb, var(--bg) 35%, transparent); stroke: var(--text); stroke-width: 5; }
+.reveal .ln-h { stroke: var(--text); stroke-width: 9; stroke-linecap: round; }
+/* «Magic Black Box»: domanda e risposta in due colori diversi dall'LLM nero, come nelle chiusure: domanda viola, risposta ottanio */
+.reveal .cli-frame.bb.plain .agent-io { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+.reveal .cli-frame.bb.plain .agent-io b { color: var(--accent); }
+.reveal .cli-frame.bb.plain .agent-io.out { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 8%, var(--bg)); }
+.reveal .cli-frame.bb.plain .agent-io.out b { color: var(--accent-2); }
+/* «Magic Black Box»: dall'LLM esce in basso un cono verso i numeri veri dei token (o200k_base): quelli della domanda in viola, quelli
+   della risposta in ottanio; i loghi degli LLM passano dentro la scatola, in bianco */
+.reveal .cli-frame.bb.plain .agent-core.black { position: relative; }
+.reveal .cli-frame.bb.plain .llm-logos { position: static; transform: none; justify-content: center; margin-top: 0.35em; }
+.reveal .cli-frame.bb.plain .llm-logos .ll-ar { display: none; }
+.reveal .cli-frame.bb.plain .agent-core.black .llm-logos svg { fill: var(--bg); width: 0.9em; height: 0.9em; }
+.reveal .cli-frame.bb.plain .bb-cone { position: absolute; top: 0; left: 0; width: 760px; height: 540px; overflow: visible; pointer-events: none; z-index: 2; }  /* coordinate dall'angolo in alto a sinistra della scatola LLM; il cono esce in diagonale, oltre la cornice */
+.reveal .cli-frame.bb.plain .bc-s0 { stop-color: var(--meta); stop-opacity: 0.7; }  /* il cono in 3D: ombreggiato da un lato all'altro, con la bocca a ellisse */
+.reveal .cli-frame.bb.plain .bc-s1 { stop-color: var(--meta); stop-opacity: 0.18; }
+.reveal .cli-frame.bb.plain .bc-s2 { stop-color: var(--meta); stop-opacity: 0.45; }
+.reveal .cli-frame.bb.plain .bc-mouth { fill: color-mix(in srgb, var(--meta) 10%, var(--bg)); stroke: var(--meta); stroke-width: 3; }
+.reveal .cli-frame.bb.plain .bc-shape { stroke: var(--meta); stroke-width: 3; stroke-linejoin: round; }
+.reveal .cli-frame.bb.plain .bb-cone text { font-family: ui-monospace, monospace; font-weight: 800; text-anchor: middle; }
+.reveal .cli-frame.bb.plain .bc-q { fill: var(--accent); }    /* i numeri dei token della domanda */
+.reveal .cli-frame.bb.plain .bc-a { fill: var(--accent-2); }  /* i numeri dei token della risposta */
+.reveal section:has(.bb-cone) .var-foot { text-align: left; margin-left: 52px; color: var(--meta); }  /* arancione come il cono; «Magic Black Box»: il cono esce a destra, la riga in fondo va a sinistra come la nota */

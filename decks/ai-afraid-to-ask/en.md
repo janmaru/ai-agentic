@@ -52,25 +52,26 @@ Note: Three phrases that go around on LinkedIn and in comments, three misconcept
 
 ---
 
-## Do tokens measure the cost?
+<!-- .slide: class="real" -->
+## Magic Black Box
 
-<p class="rm-q">Magic Black Box</p>
+<p class="rm-q">Question and answer.</p>
 
 <div class="cli-frame bb plain">
   <div class="agent">
-    <div class="agent-io wide"><span class="io-l"><span>prompt</span><span class="io-n">↑ 6 tokens</span></span><b>“Why doesn't the cat jump?”</b></div>
+    <div class="agent-io wide"><span class="io-l"><span>question (prompt)</span></span><b>“Why doesn't the cat jump?”</b></div>
     <div class="agent-arrow">→</div>
-    <div class="agent-core black"><div class="black-q">LLM</div><div class="io-sum"><span class="io-n">+ 10 tokens</span></div><div class="llm-logos"><span class="ll-ar">↓</span><svg viewBox="0 0 24 24" role="img" aria-label="ChatGPT (OpenAI)"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Claude (Anthropic)"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Gemini (Google)"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Llama (Meta)"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></div></div>
+    <div class="agent-core black"><div class="black-q">LLM</div><svg class="bb-cone fragment" data-fragment-index="1" viewBox="0 0 760 540" aria-hidden="true"><defs><linearGradient id="bc-g" gradientUnits="userSpaceOnUse" x1="247" y1="481" x2="428" y2="300"><stop offset="0" class="bc-s0"/><stop offset="0.42" class="bc-s1"/><stop offset="1" class="bc-s2"/></linearGradient></defs><path d="M150,203 L246.9,480.9 A43.5,128 45.0 0 0 427.9,299.9 Z" fill="url(#bc-g)" class="bc-shape"/><ellipse cx="337.4" cy="390.4" rx="43.5" ry="128" transform="rotate(45.0 337.4 390.4)" class="bc-mouth"/><text x="266" y="368" transform="rotate(2 266 362)" font-size="17" class="bc-a">4275</text><text x="256" y="321" transform="rotate(-3 256 315)" font-size="16" class="bc-a">25920</text><text x="277" y="292" transform="rotate(-8 277 286)" font-size="16" class="bc-q">8740</text><text x="318" y="320" transform="rotate(-8 318 314)" font-size="17" class="bc-q">30</text><text x="214" y="290" transform="rotate(-7 214 285)" font-size="15" class="bc-q">9059</text><text x="347" y="391" transform="rotate(8 347 385)" font-size="19" class="bc-q">13843</text><text x="296" y="445" transform="rotate(-8 296 438)" font-size="19" class="bc-q">290</text><text x="231" y="264" transform="rotate(4 231 259)" font-size="15" class="bc-q">13903</text><text x="277" y="344" transform="rotate(3 277 339)" font-size="17" class="bc-a">13</text><text x="326" y="416" transform="rotate(-9 326 410)" font-size="19" class="bc-a">34013</text></svg><div class="llm-logos"><span class="ll-ar">↓</span><svg viewBox="0 0 24 24" role="img" aria-label="ChatGPT (OpenAI)"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Claude (Anthropic)"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Gemini (Google)"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Llama (Meta)"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></div></div>
     <div class="agent-arrow">→</div>
-    <div class="agent-io out wide"><span class="io-l"><span>output</span><span class="io-n">↓ 4 tokens</span></span><b>“Maybe it's tired.”</b></div>
+    <div class="agent-io out wide"><span class="io-l"><span>answer (output)</span></span><b>“Maybe it's tired.”</b></div>
   </div>
 </div>
 
-<p class="var-foot">But are tokens letters, words or pieces of text?</p>
+<p class="var-foot fragment" data-fragment-index="1">But an LLM only understands numbers.*</p>
 
-<p class="fn">Tokens counted with o200k_base (OpenAI), as an example.</p>
+<p class="fn fragment" data-fragment-index="1">* These are the real numbers GPT-4o uses for these two sentences.</p>
 
-Note: From the outside the LLM is a box: a text goes in, the prompt, and a text comes out. Before opening it we need just one word: token. The model doesn't read text the way we do, it receives it cut into pieces; how big they are is decided by whoever builds the model, and the next pages show the three possible ways. The title also asks about cost: for whoever uses an LLM from the outside, tokens are the unit of the bill. With the APIs you pay per million tokens, and output tokens cost more than input ones; with subscriptions the price is fixed, but the usage limits are token caps. The same sentence doesn't cost the same everywhere: each model cuts it its own way.
+Note: From the outside the LLM is a black box: a question goes in, the prompt, and an answer comes out, the output. We use it like this every day, in a chat or through the APIs. The problem is that inside the box there is no text: an LLM only works on numbers. So first of all the text has to be split into small pieces, which then become numbers.
 
 <!-- tags: all -->
 
@@ -2331,6 +2332,8 @@ Note: The myth, as it goes around on LinkedIn. Ask the audience: who believes it
 
 ## Where the myth comes from
 
+<div class="pin-bg pin-badge human"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg><span>Human brain</span></div>
+
 <p class="rm-q">People learning a new language start from their own and translate.</p>
 
 <div class="pipe">
@@ -2341,10 +2344,10 @@ Note: The myth, as it goes around on LinkedIn. Ask the audience: who believes it
   <div class="pipe-step">Sentence<br><span class="key">not fluent</span></div>
 </div>
 
-<div class="card solo">
-  <div class="card-title">«Ho una fame da lupi.»</div>
-  <div class="tok-pair"><span class="tok-who">Beginner</span><span class="muted">I have a hunger of wolves.</span></div>
-  <div class="tok-pair"><span class="tok-who">Fluent</span><b>I'm starving.</b></div>
+<div class="fl-wrap">
+  <div class="fl-it">«Ho una fame da lupi.»</div>
+  <svg class="fl-ar" viewBox="0 0 920 58" aria-hidden="true"><defs><marker id="fl-ab" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-hb"/></marker><marker id="fl-af" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fl-hf"/></marker></defs><path class="fl-b" d="M410,0 C410,36 235,22 235,58" marker-end="url(#fl-ab)"/><path class="fl-f" d="M510,0 C510,36 685,22 685,58" marker-end="url(#fl-af)"/></svg>
+  <div class="ad fl"><div class="ad-card fl-b"><b>Beginner</b><span><strong>I have a hunger of wolves.</strong><br><small>translates word by word</small></span></div><div class="ad-card fl-f"><b>Fluent</b><span><strong>I'm starving.</strong><br><small>thinks directly in English</small></span></div></div>
 </div>
 
 <p class="below">We assume the model does the same.</p>
@@ -2356,36 +2359,68 @@ Note: The myth comes from a real experience, our own. When we learn a language a
 ---
 
 <!-- .slide: class="real" -->
+## The English bridge
+
+<div class="pin-bg pin-badge machine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg><span>Machine</span></div>
+
+<p class="rm-q">In the old translators the myth was true: they went through English.</p>
+
+<img class="bridge-img" src="img/ponte-inglese.jpg" alt="A large bridge with two towers over a river: people cross it in single file, holding the cards with their sentences">
+
+<p class="mt-lab">Google Translate, until 2016 · phrase-based*</p>
+<div class="pipe wide lab-pipe">
+  <div class="pipe-step txt">Text<br><span class="key">in Portuguese</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step trs">Translates<br><span class="key">in pieces</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Bridge<br><span class="key">in English</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step trs">Translates<br><span class="key">in pieces</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step txt">Text<br><span class="key">in Spanish</span></div>
+</div>
+
+<p class="fn">* Statistical phrase-based translation: between two languages with little shared text it went through English (<b>pivot</b>).</p>
+
+Note: DRAFT. The myth on the page "The translation myth" describes the earlier translators well: Google Translate was born in 2006 as phrase-based (statistical): it split the sentence into pieces and translated them almost one by one, and between two languages without enough shared text it went through English (pivot), for example Russian→English→Spanish. Source: Wu et al. 2016 (arXiv 1609.08144), Google Research blog on the move to the neural network.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
 ## Experience in every language
+
+<div class="pin-bg pin-badge human"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg><span>Human brain</span></div>
 
 <p class="rm-q">The same concept, lived in several languages.*</p>
 
 <svg class="xp" viewBox="0 0 1190 330" role="img" aria-label="Several experiences in different languages lead to the same concept, for the fluent speaker and for the LLM">
-<defs><marker id="xp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="xp-ah"/></marker></defs>
+<defs><marker id="xp-a-it" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="xp-ah it"/></marker><marker id="xp-a-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="xp-ah en"/></marker><marker id="xp-a-zh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="xp-ah zh"/></marker><marker id="xp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="xp-ah"/></marker></defs>
 <text x="0" y="26" class="xp-tag">fluent speaker</text>
-<rect x="0" y="101" width="300" height="64" rx="12" class="xp-chip"/>
+<rect x="0" y="101" width="300" height="64" rx="12" class="xp-chip it"/>
 <text x="20" y="129" class="xp-main">«Ho una fame da lupi»</text>
 <text x="20" y="153" class="xp-sub">at dinner, in Italy</text>
-<line x1="300" y1="133" x2="392" y2="165" class="xp-ln" marker-end="url(#xp-a)"/>
-<rect x="0" y="215" width="300" height="64" rx="12" class="xp-chip"/>
+<line x1="300" y1="133" x2="392" y2="165" class="xp-ln it" marker-end="url(#xp-a-it)"/>
+<rect x="0" y="215" width="300" height="64" rx="12" class="xp-chip en"/>
 <text x="20" y="243" class="xp-main">«I'm starving»</text>
 <text x="20" y="267" class="xp-sub">after work, in London</text>
-<line x1="300" y1="247" x2="392" y2="165" class="xp-ln" marker-end="url(#xp-a)"/>
+<line x1="300" y1="247" x2="392" y2="165" class="xp-ln en" marker-end="url(#xp-a-en)"/>
 <rect x="398" y="125" width="180" height="80" rx="14" class="xp-c"/>
 <text x="488" y="174" class="xp-ct" text-anchor="middle">the concept</text>
 <text x="600" y="26" class="xp-tag">LLM</text>
-<rect x="600" y="50" width="300" height="64" rx="12" class="xp-chip"/>
+<rect x="600" y="50" width="300" height="64" rx="12" class="xp-chip it"/>
 <text x="620" y="78" class="xp-main">«Ho fame»</text>
 <text x="620" y="102" class="xp-sub">text in Italian</text>
-<line x1="900" y1="82" x2="992" y2="160" class="xp-ln" marker-end="url(#xp-a)"/>
-<rect x="600" y="128" width="300" height="64" rx="12" class="xp-chip"/>
+<line x1="900" y1="82" x2="992" y2="160" class="xp-ln it" marker-end="url(#xp-a-it)"/>
+<rect x="600" y="128" width="300" height="64" rx="12" class="xp-chip en"/>
 <text x="620" y="156" class="xp-main">«I'm hungry»</text>
 <text x="620" y="180" class="xp-sub">text in English</text>
-<line x1="900" y1="160" x2="992" y2="160" class="xp-ln" marker-end="url(#xp-a)"/>
-<rect x="600" y="206" width="300" height="64" rx="12" class="xp-chip"/>
+<line x1="900" y1="160" x2="992" y2="160" class="xp-ln en" marker-end="url(#xp-a-en)"/>
+<rect x="600" y="206" width="300" height="64" rx="12" class="xp-chip zh"/>
 <text x="620" y="234" class="xp-main">«我饿了»</text>
 <text x="620" y="258" class="xp-sub">text in Chinese</text>
-<line x1="900" y1="238" x2="992" y2="160" class="xp-ln" marker-end="url(#xp-a)"/>
+<line x1="900" y1="238" x2="992" y2="160" class="xp-ln zh" marker-end="url(#xp-a-zh)"/>
 <rect x="998" y="120" width="180" height="80" rx="14" class="xp-c"/>
 <text x="1088" y="169" class="xp-ct" text-anchor="middle">the concept</text>
 </svg>
@@ -2402,37 +2437,13 @@ Note: The underlying idea: you always reach the concept, but with a duplication 
 ---
 
 <!-- .slide: class="real" -->
-## The English bridge
-
-<p class="rm-q">In the old translators the myth was true: they went through English.</p>
-
-<p class="mt-lab">Google Translate, until 2016 · phrase-based*</p>
-<div class="pipe wide lab-pipe">
-  <div class="pipe-step">Text<br><span class="key">in Portuguese</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Translates<br><span class="key">in pieces</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step belief">Bridge<br><span class="key">in English</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Translates<br><span class="key">in pieces</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Text<br><span class="key">in Spanish</span></div>
-</div>
-
-<p class="fn">* Statistical phrase-based translation: between two languages with little shared text it went through English (<b>pivot</b>).</p>
-
-Note: DRAFT. The myth on the page "The translation myth" describes the earlier translators well: Google Translate was born in 2006 as phrase-based (statistical): it split the sentence into pieces and translated them almost one by one, and between two languages without enough shared text it went through English (pivot), for example Russian→English→Spanish. Source: Wu et al. 2016 (arXiv 1609.08144), Google Research blog on the move to the neural network.
-
-<!-- tags: all -->
-
----
-
-<!-- .slide: class="real" -->
 ## Since 2016: the neural network
+
+<div class="pin-bg pin-badge machine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg><span>Machine</span></div>
 
 <p class="rm-q">Everything changes: one model, with a core independent of the language.*</p>
 
-<svg class="xp" viewBox="0 0 1190 300" role="img" aria-label="Trained on Portuguese-English and English-Spanish, the model goes through a shared core and also translates Portuguese-Spanish, never seen">
+<svg class="xp" viewBox="0 0 1200 330" role="img" aria-label="Trained on Portuguese-English and English-Spanish, the model goes through a shared core and also translates Portuguese-Spanish, never seen">
 <defs><marker id="zs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="xp-ah"/></marker></defs>
 <text x="0" y="40" class="xp-tag">trained on</text>
 <rect x="0" y="60" width="330" height="64" rx="12" class="xp-chip"/>
@@ -2446,11 +2457,8 @@ Note: DRAFT. The myth on the page "The translation myth" describes the earlier t
 <rect x="446" y="103" width="300" height="110" rx="14" class="xp-c"/>
 <text x="596" y="152" class="xp-ct" text-anchor="middle">a shared core</text>
 <text x="596" y="184" class="xp-ct sm" text-anchor="middle">independent of the language</text>
-<line x1="746" y1="158" x2="854" y2="158" class="xp-ln" marker-end="url(#zs-a)"/>
-<text x="860" y="106" class="xp-tag">also translates</text>
-<rect x="860" y="126" width="330" height="64" rx="12" class="xp-chip"/>
-<text x="880" y="154" class="xp-main">Portuguese → Spanish</text>
-<text x="880" y="178" class="xp-sub">never seen in training</text>
+<defs><pattern id="bm-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.2" class="bm-dot"/></pattern></defs><g transform="translate(0 -10)"><g class="bm"><g transform="translate(988 168) scale(0.8) translate(-988 -168)"><line x1="1078" y1="168" x2="1193" y2="168" class="bm-ray"/><line x1="1075" y1="185" x2="1186" y2="209" class="bm-ray"/><line x1="1066" y1="201" x2="1166" y2="247" class="bm-ray"/><line x1="1052" y1="215" x2="1133" y2="280" class="bm-ray"/><line x1="1033" y1="225" x2="1090" y2="305" class="bm-ray"/><line x1="1011" y1="232" x2="1041" y2="321" class="bm-ray"/><line x1="988" y1="234" x2="988" y2="326" class="bm-ray"/><line x1="965" y1="232" x2="935" y2="321" class="bm-ray"/><line x1="943" y1="225" x2="886" y2="305" class="bm-ray"/><line x1="924" y1="215" x2="843" y2="280" class="bm-ray"/><line x1="910" y1="201" x2="810" y2="247" class="bm-ray"/><line x1="901" y1="185" x2="790" y2="209" class="bm-ray"/><line x1="898" y1="168" x2="783" y2="168" class="bm-ray"/><line x1="901" y1="151" x2="790" y2="127" class="bm-ray"/><line x1="910" y1="135" x2="810" y2="89" class="bm-ray"/><line x1="924" y1="121" x2="843" y2="56" class="bm-ray"/><line x1="943" y1="111" x2="885" y2="31" class="bm-ray"/><line x1="965" y1="104" x2="935" y2="15" class="bm-ray"/><line x1="988" y1="102" x2="988" y2="10" class="bm-ray"/><line x1="1011" y1="104" x2="1041" y2="15" class="bm-ray"/><line x1="1033" y1="111" x2="1090" y2="31" class="bm-ray"/><line x1="1052" y1="121" x2="1133" y2="56" class="bm-ray"/><line x1="1066" y1="135" x2="1166" y2="89" class="bm-ray"/><line x1="1075" y1="151" x2="1186" y2="127" class="bm-ray"/><ellipse cx="988" cy="168" rx="190" ry="140" fill="url(#bm-dots)"/><polygon points="984,36 1015,80 1064,43 1056,90 1120,69 1090,119 1178,121 1109,154 1191,186 1106,197 1133,239 1076,232 1097,271 1043,255 1035,307 986,260 951,295 944,253 875,279 896,233 831,236 865,194 798,187 859,158 817,123 886,118 840,70 910,95 899,39 966,75" class="bm-burst"/><circle cx="888" cy="176" r="42" class="bm-ce"/><circle cx="930" cy="134" r="46" class="bm-ce"/><circle cx="988" cy="122" r="50" class="bm-ce"/><circle cx="1046" cy="136" r="46" class="bm-ce"/><circle cx="1090" cy="174" r="42" class="bm-ce"/><circle cx="1054" cy="212" r="42" class="bm-ce"/><circle cx="988" cy="220" r="46" class="bm-ce"/><circle cx="924" cy="212" r="42" class="bm-ce"/><circle cx="988" cy="170" r="80" class="bm-ce"/><circle cx="888" cy="176" r="42" class="bm-cf"/><circle cx="930" cy="134" r="46" class="bm-cf"/><circle cx="988" cy="122" r="50" class="bm-cf"/><circle cx="1046" cy="136" r="46" class="bm-cf"/><circle cx="1090" cy="174" r="42" class="bm-cf"/><circle cx="1054" cy="212" r="42" class="bm-cf"/><circle cx="988" cy="220" r="46" class="bm-cf"/><circle cx="924" cy="212" r="42" class="bm-cf"/><circle cx="988" cy="170" r="80" class="bm-cf"/></g><text x="988" y="164" text-anchor="middle" class="bm-main">Portuguese</text><text x="988" y="196" text-anchor="middle" class="bm-main">→ Spanish</text></g><text x="988" y="28" text-anchor="middle" class="xp-tag bm-out">also translates</text><text x="988" y="326" text-anchor="middle" class="bm-below">never seen in training</text></g>
+<line x1="752" y1="158" x2="812" y2="158" class="xp-ln" marker-end="url(#zs-a)"/>
 </svg>
 
 <p class="var-foot">It translates language pairs never seen together: the meaning is in the network, not in a language.</p>
@@ -2458,6 +2466,120 @@ Note: DRAFT. The myth on the page "The translation myth" describes the earlier t
 <p class="fn">* Johnson et al. (Google, 2016): trained on Portuguese→English and English→Spanish, it translates Portuguese→Spanish; inside, a representation shared by the languages (<b>interlingua</b>).</p>
 
 Note: DRAFT. In 2016 Google Translate moves to a neural network (GNMT, September 2016: errors reduced by 60% on average on simple sentences). In November 2016 Google shows a single model for many languages: trained with Portuguese→English and English→Spanish examples, it also translates Portuguese→Spanish, a pair it has never seen (zero-shot). For the authors, the sign is that inside the network there is a representation of meaning shared by the languages, a core independent of the language (the authors call it interlingua). It is the same idea as "Experience in every language": you reach the concept, not another language. Sources: Wu et al. 2016 (arXiv 1609.08144), Johnson et al. 2016 (arXiv 1611.04558).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Inside the model
+
+<div class="pin-bg pin-badge machine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg><span>Machine</span></div>
+
+<p class="rm-q">Anthropic's experiment (2025): “the opposite of small” in three languages.</p>
+
+<svg class="nn2 lens" viewBox="0 0 1120 560" role="img" aria-label="Neural network: three words in three languages go in, the same nodes for the concept light up in the middle, three words in the language of the question come out">
+<text x="150" y="28" text-anchor="middle" class="nn2-h">input layer</text>
+<text x="560" y="28" text-anchor="middle" class="nn2-h">inner layers</text>
+<text x="970" y="28" text-anchor="middle" class="nn2-h">output layer</text>
+<line x1="240" y1="95" x2="470" y2="80" class="nn2-l"/>
+<line x1="240" y1="95" x2="470" y2="130" class="nn2-l"/>
+<line x1="240" y1="95" x2="470" y2="180" class="nn2-l"/>
+<line x1="240" y1="95" x2="470" y2="230" class="nn2-l"/>
+<line x1="240" y1="95" x2="470" y2="280" class="nn2-l"/>
+<line x1="240" y1="95" x2="470" y2="330" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="80" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="130" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="180" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="230" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="280" class="nn2-l"/>
+<line x1="240" y1="190" x2="470" y2="330" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="80" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="130" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="180" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="230" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="280" class="nn2-l"/>
+<line x1="240" y1="285" x2="470" y2="330" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="80" x2="650" y2="330" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="130" x2="650" y2="330" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="180" x2="650" y2="330" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="230" x2="650" y2="330" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="280" x2="650" y2="330" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="80" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="130" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="180" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="230" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="280" class="nn2-l"/>
+<line x1="470" y1="330" x2="650" y2="330" class="nn2-l"/>
+<line x1="650" y1="80" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="80" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="80" x2="880" y2="285" class="nn2-l"/>
+<line x1="650" y1="130" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="130" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="130" x2="880" y2="285" class="nn2-l"/>
+<line x1="650" y1="180" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="180" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="180" x2="880" y2="285" class="nn2-l"/>
+<line x1="650" y1="230" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="230" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="230" x2="880" y2="285" class="nn2-l"/>
+<line x1="650" y1="280" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="280" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="280" x2="880" y2="285" class="nn2-l"/>
+<line x1="650" y1="330" x2="880" y2="95" class="nn2-l"/>
+<line x1="650" y1="330" x2="880" y2="190" class="nn2-l"/>
+<line x1="650" y1="330" x2="880" y2="285" class="nn2-l"/>
+<rect x="440" y="150" width="240" height="110" rx="18" class="nn2-cb"/><rect x="440" y="150" width="240" height="110" rx="18" class="nn2-c"/>
+<circle cx="470" cy="80" r="13" class="nn2-n"/>
+<circle cx="470" cy="130" r="13" class="nn2-n"/>
+<circle cx="470" cy="180" r="13" class="nn2-n hot"/>
+<circle cx="470" cy="230" r="13" class="nn2-n hot"/>
+<circle cx="470" cy="280" r="13" class="nn2-n"/>
+<circle cx="470" cy="330" r="13" class="nn2-n"/>
+<circle cx="650" cy="80" r="13" class="nn2-n"/>
+<circle cx="650" cy="130" r="13" class="nn2-n"/>
+<circle cx="650" cy="180" r="13" class="nn2-n hot"/>
+<circle cx="650" cy="230" r="13" class="nn2-n hot"/>
+<circle cx="650" cy="280" r="13" class="nn2-n"/>
+<circle cx="650" cy="330" r="13" class="nn2-n"/>
+<text x="560" y="200" text-anchor="middle" class="nn2-ct">small</text><text x="560" y="230" text-anchor="middle" class="nn2-ct">+ opposite</text>
+<rect x="60" y="69" width="180" height="52" rx="12" class="nn2-w"/><text x="150" y="104" text-anchor="middle" class="nn2-t">small</text>
+<rect x="60" y="164" width="180" height="52" rx="12" class="nn2-w"/><text x="150" y="199" text-anchor="middle" class="nn2-t">piccolo</text>
+<rect x="60" y="259" width="180" height="52" rx="12" class="nn2-w"/><text x="150" y="294" text-anchor="middle" class="nn2-t">小</text>
+<rect x="880" y="69" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="104" text-anchor="middle" class="nn2-t">large</text>
+<rect x="880" y="164" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="199" text-anchor="middle" class="nn2-t">grande</text>
+<rect x="880" y="259" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="294" text-anchor="middle" class="nn2-t">大</text>
+<polygon points="532,296 588,296 990,398 130,398" class="ln-cone"/><rect x="130" y="398" width="860" height="156" rx="16" class="ln-box"/><text x="560" y="436" text-anchor="middle" class="ln-t">Shared representation · how it is observed</text><text x="560" y="472" text-anchor="middle" class="ln-l">The activations are recorded while the model answers: the weights stay fixed.</text><text x="560" y="502" text-anchor="middle" class="ln-l">They are split into features; switch one off and the answer changes.</text><text x="560" y="532" text-anchor="middle" class="ln-l">The larger the model, the more is shared: Claude 3.5 Haiku more than small models.</text><line x1="582" y1="314" x2="606" y2="338" class="ln-h"/><circle cx="560" cy="292" r="30" class="ln-g"/>
+</svg>
+
+<p class="var-foot">Language matters at the input and the output; inside, the representation is largely shared.</p>
+
+Note: The experiment comes from Anthropic's research “Tracing the thoughts of a large language model” (2025): Claude is asked for the opposite of “small” in English, French and Chinese (here Italian instead of French) and we look at what lights up inside. In the input layers words are still tied to their language; in the inner layers the same features for “small” and “opposite” light up, whatever the language; in the output layers the concept “large” becomes a word in the language of the question. The larger the model, the more concepts it shares across languages. The middle is not neutral though: in Llama 2 the middle layers lean towards English (Wendler et al., 2024). How they look inside: after training the weights are fixed; they record the activations (the numbers each layer produces while the model answers), a second, smaller model (cross-layer transcoder) splits them into readable features, a graph (attribution graph) shows which features activate which; finally they intervene: switching off or swapping a feature (French for Chinese) changes the answer as predicted. The shared part grows with model size (Claude 3.5 Haiku shares more concepts than smaller models).
 
 <!-- tags: all -->
 
@@ -2611,117 +2733,6 @@ Note: The same vocabulary of 200,019 tokens for every script: accented letters, 
 <p class="below muted">Open tokenizer (o200k_base), as an example: Claude's is not public.</p>
 
 Note: Same sentence, same 2024 tokenizer (o200k_base): 14 tokens in Italian, 6 in English. Long, inflected Italian words split into pieces (autenticazione, correttamente), the English ones are one token each. It is an example picked to show this: on average, over 4 sample sentences measured with tiktoken, Italian costs 15% more (38 tokens against 33); with older tokenizers the gap was larger (+30% with cl100k in 2023, +47% with GPT-2 in 2019). More tokens means more cost and more of the context window used.
-
-<!-- tags: all -->
-
----
-
-<!-- .slide: class="real" -->
-## Inside the model
-
-<p class="rm-q">Anthropic's experiment (2025): “the opposite of small” in three languages.</p>
-
-<svg class="nn2" viewBox="0 0 1120 380" role="img" aria-label="Neural network: three words in three languages go in, the same nodes for the concept light up in the middle, three words in the language of the question come out">
-<text x="150" y="28" text-anchor="middle" class="nn2-h">input layer</text>
-<text x="560" y="28" text-anchor="middle" class="nn2-h">inner layers</text>
-<text x="970" y="28" text-anchor="middle" class="nn2-h">output layer</text>
-<line x1="240" y1="95" x2="470" y2="80" class="nn2-l"/>
-<line x1="240" y1="95" x2="470" y2="130" class="nn2-l"/>
-<line x1="240" y1="95" x2="470" y2="180" class="nn2-l"/>
-<line x1="240" y1="95" x2="470" y2="230" class="nn2-l"/>
-<line x1="240" y1="95" x2="470" y2="280" class="nn2-l"/>
-<line x1="240" y1="95" x2="470" y2="330" class="nn2-l"/>
-<line x1="240" y1="190" x2="470" y2="80" class="nn2-l"/>
-<line x1="240" y1="190" x2="470" y2="130" class="nn2-l"/>
-<line x1="240" y1="190" x2="470" y2="180" class="nn2-l"/>
-<line x1="240" y1="190" x2="470" y2="230" class="nn2-l"/>
-<line x1="240" y1="190" x2="470" y2="280" class="nn2-l"/>
-<line x1="240" y1="190" x2="470" y2="330" class="nn2-l"/>
-<line x1="240" y1="285" x2="470" y2="80" class="nn2-l"/>
-<line x1="240" y1="285" x2="470" y2="130" class="nn2-l"/>
-<line x1="240" y1="285" x2="470" y2="180" class="nn2-l"/>
-<line x1="240" y1="285" x2="470" y2="230" class="nn2-l"/>
-<line x1="240" y1="285" x2="470" y2="280" class="nn2-l"/>
-<line x1="240" y1="285" x2="470" y2="330" class="nn2-l"/>
-<line x1="470" y1="80" x2="650" y2="80" class="nn2-l"/>
-<line x1="470" y1="80" x2="650" y2="130" class="nn2-l"/>
-<line x1="470" y1="80" x2="650" y2="180" class="nn2-l"/>
-<line x1="470" y1="80" x2="650" y2="230" class="nn2-l"/>
-<line x1="470" y1="80" x2="650" y2="280" class="nn2-l"/>
-<line x1="470" y1="80" x2="650" y2="330" class="nn2-l"/>
-<line x1="470" y1="130" x2="650" y2="80" class="nn2-l"/>
-<line x1="470" y1="130" x2="650" y2="130" class="nn2-l"/>
-<line x1="470" y1="130" x2="650" y2="180" class="nn2-l"/>
-<line x1="470" y1="130" x2="650" y2="230" class="nn2-l"/>
-<line x1="470" y1="130" x2="650" y2="280" class="nn2-l"/>
-<line x1="470" y1="130" x2="650" y2="330" class="nn2-l"/>
-<line x1="470" y1="180" x2="650" y2="80" class="nn2-l"/>
-<line x1="470" y1="180" x2="650" y2="130" class="nn2-l"/>
-<line x1="470" y1="180" x2="650" y2="180" class="nn2-l"/>
-<line x1="470" y1="180" x2="650" y2="230" class="nn2-l"/>
-<line x1="470" y1="180" x2="650" y2="280" class="nn2-l"/>
-<line x1="470" y1="180" x2="650" y2="330" class="nn2-l"/>
-<line x1="470" y1="230" x2="650" y2="80" class="nn2-l"/>
-<line x1="470" y1="230" x2="650" y2="130" class="nn2-l"/>
-<line x1="470" y1="230" x2="650" y2="180" class="nn2-l"/>
-<line x1="470" y1="230" x2="650" y2="230" class="nn2-l"/>
-<line x1="470" y1="230" x2="650" y2="280" class="nn2-l"/>
-<line x1="470" y1="230" x2="650" y2="330" class="nn2-l"/>
-<line x1="470" y1="280" x2="650" y2="80" class="nn2-l"/>
-<line x1="470" y1="280" x2="650" y2="130" class="nn2-l"/>
-<line x1="470" y1="280" x2="650" y2="180" class="nn2-l"/>
-<line x1="470" y1="280" x2="650" y2="230" class="nn2-l"/>
-<line x1="470" y1="280" x2="650" y2="280" class="nn2-l"/>
-<line x1="470" y1="280" x2="650" y2="330" class="nn2-l"/>
-<line x1="470" y1="330" x2="650" y2="80" class="nn2-l"/>
-<line x1="470" y1="330" x2="650" y2="130" class="nn2-l"/>
-<line x1="470" y1="330" x2="650" y2="180" class="nn2-l"/>
-<line x1="470" y1="330" x2="650" y2="230" class="nn2-l"/>
-<line x1="470" y1="330" x2="650" y2="280" class="nn2-l"/>
-<line x1="470" y1="330" x2="650" y2="330" class="nn2-l"/>
-<line x1="650" y1="80" x2="880" y2="95" class="nn2-l"/>
-<line x1="650" y1="80" x2="880" y2="190" class="nn2-l"/>
-<line x1="650" y1="80" x2="880" y2="285" class="nn2-l"/>
-<line x1="650" y1="130" x2="880" y2="95" class="nn2-l"/>
-<line x1="650" y1="130" x2="880" y2="190" class="nn2-l"/>
-<line x1="650" y1="130" x2="880" y2="285" class="nn2-l"/>
-<line x1="650" y1="180" x2="880" y2="95" class="nn2-l"/>
-<line x1="650" y1="180" x2="880" y2="190" class="nn2-l"/>
-<line x1="650" y1="180" x2="880" y2="285" class="nn2-l"/>
-<line x1="650" y1="230" x2="880" y2="95" class="nn2-l"/>
-<line x1="650" y1="230" x2="880" y2="190" class="nn2-l"/>
-<line x1="650" y1="230" x2="880" y2="285" class="nn2-l"/>
-<line x1="650" y1="280" x2="880" y2="95" class="nn2-l"/>
-<line x1="650" y1="280" x2="880" y2="190" class="nn2-l"/>
-<line x1="650" y1="280" x2="880" y2="285" class="nn2-l"/>
-<line x1="650" y1="330" x2="880" y2="95" class="nn2-l"/>
-<line x1="650" y1="330" x2="880" y2="190" class="nn2-l"/>
-<line x1="650" y1="330" x2="880" y2="285" class="nn2-l"/>
-<rect x="440" y="150" width="240" height="110" rx="18" class="nn2-cb"/><rect x="440" y="150" width="240" height="110" rx="18" class="nn2-c"/>
-<circle cx="470" cy="80" r="13" class="nn2-n"/>
-<circle cx="470" cy="130" r="13" class="nn2-n"/>
-<circle cx="470" cy="180" r="13" class="nn2-n hot"/>
-<circle cx="470" cy="230" r="13" class="nn2-n hot"/>
-<circle cx="470" cy="280" r="13" class="nn2-n"/>
-<circle cx="470" cy="330" r="13" class="nn2-n"/>
-<circle cx="650" cy="80" r="13" class="nn2-n"/>
-<circle cx="650" cy="130" r="13" class="nn2-n"/>
-<circle cx="650" cy="180" r="13" class="nn2-n hot"/>
-<circle cx="650" cy="230" r="13" class="nn2-n hot"/>
-<circle cx="650" cy="280" r="13" class="nn2-n"/>
-<circle cx="650" cy="330" r="13" class="nn2-n"/>
-<text x="560" y="200" text-anchor="middle" class="nn2-ct">small</text><text x="560" y="230" text-anchor="middle" class="nn2-ct">+ opposite</text><text x="560" y="372" text-anchor="middle" class="nn2-cl">shared concept</text>
-<rect x="60" y="69" width="180" height="52" rx="12" class="nn2-w"/><text x="150" y="104" text-anchor="middle" class="nn2-t">small</text>
-<rect x="60" y="164" width="180" height="52" rx="12" class="nn2-w"/><text x="150" y="199" text-anchor="middle" class="nn2-t">piccolo</text>
-<rect x="60" y="259" width="180" height="52" rx="12" class="nn2-w"/><text x="150" y="294" text-anchor="middle" class="nn2-t">小</text>
-<rect x="880" y="69" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="104" text-anchor="middle" class="nn2-t">large</text>
-<rect x="880" y="164" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="199" text-anchor="middle" class="nn2-t">grande</text>
-<rect x="880" y="259" width="180" height="52" rx="12" class="nn2-w"/><text x="970" y="294" text-anchor="middle" class="nn2-t">大</text>
-</svg>
-
-<p class="var-foot">Language matters at the input and the output; inside, the representation is largely shared.</p>
-
-Note: The experiment comes from Anthropic's research “Tracing the thoughts of a large language model” (2025): Claude is asked for the opposite of “small” in English, French and Chinese (here Italian instead of French) and we look at what lights up inside. In the input layers words are still tied to their language; in the inner layers the same features for “small” and “opposite” light up, whatever the language; in the output layers the concept “large” becomes a word in the language of the question. The larger the model, the more concepts it shares across languages. The middle is not neutral though: in Llama 2 the middle layers lean towards English (Wendler et al., 2024).
 
 <!-- tags: all -->
 
@@ -3514,18 +3525,20 @@ Note: The stack has two parts: with agents, the harness is part of it too. The h
   <code><i class="l0">ai-agentic/</i></code><span></span>
   <code>├─ CLAUDE.md</code><span>the repository rules, read at every session</span>
   <code>├─ <i class="l1">.claude/</i></code><span></span>
-  <code>│  ├─ settings.json</code><span>turns on the hook before every commit</span>
+  <code>│  ├─ settings.json</code><span>turns on the two hooks</span>
   <code>│  ├─ <i class="l2">rules/</i></code><span></span>
   <code>│  │  ├─ slides.md</code><span>rules for all decks</span>
   <code>│  │  ├─ <i class="l3">decks/</i>ai-afraid-to-ask.md</code><span>rules for this deck</span>
   <code>│  │  └─ demo.md</code><span>rules for the demos</span>
   <code>│  ├─ <i class="l2">agents/</i>slide-reviewer.md</code><span>the reviewer: a second agent</span>
-  <code class="on">│  ├─ <i class="l2">hooks/</i>check-review.sh</code><span class="on">blocks the commit without a review</span>
+  <code>│  ├─ <i class="l2">hooks/</i></code><span></span>
+  <code class="on">│  │  ├─ check-review.sh</code><span class="on">blocks the commit without a review</span>
+  <code class="on">│  │  └─ check-artifact.sh</code><span class="on">publishes the artifact only after the push</span>
   <code>│  └─ <i class="l2">skills/</i></code><span>riprendi · slide-check · slide-screenshot</span>
   <code>└─ <i class="l1">decks/</i><i class="l2">ai-afraid-to-ask/</i>STATO.md</code><span>where we are, from one session to the next</span>
 </div>
 
-Note: CLAUDE.md is at the root: what to read before working, build and test before the commit, "do only what is written". The rules in .claude/rules start with the paths they apply to (paths): slides.md for all decks, decks/NAME.md for one deck, demo.md for the demos. slide-reviewer has limited tools (Read, Glob, Grep, Bash) and uses two skills, slide-check (the checklist) and slide-screenshot. The hook is in .claude/settings.json: before every commit it runs check-review.sh. Skills are instructions Claude loads when needed: riprendi ("resume") reads STATO, NARRAZIONE and README and restarts make serve. STATO.md and NARRAZIONE.md exist for the engine (docs/) and for each deck. Outside the repository there is also Claude Code's memory (MEMORY.md), with the author's preferences.
+Note: CLAUDE.md is at the root: what to read before working, build and test before the commit, "do only what is written". The rules in .claude/rules start with the paths they apply to (paths): slides.md for all decks, decks/NAME.md for one deck, demo.md for the demos. slide-reviewer has limited tools (Read, Glob, Grep, Bash) and uses two skills, slide-check (the checklist) and slide-screenshot. The two hooks are turned on in .claude/settings.json: before every commit check-review.sh checks the review; before publishing the artifact check-artifact.sh checks that everything is committed and pushed. Skills are instructions Claude loads when needed: riprendi ("resume") reads STATO, NARRAZIONE and README and restarts make serve. STATO.md and NARRAZIONE.md exist for the engine (docs/) and for each deck. Outside the repository there is also Claude Code's memory (MEMORY.md), with the author's preferences.
 
 <!-- tags: all -->
 
