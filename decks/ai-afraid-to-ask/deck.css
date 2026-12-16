@@ -1473,13 +1473,13 @@
 .reveal .ld-lp { fill: none; stroke: var(--accent-2); stroke-width: 3; }
 .reveal .ld-ah { fill: var(--accent-2); }
 /* «Tutti sinonimi?»: i termini che si scambiano come bolle di grandezze e colori diversi, senza descrizioni (sono nelle note) */
-.reveal svg.bubs { display: block; width: 100%; max-width: 1000px; margin: 0.2em auto 0; }
+.reveal svg.bubs { display: block; width: 100%; max-width: 760px; margin: -0.5em auto 0; }
 .reveal .bub ellipse { fill: color-mix(in srgb, var(--bc) 22%, var(--bg)); stroke: var(--bc); stroke-width: 4; }  /* palloncini legati a funi che si riuniscono in un mazzo */
 .reveal .bub ellipse.bh { fill: var(--bg); stroke: none; opacity: 0.7; }
 .reveal .bub .bk { fill: var(--bc); }
 .reveal .bub .bs { fill: none; stroke: color-mix(in srgb, var(--bc) 60%, var(--muted)); stroke-width: 2; }
 .reveal .bkn { fill: var(--muted); }
-.reveal .bub text { font: 800 30px var(--r-main-font); fill: var(--bc); }
+.reveal .bub text { font: 800 28px var(--r-main-font); fill: var(--bc); }
 .reveal .bub.c1 { --bc: var(--accent-2); }
 .reveal .bub.c2 { --bc: var(--magenta); }
 .reveal .bub.c3 { --bc: var(--accent); }
@@ -1487,3 +1487,13 @@
 .reveal .bub.c5 { --bc: var(--meta); }
 .reveal .bub.c6 { --bc: var(--ok); }
 .reveal p.fn.ld-pfn { margin: 0.2em 90px 0 auto; width: 520px; text-align: right; }  /* «LLM»: la nota sulle percentuali di esempio sparisce con la tabella */
+.reveal .bub.llm { --bc: var(--accent-2); }  /* «Non solo LLM»: l'LLM al centro, il più grande, l'unico pieno, con un alone tratteggiato */
+.reveal .bub.llm ellipse { fill: var(--accent-2); }
+.reveal .bub.llm .halo { fill: none; stroke: var(--accent-2); stroke-width: 3; stroke-dasharray: 10 8; }  /* solo sopra: non tocca le funi */
+.reveal .bub.llm ellipse.bh { fill: var(--bg); opacity: 0.35; }
+.reveal .bub.llm text { fill: var(--bg); font-size: 46px; }
+.reveal .bub.c6 { --bc: var(--text); }
+.reveal .bub.c7 { --bc: color-mix(in srgb, var(--blue) 55%, var(--accent-2)); }
+/* «Non solo LLM»: il palloncino LLM con la fiamma è un'immagine generata con Gemini (img/palloncino-llm.jpg, eccezione chiesta dall'autore:
+   stile luminoso, non a linee, e la scritta «LLM» nell'immagine); il fondo bianco sparisce con mix-blend-mode */
+.reveal .bub .fl-img { mix-blend-mode: multiply; }
