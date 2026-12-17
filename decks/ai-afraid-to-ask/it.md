@@ -4188,7 +4188,7 @@ Note: Tre reazioni che si sentono, spesso dalla stessa persona. La prima immagin
 
 <p class="rm-q">Come lo immaginano in molti:</p>
 
-<div class="pipe wide">
+<div class="pipe wide tall">
   <div class="pipe-step">Scrivi<br><span class="key">un dato riservato</span></div>
   <div class="pipe-arrow">→</div>
   <div class="pipe-step belief">Entra subito<br>nei pesi</div>
@@ -4207,21 +4207,85 @@ Note: Il mito: ogni messaggio entrerebbe subito nel modello, che lo potrebbe rip
 ---
 
 <!-- .slide: class="real" -->
-## Tre strade
+## App, desktop e CLI
 
-<p class="rm-q">Dipende da dove scrivi, non dal modello.*</p>
+<p class="rm-q">Account personale: decidi tu. Aziendale: decide l'accordo con il fornitore.</p>
 
-<div class="cols stat3 duo">
-  <div class="st"><b>App</b><span>Claude Free, Pro, Max: scegli tu se usarle per addestrare; se no 30 giorni, se sì fino a 5 anni</span></div>
-  <div class="st on"><b>API e aziende</b><span>di norma non usate per addestrare; conservazione e regole da contratto</span></div>
-  <div class="st on"><b>In locale</b><span>il modello gira sul tuo computer, come le demo nel browser: il testo non esce</span></div>
+<div class="app4">
+  <div class="a4-ic"><span class="tg on"><i></i></span></div><div class="a4-l"><b>Interruttore acceso</b><span><code>/privacy-settings</code></span></div><div class="a4-ar">→</div><div class="a4-r">chat usate per <b>addestrare</b>, conservate fino a <b>5 anni</b></div>
+  <div class="a4-ic"><span class="tg"><i></i></span></div><div class="a4-l"><b>Interruttore spento</b><span>per chi non vuole</span></div><div class="a4-ar">→</div><div class="a4-r">niente addestramento, <b>30 giorni</b></div>
+  <div class="a4-ic hot"><svg viewBox="0 0 24 24" class="thumb" aria-hidden="true"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 7.9 6 8.4 6 9v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg><svg viewBox="0 0 24 24" class="thumb down" aria-hidden="true"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 7.9 6 8.4 6 9v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg></div><div class="a4-l hot"><b>Pollice su o giù</b><span>un clic sotto la risposta</span></div><div class="a4-ar hot">→</div><div class="a4-r hot">parte <b>la conversazione intera</b>, 5 anni; in ChatGPT addestra <b>anche a interruttore spento</b></div>
+  <div class="a4-ic"><span class="svy"><i>1 Male</i><i>2 Così così</i><i>3 Bene</i></span></div><div class="a4-l"><b>«Com'è andata?»</b><span>il sondaggio di Claude Code</span></div><div class="a4-ar">→</div><div class="a4-r">parte <b>solo il voto</b>; la conversazione solo se rispondi sì</div>
 </div>
 
-<p class="var-foot">Per dati riservati: un contratto aziendale o un modello in locale.</p>
+<p class="var-foot">Un clic sul pollice conta più dell'interruttore.</p>
 
-<p class="fn">* Condizioni di Anthropic per i consumatori, aggiornate ad agosto 2025; OpenAI non usa i dati dell'API per addestrare, di norma, dal 2023.</p>
+<p class="fn tip">💡 Anthropic, Privacy Center e documentazione di Claude Code; OpenAI, Help Center (2026). Piani Free, Pro, Max e Ultra di Claude; piani individuali di ChatGPT.</p>
 
-Note: Tre strade diverse. Le app per i consumatori: da agosto 2025 Anthropic chiede agli utenti di Claude Free, Pro e Max se le chat possono servire ad addestrare i modelli; chi dice sì le vede conservate fino a 5 anni, chi dice no resta a 30 giorni. L'API e i piani per le aziende hanno regole diverse: di norma i dati non servono ad addestrare, e conservazione e uso si fissano nel contratto (anche OpenAI, dal 2023, non addestra sui dati dell'API salvo consenso). La terza strada è il modello in locale: gira sul proprio computer o server, come le demo nel browser della domanda 1, e il testo non esce. Le condizioni cambiano: si rileggono, non si ricordano.
+Note: Prima strada: gli account personali, sul sito, nell'app desktop o in Claude Code (la CLI): le regole sono le stesse. Con un account aziendale (Team, Enterprise) l'interruttore non c'è: decide l'accordo tra l'azienda e il fornitore, ed è la strada dopo. Un interruttore decide se le chat servono ad addestrare i modelli futuri: in Claude si chiama «Aiuta a migliorare Claude» e si trova su claude.ai, nelle impostazioni sulla privacy, o con il comando /privacy-settings in Claude Code (piani Pro, Max e Ultra). Acceso: le chat possono addestrare i modelli e restano fino a 5 anni; spento: 30 giorni. Il feedback fa eccezione. In claude.ai il pollice su o giù salva l'intera conversazione per 5 anni, staccata dall'account, e Anthropic la può usare anche per addestrare. In ChatGPT l'help di OpenAI lo dice in modo esplicito: con il pollice l'intera conversazione può servire ad addestrare anche se si è spento «Improve the model for everyone» (nei piani individuali; non nei piani Business, Enterprise ed Edu). Il sondaggio di Claude Code («How is Claude doing this session?») invece registra solo il voto: la conversazione parte solo se alla domanda successiva si risponde sì, resta fino a 6 mesi e non serve ad addestrare.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Chiamate API
+
+<div class="apif">
+  <div class="af-box">
+    <div class="af-p"><b>il cliente</b><img src="img/user-2.jpg" alt="Il cliente"></div>
+    <div class="af-a"><span>i suoi dati →</span></div>
+    <div class="af-p me"><b>lo sviluppatore</b><img src="img/user-1.jpg" alt="Tu, lo sviluppatore"></div>
+  </div>
+  <div class="af-n"><code>client.messages.create(…)</code><span><b>il tuo programma</b>, i tuoi log</span></div>
+  <div class="af-a"><span>prompt →</span><span>← risposta</span></div>
+  <div class="af-n api"><b>API di Anthropic</b><span>il modello risponde</span></div>
+</div>
+
+<p class="af-who">Tre attori: il cliente (i dati sono suoi), lo sviluppatore (programma e log), il fornitore.</p>
+
+<div class="af3">
+  <div class="af-c"><b>Addestramento</b><span><b>no</b>, salvo consenso</span></div>
+  <div class="af-c"><b>Conservazione</b><span>input e output cancellati in <b>30 giorni</b></span></div>
+  <div class="af-c zdr"><b>Zero Data Retention</b><span><b>0 giorni</b>, su richiesta, se approvata</span></div>
+</div>
+
+<p class="var-foot">Per i dati di un cliente: chiamate API con la chiave della sua azienda.</p>
+
+<p class="fn tip">💡 Condizioni commerciali di Anthropic (Privacy Center, 2026). Su Bedrock, Vertex AI e Foundry valgono le regole del cloud che usi. Anche l'API di OpenAI non addestra, di norma.</p>
+
+Note: Seconda strada: le chiamate API. Qui non si usa un'app, né la CLI né il desktop: il proprio programma chiama il modello con una chiave API, e risposta e dati passano da lì. È la strada che conta per noi quando costruiamo un prodotto per un cliente, con la chiave della sua organizzazione. Per i prodotti commerciali Anthropic non usa input e output per addestrare, di norma (salvo programmi a cui il cliente aderisce, come il Development Partner Program di Claude Code); l'API cancella input e output entro 30 giorni. Per i dati più delicati c'è la Zero Data Retention: si chiede al team commerciale e va approvata; input e output non si conservano, restano solo i risultati dei controlli di sicurezza. Con Claude su Amazon Bedrock, Google Vertex AI o Microsoft Foundry valgono le regole di quel cloud. Anche OpenAI non usa i dati dell'API per addestrare, salvo consenso. In caso di violazione delle regole d'uso i dati possono restare più a lungo. Gli account aziendali (Team, Enterprise) sono nella pagina prima: lì decide il contratto, e il pollice lo spegne l'amministratore.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## In locale
+
+<div class="locf">
+  <div class="lc-pc"><span class="lc-lab">il tuo computer o server</span>
+    <div class="af-p me"><b>lo sviluppatore</b><img src="img/user-1.jpg" alt="Tu, lo sviluppatore"></div>
+    <div class="lc-ar">→</div>
+    <div class="lc-n"><b>il tuo programma</b><span>i dati restano qui</span></div>
+    <div class="lc-ar">⇄</div>
+    <div class="lc-n mdl"><b>modello open weight</b><span>Qwen, Llama, gpt-oss</span></div>
+  </div>
+  <div class="lc-x"><b>server di terzi</b><span>nessuna chiamata</span></div>
+</div>
+
+<div class="af3 four">
+  <div class="af-c zdr"><b>Dati</b><span><b>non escono</b>: nessun fornitore</span></div>
+  <div class="af-c"><b>Modelli</b><span><b>open weight</b>, più piccoli; Claude non c'è</span></div>
+  <div class="af-c cost"><b>Costi</b><span><b>hardware e GPU</b>, modelli meno efficienti, sviluppo più lento</span></div>
+  <div class="af-c cost"><b>Gestione</b><span><b>tua</b>; con un account del fornitore paghi meno e gestisce lui</span></div>
+</div>
+
+<p class="var-foot">Per i dati più delicati: il modello va dai dati, non i dati dal modello.</p>
+
+<p class="fn tip">💡 Ogni modello open weight ha la sua licenza: Qwen3 e gpt-oss sono Apache 2.0, Llama ha una licenza propria con limiti d'uso.</p>
+
+Note: Terza strada: il modello in locale. Si scarica un modello con i pesi pubblici (open weight: Qwen, Llama, Mistral, gpt-oss di OpenAI) e lo si fa girare sul proprio computer o sul server dell'azienda o del cliente, con strumenti come Ollama, LM Studio, llama.cpp o vLLM; le demo di questo deck fanno lo stesso nel browser. Il testo non va da nessuna parte: non c'è un fornitore che lo conserva, né condizioni da leggere. Il prezzo: i modelli che girano in locale sono più piccoli dei modelli di punta, e Claude non c'è, perché i suoi pesi non sono pubblici; e la responsabilità è tutta nostra: l'hardware (GPU e memoria), la sicurezza del server, gli aggiornamenti. Tutto questo è un costo: l'hardware si compra o si noleggia, i modelli piccoli sono meno efficienti e lo sviluppo è più lento (più prove, più lavoro per ottenere la stessa qualità). Con un account del fornitore, invece, si paga di meno e la gestione è sua. Anche qui restano i log del nostro programma. Ogni modello ha la sua licenza: Qwen3 e gpt-oss sono Apache 2.0, Llama ha una licenza propria con limiti d'uso.
 
 <!-- tags: all -->
 
@@ -4230,17 +4294,24 @@ Note: Tre strade diverse. Le app per i consumatori: da agosto 2025 Anthropic chi
 <!-- .slide: class="real" -->
 ## Cancellato non vuol dire sparito
 
-<p class="rm-q">Tre fatti del 2024 e del 2025.*</p>
+<p class="rm-q">Tre fatti del 2024 e del 2025.</p>
 
-<div class="cols stat3 duo">
-  <div class="st hit"><b>15 mln €</b><span>il Garante privacy multa OpenAI: dati degli utenti usati per addestrare senza una base giuridica adeguata</span></div>
-  <div class="st hit"><b>5 mesi</b><span>OpenAI obbligata da un tribunale a conservare anche le chat cancellate (causa del New York Times)</span></div>
-  <div class="st"><b>5 anni</b><span>la conservazione delle chat di Claude per chi accetta l'uso per l'addestramento</span></div>
-</div>
+<svg class="tl" viewBox="0 0 1020 360" role="img" aria-label="Linea del tempo: dicembre 2024 multa di 15 milioni di euro; maggio-settembre 2025, 5 mesi di chat cancellate conservate; da agosto 2025, 5 anni di conservazione delle chat di Claude">
+  <line class="tl-ax" x1="90" y1="230" x2="1005" y2="230"/><path class="tl-hd" d="M1005 224 L1017 230 L1005 236 Z"/>
+  <line class="tl-ax" x1="90" y1="350" x2="90" y2="40"/><path class="tl-hd" d="M84 40 L90 28 L96 40 Z"/>
+  <text class="tl-axl" x="100" y="34">costo (€)</text><text class="tl-axl end" x="1015" y="216">tempo</text>
+  <line class="tl-tk" x1="162" y1="230" x2="162" y2="238"/><text class="tl-y" x="162" y="256">2025</text><line class="tl-tk" x1="306" y1="230" x2="306" y2="238"/><text class="tl-y" x="306" y="256">2026</text><line class="tl-tk" x1="450" y1="230" x2="450" y2="238"/><text class="tl-y" x="450" y="256">2027</text><line class="tl-tk" x1="594" y1="230" x2="594" y2="238"/><text class="tl-y" x="594" y="256">2028</text><line class="tl-tk" x1="738" y1="230" x2="738" y2="238"/><text class="tl-y" x="738" y="256">2029</text><line class="tl-tk" x1="882" y1="230" x2="882" y2="238"/><text class="tl-y" x="882" y="256">2030</text>
+  <rect class="tl-fine" x="140" y="70" width="20" height="160"/>
+  <text class="tl-big hit" x="172" y="92">15 mln €</text><text class="tl-l" x="172" y="118">il Garante privacy multa OpenAI</text><text class="tl-l" x="172" y="142">dicembre 2024: dati usati per addestrare</text>
+  <path class="tl-span hit" d="M210 270 H256 L272 283 L256 296 H210 Z"/>
+  <text class="tl-l" x="282" y="291"><tspan class="tl-big hit sm">5 mesi</tspan><tspan dx="12">chat cancellate conservate (tribunale di New York)</tspan></text>
+  <path class="tl-span" d="M246 312 H946 L968 327 L946 342 H246 Z"/>
+  <text class="tl-in" x="262" y="334"><tspan class="b">5 anni</tspan> chat di Claude conservate, se accetti l'addestramento (da agosto 2025)</text>
+</svg>
 
 <p class="var-foot">Le regole le decidono contratti, autorità e tribunali, non il pulsante «elimina».</p>
 
-<p class="fn">* Garante per la protezione dei dati personali, dicembre 2024; tribunale federale di New York, da maggio a settembre 2025; Anthropic, agosto 2025.</p>
+<p class="fn tip">💡 Garante per la protezione dei dati personali, dicembre 2024; tribunale federale di New York, da maggio a settembre 2025; Anthropic, agosto 2025.</p>
 
 Note: Tre fatti. A dicembre 2024 il Garante italiano ha multato OpenAI per 15 milioni di euro: aveva usato i dati degli utenti per addestrare ChatGPT senza una base giuridica adeguata e senza informarli abbastanza; in più, sei mesi di campagna informativa. Da maggio 2025 un giudice di New York, nella causa del New York Times sul copyright, ha obbligato OpenAI a conservare anche le chat che gli utenti avevano cancellato; l'obbligo è finito a fine settembre 2025, tranne per alcuni account. E da agosto 2025 Anthropic conserva fino a 5 anni le chat di chi accetta che servano ad addestrare. Il pulsante «elimina» toglie la chat dalla vista: per quanto resta, decidono contratti, autorità e tribunali.
 
@@ -4251,19 +4322,15 @@ Note: Tre fatti. A dicembre 2024 il Garante italiano ha multato OpenAI per 15 mi
 <!-- .slide: class="real" -->
 ## E i dati degli altri?
 
-<p class="rm-q">I testi con cui si addestrano i modelli: due sentenze del 2025.*</p>
+<p class="rm-q">Addestrare su testi altrui è fair use? Tre giudici, tre risposte.</p>
 
-<div class="cols stat3 duo">
-  <div class="st hit"><b>1,5 mld $</b><span>Anthropic: accordo per i libri scaricati da biblioteche pirata</span></div>
-  <div class="st on"><b>fair use</b><span>per il giudice, addestrare su libri comprati (stessa causa)</span></div>
-  <div class="st on"><b>fair use</b><span>Meta vince contro gli autori: non hanno provato il danno al mercato</span></div>
-</div>
+<div class="ad roads"><div class="ad-card rd-app"><b>Sì</b><span><strong>Anthropic</strong>: addestrare su libri comprati è un uso <strong>trasformativo</strong>, lecito</span></div><div class="ad-card rd-api"><b>Dipende</b><span><strong>Meta</strong> vince, ma solo perché gli autori non hanno provato il <strong>danno al mercato</strong></span></div><div class="ad-card rd-loc"><b>No</b><span><strong>Ross</strong>: copiare le note di Westlaw per un prodotto <strong>concorrente</strong> non è fair use</span></div></div>
 
-<p class="var-foot">Conta come i dati sono stati presi, non solo che cosa ci si fa.</p>
+<p class="var-foot">Negli Stati Uniti si decide caso per caso; in Europa valgono altre regole.</p>
 
-<p class="fn">* Bartz contro Anthropic (accordo approvato nel 2026) e Kadrey contro Meta (giugno 2025), tribunali federali della California.</p>
+<p class="fn tip">💡 Bartz contro Anthropic e Kadrey contro Meta (giugno 2025, tribunali federali della California); Thomson Reuters contro Ross Intelligence (Delaware, febbraio 2025; confermata in appello, Terzo circuito, settembre 2026).</p>
 
-Note: L'altra metà della domanda: i dati di addestramento. Nel 2025 due giudici californiani. Nella causa Bartz contro Anthropic il giudice ha detto che addestrare su libri comprati e digitalizzati è fair use, ma scaricare copie da biblioteche pirata no: ne è nato un accordo da 1,5 miliardi di dollari, approvato nel 2026. Nella causa Kadrey contro Meta il giudice ha dato ragione a Meta, perché gli autori non avevano provato un danno al mercato dei loro libri, ma ha detto chiaramente che non vale come regola generale. In Europa il quadro è un altro (diritto d'autore e AI Act). Ne abbiamo parlato all'inizio, con «È un ladro di parole».
+Note: L'altra metà della domanda: i dati con cui si addestrano i modelli. Ne abbiamo parlato all'inizio, con «È un ladro di parole»; qui guardiamo solo il fair use, la regola americana che permette di usare opere protette senza permesso in certi casi. Tre giudici, tre risposte. Nella causa Bartz contro Anthropic il giudice Alsup ha detto che addestrare su libri comprati e digitalizzati è fair use, perché l'uso è trasformativo (le copie scaricate da biblioteche pirata sono un'altra questione, chiusa con l'accordo citato all'inizio). Nella causa Kadrey contro Meta il giudice Chhabria ha dato ragione a Meta, ma solo perché gli autori non avevano provato un danno al mercato dei loro libri, e ha scritto che in molti casi addestrare su opere protette senza permesso sarà illegale. Nella causa Thomson Reuters contro Ross Intelligence il giudice Bibas ha escluso il fair use: Ross aveva usato le note di Westlaw per addestrare un prodotto concorrente (non un modello generativo). A settembre 2026 la Corte d'appello del Terzo circuito ha confermato: è la prima corte d'appello a decidere sul fair use nell'addestramento di un'AI, ma precisa che non è una regola generale; a dicembre 2026 ha respinto la richiesta di riesame. In Europa il quadro è un altro: diritto d'autore, eccezione per il text and data mining con la possibilità di opporsi, AI Act.
 
 <!-- tags: all -->
 
@@ -4277,7 +4344,7 @@ Note: L'altra metà della domanda: i dati di addestramento. Nel 2025 due giudici
 <p class="answer">Dipende da dove scrivi: il resto lo decidono le condizioni.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>Non entrano nei pesi: si salvano, e possono addestrare modelli futuri.</span></div>
+  <div class="tk"><b>1</b><span>Il modello è statico, i dati non entrano nei pesi; se salvati, possono addestrare modelli futuri.</span></div>
   <div class="tk"><b>2</b><span>App, API e locale hanno regole diverse: si sceglie in base ai dati.</span></div>
   <div class="tk"><b>3</b><span>Cancellare non sempre basta: decidono contratti, autorità e tribunali.</span></div>
 </div>
@@ -4285,9 +4352,15 @@ Note: L'altra metà della domanda: i dati di addestramento. Nel 2025 due giudici
 <div class="deep">
   <span class="deep-tab">Approfondisci</span>
   <ul>
-    <li><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank">Anthropic · «Updates to our consumer terms» (2025)</a></li>
+    <li><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank">Anthropic · «Updates to Consumer Terms and Privacy Policy» (2025)</a></li>
+    <li><a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" target="_blank">Anthropic · «Is my data used for model training?», account personali</a></li>
+    <li><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" target="_blank">Anthropic · «Is my data used for model training?», prodotti commerciali e API</a></li>
+    <li><a href="https://code.claude.com/docs/en/data-usage" target="_blank">Claude Code · «Data usage»: addestramento, feedback, sondaggio</a></li>
+    <li><a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" target="_blank">OpenAI · «How your data is used to improve model performance»</a></li>
     <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432" target="_blank">Garante privacy · provvedimento su OpenAI (2024)</a></li>
+    <li><a href="https://openai.com/index/response-to-nyt-data-demands/" target="_blank">OpenAI · le chat conservate nella causa del New York Times (2025)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Bartz_v._Anthropic" target="_blank">Bartz contro Anthropic (2025)</a></li>
+    <li><a href="https://www2.ca3.uscourts.gov/opinarch/252153p.pdf" target="_blank">Terzo circuito · Thomson Reuters contro Ross (2026)</a></li>
   </ul>
 </div>
 
@@ -4297,11 +4370,17 @@ Note: La risposta da portare a casa: i dati non finiscono «nel modello» mentre
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## La parola alla giuria
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="qa-joke">
+<img src="img/giudice-robot.jpg" alt="Un robot giudice con parrucca e toga alza il martelletto davanti a un uomo che stringe una pila di fogli copiati">
+<svg class="qj-tail" viewBox="0 0 265 80" aria-hidden="true"><path d="M265 18 L4 24 L265 58"/></svg><div class="qj-said"><p>Ho una notizia buona e una cattiva.<br>La buona è che <b>non esistono opere originali</b>.<br>La cattiva è che <b>non sei stato nemmeno bravo a copiare</b>.<br><br>Quindi ti condanno!!!</p></div>
+</div>
+
+Note: Pagina «Q&A» dopo la risposta 12: domande del pubblico. La battuta rovescia le sentenze della pagina prima: lì gli umani giudicano le AI che copiano, qui un'AI, che ha imparato copiando tutto, dice che niente è originale e condanna l'umano perché ha copiato male.
 
 <!-- tags: all -->
 

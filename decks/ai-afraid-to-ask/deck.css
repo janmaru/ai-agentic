@@ -1512,7 +1512,7 @@
 .reveal .cc-row.en { background: var(--accent-2-soft); font-family: ui-monospace, monospace; color: var(--accent-2); font-weight: 700; }
 .reveal .ex-corner.cc span { background: var(--accent); }  /* «E Claude, in che lingua ragiona?» e «La memoria di questo deck»: la pagina è ottanio, la fascia prende il viola dei pallini della finestra (regola sulle fasce) */
 .reveal .cols.stat3.duo .st b { font-size: 1.5em; white-space: nowrap; }  /* «Indovinare conviene»: due numeri per riquadro, su una riga */
-.reveal .cols.stat3 .st.on { border-color: var(--accent-2); }  /* il riquadro del meccanismo, a fianco del dato di contesto («Più dati, meno pesi», «Tre strade») */
+.reveal .cols.stat3 .st.on { border-color: var(--accent-2); }  /* il riquadro del meccanismo, a fianco del dato di contesto («Più dati, meno pesi») */
 
 /* «Ogni messaggio, da capo»: le richieste una sotto l'altra, la cronologia che cresce; la domanda nuova ottanio piena, le risposte ottanio tenue */
 .reveal .mem3 { display: flex; flex-direction: column; gap: 0.55em; width: fit-content; margin: 0.7em auto 0.4em; font-size: 0.6em; }
@@ -1533,3 +1533,107 @@
 .reveal svg.emg .emg-l { fill: none; stroke: var(--accent-2); stroke-width: 6; stroke-linecap: round; }
 .reveal svg.emg .emg-l.step { stroke: var(--accent); }
 .reveal svg.emg .emg-ax { stroke: var(--muted); stroke-width: 2; }
+.reveal .pipe.wide.tall .pipe-step { padding: 1.1em 0.9em; }  /* «Dritto nel modello»: box di descrizione più alti (richiesta dell'autore) */
+/* «E i dati degli altri?» (domanda 12): le carte di «Da LLM ad Agente», una per risposta, tre colori della palette (nate per «Tre strade», tolta) */
+.reveal .ad.roads { gap: 1em; margin-top: 0.6em; }
+.reveal .ad-card.rd-app { border-color: var(--magenta); }
+.reveal .ad-card.rd-app b { background: var(--magenta); }
+.reveal .ad-card.rd-app span { background: color-mix(in srgb, var(--magenta) 12%, var(--bg)); }
+.reveal .ad-card.rd-api { border-color: var(--blue); }
+.reveal .ad-card.rd-api b { background: var(--blue); }
+.reveal .ad-card.rd-api span { background: color-mix(in srgb, var(--blue) 12%, var(--bg)); }
+.reveal .ad-card.rd-loc { border-color: var(--accent-2); }
+.reveal .ad-card.rd-loc b { background: var(--accent-2); }
+.reveal .ad-card.rd-loc span { background: var(--accent-2-soft); }
+
+/* «Le app»: quattro righe, icona → cosa fai → cosa succede ai dati; la riga del feedback cerchiata in rosso (il dettaglio da mostrare) */
+.reveal .app4 { display: grid; grid-template-columns: 150px 300px 40px 1fr; align-items: center; gap: 0.45em 0.6em; max-width: 1180px; margin: 0.5em auto 0.3em; font-size: 0.6em; text-align: left; }
+.reveal .app4 .a4-ic { display: flex; justify-content: center; align-items: center; gap: 0.3em; height: 100%; }
+.reveal .app4 .a4-l { display: flex; flex-direction: column; }
+.reveal .app4 .a4-l b { color: var(--text); }
+.reveal .app4 .a4-l span { color: var(--muted); font-size: 0.8em; }
+.reveal .app4 .a4-ar { color: var(--muted); font-weight: 700; font-size: 1.2em; text-align: center; }
+.reveal .app4 .a4-r { padding: 0.45em 0.8em; border-radius: 10px; border: 2px solid var(--muted); background: var(--bg); }
+.reveal .app4 .a4-r b { color: var(--accent-2); }
+.reveal .app4 .a4-r.hot { border: 3px solid var(--mark); }
+.reveal .app4 .a4-r.hot b { color: var(--mark); }
+.reveal .app4 .a4-ar.hot { color: var(--mark); }
+.reveal .app4 .tg { position: relative; display: inline-block; width: 64px; height: 34px; border-radius: 17px; background: var(--surface); border: 2px solid var(--muted); }
+.reveal .app4 .tg i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--muted); }
+.reveal .app4 .tg.on { background: var(--accent-2); border-color: var(--accent-2); }
+.reveal .app4 .tg.on i { left: auto; right: 3px; background: var(--bg); }
+.reveal .app4 svg.thumb { width: 38px; height: 38px; fill: var(--accent-2); }
+.reveal .app4 svg.thumb.down { transform: rotate(180deg); fill: var(--accent); }
+.reveal .app4 .svy { display: flex; flex-direction: column; gap: 2px; }
+.reveal .app4 .svy i { font-style: normal; font-size: 0.62em; padding: 0 0.5em; border-radius: 6px; border: 1.5px solid var(--muted); background: var(--bg); color: var(--text); white-space: nowrap; }
+.reveal .app4 .bdg { padding: 0.25em 0.6em; border-radius: 8px; border: 2px solid var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--bg)); color: var(--blue); font-weight: 700; font-size: 0.8em; white-space: nowrap; }  /* il badge blu, lo stesso blu della palette (`--blue`) */
+.reveal .app4 .bdg.zdr { border-color: var(--accent-2); background: var(--accent-2-soft); color: var(--accent-2); }
+
+/* «Chiamate API»: in alto il programma che chiama l'API (andata e ritorno), sotto tre riquadri su che cosa succede ai dati */
+.reveal .apif { display: flex; align-items: center; justify-content: center; gap: 1em; margin: 0.5em auto 0.2em; font-size: 0.62em; }
+.reveal .apif .af-n { display: flex; flex-direction: column; align-items: center; gap: 0.25em; padding: 0.6em 1.1em; border-radius: 12px; border: 3px solid var(--blue); background: color-mix(in srgb, var(--blue) 10%, var(--bg)); }
+.reveal .apif .af-n code { font-size: 0.95em; color: var(--blue); background: none; }
+.reveal .apif .af-n span { color: var(--muted); font-size: 0.85em; }
+.reveal .apif .af-n span b { color: var(--text); }
+.reveal .apif .af-n.api { border-color: var(--accent-2); background: var(--accent-2); }
+.reveal .apif .af-n.api b, .reveal .apif .af-n.api span { color: var(--bg); }
+.reveal .apif .af-a { display: flex; flex-direction: column; gap: 0.2em; color: var(--muted); font-weight: 700; font-size: 0.9em; text-align: center; }
+.reveal .af3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8em; max-width: 1100px; margin: 0.7em auto 0.3em; font-size: 0.62em; }
+.reveal .af3 .af-c { display: flex; flex-direction: column; gap: 0.3em; padding: 0.6em 0.9em; border-radius: 12px; border: 2px solid var(--muted); background: var(--bg); text-align: center; }
+.reveal .af3 .af-c > b { color: var(--muted); font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; }
+.reveal .af3 .af-c span b { color: var(--accent-2); }
+.reveal .af3 .af-c.zdr { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.reveal .apif .af-p { display: flex; flex-direction: column; align-items: center; gap: 0.1em; }
+.reveal .apif .af-p img { width: 64px; height: 80px; object-fit: cover; margin: 0; border: 2px solid var(--muted); border-radius: 10px; mix-blend-mode: multiply; }  /* i ritratti di «Anche a temperatura 0»: «tu» è sempre user-1, bordo ottanio */
+.reveal .apif .af-p.me img { border: 3px solid var(--accent-2); }
+.reveal .apif .af-p b { color: var(--text); font-size: 0.9em; }
+.reveal .apif .af-p span { color: var(--muted); font-size: 0.8em; }
+.reveal p.af-who { margin: 0.25em 0 0; font-size: 0.5em; color: var(--muted); }  /* «Chiamate API»: la nota piccola sui tre attori, sotto il flusso */
+.reveal .apif .af-box { display: flex; align-items: center; gap: 0.8em; padding: 0.5em 1em 0.7em; border: 2px solid var(--muted); border-radius: 14px; background: var(--bg); box-shadow: 6px 8px 0 color-mix(in srgb, var(--text) 18%, var(--bg)); transform: translate(-18px, -22px); }  /* «Chiamate API»: cliente e sviluppatore, gli attori in più, in un riquadro con ombra che esce in alto a sinistra (richiesta dell'autore) */
+
+/* «In locale»: il computer tratteggiato con dentro sviluppatore, programma e modello; fuori il server di terzi, barrato */
+.reveal .locf { display: flex; align-items: center; justify-content: center; gap: 1.2em; margin: 0.6em auto 0.2em; font-size: 0.62em; }
+.reveal .locf .lc-pc { position: relative; display: flex; align-items: center; gap: 0.8em; padding: 1.1em 1.2em 0.7em; border: 3px dashed var(--accent-2); border-radius: 16px; background: var(--accent-2-soft); }
+.reveal .locf .lc-lab { position: absolute; top: -0.75em; left: 1em; padding: 0 0.5em; background: var(--bg); color: var(--accent-2); font-weight: 700; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; }
+.reveal .locf .af-p { display: flex; flex-direction: column; align-items: center; gap: 0.1em; }
+.reveal .locf .af-p b { color: var(--text); font-size: 0.9em; }
+.reveal .locf .af-p img { width: 64px; height: 80px; object-fit: cover; margin: 0; border: 3px solid var(--accent-2); border-radius: 10px; mix-blend-mode: multiply; }
+.reveal .locf .lc-ar { color: var(--muted); font-weight: 700; font-size: 1.3em; }
+.reveal .locf .lc-n { display: flex; flex-direction: column; align-items: center; padding: 0.5em 0.9em; border-radius: 12px; border: 2px solid var(--muted); background: var(--bg); }
+.reveal .locf .lc-n b { color: var(--text); }
+.reveal .locf .lc-n span { color: var(--muted); font-size: 0.8em; }
+.reveal .locf .lc-n.mdl { border-color: var(--accent-2); background: var(--accent-2); }
+.reveal .locf .lc-n.mdl b, .reveal .locf .lc-n.mdl span { color: var(--bg); }
+.reveal .locf .lc-x { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0.5em 0.9em; border-radius: 12px; border: 2px dashed var(--muted); color: var(--muted); }
+.reveal .locf .lc-x b { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--mark); text-decoration-thickness: 3px; }
+.reveal .locf .lc-x span { font-size: 0.8em; color: var(--mark); font-weight: 700; }
+.reveal .af3.four { grid-template-columns: repeat(4, 1fr); max-width: 1180px; gap: 0.6em; }  /* «In locale»: quattro riquadri, con i costi */
+.reveal .af3 .af-c.cost { border-color: var(--meta); }
+.reveal .af3 .af-c.cost span b { color: var(--meta); }
+
+/* «Cancellato non vuol dire sparito» (domanda 12): linea del tempo con due assi; sopra l'asse del tempo i costi (la multa, barra verticale), sotto le durate (frecce orizzontali). Rosso (--mark) per multa e ordine del tribunale. */
+.reveal svg.tl { display: block; width: 100%; max-width: 1020px; margin: 0.2em auto 0; overflow: visible; }
+.reveal .tl-ax { stroke: var(--text); stroke-width: 2.5; }
+.reveal .tl-hd { fill: var(--text); }
+.reveal .tl-tk { stroke: var(--text); stroke-width: 2; }
+.reveal .tl-y { fill: var(--muted); font-size: 16px; text-anchor: middle; }
+.reveal .tl-axl { fill: var(--muted); font-size: 17px; font-style: italic; }
+.reveal .tl-axl.end { text-anchor: end; }
+.reveal .tl-fine { fill: var(--mark); }
+.reveal .tl-span { fill: var(--accent-2); }
+.reveal .tl-span.hit { fill: var(--mark); }
+.reveal .tl-big { fill: var(--text); font-size: 30px; font-weight: 800; }
+.reveal .tl-big.hit { fill: var(--mark); }
+.reveal .tl-big.sm { font-size: 24px; }
+.reveal .tl-l { fill: var(--text); font-size: 18px; }
+.reveal .tl-in { fill: var(--bg); font-size: 18px; }
+.reveal .tl-in .b { font-weight: 800; }
+
+/* «La parola alla giuria» (Q&A dopo la risposta 12): la vignetta a sinistra; la battuta a destra, nello spazio libero fino in fondo, in un fumetto rettangolare con gli angoli tondi, bianco con il bordo magenta della fascia Q&A, con la punta (`qj-tail`, bianca e bordata) che parte dalla testa del robot giudice; una frase per riga, allineate a sinistra, una riga vuota prima della condanna, senza virgolette; il grassetto in viola (`--accent`). */
+.reveal .qa-joke { position: relative; width: 1180px; height: 500px; margin: 0.2em auto 0; }
+.reveal .qa-joke img { position: absolute; left: 0; top: 10px; width: 640px; margin: 0; mix-blend-mode: multiply; }
+.reveal .qj-said { position: absolute; left: 660px; top: 0; width: 540px; height: 500px; box-sizing: border-box; display: flex; align-items: center; text-align: left; border: 3px solid var(--magenta); border-radius: 48px; padding: 0.6em 0.8em; background: var(--bg); }
+.reveal .qj-tail { position: absolute; left: 405px; top: 50px; width: 265px; height: 80px; z-index: 2; overflow: visible; }
+.reveal .qj-tail path { fill: var(--bg); stroke: var(--magenta); stroke-width: 3; stroke-linejoin: round; }
+.reveal .qj-said p { margin: 0; font-size: 1em; line-height: 1.25; }
+.reveal .qj-said p b { color: var(--accent); }

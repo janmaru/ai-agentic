@@ -4190,7 +4190,7 @@ Note: Three reactions you hear, often from the same person. The first imagines t
 
 <p class="rm-q">The way many people picture it:</p>
 
-<div class="pipe wide">
+<div class="pipe wide tall">
   <div class="pipe-step">You write<br><span class="key">confidential data</span></div>
   <div class="pipe-arrow">→</div>
   <div class="pipe-step belief">It goes straight<br>into the weights</div>
@@ -4209,21 +4209,85 @@ Note: The myth: every message would go straight into the model, which could repe
 ---
 
 <!-- .slide: class="real" -->
-## Three roads
+## App, desktop and CLI
 
-<p class="rm-q">It depends on where you write, not on the model.*</p>
+<p class="rm-q">Personal account: you decide. Company: the agreement with the provider.</p>
 
-<div class="cols stat3 duo">
-  <div class="st"><b>App</b><span>Claude Free, Pro, Max: you choose whether they are used for training; if not 30 days, if so up to 5 years</span></div>
-  <div class="st on"><b>API, business</b><span>normally not used for training; retention and rules set by contract</span></div>
-  <div class="st on"><b>Local</b><span>the model runs on your computer, like the demos in the browser: the text doesn't leave</span></div>
+<div class="app4">
+  <div class="a4-ic"><span class="tg on"><i></i></span></div><div class="a4-l"><b>Switch on</b><span><code>/privacy-settings</code></span></div><div class="a4-ar">→</div><div class="a4-r">chats used for <b>training</b>, kept up to <b>5 years</b></div>
+  <div class="a4-ic"><span class="tg"><i></i></span></div><div class="a4-l"><b>Switch off</b><span>if you opt out</span></div><div class="a4-ar">→</div><div class="a4-r">no training, <b>30 days</b></div>
+  <div class="a4-ic hot"><svg viewBox="0 0 24 24" class="thumb" aria-hidden="true"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 7.9 6 8.4 6 9v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg><svg viewBox="0 0 24 24" class="thumb down" aria-hidden="true"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 7.9 6 8.4 6 9v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg></div><div class="a4-l hot"><b>Thumbs up or down</b><span>one click under the answer</span></div><div class="a4-ar hot">→</div><div class="a4-r hot"><b>the whole conversation</b> is sent, 5 years; in ChatGPT it trains <b>even with the switch off</b></div>
+  <div class="a4-ic"><span class="svy"><i>1 Bad</i><i>2 Fine</i><i>3 Good</i></span></div><div class="a4-l"><b>“How is Claude doing?”</b><span>the Claude Code survey</span></div><div class="a4-ar">→</div><div class="a4-r"><b>only the rating</b> is sent; the chat only if you say yes</div>
 </div>
 
-<p class="var-foot">For confidential data: a business contract or a local model.</p>
+<p class="var-foot">One click on the thumb counts more than the switch.</p>
 
-<p class="fn">* Anthropic consumer terms, updated in August 2025; OpenAI does not use API data for training, by default, since 2023.</p>
+<p class="fn tip">💡 Anthropic, Privacy Center and Claude Code documentation; OpenAI, Help Center (2026). Claude Free, Pro, Max and Ultra plans; ChatGPT individual plans.</p>
 
-Note: Three different roads. Consumer apps: since August 2025 Anthropic asks Claude Free, Pro and Max users whether their chats can be used to train the models; those who say yes have them kept up to 5 years, those who say no stay at 30 days. The API and the business plans have different rules: normally the data are not used for training, and retention and use are set in the contract (OpenAI too, since 2023, does not train on API data without consent). The third road is the local model: it runs on your own computer or server, like the browser demos of question 1, and the text doesn't leave. Terms change: reread them, don't remember them.
+Note: First road: personal accounts, on the website, in the desktop app or in Claude Code (the CLI): the rules are the same. With a company account (Team, Enterprise) there is no switch: the agreement between the company and the provider decides, and that is the next road. A switch decides whether chats are used to train future models: in Claude it is called "Help improve Claude" and it is on claude.ai, in the privacy settings, or with the /privacy-settings command in Claude Code (Pro, Max and Ultra plans). On: chats can train the models and are kept up to 5 years; off: 30 days. Feedback is the exception. In claude.ai the thumbs up or down saves the whole conversation for 5 years, de-linked from the account, and Anthropic can also use it for training. In ChatGPT, OpenAI's help says it explicitly: with the thumb the whole conversation can be used for training even if "Improve the model for everyone" is off (on individual plans; not on Business, Enterprise and Edu plans). The Claude Code survey ("How is Claude doing this session?") instead records only the rating: the conversation is sent only if you answer yes to the next question, it is kept up to 6 months and it is not used for training.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## API calls
+
+<div class="apif">
+  <div class="af-box">
+    <div class="af-p"><b>the client</b><img src="img/user-2.jpg" alt="The client"></div>
+    <div class="af-a"><span>their data →</span></div>
+    <div class="af-p me"><b>the developer</b><img src="img/user-1.jpg" alt="You, the developer"></div>
+  </div>
+  <div class="af-n"><code>client.messages.create(…)</code><span><b>your program</b>, your logs</span></div>
+  <div class="af-a"><span>prompt →</span><span>← answer</span></div>
+  <div class="af-n api"><b>Anthropic API</b><span>the model answers</span></div>
+</div>
+
+<p class="af-who">Three actors: the client (the data is theirs), the developer (program and logs), the provider.</p>
+
+<div class="af3">
+  <div class="af-c"><b>Training</b><span><b>no</b>, unless you consent</span></div>
+  <div class="af-c"><b>Retention</b><span>inputs and outputs deleted in <b>30 days</b></span></div>
+  <div class="af-c zdr"><b>Zero Data Retention</b><span><b>0 days</b>, on request, if approved</span></div>
+</div>
+
+<p class="var-foot">For a client's data: API calls with their company's key.</p>
+
+<p class="fn tip">💡 Anthropic commercial terms (Privacy Center, 2026). On Bedrock, Vertex AI and Foundry the rules of the cloud you use apply. OpenAI's API doesn't train either, by default.</p>
+
+Note: Second road: API calls. Here no app is used, neither the CLI nor the desktop: your own program calls the model with an API key, and answers and data go through it. It is the road that matters to us when we build a product for a client, with their organisation's key. For commercial products Anthropic does not use inputs and outputs for training, by default (except programmes the customer joins, such as Claude Code's Development Partner Program); the API deletes inputs and outputs within 30 days. For the most sensitive data there is Zero Data Retention: you ask the sales team and it must be approved; inputs and outputs are not kept, only the results of the safety checks remain. With Claude on Amazon Bedrock, Google Vertex AI or Microsoft Foundry the rules of that cloud apply. OpenAI doesn't use API data for training either, unless you consent. In case of usage policy violations data can be kept longer. Company accounts (Team, Enterprise) are on the previous page: there the contract decides, and the admin switches the thumb off.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Local
+
+<div class="locf">
+  <div class="lc-pc"><span class="lc-lab">your computer or server</span>
+    <div class="af-p me"><b>the developer</b><img src="img/user-1.jpg" alt="You, the developer"></div>
+    <div class="lc-ar">→</div>
+    <div class="lc-n"><b>your program</b><span>the data stays here</span></div>
+    <div class="lc-ar">⇄</div>
+    <div class="lc-n mdl"><b>open-weight model</b><span>Qwen, Llama, gpt-oss</span></div>
+  </div>
+  <div class="lc-x"><b>third-party server</b><span>no calls</span></div>
+</div>
+
+<div class="af3 four">
+  <div class="af-c zdr"><b>Data</b><span><b>doesn't leave</b>: no provider</span></div>
+  <div class="af-c"><b>Models</b><span><b>open weight</b>, smaller; no Claude</span></div>
+  <div class="af-c cost"><b>Costs</b><span><b>hardware and GPUs</b>, less efficient models, slower development</span></div>
+  <div class="af-c cost"><b>Management</b><span><b>yours</b>; with a provider account you pay less and they manage it</span></div>
+</div>
+
+<p class="var-foot">For the most sensitive data: the model goes to the data, not the data to the model.</p>
+
+<p class="fn tip">💡 Every open-weight model has its own licence: Qwen3 and gpt-oss are Apache 2.0, Llama has its own licence with usage limits.</p>
+
+Note: Third road: the local model. You download a model with public weights (open weight: Qwen, Llama, Mistral, OpenAI's gpt-oss) and run it on your own computer or on the company's or the client's server, with tools such as Ollama, LM Studio, llama.cpp or vLLM; the demos in this deck do the same in the browser. The text goes nowhere: there is no provider that keeps it, nor terms to read. The price: models that run locally are smaller than the flagship models, and Claude isn't there, because its weights are not public; and the responsibility is all ours: the hardware (GPUs and memory), the security of the server, the updates. All this is a cost: the hardware is bought or rented, small models are less efficient and development is slower (more trials, more work to get the same quality). With a provider account, instead, you pay less and the provider manages it. Here too the logs of our program remain. Every model has its own licence: Qwen3 and gpt-oss are Apache 2.0, Llama has its own licence with usage limits.
 
 <!-- tags: all -->
 
@@ -4232,17 +4296,24 @@ Note: Three different roads. Consumer apps: since August 2025 Anthropic asks Cla
 <!-- .slide: class="real" -->
 ## Deleted doesn't mean gone
 
-<p class="rm-q">Three facts from 2024 and 2025.*</p>
+<p class="rm-q">Three facts from 2024 and 2025.</p>
 
-<div class="cols stat3 duo">
-  <div class="st hit"><b>€15 m</b><span>the Italian privacy authority fines OpenAI: users' data used for training without an adequate legal basis</span></div>
-  <div class="st hit"><b>5 months</b><span>OpenAI ordered by a court to keep even deleted chats (New York Times lawsuit)</span></div>
-  <div class="st"><b>5 years</b><span>retention of Claude chats for those who accept their use for training</span></div>
-</div>
+<svg class="tl" viewBox="0 0 1020 360" role="img" aria-label="Timeline: December 2024 fine of 15 million euros; May to September 2025, 5 months of deleted chats kept; from August 2025, 5 years of retention of Claude chats">
+  <line class="tl-ax" x1="90" y1="230" x2="1005" y2="230"/><path class="tl-hd" d="M1005 224 L1017 230 L1005 236 Z"/>
+  <line class="tl-ax" x1="90" y1="350" x2="90" y2="40"/><path class="tl-hd" d="M84 40 L90 28 L96 40 Z"/>
+  <text class="tl-axl" x="100" y="34">cost (€)</text><text class="tl-axl end" x="1015" y="216">time</text>
+  <line class="tl-tk" x1="162" y1="230" x2="162" y2="238"/><text class="tl-y" x="162" y="256">2025</text><line class="tl-tk" x1="306" y1="230" x2="306" y2="238"/><text class="tl-y" x="306" y="256">2026</text><line class="tl-tk" x1="450" y1="230" x2="450" y2="238"/><text class="tl-y" x="450" y="256">2027</text><line class="tl-tk" x1="594" y1="230" x2="594" y2="238"/><text class="tl-y" x="594" y="256">2028</text><line class="tl-tk" x1="738" y1="230" x2="738" y2="238"/><text class="tl-y" x="738" y="256">2029</text><line class="tl-tk" x1="882" y1="230" x2="882" y2="238"/><text class="tl-y" x="882" y="256">2030</text>
+  <rect class="tl-fine" x="140" y="70" width="20" height="160"/>
+  <text class="tl-big hit" x="172" y="92">€15 m</text><text class="tl-l" x="172" y="118">Italian privacy authority fines OpenAI</text><text class="tl-l" x="172" y="142">December 2024: data used for training</text>
+  <path class="tl-span hit" d="M210 270 H256 L272 283 L256 296 H210 Z"/>
+  <text class="tl-l" x="282" y="291"><tspan class="tl-big hit sm">5 months</tspan><tspan dx="12">deleted chats kept (New York court)</tspan></text>
+  <path class="tl-span" d="M246 312 H946 L968 327 L946 342 H246 Z"/>
+  <text class="tl-in" x="262" y="334"><tspan class="b">5 years</tspan> Claude chats kept, for those who accept training (from August 2025)</text>
+</svg>
 
 <p class="var-foot">The rules are set by contracts, authorities and courts, not by the “delete” button.</p>
 
-<p class="fn">* Italian Data Protection Authority, December 2024; federal court in New York, May to September 2025; Anthropic, August 2025.</p>
+<p class="fn tip">💡 Italian Data Protection Authority, December 2024; federal court in New York, May to September 2025; Anthropic, August 2025.</p>
 
 Note: Three facts. In December 2024 the Italian Data Protection Authority fined OpenAI 15 million euros: it had used users' data to train ChatGPT without an adequate legal basis and without informing them enough; plus six months of information campaign. From May 2025 a New York judge, in the New York Times copyright lawsuit, ordered OpenAI to keep even the chats users had deleted; the obligation ended at the end of September 2025, except for some accounts. And since August 2025 Anthropic keeps for up to 5 years the chats of those who accept that they are used for training. The "delete" button removes the chat from view: how long it stays is decided by contracts, authorities and courts.
 
@@ -4253,19 +4324,15 @@ Note: Three facts. In December 2024 the Italian Data Protection Authority fined 
 <!-- .slide: class="real" -->
 ## And other people's data?
 
-<p class="rm-q">The texts models are trained on: two 2025 rulings.*</p>
+<p class="rm-q">Is training on other people's texts fair use? Three judges, three answers.</p>
 
-<div class="cols stat3 duo">
-  <div class="st hit"><b>$1.5 bn</b><span>Anthropic: settlement for books downloaded from pirate libraries</span></div>
-  <div class="st on"><b>fair use</b><span>for the judge, training on purchased books (same case)</span></div>
-  <div class="st on"><b>fair use</b><span>Meta wins against the authors: they did not prove market harm</span></div>
-</div>
+<div class="ad roads"><div class="ad-card rd-app"><b>Yes</b><span><strong>Anthropic</strong>: training on purchased books is a <strong>transformative</strong>, lawful use</span></div><div class="ad-card rd-api"><b>It depends</b><span><strong>Meta</strong> wins, but only because the authors did not prove <strong>market harm</strong></span></div><div class="ad-card rd-loc"><b>No</b><span><strong>Ross</strong>: copying Westlaw's headnotes for a <strong>competing</strong> product is not fair use</span></div></div>
 
-<p class="var-foot">How the data was obtained counts, not just what is done with it.</p>
+<p class="var-foot">In the United States it is decided case by case; in Europe other rules apply.</p>
 
-<p class="fn">* Bartz v. Anthropic (settlement approved in 2026) and Kadrey v. Meta (June 2025), federal courts in California.</p>
+<p class="fn tip">💡 Bartz v. Anthropic and Kadrey v. Meta (June 2025, federal courts in California); Thomson Reuters v. Ross Intelligence (Delaware, February 2025; upheld on appeal, Third Circuit, September 2026).</p>
 
-Note: The other half of the question: training data. In 2025 two Californian judges. In Bartz v. Anthropic the judge said that training on books bought and digitised is fair use, but downloading copies from pirate libraries is not: it led to a 1.5-billion-dollar settlement, approved in 2026. In Kadrey v. Meta the judge sided with Meta, because the authors had not proved harm to the market for their books, but said clearly that it is not a general rule. In Europe the framework is different (copyright and the AI Act). We talked about it at the start, with "It's a word thief".
+Note: The other half of the question: the data models are trained on. We talked about it at the start, with "It's a word thief"; here we look only at fair use, the American rule that allows protected works to be used without permission in some cases. Three judges, three answers. In Bartz v. Anthropic Judge Alsup said that training on books bought and digitised is fair use, because the use is transformative (the copies downloaded from pirate libraries are another matter, closed with the settlement mentioned at the start). In Kadrey v. Meta Judge Chhabria sided with Meta, but only because the authors had not proved harm to the market for their books, and wrote that in many cases training on protected works without permission will be illegal. In Thomson Reuters v. Ross Intelligence Judge Bibas ruled out fair use: Ross had used Westlaw's headnotes to train a competing product (not a generative model). In September 2026 the Third Circuit Court of Appeals upheld it: it is the first appeals court to rule on fair use in AI training, but it says this is not a general rule; in December 2026 it denied rehearing. In Europe the framework is different: copyright, the text and data mining exception with the right to opt out, the AI Act.
 
 <!-- tags: all -->
 
@@ -4279,7 +4346,7 @@ Note: The other half of the question: training data. In 2025 two Californian jud
 <p class="answer">It depends on where you write: the terms decide the rest.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>It doesn't enter the weights: it is saved, and may train future models.</span></div>
+  <div class="tk"><b>1</b><span>The model is static: the data don't enter the weights; if saved, they can train future models.</span></div>
   <div class="tk"><b>2</b><span>App, API and local have different rules: choose according to the data.</span></div>
   <div class="tk"><b>3</b><span>Deleting isn't always enough: contracts, authorities and courts decide.</span></div>
 </div>
@@ -4287,9 +4354,15 @@ Note: The other half of the question: training data. In 2025 two Californian jud
 <div class="deep">
   <span class="deep-tab">Go deeper</span>
   <ul>
-    <li><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank">Anthropic · “Updates to our consumer terms” (2025)</a></li>
+    <li><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank">Anthropic · “Updates to Consumer Terms and Privacy Policy” (2025)</a></li>
+    <li><a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" target="_blank">Anthropic · “Is my data used for model training?”, personal accounts</a></li>
+    <li><a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" target="_blank">Anthropic · “Is my data used for model training?”, commercial products and API</a></li>
+    <li><a href="https://code.claude.com/docs/en/data-usage" target="_blank">Claude Code · “Data usage”: training, feedback, survey</a></li>
+    <li><a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" target="_blank">OpenAI · “How your data is used to improve model performance”</a></li>
     <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432" target="_blank">Italian Data Protection Authority · decision on OpenAI (2024)</a></li>
+    <li><a href="https://openai.com/index/response-to-nyt-data-demands/" target="_blank">OpenAI · chats kept in the New York Times lawsuit (2025)</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Bartz_v._Anthropic" target="_blank">Bartz v. Anthropic (2025)</a></li>
+    <li><a href="https://www2.ca3.uscourts.gov/opinarch/252153p.pdf" target="_blank">Third Circuit · Thomson Reuters v. Ross (2026)</a></li>
   </ul>
 </div>
 
@@ -4299,11 +4372,17 @@ Note: The answer to take home: the data do not end up "in the model" while we us
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Over to the jury
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: "Q&A" page after the answer: questions from the audience. Title and image to be completed.
+<div class="qa-joke">
+<img src="img/giudice-robot.jpg" alt="A robot judge in wig and robe raises the gavel at a man clutching a pile of copied papers">
+<svg class="qj-tail" viewBox="0 0 265 80" aria-hidden="true"><path d="M265 18 L4 24 L265 58"/></svg><div class="qj-said"><p>I have good news and bad news.<br>The good news: <b>there are no original works</b>.<br>The bad news: <b>you weren't even good at copying</b>.<br><br>So I sentence you!!!</p></div>
+</div>
+
+Note: "Q&A" page after answer 12: questions from the audience. The joke turns the rulings of the previous page upside down: there humans judge the AIs that copy, here an AI, which learned by copying everything, says nothing is original and sentences the human for copying badly.
 
 <!-- tags: all -->
 
