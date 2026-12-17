@@ -68,5 +68,41 @@ window.PageNum = {
     deck.on('slidechanged', updateFlags);
     deck.on('ready', update);
     deck.on('slidechanged', update);
+
+    // Maniglia della barra di avanzamento (richiesta dell'autore, 17/12/2026): un pallino alla fine della parte piena
+    // che si prende e si trascina avanti e indietro; mentre si trascina la slide cambia, al rilascio resta lì.
+    // reveal.js da solo accetta solo il clic sulla barra.
+    const knob = document.createElement('div');
+    knob.className = 'progress-knob';
+    knob.setAttribute('role', 'slider');
+    knob.setAttribute('aria-label', (window.DECK_LANG || 'it') === 'en' ? 'Progress' : 'Avanzamento');
+    const placeKnob = () => { knob.style.left = `${deck.getProgress() * 100}%`; };
+    deck.on('ready', () => {
+      const bar = document.querySelector('.reveal .progress');
+      if (!bar) return;
+      bar.append(knob);
+      placeKnob();
+      const total = () => deck.getHorizontalSlides().length;
+      const goTo = (e) => {
+        const r = bar.getBoundingClientRect();
+        const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        const i = Math.round(f * (total() - 1));
+        if (i !== deck.getIndices().h) deck.slide(i);
+      };
+      let dragging = false;
+      knob.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        knob.setPointerCapture(e.pointerId);
+        knob.classList.add('drag');
+        e.preventDefault();
+        e.stopPropagation();
+      });
+      knob.addEventListener('pointermove', (e) => { if (dragging) goTo(e); });
+      const stop = () => { dragging = false; knob.classList.remove('drag'); placeKnob(); };
+      knob.addEventListener('pointerup', stop);
+      knob.addEventListener('pointercancel', stop);
+      knob.addEventListener('click', (e) => e.stopPropagation());
+    });
+    deck.on('slidechanged', placeKnob);
   },
 };

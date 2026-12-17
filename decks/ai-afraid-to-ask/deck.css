@@ -1683,7 +1683,7 @@
 .reveal .np-lead b { display: block; font-size: 0.8em; line-height: 1.2; margin: 0.1em 0; }
 .reveal .np-orig { display: block; font-size: 0.5em; font-style: italic; color: var(--muted); }
 .reveal .np-list { display: grid; gap: 0.35em; align-content: start; }
-.reveal .np-it { display: grid; grid-template-columns: 74px 1fr; gap: 0.5em; align-items: center; padding-bottom: 0.3em; border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, var(--bg)); }
+.reveal .np-it { display: grid; grid-template-columns: auto 1fr; gap: 0.5em; align-items: center; padding-bottom: 0.3em; border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, var(--bg)); }
 .reveal .np-it:last-child { border-bottom: 0; }
 .reveal .np-th { height: 50px; border-radius: 8px; display: grid; place-items: center; font-size: 0.8em; background: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
 .reveal .np-it b { display: block; font-size: 0.55em; line-height: 1.25; font-weight: 500; margin-bottom: 0.15em; }
@@ -1742,3 +1742,168 @@
 .reveal .brodo .card.solo.tok-cmp.big.c9.polite { padding-left: 1em; padding-right: 1em; }
 .reveal .brodo .card.solo.tok-cmp.big.c9.polite .tok-who { width: 4.1em; }
 .reveal .brodo .card.solo.tok-cmp.big.c9.polite .tok-pair .tok-chips span { padding-left: 0.2em; padding-right: 0.2em; }
+/* «Per favore, domande!» (Q&A dopo la risposta 11): stessa impaginazione del giudice, la punta del fumetto parte dalla testa del nerd sul palco */
+.reveal .qa-joke.nerd .qj-tail { left: 310px; top: 225px; width: 360px; height: 90px; }
+.reveal .qa-joke.nerd .qj-said { top: 70px; height: 430px; }
+.reveal .qa-joke.nerd .qj-said p { font-size: 0.9em; }
+.reveal .pf { color: var(--magenta); }  /* «per favore» e «grazie» in magenta, come i token gentili */
+.reveal h2 .lt { font-weight: 500; }  /* il peso più leggero di Outfit caricato in theme.css */
+.reveal .qa-joke.nerd .qj-said p { font-size: 1.1em; line-height: 1.3; }
+.reveal .qa-joke.nerd .qj-said p .pf, .reveal .qa-joke.nerd .qj-said p .pf b { color: var(--magenta); }
+/* «Il più plausibile, non il vero»: la mappa della Sardegna a sinistra, le percentuali a destra (img/sardegna.jpg, generata dall'autore) con una freccia rossa e l'etichetta su Baradili */
+.reveal .sard { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1em; align-items: stretch; max-width: 1180px; margin: 0 auto; }
+.reveal .sard .nwp.one { margin: 0; max-width: none; }
+.reveal .sard-map { order: -1; position: relative; height: auto; align-self: stretch; aspect-ratio: 554 / 1021; justify-self: end; }  /* alta quanto il riquadro delle percentuali */
+.reveal .sard-map img, .reveal .sard-map svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: visible; }
+.reveal .sard-map img { object-fit: contain; mix-blend-mode: multiply; }
+.reveal .sard-ar { fill: none; stroke: var(--mark); stroke-width: 9; stroke-linecap: round; }
+.reveal .sard-ah { fill: var(--mark); }
+.reveal .sard-l { fill: var(--mark); font-size: 62px; font-weight: 800; }
+/* «Allucinazioni»: la citazione di Anthropic in un riquadro ottanio, grande */
+.reveal .hq { max-width: 980px; margin: 0.4em auto 0.5em; padding: 0.6em 1em; border-left: 10px solid var(--accent-2); border-radius: 6px 16px 16px 6px; background: var(--tint-mech); text-align: left; }
+.reveal .hq b { display: block; font-size: 1em; line-height: 1.3; }
+.reveal .hq span { display: block; margin-top: 0.3em; font-size: 0.55em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-2); }
+/* «Allucinazioni»: la citazione e la frase a sinistra, le giraffe psichedeliche a destra (img/giraffe.jpg, generata dall'autore: stile e colori fuori dalla regola delle immagini, apposta) */
+.reveal .hal { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1em; align-items: center; max-width: 1180px; margin: 0 auto; }
+.reveal .hal .hq { margin: 0 0 0.5em; }
+.reveal .hal .var-foot { text-align: left; }
+.reveal .hal-fig { margin: 0; justify-self: center; text-align: center; }
+.reveal .hal-fig figcaption { margin-top: 0.4em; font-size: 0.55em; font-style: italic; color: var(--muted); max-width: 300px; margin-left: auto; margin-right: auto; }
+.reveal .hal-img { width: auto; height: 340px; display: block; margin: 0 auto; border-radius: 14px; box-shadow: 0 8px 20px color-mix(in srgb, var(--text) 25%, transparent); }
+/* «Allucinazione o confabulazione?»: i due termini affiancati, quello sbagliato viola (ciò che si crede), quello di Hinton ottanio; sotto la citazione (hq) */
+.reveal .hn2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; max-width: 980px; margin: 0.3em auto 0.5em; }
+.reveal .hn { padding: 0.5em 0.8em; border-radius: 14px; border: 3px solid; text-align: left; }
+.reveal .hn b { display: block; font-size: 0.95em; }
+.reveal .hn span { display: block; font-size: 0.6em; line-height: 1.3; margin-top: 0.15em; }
+.reveal .hn.x { border-color: var(--accent); background: var(--tint-myth); } .reveal .hn.x b { color: var(--accent); }
+.reveal .hn.ok { border-color: var(--accent-2); background: var(--tint-mech); } .reveal .hn.ok b { color: var(--accent-2); }
+/* «Come si riconosce»: i quattro tratti della confabulazione, uno sotto l'altro, e a destra la vignetta del testimone (img/testimone.jpg, generata dall'autore) */
+.reveal .cfw { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1em; align-items: center; max-width: 1100px; margin: 0 auto; }
+.reveal .cf-img { height: 450px; width: auto; justify-self: center; margin: 0; mix-blend-mode: multiply; }
+.reveal .cf4 { display: grid; gap: 0.35em; margin: 0; }
+.reveal .cf { padding: 0.3em 0.7em; border-left: 8px solid var(--accent-2); border-radius: 6px 14px 14px 6px; background: var(--tint-mech); text-align: left; }
+.reveal .cf b { display: block; font-size: 0.8em; line-height: 1.15; color: var(--accent-2); }
+.reveal .cf span { display: block; font-size: 0.62em; line-height: 1.3; }
+/* «In tribunale»: lo stesso foglio di giornale strappato della pagina di Musk; i numeri nelle miniature (np-th) */
+.reveal .np .np-th { font-weight: 800; font-size: 0.6em; white-space: nowrap; padding: 0 0.3em; width: auto; min-width: 74px; color: var(--mark); background: color-mix(in srgb, var(--mark) 12%, var(--bg)); }
+/* Q&A dopo la risposta 8: la vignetta del test di memoria, le battute in alto collegate alle teste con una linea (senza fumetti), sotto la domanda del medico e la risposta del vecchietto in magenta */
+.reveal .memo { max-width: 1000px; margin: 0 auto; }
+.reveal .memo-pic { position: relative; width: 600px; aspect-ratio: 1152 / 1094; margin: 0 auto; }
+.reveal .memo-pic img { position: absolute; left: 0; bottom: 0; width: 100%; margin: 0; mix-blend-mode: multiply; }
+.reveal .memo-sv { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.reveal .mm-l { stroke: var(--text); stroke-width: 3; }
+.reveal .mm-t { fill: var(--text); font-size: 52px; font-weight: 700; text-anchor: middle; }
+.reveal .mm-t.doc { fill: var(--accent-2); font-size: 78px; font-weight: 800; }
+.reveal .mm-t.a1 { fill: var(--blue); } .reveal .mm-t.a2 { fill: var(--meta); } .reveal .mm-t.a3 { fill: var(--magenta); }
+.reveal .memo-dl { width: 600px; margin: 0.2em auto 0; text-align: left; font-size: 0.72em; line-height: 1.35; color: var(--accent-2); }
+.reveal .memo-dl i { font-style: normal; font-weight: 700; }
+.reveal .memo-dl b { font-weight: 800; }
+.reveal .memo-dl .pl { color: var(--magenta); }  /* la risposta del vecchietto nello stesso colore del suo «Nove!» */
+/* «La memoria di questo deck»: a sinistra un ramo vero della cartella memory/ (stile .ft di «La cartella .claude»), a destra un file vero con l'intestazione */
+.reveal .mem2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; align-items: center; max-width: 1180px; margin: 0.2em auto 0.4em; }
+.reveal .ft.memft { margin: 0; font-size: 0.48em; column-gap: 1em; }
+.reveal .cc-win.memfile { margin: 0; max-width: none; font-size: 0.5em; }
+.reveal .cc-win.memfile .live-cmd { white-space: nowrap; }
+.reveal .mf-body { padding: 0.6em 0.9em; font-family: ui-monospace, monospace; white-space: pre; line-height: 1.45; color: var(--text); }
+.reveal .mf-y { color: var(--muted); } .reveal .mf-k { color: var(--accent-2); font-weight: 700; } .reveal .mf-body b { color: var(--accent); }
+/* «La memoria è un testo»: un esempio concreto in tre riquadri; la nota (ottanio) nasce in un archivio dell'app e il giorno dopo l'app la mette in testa alla chat nuova */
+.reveal .mn3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1.2fr; gap: 0.4em; align-items: stretch; max-width: 1180px; margin: 0.3em auto 0.4em; }
+.reveal .mn { display: flex; flex-direction: column; gap: 0.3em; padding: 0.45em 0.6em; border: 2px solid var(--muted); border-radius: 14px; background: var(--bg); text-align: left; }
+.reveal .mn.note { border: 3px solid var(--accent-2); background: var(--tint-mech); justify-content: center; }
+.reveal .mn-h { font-size: 0.5em; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); line-height: 1.25; }
+.reveal .mn.note .mn-h { color: var(--accent-2); }
+.reveal .mn p { margin: 0; font-size: 0.6em; line-height: 1.3; padding: 0.25em 0.5em; border-radius: 10px; }
+.reveal .mn-u { align-self: flex-end; background: var(--tint-neutral); border: 1px solid color-mix(in srgb, var(--muted) 40%, var(--bg)); }
+.reveal .mn-a { align-self: flex-start; background: var(--accent-2-soft); }
+.reveal .mn-n { border: 2px dashed var(--accent-2); color: var(--accent-2); font-weight: 700; }
+.reveal .mn-n.sm { font-size: 0.5em; }
+.reveal .mn-ar { align-self: center; font-size: 1.2em; color: var(--muted); }
+/* le due chat come WhatsApp (barra verde con avatar e nome, fondo caldo, fumetti con coda, ora e doppia spunta); la nota dell'app al centro resta ottanio; nella chat nuova la nota compare come messaggio di sistema */
+.reveal .wa { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--muted) 35%, var(--bg)); box-shadow: 0 6px 16px color-mix(in srgb, var(--text) 14%, transparent); text-align: left; }
+.reveal .wa-top { display: flex; align-items: center; gap: 0.4em; padding: 0.3em 0.6em; background: var(--ok); color: var(--bg); font-size: 0.5em; }
+.reveal .wa-top b { font-size: 1.15em; } .reveal .wa-top span { margin-left: auto; opacity: 0.85; }
+.reveal .wa-av { width: 1.6em; height: 1.6em; border-radius: 50%; background: color-mix(in srgb, var(--bg) 75%, var(--ok)); }
+.reveal .wa-body { flex: 1; display: flex; flex-direction: column; gap: 0.35em; padding: 0.5em 0.55em; background: color-mix(in srgb, var(--meta) 9%, var(--bg)); }
+.reveal .wa-body p { position: relative; margin: 0; max-width: 88%; padding: 0.3em 0.55em 0.2em; border-radius: 10px; font-size: 0.58em; line-height: 1.3; box-shadow: 0 1px 1px color-mix(in srgb, var(--text) 15%, transparent); }
+.reveal .wa-body small { display: block; text-align: right; font-size: 0.7em; color: var(--muted); margin-top: 0.1em; }
+.reveal .wa-me { align-self: flex-end; background: color-mix(in srgb, var(--ok) 22%, var(--bg)); border-top-right-radius: 2px; }
+.reveal .wa-it { align-self: flex-start; background: var(--bg); border-top-left-radius: 2px; }
+.reveal .wa-sys { align-self: center; max-width: 95% !important; background: var(--tint-mech) !important; border: 2px dashed var(--accent-2); color: var(--accent-2); font-weight: 700; text-align: center; }
+.reveal .wa-sys small { text-align: center !important; font-weight: 500; }
+/* le chat alte come lo schermo di un telefono (richiesta dell'autore) */
+.reveal .mn3 { height: 390px; grid-template-columns: 1fr auto 0.95fr auto 1.1fr; }
+.reveal .wa-body { justify-content: flex-start; gap: 0.5em; padding-top: 0.7em; }
+.reveal .wa-body p { font-size: 0.66em; }
+.reveal .wa-top { font-size: 0.55em; padding: 0.45em 0.6em; }
+.reveal .wa-body { gap: 0.4em; padding-top: 0.55em; padding-bottom: 0.55em; }
+.reveal .wa-body p.wa-sys { font-size: 0.56em; }
+/* «Ogni messaggio, da capo»: un trenino di legno per ogni richiesta; un vagone per messaggio, in ordine (domanda ambra, risposta ottanio, il nuovo in magenta), agganciati fra loro, e in testa la locomotiva «al modello»; il treno si allunga a ogni richiesta */
+.reveal .trains { display: grid; gap: 0.9em; max-width: 1180px; margin: 0.5em auto 0.6em; }
+.reveal .tr { display: grid; grid-template-columns: 6.2em 1fr; align-items: end; gap: 0.6em; text-align: left; }
+.reveal .tr-n { font-size: 0.6em; font-weight: 700; color: var(--muted); text-align: right; padding-bottom: 0.9em; }
+.reveal .tr-t { display: flex; align-items: flex-end; padding-bottom: 16px; border-bottom: 7px solid color-mix(in srgb, var(--meta) 45%, var(--bg)); }
+.reveal .tr-t > span { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 2.1em; padding: 0 0.75em; margin-right: 16px; border-radius: 9px 9px 4px 4px; font-size: 0.62em; font-weight: 700; color: var(--bg); white-space: nowrap; box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--text) 20%, transparent); }
+.reveal .tr-t > span::before, .reveal .tr-t > span::after { content: ""; position: absolute; bottom: -14px; width: 20px; height: 20px; border-radius: 50%; background: var(--text); border: 5px solid color-mix(in srgb, var(--bg) 65%, var(--text)); box-sizing: border-box; }
+.reveal .tr-t > span::before { left: 14%; } .reveal .tr-t > span::after { right: 14%; }
+.reveal .tr-t > span:not(:last-child) { background-clip: padding-box; }
+.reveal .tr-t > span + span { --c: 0; }
+.reveal .tr-t > span:not(:last-child)::marker { content: none; }
+.reveal .wg.q { background: var(--meta); }
+.reveal .wg.ans { background: var(--accent-2); }
+.reveal .wg.new { background: var(--magenta); }
+.reveal .loco { background: var(--text); border-radius: 9px 26px 4px 4px; padding-right: 1.3em; margin-right: 0; }
+.reveal .tr-t > span:not(:last-child) { box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--text) 20%, transparent), 16px 0.65em 0 -0.6em var(--muted); }
+/* vagoni più grandi; gli agganci sono una barra scura dietro i vagoni */
+.reveal .tr-t { position: relative; }
+.reveal .tr-t::before { content: ""; position: absolute; left: 0; right: auto; width: calc(100% - 0px); bottom: 28px; height: 5px; background: var(--muted); z-index: 0; max-width: var(--tw, 100%); }
+.reveal .tr-t > span { z-index: 1; font-size: 0.8em; height: 2.3em; padding: 0 0.9em; margin-right: 18px; }
+.reveal .tr-t > span:not(:last-child) { box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--text) 20%, transparent); }
+.reveal .tr-t { width: max-content; min-width: 100%; }
+.reveal .tr-t::before { display: none; }
+.reveal .tr-t > span:not(:last-child)::marker { content: none; }
+.reveal .tr-t > span:not(:last-child) { background-image: none; }
+.reveal .tr-t > span:not(:last-child) { outline: none; }
+.reveal .tr-t > span:not(:last-child) { --hook: 1; }
+.reveal .tr-t > span:not(:last-child) { box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--text) 20%, transparent), 18px 8px 0 -6px var(--muted); }
+.reveal .tr-t > span:not(:last-child) { box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--text) 20%, transparent); }
+.reveal .tr-t > span { margin-right: 10px; }
+.reveal .tr-t > span:not(:last-child) { border-right: 0; }
+.reveal .tr-t > span + span { margin-left: 0; }
+.reveal .tr-t > span:not(:last-child)::after { box-shadow: 14px -6px 0 -6px var(--muted); }
+/* ogni messaggio ha sempre lo stesso colore in tutti i treni; il nuovo si riconosce perché il suo colore compare per la prima volta */
+.reveal .wg.q1 { background: var(--magenta); } .reveal .wg.a1 { background: var(--accent-2); }
+.reveal .wg.q2 { background: var(--meta); } .reveal .wg.a2 { background: var(--blue); }
+.reveal .wg.q3 { background: var(--accent); }
+/* «Il pappagallo stocastico»: la citazione in blu, un colore che la pagina non usa (il pappagallo è viola, i libri ottanio) */
+.reveal .parrot-row .parrot { background: color-mix(in srgb, var(--blue) 8%, var(--bg)); border: 2px solid color-mix(in srgb, var(--blue) 35%, var(--bg)); }
+.reveal .parrot-row .parrot .pr-q { color: var(--blue); }
+.reveal .parrot-row .parrot .pr-w { color: color-mix(in srgb, var(--blue) 70%, var(--text)); }
+/* «Chain of thought»: più alta, c'è spazio (richiesta dell'autore) */
+.reveal .cot { margin: 0.5em auto 0.8em; gap: 0.5em; font-size: 0.95em; }
+.reveal .cols.cot2 { margin-bottom: 0.7em; }
+.reveal .cot2 .ct { padding: 0.8em 1.1em 1em; gap: 0.5em; font-size: 0.78em; }
+/* tra i quadratini bianchi del ragionamento, al centro, la parola PIANO / PLAN, una lettera per casella come nelle parole crociate, in rosso; compare al clic (un solo fragment vuoto, pf-trig, così le due lingue hanno gli stessi passi) */
+.reveal .cot .ef-k { display: inline-grid; place-items: center; width: 1.25em; height: 1.35em; font-family: ui-monospace, monospace; }
+.reveal .cot .ef-k.w { border-color: var(--mark); }
+.reveal .cot .ef-k b { font-weight: 800; color: var(--mark); opacity: 0; transition: opacity 0.4s; }
+.reveal .cot:has(.pf-trig.visible) .ef-k b { opacity: 1; }
+.reveal .cot .pf-trig { display: none; }
+/* «Effort»: più alta, c'è spazio (richiesta dell'autore) */
+.reveal .cols.eff2.solo .ef { font-size: 0.95em; padding: 0.8em 1.1em 0.9em; gap: 0.45em; }
+.reveal .cols.eff2.solo .ef .ef-loop { margin: 0.15em 0; }
+.reveal .ef-also { margin-top: 0.6em; }
+/* «Cosa cambia con l'effort»: più alta, c'è spazio (richiesta dell'autore) */
+.reveal .pipe.eff-pipe { margin: 0.6em auto 0.7em; }
+.reveal .pipe.eff-pipe .pipe-step { padding: 1.1em 0.7em; }
+.reveal .ef-ex { padding: 0.6em 1em; font-size: 0.64em; margin-bottom: 0.6em; }
+.reveal .ef-ex code { white-space: nowrap; }
+/* «Regole o esempi»: due riquadri più grandi, con «AI simbolica» e «Reti neurali» come intestazioni piene in alto; colori ben distinti: AI simbolica ambra, reti neurali ottanio, con fondi e bordi diversi */
+.reveal .cols.ways.big { max-width: 1180px; gap: 1.2em; margin: 0.5em auto 0.6em; }
+.reveal .ways.big .wy2 { padding: 0 0 0.8em; overflow: hidden; font-size: 0.95em; display: flex; flex-direction: column; gap: 0.45em; border-width: 3px; }
+.reveal .ways.big .wy2 > * { margin-left: 0.9em; margin-right: 0.9em; }
+.reveal .ways.big .wy2 > .wy2-h { margin: 0 0 0.15em; padding: 0.35em 0.75em; font-size: 1.3em; }
+.reveal .ways.big .wy2.sym { border-color: var(--meta); background: color-mix(in srgb, var(--meta) 7%, var(--bg)); }
+.reveal .ways.big .wy2.sym > .wy2-h { background: var(--meta); color: var(--bg); }
+.reveal .ways.big .wy2.sym code { background: color-mix(in srgb, var(--meta) 14%, var(--bg)); color: var(--text); }
+.reveal .ways.big .wy2.con { border-color: var(--accent-2); background: var(--tint-mech); }
+.reveal .ways.big .wy2.con > .wy2-h { background: var(--accent-2); color: var(--bg); }

@@ -56,6 +56,14 @@ Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.y
 
 **Artefatto solo dopo il push (16/12):** nuovo hook `.claude/hooks/check-artifact.sh`, PreToolUse sul tool Artifact: blocca la pubblicazione di un deck (`site/`) con modifiche non committate in `decks/` o `shared/`, o con commit non pushati. Regola in `.claude/rules/slides.md`.
 
+**Maniglia della barra di avanzamento (17/12, richiesta dell'autore):** in `shared/pagenum.js` un pallino (`.progress-knob`) alla fine della parte piena della barra viola: si prende e si trascina avanti e indietro tra le pagine (reveal.js da solo accetta solo il clic).
+
+**Barra in basso e disegni solo in copertina (17/12, richiesta dell'autore):** in `theme.css` una seconda barra fissa in basso, alta `--botbar-h` (`body::after`): a sinistra il flag della slide («all», `.slidetags`), a destra le frecce (`.controls`), centrate sulla stessa riga; la barra di avanzamento resta sul bordo basso della presentazione, quindi sopra la barra. `.reveal` sta tra le due barre. In `shared/decor.js` la nuova chiave `"pages"` di `decor.json`: `false` = disegni solo in copertina (ai-afraid-to-ask: i disegni sulle pagine confondevano); senza la chiave, come prima.
+
+**Barra in alto (17/12, richiesta dell'autore):** in `theme.css` una toolbar fissa alta `--topbar-h` (`body::before`): a sinistra l'etichetta della sezione e della pagina (`.pagenum`), a destra i tastini della lingua (`.langsel`), tutti e due `position: fixed` nella barra. La presentazione (`.reveal`) parte sotto la barra: le slide, fasce a 45° comprese, non ci finiscono mai sotto, in qualunque formato della finestra.
+
+**Selettore della lingua (17/12, richiesta dell'autore):** in `shared/lang.js` e `theme.css` «IT | EN» diventa due tastini con la bandierina (SVG inline in `theme.css`, classi `ls-it`, `ls-en`): la lingua attiva piena con il bordo dell'accento, l'altra sbiadita.
+
 **Versioni e artefatti (17/12, richiesta dell'autore):** nuovo `scripts/release.sh` e target `make release DECK=nome`: tag incrementale `NOME-vN` (annotato) sul commit pushato, push del tag, build di `site/NOME` con la versione nel titolo della pagina (`<title>… · NOME-vN</title>`, che diventa il titolo dell'artefatto; senza l'hash del commit: la versione è già leggibile e deterministica) e in `<meta name="version">`, in tutte e due le lingue. A ogni push si pubblica un artefatto nuovo con la versione nella descrizione e si cancella quello precedente (aggiornare un artefatto di un'altra sessione obbliga a rileggerlo tutto). L'hook `check-artifact.sh` ora vuole anche il tag di versione sul commit. Cancellati gli artefatti dei deck pubblicati fino al 16/12; prima versione `ai-afraid-to-ask-v1`.
 
 **Slide finale «Fine» (16/12):** in `shared/lang.js` il titolo della slide finale (`thanks`) accetta anche «Fine» / «The end», oltre a «Grazie» / «Thank you», tutto il titolo (`^…$`): l'etichetta in alto mostra solo la pagina.

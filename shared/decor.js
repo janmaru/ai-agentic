@@ -33,6 +33,8 @@ window.Decor = {
     const SCALE = typeof conf.scale === 'number' ? conf.scale : 1;
     // Distanza minima dal contenuto (in px dello schermo) e riduzione massima: sotto MIN_FIT il disegno non compare.
     const GAP = 12, MIN_FIT = 0.4;
+    // Disegni sulle pagine (decor.json, "pages"): false = solo in copertina (scelta dell'autore per ai-afraid-to-ask, 17/12/2026). Senza, true.
+    const PAGES = conf.pages !== false;
 
     // Tinte lette dalla palette in theme.css (testo, accento tecnico, grigio-blu).
     const css = getComputedStyle(document.documentElement);
@@ -120,7 +122,7 @@ window.Decor = {
         // Una slide con la classe no-decor-top (<!-- .slide: class="no-decor-top" -->) non ha il disegno in alto a
         // destra: serve quando lì c'è altro (oggi nessun deck la usa). Il disegno si estrae comunque, così le
         // decorazioni delle slide successive non cambiano.
-        if (!slides[i] || !slides[i].classList.contains('no-decor-top')) {
+        if (PAGES && (!slides[i] || !slides[i].classList.contains('no-decor-top'))) {
           content.append(corner(SPRITES[top], topTint, 'top-right'));
         }
         // Un elemento con la classe pin-bg passa dalla slide al suo sfondo: resta nello stesso punto in ogni pagina
@@ -130,7 +132,7 @@ window.Decor = {
         if (pin) content.append(pin);
         // Una slide con la classe no-decor-bottom (<!-- .slide: class="no-decor-bottom" -->) non ha il disegno
         // in basso a sinistra: serve quando il contenuto arriva fin lì.
-        if (!slides[i] || !slides[i].classList.contains('no-decor-bottom')) {
+        if (PAGES && (!slides[i] || !slides[i].classList.contains('no-decor-bottom'))) {
           content.append(corner(SPRITES[bottom], bottomTint, 'bottom-left'));
         }
       });

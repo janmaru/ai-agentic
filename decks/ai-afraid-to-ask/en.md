@@ -3319,7 +3319,7 @@ Note: The expression “stochastic parrot” comes from Bender, Gebru, McMillan-
 
 <div class="cot">
   <div class="ef-loop"><span class="ef-lab">without</span><span class="ef-d">question</span><span class="ef-a">answer</span></div>
-  <div class="ef-loop"><span class="ef-lab">with</span><span class="ef-d">question</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">answer</span></div>
+  <div class="ef-loop"><span class="ef-lab">with</span><span class="ef-d">question</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k w"><b>P</b></span><span class="ef-k w"><b>L</b></span><span class="ef-k w"><b>A</b></span><span class="ef-k w"><b>N</b></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="fragment pf-trig" data-fragment-index="1"></span><span class="ef-a">answer</span></div>
 </div>
 
 <div class="cols cot2">
@@ -3329,7 +3329,7 @@ Note: The expression “stochastic parrot” comes from Bender, Gebru, McMillan-
 
 <p class="var-foot">The same loop as always: the steps are tokens, and the answer takes them into account.</p>
 
-Note: Chain of thought: the model writes the intermediate steps before the answer, instead of giving the result right away. It is not a new mechanism: they are tokens generated in the same loop, which stay in the text; when it gets to the answer, the attention mechanism looks at them too. Two forms. Asked in the prompt: just write “think step by step”, it works with any model and helps above all on multi-step problems with large models (Wei et al., 2022). Trained into the model: with reinforcement fine tuning the model learns to reason on its own, in a separate block between <think> and </think> (o1, DeepSeek-R1, Qwen3, Claude with extended reasoning). It is what shows up as “thinking…”.
+Note: Chain of thought: the model writes the intermediate steps before the answer, instead of giving the result right away. It is not a new mechanism: they are tokens generated in the same loop, which stay in the text; when it gets to the answer, the attention mechanism looks at them too. Two forms. Asked in the prompt: just write “think step by step”, it works with any model and helps above all on multi-step problems with large models (Wei et al., 2022). Trained into the model: with reinforcement fine tuning the model learns to reason on its own, in a separate block between <think> and </think> (o1, DeepSeek-R1, Qwen3, Claude with extended reasoning). It is what shows up as “thinking…”. In Claude Code it also matches plan mode: before touching the files the model writes a plan, and only then carries it out.
 
 <!-- tags: all -->
 
@@ -3406,9 +3406,7 @@ Note: Qwen3-0.6B, one of the models of question 5, is the only one of ours train
 <!-- .slide: class="real" -->
 ## Rules or examples
 
-<p class="rm-q">Two paths to build an AI: write the rules, or let it learn them.</p>
-
-<div class="cols ways">
+<div class="cols ways big">
   <div class="wy2 sym">
     <div class="wy2-h">Symbolic AI</div>
     <div class="wy2-s">A person writes the rules</div>
@@ -3417,7 +3415,7 @@ Note: Qwen3-0.6B, one of the models of question 5, is the only one of ours train
   </div>
   <div class="wy2 con">
     <div class="wy2-h">Neural networks</div>
-    <div class="wy2-s">It derives the rules from examples</div>
+    <div class="wy2-s">They derive the rules from examples</div>
     <div class="wy2-ex"><span>cat</span><span>cat</span><span>dog</span><span>cat</span><span>…</span><b>millions of examples → weights</b></div>
     <div class="wy2-t">Nobody writes the rules: the network builds its own representations.</div>
   </div>
@@ -3597,9 +3595,9 @@ Note: Three reactions you hear. The first gives the model an intention: lying wo
   <div class="pipe-step">True<br><span class="key">answer</span></div>
 </div>
 
-<p class="var-foot">There is no step in the model that checks the facts.</p>
+<p class="var-foot">There is no step in the model that checks the facts.<br>It takes a tool, such as web search.</p>
 
-Note: The myth: an instruction such as "don't make things up" or "answer only if you are sure" would switch on a fact check. But the model always does the same thing, it predicts the next token (question 1): the instruction enters the context and changes the probabilities, so it can make an "I don't know" more frequent, but it does not add an archive of true facts to compare the answer with. It changes the style, not the truth.
+Note: The myth: an instruction such as "don't make things up" or "answer only if you are sure" would switch on a fact check. But the model always does the same thing, it predicts the next token (question 1): the instruction enters the context and changes the probabilities, so it can make an "I don't know" more frequent, but it does not add an archive of true facts to compare the answer with. It changes the style, not the truth. The check can be added from outside, though: with tools such as web search (agency, question 1) you can ask the model to verify what it knows from training against up-to-date sources, and to cite them.
 
 <!-- tags: all -->
 
@@ -3608,66 +3606,91 @@ Note: The myth: an instruction such as "don't make things up" or "answer only if
 <!-- .slide: class="real" -->
 ## The most plausible, not the true one
 
-<p class="rm-q">For a rare fact no token stands out: it picks one and carries on, confident.*</p>
+<p class="rm-q">When information is missing, the model picks anyway:<br>a sentence seen once in the data looks just like an invented one.*</p>
 
+<div class="sard">
 <div class="nwp one">
   <div class="nw">
-    <div class="nw-in">Adam Kalai's PhD thesis is titled “<span class="nw-gap"></span></div>
-    <div class="nw-row top"><code>Learning</code><span class="nw-bar" style="--p:100"></span><b>9%</b></div>
-    <div class="nw-row"><code>Efficient</code><span class="nw-bar" style="--p:89"></span><b>8%</b></div>
-    <div class="nw-row"><code>Boosting</code><span class="nw-bar" style="--p:78"></span><b>7%</b></div>
-    <div class="nw-row"><code>On</code><span class="nw-bar" style="--p:67"></span><b>6%</b></div>
+    <div class="nw-in">In 1994 the mayor of Baradili was called <span class="nw-gap"></span></div>
+    <div class="nw-row top"><code>Pinna</code><span class="nw-bar" style="--p:100"></span><b>9%</b></div>
+    <div class="nw-row"><code>Melis</code><span class="nw-bar" style="--p:89"></span><b>8%</b></div>
+    <div class="nw-row"><code>Sanna</code><span class="nw-bar" style="--p:78"></span><b>7%</b></div>
+    <div class="nw-row"><code>Piras</code><span class="nw-bar" style="--p:67"></span><b>6%</b></div>
   </div>
 </div>
+<div class="sard-map"><img src="img/sardegna.jpg" alt="Map of Sardinia with the main rivers and the Gennargentu; an arrow points to Baradili, in the Marmilla"><svg viewBox="0 0 554 1021" aria-hidden="true"><defs><marker id="sard-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="sard-ah"/></marker></defs><path d="M-120,500 C-30,500 120,560 203,646" class="sard-ar" marker-end="url(#sard-a)"/><text x="-290" y="480" class="sard-l">Baradili</text></svg></div>
+</div>
 
-<p class="var-foot">A fact seen only once in the data cannot be told apart from an invented one.</p>
+<p class="fn">* Example, with example percentages: Baradili is the smallest municipality in Sardinia. OpenAI research, Kalai et al., “Why Language Models Hallucinate” (2025): asked for the title of one author's thesis, a chatbot gave three different titles, all wrong.</p>
 
-<p class="fn">* Example percentages. Kalai et al. (OpenAI, 2025): asked for the title of one author's thesis, a chatbot gave three different titles, all wrong.</p>
-
-Note: The example comes from OpenAI's 2025 paper "Why Language Models Hallucinate": asked for the title of the PhD thesis of Adam Kalai, one of the authors, a widely used chatbot gave three different answers, all confident and all wrong. The percentages on the slide are an example: for a rare fact the distribution is flat, no candidate stands out. The mechanism is the one of question 6: the model chooses among the most probable tokens, and once the first token is chosen it continues the title with the same confidence. For a common fact (the capital of France) the most probable is also true; for a rare fact, seen only once in training like the birthday or the thesis of a little-known person, the model has not learned the data but the shape: a plausible thesis title. The paper puts a number on it: if 20% of these facts appear only once in the data, the model will be wrong on at least about 20% of those facts.
+Note: On the slide an invented example: the mayor of a tiny municipality thirty years ago, a fact that appears perhaps once in the data; no surname stands out, the model picks one and writes the name confidently. The real example comes from OpenAI's 2025 paper "Why Language Models Hallucinate": asked for the title of the PhD thesis of Adam Kalai, one of the authors, a widely used chatbot gave three different answers, all confident and all wrong. The percentages on the slide are an example: for a rare fact the distribution is flat, no candidate stands out. The mechanism is the one of question 6: the model chooses among the most probable tokens, and once the first token is chosen it continues the title with the same confidence. For a common fact (the capital of France) the most probable is also true; for a rare fact, seen only once in training like the birthday or the thesis of a little-known person, the model has not learned the data but the shape: a plausible thesis title. The paper puts a number on it: if 20% of these facts appear only once in the data, the model will be wrong on at least about 20% of those facts.
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## A brake that comes off
+## Hallucinations?!
 
-<p class="rm-q">Inside Claude: by default “I don't know”; a known name takes the brake off.*</p>
+<p class="rm-q">Pre-training pushes the model to make things up.*</p>
 
-<div class="cmp">
-  <div><span class="tag det">name</span></div><div></div><div><span class="tag det">answer</span></div>
-  <div>Jordan: <span class="key">known</span>, brake off</div><div class="cmp-eq">→</div><div>“Basketball.” ✓</div>
-  <div>Batkin: <span class="key">unknown</span>, brake on</div><div class="cmp-eq">→</div><div>“I don't know.” ✓</div>
-  <div>Batkin, “known” <span class="key">switched on by hand</span></div><div class="cmp-eq">→</div><div>“Chess.” ✗</div>
+<div class="hal">
+<div class="hal-l">
+<div class="hq"><b>“Language model training incentivizes hallucination: models are always supposed to give a guess for the next word.”</b><span>Anthropic, 2025</span></div>
+
+<p class="var-foot">The “I don't know” comes later: it is unclear whether fine tuning teaches it or it already emerges in pre-training.</p>
+</div>
+<figure class="hal-fig"><img src="img/giraffe.jpg" alt="Three psychedelic giraffes with intertwined necks, fluorescent colours, like a hallucination" class="hal-img"><figcaption>Are we sure they are hallucinations? Like when you take LSD.</figcaption></figure>
 </div>
 
-<p class="var-foot">When it fires on its own by mistake, a hallucination is born.</p>
+<p class="fn">* Anthropic, “Tracing the thoughts of a large language model” (2025).</p>
 
-<p class="fn">* Anthropic, “Tracing the thoughts of a large language model” (2025): circuits observed in Claude 3.5 Haiku.</p>
-
-Note: Anthropic observed inside Claude (2025) a pathway that by default leads to "I can't answer". When the name is known, like Michael Jordan, a "known entity" feature switches that brake off and the answer comes out: basketball. With an invented name, Michael Batkin, the brake stays on and the model says it doesn't know. But if the researchers switch on the "known" feature by hand, the model answers confidently and makes things up: Batkin plays chess. It also happens on its own, when a name is familiar but the model really knows nothing: the brake comes off and the prediction of the most plausible token does the rest.
+Note: The technical term is hallucination: the model confidently produces false information. It comes from pre-training: the model learns to always predict a next word, not to say "I don't know" (question 1, and the previous page). Anthropic puts it this way: language model training incentivizes hallucination, because the model is always supposed to guess the next word. Assistant models like Claude often decline to answer when they don't know; in the same study, Claude has an internal circuit that by default leads to "I don't have enough information", and a known name switches it off. Where this "I don't know" comes from the authors don't say explicitly: they speak of anti-hallucination training, and see the circuit only in assistant conversations, but it is not shown whether fine tuning creates it or it already emerges in pre-training.
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## Guessing pays
+## Confabulation?!
 
-<p class="rm-q">Leaderboards count right answers: guessing pays off.*</p>
+<p class="rm-q">Geoffrey Hinton looks to psychology.*</p>
 
-<div class="cols stat3 duo">
-  <div class="st"><b>24% · 22%</b><span>right: o4‑mini · gpt‑5‑thinking‑mini, almost the same</span></div>
-  <div class="st"><b>1% · 52%</b><span>“I don't know”: the first almost never abstains</span></div>
-  <div class="st hit"><b>75% · 26%</b><span>wrong: the one that guesses is wrong three times out of four</span></div>
+<div class="hn2">
+  <div class="hn x"><b>Hallucination</b><span>seeing or hearing something that isn't there: a disorder of perception</span></div>
+  <div class="hn ok"><b>Confabulation</b><span>rebuilding a memory with plausible but wrong details, without noticing</span></div>
 </div>
 
-<p class="var-foot">With a score on right answers only, the one that guesses wins: being wrong costs nothing.</p>
+<div class="hq"><b>“Confabulation is a signature of human memory. These models are doing something just like people.”</b><span>Geoffrey Hinton, 2023</span></div>
 
-<p class="fn">* OpenAI, “Why language models hallucinate” (September 2025): SimpleQA test, short fact questions.</p>
+<p class="fn">* Geoffrey Hinton, interview with MIT Technology Review (2 May 2023).</p>
 
-Note: Why don't models say "I don't know" more often? OpenAI (2025, the post accompanying the paper by Kalai et al.) gives an answer about tests. On SimpleQA, short fact questions, o4-mini is right 24% of the time and gpt-5-thinking-mini 22%: almost the same. But o4-mini abstains 1% of the time and is wrong 75%; gpt-5-thinking-mini abstains 52% and is wrong 26%. A leaderboard that counts only right answers puts o4-mini ahead. Like a student in a multiple-choice test with no penalty: leaving it blank is worth zero, guessing is sometimes worth a point. The paper's proposal: penalise a confident error more than an "I don't know".
+Note: Geoffrey Hinton, Nobel Prize in Physics 2024, prefers to call them confabulations: it is the correct term in psychology. A hallucination is perceiving something that isn't there; confabulation is rebuilding a memory by filling the gaps with plausible details, in good faith. In the interview with MIT Technology Review (May 2023) he says people confabulate all the time, that confabulation is a signature of human memory and that these models are doing something just like people: the difference is that we usually confabulate more or less correctly. From a computer we don't expect it, and we call it a mistake; from a person, it is just how people work. It is the same mechanism as the previous pages: the model rebuilds the most plausible answer.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## How to recognise it
+
+<p class="rm-q">The four traits of confabulation in neuropsychology: an LLM has them all.*</p>
+
+<div class="cfw">
+<div class="cf4">
+  <div class="cf"><b>No intent to deceive</b><span>believes what they say</span></div>
+  <div class="cf"><b>Confidence</b><span>no sign of doubt</span></div>
+  <div class="cf"><b>Plausibility</b><span>the story fits the context</span></div>
+  <div class="cf"><b>It comes from a gap</b><span>the memory is missing, the brain fills it</span></div>
+</div>
+<img src="img/testimone.jpg" alt="An elderly witness in court points at someone confidently; above his head his memory is a jigsaw with some pieces that don't match" class="cf-img">
+</div>
+
+<p class="var-foot">It is not a fault: it is the price of a memory that rebuilds instead of storing.</p>
+
+<p class="fn">* From patients with Korsakoff syndrome; healthy memory rebuilds too (Bartlett 1932, Neisser 1981).</p>
+
+Note: Why confabulation: the term comes from neuropsychology, from patients with memory damage, as in Korsakoff syndrome. Ask what they did yesterday and they don't say "I don't remember": they tell a fluent, confident, plausible and false story. There are four traits, and an LLM has them all: no intent to deceive (the model has no intentions, it doesn't lie); confidence (no sign of doubt); plausibility (the answer fits the context: a Sardinian surname for the mayor of a Sardinian village, taken from the statistics of texts about Sardinia, not from a memory of Baradili); it comes from a gap (the fact is missing and is filled with the most typical one). For Hinton it is not a metaphor: neither the brain nor a neural network stores memories as files; they have connections, synapses or weights, and remembering is rebuilding the most probable version. In healthy people too: Bartlett (1932) showed that people retelling a story change its details; Neisser (1981) compared John Dean's Watergate testimony with the tapes: sentences never said, remembered with confidence, but the overall gist right.
 
 <!-- tags: all -->
 
@@ -3678,17 +3701,17 @@ Note: Why don't models say "I don't know" more often? OpenAI (2025, the post acc
 
 <div class="ex-corner"><span>Example</span></div>
 
-<p class="rm-q">New York, 2023: a lawyer files a brief with rulings written by ChatGPT.*</p>
-
-<div class="cols stat3">
-  <div class="st hit"><b>6</b><span>cited rulings that do not exist, with quotations and page numbers</span></div>
-  <div class="st"><b>“yes”</b><span>to the question “are they real?”, ChatGPT had confirmed</span></div>
-  <div class="st hit"><b>$5,000</b><span>sanction on the two lawyers and their firm</span></div>
-</div>
+<div class="np-wrap"><div class="np">
+  <div class="np-bar"><span class="np-menu">☰</span><b>Justice</b><span>US</span><span>Tech</span><span class="np-live">● New York, June 2023</span></div>
+  <div class="np-grid">
+    <div class="np-lead"><span class="np-kick">Mata v. Avianca · federal court</span><b>Lawyer cites six rulings in court. ChatGPT wrote them, and they don't exist.</b><span class="np-orig">The chatbot had confirmed they were real. The judge sanctions the lawyers and their firm.</span></div>
+    <div class="np-list"><div class="np-it"><div class="np-th">6</div><div><b>invented rulings, with quotations and page numbers</b></div></div><div class="np-it"><div class="np-th">“yes”</div><div><b>ChatGPT's answer to “are they real?”</b></div></div><div class="np-it"><div class="np-th">$5,000</div><div><b>sanction on the two lawyers and their firm</b></div></div></div>
+  </div>
+</div></div>
 
 <p class="var-foot">The text was perfect in form: that is exactly why nobody checked it.</p>
 
-<p class="fn">* Mata v. Avianca, federal court in New York, June 2023.</p>
+<p class="fn">Mata v. Avianca, federal court in New York, June 2023.</p>
 
 Note: The most cited case: Mata v. Avianca. A passenger sues the airline; his lawyer prepares a brief with ChatGPT, which cites six non-existent rulings (for example "Varghese v. China Southern Airlines"), complete with internal citations. The lawyer asks ChatGPT whether they are real, and the answer is yes. It is the airline's lawyers who cannot find them in the databases. Judge Castel sanctions the two lawyers and the firm with 5,000 dollars and orders them to write to the judges named as authors of the invented rulings. The point for consultants: perfect form (legal style, numbers, names) is exactly what the model does best, and it says nothing about truth.
 
@@ -3704,31 +3727,45 @@ Note: The most cited case: Mata v. Avianca. A passenger sues the airline; his la
 <p class="answer">It generates the most plausible text, not the true one.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>It has no fact check: asking “don't make things up” changes the style, not the truth.</span></div>
-  <div class="tk"><b>2</b><span>A rare fact can't be told from an invented one; a known name lifts the brake.</span></div>
-  <div class="tk"><b>3</b><span>Tests reward guessing: check with sources, or with a tool.</span></div>
+  <div class="tk"><b>1</b><span>It doesn't check facts: asking “don't make things up” isn't enough; it takes a tool such as web search.</span></div>
+  <div class="tk"><b>2</b><span>When information is missing it picks anyway: pre-training pushes it to make things up.</span></div>
+  <div class="tk"><b>3</b><span>More confabulation than hallucination: it fills the gap with the plausible, confidently and in good faith.</span></div>
+  <div class="tk"><b>4</b><span>Perfect form guarantees nothing: in court, six invented rulings.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Go deeper</span>
   <ul>
-    <li><a href="https://arxiv.org/abs/2509.04664" target="_blank">Kalai et al. · “Why Language Models Hallucinate” (OpenAI, 2025)</a></li>
     <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank">Anthropic · “Tracing the thoughts of a large language model” (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/2509.04664" target="_blank">Kalai et al. · “Why Language Models Hallucinate” (OpenAI, 2025)</a></li>
+    <li><a href="https://www.technologyreview.com/2023/05/02/1072528/geoffrey-hinton-google-why-scared-ai/" target="_blank">Geoffrey Hinton · interview with MIT Technology Review (2023)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Confabulation" target="_blank">Confabulation · Wikipedia</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc." target="_blank">Mata v. Avianca (2023)</a></li>
   </ul>
 </div>
 
-Note: The answer to take home: the model does not lie and does not know it is wrong; it generates the most probable text, and for rare facts the most probable is not the true one. For clients: the data that matter are checked against external sources, or given to the model as context (documents, search, tools), as in question 3.
+Note: The answer to take home: the model doesn't lie and doesn't know it is wrong; it generates the most plausible text, and when information is missing the most plausible is not the true one. Pre-training pushes it to always answer; Hinton calls it confabulation, like human memory rebuilding. For clients: facts that matter are checked against external sources, or given to the model as context (documents, web search, tools); perfect form, like the rulings in the Avianca case, says nothing about truth.
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
-
+<!-- .slide: class="example" -->
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: "Q&A" page after the answer: questions from the audience. Title and image to be completed.
+<div class="memo">
+<div class="memo-pic"><img src="img/test-memoria.jpg" alt="A doctor with a clipboard in front of three elderly men sitting down: the first absent, the second scratching his head, the third raising a smug finger">
+<svg class="memo-sv" viewBox="0 -230 1152 1094" aria-hidden="true">
+  <path d="M265,-110 L265,205" class="mm-l"/><text x="265" y="-140" class="mm-t doc">What's 3 × 3?</text>
+  <path d="M450,20 L488,340" class="mm-l"/><text x="450" y="0" class="mm-t a1">274</text>
+  <path d="M660,-60 L656,335" class="mm-l"/><text x="660" y="-80" class="mm-t a2">Tuesday</text>
+  <path d="M900,40 L845,340" class="mm-l"/><text x="900" y="20" class="mm-t a3">Nine!</text>
+</svg>
+</div>
+<p class="memo-dl"><i>Doctor:</i> Great! How did you get that?<br><span class="pl"><i>The old man:</i> <b>Easy: Tuesday minus 274.</b></span></p>
+</div>
+
+Note: "Q&A" page after answer 8: questions from the audience. The third man gives the right answer, but the explanation is made up, confident and plausible only to him: a perfect confabulation. A model too can reach the right answer by a road that doesn't exist.
 
 <!-- tags: all -->
 
@@ -3780,10 +3817,10 @@ Note: The myth: every conversation would update the model, like a colleague who 
 
 <p class="rm-q">At every request the app sends the whole conversation again.*</p>
 
-<div class="mem3">
-  <div class="mr"><span class="mr-n">1st request</span><div class="mr-c"><span class="new">question 1</span></div></div>
-  <div class="mr"><span class="mr-n">2nd request</span><div class="mr-c"><span>question 1</span><span class="ans">answer 1</span><span class="new">question 2</span></div></div>
-  <div class="mr"><span class="mr-n">3rd request</span><div class="mr-c"><span>question 1</span><span class="ans">answer 1</span><span>question 2</span><span class="ans">answer 2</span><span class="new">question 3</span></div></div>
+<div class="trains">
+  <div class="tr"><span class="tr-n">1st request</span><div class="tr-t"><span class="wg q1 new">question 1</span><span class="loco">to the model</span></div></div>
+  <div class="tr"><span class="tr-n">2nd request</span><div class="tr-t"><span class="wg q1">question 1</span><span class="wg a1">answer 1</span><span class="wg q2 new">question 2</span><span class="loco">to the model</span></div></div>
+  <div class="tr"><span class="tr-n">3rd request</span><div class="tr-t"><span class="wg q1">question 1</span><span class="wg a1">answer 1</span><span class="wg q2">question 2</span><span class="wg a2">answer 2</span><span class="wg q3 new">question 3</span><span class="loco">to the model</span></div></div>
 </div>
 
 <p class="var-foot">The model remembers nothing: it rereads everything, every time.</p>
@@ -3801,14 +3838,12 @@ Note: The model is stateless: every call starts from zero. What looks like memor
 
 <p class="rm-q">Apps save notes outside the model and put them back into its context.*</p>
 
-<div class="pipe wide">
-  <div class="pipe-step">Chat<br><span class="key">from yesterday</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step mech">Note saved<br>outside the model</div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">New chat:<br><span class="key">note in the context</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Answer<br><span class="key">“personal”</span></div>
+<div class="mn3">
+  <div class="wa"><div class="wa-top"><i class="wa-av"></i><b>Assistant</b><span>Yesterday</span></div><div class="wa-body"><p class="wa-me">I'm vegetarian.<small>9:04 pm ✓✓</small></p></div></div>
+  <div class="mn-ar">→</div>
+  <div class="mn note"><span class="mn-h">The app saves a note<br>in its own store, not in the model</span><p class="mn-n">The user is vegetarian.</p></div>
+  <div class="mn-ar">→</div>
+  <div class="wa"><div class="wa-top"><i class="wa-av"></i><b>Assistant</b><span>Today · new chat</span></div><div class="wa-body"><p class="wa-sys">📌 The user is vegetarian.<small>note added by the app</small></p><p class="wa-me">What shall I cook tonight?<small>7:30 pm ✓✓</small></p><p class="wa-it">Pasta with vegetables.<small>7:30 pm</small></p></div></div>
 </div>
 
 <p class="var-foot">It can be read, corrected and deleted: it is text, not weights.</p>
@@ -3826,18 +3861,37 @@ Note: Apps with memory (ChatGPT since February 2024, Claude since September 2025
 
 <div class="ex-corner cc"><span>Example</span></div>
 
-<p class="rm-q">Claude Code: one file for each thing to remember, plus an index.*</p>
+<p class="rm-q">Claude Code: a real branch of the memory folder and one of its files.*</p>
 
-<div class="cc-win">
-  <div class="live-head"><span class="live-dots">● ● ●</span><code class="live-cmd">memory/MEMORY.md · the index</code></div>
-  <div class="cc-row"><span class="cc-who">rule</span><span>Sempre in italiano: anche i messaggi intermedi tra i comandi</span></div>
-  <div class="cc-row"><span class="cc-who">rule</span><span>Spiega prima di cambiare: screenshot e spiegazione, non modifiche</span></div>
-  <div class="cc-row"><span class="cc-who">project</span><span>Deck ai-afraid-to-ask: domande 1-7 fatte, cosa resta aperto</span></div>
+<div class="mem2">
+<div class="ft memft">
+  <code><i class="l0">~/.claude/projects/…/memory/</i></code><span></span>
+  <code>├─ MEMORY.md</code><span>the index, one line per entry</span>
+  <code>├─ always-italian.md</code><span>rule</span>
+  <code>├─ explain-before-changing.md</code><span>rule</span>
+  <code>├─ push-means-review-then-push.md</code><span>rule</span>
+  <code>├─ afraid-to-ask-progress.md</code><span>project</span>
+  <code>└─ … 16 more files</code><span></span>
+</div>
+<div class="cc-win memfile">
+  <div class="live-head"><span class="live-dots">● ● ●</span><code class="live-cmd">always-italian.md</code></div>
+<div class="mf-body"><span class="mf-y">---</span>
+<span class="mf-k">name:</span> always-italian
+<span class="mf-k">description:</span> Con l'autore parlare sempre
+  in italiano, anche nei messaggi brevi
+<span class="mf-k">metadata:</span>
+  <span class="mf-k">type:</span> feedback
+<span class="mf-y">---</span>
+Tutti i messaggi all'autore sono in italiano.
+
+<b>&#42;&#42;Why:&#42;&#42;</b> il 17/12/2026 i messaggi intermedi
+erano in inglese; l'autore ha chiesto perché.</div>
+</div>
 </div>
 
 <p class="var-foot">At every session the index enters the context: same model, different text.</p>
 
-<p class="fn">* Claude Code's automatic memory, used to prepare these slides: real entries, shortened.</p>
+<p class="fn">* Claude Code's automatic memory used to prepare these slides: real file names and content, the file shortened (it is written in Italian).</p>
 
 Note: A live example: the Claude Code memory used to prepare this deck. It is a folder of Markdown files, one for each thing to remember (a rule from the author, the state of a piece of work), plus an index, MEMORY.md, which enters the context at every session. The first entry was born on 17/12/2026: Claude was writing its intermediate messages in English and the author pointed it out (the page "And Claude, in what language?" in question 4). The model has learned nothing: the next session reads the note.
 
@@ -3853,17 +3907,20 @@ Note: A live example: the Claude Code memory used to prepare this deck. It is a 
 <p class="answer">No: it starts from zero. Memory is text the app sends back.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>While you use it the weights are frozen: it learns only in a new training.</span></div>
-  <div class="tk"><b>2</b><span>In the same chat it rereads everything: it is the context window, and it costs.</span></div>
-  <div class="tk"><b>3</b><span>App memory is a note in the context: it can be read and deleted.</span></div>
+  <div class="tk"><b>1</b><span>While you use it the weights are frozen: it learns only in a new training run.</span></div>
+  <div class="tk"><b>2</b><span>In the same chat it rereads everything at every message: that's the context window.</span></div>
+  <div class="tk"><b>3</b><span>App memory is a note in the context: you can read it, correct it, delete it.</span></div>
+  <div class="tk"><b>4</b><span>Claude Code writes it into files: an index and one file per thing to remember.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Go deeper</span>
   <ul>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank">Anthropic · “Context windows”</a></li>
+    <li><a href="https://platform.claude.com/docs/en/api/messages" target="_blank">Anthropic · Messages API: the caller sends the history</a></li>
     <li><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/" target="_blank">OpenAI · “Memory and new controls for ChatGPT” (2024)</a></li>
-    <li><a href="https://www.anthropic.com/news/memory" target="_blank">Anthropic · “Bringing memory to Claude” (2025)</a></li>
-    <li><a href="https://code.claude.com/docs/en/memory" target="_blank">Claude Code · memory and CLAUDE.md</a></li>
+    <li><a href="https://claude.com/blog/memory" target="_blank">Anthropic · “Bringing memory to Claude” (2025)</a></li>
+    <li><a href="https://code.claude.com/docs/en/memory" target="_blank">Claude Code · “How Claude remembers your project”</a></li>
   </ul>
 </div>
 
@@ -4240,11 +4297,17 @@ Note: The answer to take home: politeness is not a trick, and not a waste either
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## <span class="lt">Questions, </span><span class="pf">please!</span>
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: "Q&A" page after the answer: questions from the audience. Title and image to be completed.
+<div class="qa-joke nerd">
+<img src="img/nerd-palco.jpg" alt="A developer seen from behind, sitting with a laptop at the edge of the stage, shields his eyes from the spotlights; the first rows of the audience are barely visible">
+<svg class="qj-tail" viewBox="0 0 360 90" aria-hidden="true"><path d="M360 14 L4 30 L360 62"/></svg><div class="qj-said"><p>If there are any questions, that's all.<br>If there are no questions, that's all.<br><br><span class="pf"><b>Thank you</b> all!!</span></p></div>
+</div>
+
+Note: "Q&A" page after answer 11: questions from the audience. The joke closes the talk on politeness: a "thank you" costs little, and here it fits perfectly.
 
 <!-- tags: all -->
 

@@ -3317,7 +3317,7 @@ Note: L'espressione «pappagallo stocastico» viene da Bender, Gebru, McMillan-M
 
 <div class="cot">
   <div class="ef-loop"><span class="ef-lab">senza</span><span class="ef-d">domanda</span><span class="ef-a">risposta</span></div>
-  <div class="ef-loop"><span class="ef-lab">con</span><span class="ef-d">domanda</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">risposta</span></div>
+  <div class="ef-loop"><span class="ef-lab">con</span><span class="ef-d">domanda</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k w"><b>P</b></span><span class="ef-k w"><b>I</b></span><span class="ef-k w"><b>A</b></span><span class="ef-k w"><b>N</b></span><span class="ef-k w"><b>O</b></span><span class="ef-k"></span><span class="ef-k"></span><span class="fragment pf-trig" data-fragment-index="1"></span><span class="ef-a">risposta</span></div>
 </div>
 
 <div class="cols cot2">
@@ -3327,7 +3327,7 @@ Note: L'espressione «pappagallo stocastico» viene da Bender, Gebru, McMillan-M
 
 <p class="var-foot">Lo stesso ciclo di sempre: i passaggi sono token, e la risposta li tiene in conto.</p>
 
-Note: Chain of thought, catena di pensiero: il modello scrive i passaggi intermedi prima della risposta, invece di dare subito il risultato. Non è un meccanismo nuovo: sono token generati nello stesso ciclo, che restano nel testo; quando arriva alla risposta, il meccanismo dell'attenzione guarda anche quelli. Due forme. Chiesta nel prompt: basta scrivere «ragiona passo per passo», funziona con qualunque modello e migliora soprattutto i problemi a più passaggi sui modelli grandi (Wei et al., 2022). Addestrata nel modello: con il fine tuning per rinforzo il modello impara a ragionare da solo, in un blocco separato tra <think> e </think> (o1, DeepSeek-R1, Qwen3, Claude con il ragionamento esteso). È quello che compare come «sto pensando…».
+Note: Chain of thought, catena di pensiero: il modello scrive i passaggi intermedi prima della risposta, invece di dare subito il risultato. Non è un meccanismo nuovo: sono token generati nello stesso ciclo, che restano nel testo; quando arriva alla risposta, il meccanismo dell'attenzione guarda anche quelli. Due forme. Chiesta nel prompt: basta scrivere «ragiona passo per passo», funziona con qualunque modello e migliora soprattutto i problemi a più passaggi sui modelli grandi (Wei et al., 2022). Addestrata nel modello: con il fine tuning per rinforzo il modello impara a ragionare da solo, in un blocco separato tra <think> e </think> (o1, DeepSeek-R1, Qwen3, Claude con il ragionamento esteso). È quello che compare come «sto pensando…». In Claude Code corrisponde anche alla modalità piano (plan mode): prima di toccare i file il modello scrive un piano, e solo dopo lo esegue.
 
 <!-- tags: all -->
 
@@ -3404,9 +3404,7 @@ Note: Qwen3-0.6B, uno dei modelli della domanda 5, è l'unico dei nostri addestr
 <!-- .slide: class="real" -->
 ## Regole o esempi
 
-<p class="rm-q">Due strade per costruire un'AI: scrivere le regole, o farle imparare.</p>
-
-<div class="cols ways">
+<div class="cols ways big">
   <div class="wy2 sym">
     <div class="wy2-h">AI simbolica</div>
     <div class="wy2-s">Le regole le scrive una persona</div>
@@ -3595,9 +3593,9 @@ Note: Tre reazioni che si sentono. La prima dà al modello un'intenzione: mentir
   <div class="pipe-step">Risposta<br><span class="key">vera</span></div>
 </div>
 
-<p class="var-foot">Nel modello non c'è un passo che controlla i fatti.</p>
+<p class="var-foot">Nel modello non c'è un passo che controlla i fatti.<br>Serve uno strumento, come la ricerca sul web.</p>
 
-Note: Il mito: un'istruzione come «non inventare» o «rispondi solo se sei sicuro» accenderebbe un controllo dei fatti. Il modello però fa sempre la stessa cosa, prevede il token successivo (domanda 1): l'istruzione entra nel contesto e cambia le probabilità, quindi può rendere più frequente un «non lo so», ma non aggiunge un archivio di fatti veri con cui confrontare la risposta. Cambia lo stile, non la verità.
+Note: Il mito: un'istruzione come «non inventare» o «rispondi solo se sei sicuro» accenderebbe un controllo dei fatti. Il modello però fa sempre la stessa cosa, prevede il token successivo (domanda 1): l'istruzione entra nel contesto e cambia le probabilità, quindi può rendere più frequente un «non lo so», ma non aggiunge un archivio di fatti veri con cui confrontare la risposta. Cambia lo stile, non la verità. Il controllo si può però aggiungere da fuori: con strumenti come la ricerca sul web (agency, domanda 1) si può chiedere al modello di verificare quello che sa dall'addestramento contro fonti aggiornate, e di citarle.
 
 <!-- tags: all -->
 
@@ -3606,66 +3604,91 @@ Note: Il mito: un'istruzione come «non inventare» o «rispondi solo se sei sic
 <!-- .slide: class="real" -->
 ## Il più plausibile, non il vero
 
-<p class="rm-q">Per un fatto raro nessun token spicca: ne sceglie uno e prosegue, sicuro.*</p>
+<p class="rm-q">Quando mancano le informazioni, il modello sceglie lo stesso:<br>una frase vista una volta sola nei dati è indistinguibile da una inventata.*</p>
 
+<div class="sard">
 <div class="nwp one">
   <div class="nw">
-    <div class="nw-in">La tesi di dottorato di Adam Kalai si intitola «<span class="nw-gap"></span></div>
-    <div class="nw-row top"><code>Learning</code><span class="nw-bar" style="--p:100"></span><b>9%</b></div>
-    <div class="nw-row"><code>Efficient</code><span class="nw-bar" style="--p:89"></span><b>8%</b></div>
-    <div class="nw-row"><code>Boosting</code><span class="nw-bar" style="--p:78"></span><b>7%</b></div>
-    <div class="nw-row"><code>On</code><span class="nw-bar" style="--p:67"></span><b>6%</b></div>
+    <div class="nw-in">Nel 1994 il sindaco di Baradili si chiamava <span class="nw-gap"></span></div>
+    <div class="nw-row top"><code>Pinna</code><span class="nw-bar" style="--p:100"></span><b>9%</b></div>
+    <div class="nw-row"><code>Melis</code><span class="nw-bar" style="--p:89"></span><b>8%</b></div>
+    <div class="nw-row"><code>Sanna</code><span class="nw-bar" style="--p:78"></span><b>7%</b></div>
+    <div class="nw-row"><code>Piras</code><span class="nw-bar" style="--p:67"></span><b>6%</b></div>
   </div>
 </div>
+<div class="sard-map"><img src="img/sardegna.jpg" alt="Mappa della Sardegna con i fiumi principali e il Gennargentu; una freccia indica Baradili, nella Marmilla"><svg viewBox="0 0 554 1021" aria-hidden="true"><defs><marker id="sard-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="sard-ah"/></marker></defs><path d="M-120,500 C-30,500 120,560 203,646" class="sard-ar" marker-end="url(#sard-a)"/><text x="-290" y="480" class="sard-l">Baradili</text></svg></div>
+</div>
 
-<p class="var-foot">Un fatto visto una volta sola nei dati non si distingue da uno inventato.</p>
+<p class="fn">* Esempio, con percentuali di esempio: Baradili è il comune più piccolo della Sardegna. Ricerca di OpenAI, Kalai et al., «Why Language Models Hallucinate» (2025): chiesto il titolo della tesi di uno degli autori, un chatbot ha dato tre titoli diversi, tutti sbagliati.</p>
 
-<p class="fn">* Percentuali di esempio. Kalai et al. (OpenAI, 2025): chiesto il titolo della tesi di uno degli autori, un chatbot ha dato tre titoli diversi, tutti sbagliati.</p>
-
-Note: L'esempio viene dall'articolo di OpenAI del 2025 «Why Language Models Hallucinate»: chiesto il titolo della tesi di dottorato di Adam Kalai, uno degli autori, un chatbot molto usato ha dato tre risposte diverse, tutte sicure e tutte sbagliate. Le percentuali sulla slide sono di esempio: per un fatto raro la distribuzione è piatta, nessun candidato spicca. Il meccanismo è quello della domanda 6: il modello sceglie fra i token più probabili, e una volta scelto il primo token continua il titolo con la stessa sicurezza. Per un fatto comune (la capitale della Francia) il più probabile è anche vero; per un fatto raro, visto una volta sola nell'addestramento come il compleanno o la tesi di una persona poco nota, il modello non ha imparato il dato ma la forma: un titolo di tesi plausibile. L'articolo lo dice con un numero: se il 20% di questi fatti compare una volta sola nei dati, il modello sbaglierà almeno su circa il 20% di quei fatti.
+Note: Sulla slide un esempio inventato: il sindaco di un comune minuscolo trent'anni fa, un fatto che nei dati compare forse una volta; nessun cognome spicca, il modello ne sceglie uno e scrive il nome con sicurezza. L'esempio vero viene dall'articolo di OpenAI del 2025 «Why Language Models Hallucinate»: chiesto il titolo della tesi di dottorato di Adam Kalai, uno degli autori, un chatbot molto usato ha dato tre risposte diverse, tutte sicure e tutte sbagliate. Le percentuali sulla slide sono di esempio: per un fatto raro la distribuzione è piatta, nessun candidato spicca. Il meccanismo è quello della domanda 6: il modello sceglie fra i token più probabili, e una volta scelto il primo token continua il titolo con la stessa sicurezza. Per un fatto comune (la capitale della Francia) il più probabile è anche vero; per un fatto raro, visto una volta sola nell'addestramento come il compleanno o la tesi di una persona poco nota, il modello non ha imparato il dato ma la forma: un titolo di tesi plausibile. L'articolo lo dice con un numero: se il 20% di questi fatti compare una volta sola nei dati, il modello sbaglierà almeno su circa il 20% di quei fatti.
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## Un freno che si sblocca
+## Allucinazioni?!
 
-<p class="rm-q">Dentro Claude: di base «non lo so»; un nome noto toglie il freno.*</p>
+<p class="rm-q">Il pre-addestramento spinge a inventare.*</p>
 
-<div class="cmp">
-  <div><span class="tag det">nome</span></div><div></div><div><span class="tag det">risposta</span></div>
-  <div>Jordan: <span class="key">noto</span>, freno tolto</div><div class="cmp-eq">→</div><div>«Basket.» ✓</div>
-  <div>Batkin: <span class="key">sconosciuto</span>, freno acceso</div><div class="cmp-eq">→</div><div>«Non lo so.» ✓</div>
-  <div>Batkin, «noto» <span class="key">acceso a mano</span></div><div class="cmp-eq">→</div><div>«Scacchi.» ✗</div>
+<div class="hal">
+<div class="hal-l">
+<div class="hq"><b>«L'addestramento dei modelli linguistici incentiva le allucinazioni: il modello deve sempre stimare la parola successiva.»</b><span>Anthropic, 2025</span></div>
+
+<p class="var-foot">Il «non lo so» arriva dopo: non è chiaro se lo insegni il fine tuning o se emerga già nel pre-addestramento.</p>
+</div>
+<figure class="hal-fig"><img src="img/giraffe.jpg" alt="Tre giraffe psichedeliche dai colli intrecciati, colori fluorescenti, come un'allucinazione" class="hal-img"><figcaption>Siamo sicuri che siano allucinazioni? Come quando prendi l'LSD.</figcaption></figure>
 </div>
 
-<p class="var-foot">Quando scatta da solo per sbaglio, nasce un'allucinazione.</p>
+<p class="fn">* Anthropic, «Tracing the thoughts of a large language model» (2025): «language model training incentivizes hallucination: models are always supposed to give a guess for the next word».</p>
 
-<p class="fn">* Anthropic, «Tracing the thoughts of a large language model» (2025): circuiti osservati in Claude 3.5 Haiku.</p>
-
-Note: Anthropic ha osservato dentro Claude (2025) un percorso che di base porta a «non posso rispondere». Quando il nome è noto, come Michael Jordan, una caratteristica «entità conosciuta» spegne quel freno e la risposta esce: basket. Con un nome inventato, Michael Batkin, il freno resta acceso e il modello dice che non lo sa. Se però i ricercatori accendono a mano la caratteristica «conosciuto», il modello risponde con sicurezza e inventa: Batkin gioca a scacchi. Succede anche da solo, quando un nome è familiare ma il modello non sa davvero nulla: il freno si toglie e il resto lo completa la previsione del token più plausibile.
+Note: Il termine tecnico è allucinazione: il modello produce con sicurezza un'informazione falsa. Nasce dal pre-addestramento: il modello impara a prevedere sempre una parola successiva, non a dire «non lo so» (domanda 1, e la pagina prima). Anthropic lo scrive così: l'addestramento dei modelli linguistici incentiva le allucinazioni, perché il compito del modello è sempre stimare la parola successiva. I modelli da assistente come Claude rifiutano spesso di rispondere quando non sanno; nello stesso studio, Claude ha un circuito interno che di base porta a «non ho abbastanza informazioni», e un nome conosciuto lo disattiva. Da dove venga questo «non lo so» gli autori non lo dicono in modo esplicito: parlano di un addestramento contro le allucinazioni, e osservano il circuito solo nelle conversazioni da assistente, ma non è dimostrato se lo crei il fine tuning o se emerga già nel pre-addestramento.
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## Indovinare conviene
+## Confabulazione?!
 
-<p class="rm-q">Le classifiche contano le risposte giuste: tirare a indovinare paga.*</p>
+<p class="rm-q">Geoffrey Hinton punta sulla psicologia.*</p>
 
-<div class="cols stat3 duo">
-  <div class="st"><b>24% · 22%</b><span>giuste: o4‑mini · gpt‑5‑thinking‑mini, quasi uguali</span></div>
-  <div class="st"><b>1% · 52%</b><span>«non lo so»: il primo non si astiene quasi mai</span></div>
-  <div class="st hit"><b>75% · 26%</b><span>sbagliate: chi indovina sbaglia tre volte su quattro</span></div>
+<div class="hn2">
+  <div class="hn x"><b>Allucinazione</b><span>vedere o sentire qualcosa che non c'è: un disturbo della percezione</span></div>
+  <div class="hn ok"><b>Confabulazione</b><span>ricostruire un ricordo con dettagli plausibili ma sbagliati, senza accorgersene</span></div>
 </div>
 
-<p class="var-foot">Con un voto solo sulle giuste vince chi indovina: l'errore non costa nulla.</p>
+<div class="hq"><b>«La confabulazione è il segno distintivo della memoria umana. Questi modelli fanno una cosa molto simile alle persone.»</b><span>Geoffrey Hinton, 2023</span></div>
 
-<p class="fn">* OpenAI, «Why language models hallucinate» (settembre 2025): test SimpleQA, domande di fatti brevi.</p>
+<p class="fn">* Geoffrey Hinton, intervista a MIT Technology Review (2 maggio 2023): «Confabulation is a signature of human memory. These models are doing something just like people.»</p>
 
-Note: Perché i modelli non dicono più spesso «non lo so»? OpenAI (2025, il post che accompagna l'articolo di Kalai et al.) dà una risposta sui test. Su SimpleQA, domande di fatti brevi, o4-mini risponde giusto il 24% delle volte e gpt-5-thinking-mini il 22%: quasi uguali. Ma o4-mini si astiene l'1% delle volte e sbaglia il 75%; gpt-5-thinking-mini si astiene il 52% e sbaglia il 26%. Una classifica che conta solo le risposte giuste mette o4-mini davanti. Come uno studente a un test a crocette senza penalità: lasciare in bianco vale zero, tirare a indovinare a volte vale un punto. La proposta dell'articolo: penalizzare l'errore sicuro più del «non lo so».
+Note: Geoffrey Hinton, premio Nobel per la fisica 2024, preferisce chiamarle confabulazioni: è il termine corretto in psicologia. L'allucinazione è percepire qualcosa che non c'è; la confabulazione è ricostruire un ricordo riempiendo i vuoti con dettagli plausibili, in buona fede. Nell'intervista a MIT Technology Review (maggio 2023) dice che le persone confabulano sempre, che la confabulazione è il segno distintivo della memoria umana e che questi modelli fanno qualcosa di molto simile: la differenza è che di solito noi confabuliamo più o meno correttamente. Da un computer non ce lo aspettiamo, e lo chiamiamo errore; da una persona, è il modo in cui funziona. È lo stesso meccanismo delle pagine prima: il modello ricostruisce la risposta più plausibile.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Come si riconosce
+
+<p class="rm-q">I quattro tratti della confabulazione in neuropsicologia: un LLM li ha tutti.*</p>
+
+<div class="cfw">
+<div class="cf4">
+  <div class="cf"><b>Nessuna intenzione di ingannare</b><span>crede a quello che dice</span></div>
+  <div class="cf"><b>Sicurezza</b><span>nessun segno di dubbio</span></div>
+  <div class="cf"><b>Plausibilità</b><span>la storia è coerente con il contesto</span></div>
+  <div class="cf"><b>Nasce da un vuoto</b><span>il ricordo manca, il cervello lo riempie</span></div>
+</div>
+<img src="img/testimone.jpg" alt="Un testimone anziano in tribunale indica qualcuno con sicurezza; sopra la testa il suo ricordo è un puzzle con alcune tessere che non combaciano" class="cf-img">
+</div>
+
+<p class="var-foot">Non è un guasto: è il prezzo di una memoria che ricostruisce invece di archiviare.</p>
+
+<p class="fn">* Dai pazienti con la sindrome di Korsakoff; anche la memoria sana ricostruisce (Bartlett 1932, Neisser 1981).</p>
+
+Note: Perché proprio confabulazione: il termine viene dalla neuropsicologia, dai pazienti con lesioni della memoria, come nella sindrome di Korsakoff. Se chiedi cosa hanno fatto ieri non dicono «non ricordo»: raccontano una storia fluida, sicura, plausibile e falsa. I tratti sono quattro, e un LLM li ha tutti: nessuna intenzione di ingannare (il modello non ha intenzioni, non mente); sicurezza (nessun segno di dubbio); plausibilità (la risposta è coerente con il contesto: un cognome sardo per il sindaco di un paese sardo, preso dalle statistiche dei testi sulla Sardegna, non da un ricordo su Baradili); nasce da un vuoto (il dato manca e viene riempito con il più tipico). Per Hinton non è una metafora: né il cervello né una rete neurale archiviano i ricordi come file; hanno connessioni, sinapsi o pesi, e ricordare è ricostruire la versione più probabile. Anche nelle persone sane: Bartlett (1932) ha mostrato che chi riracconta una storia ne cambia i dettagli; Neisser (1981) ha confrontato la testimonianza di John Dean sul Watergate con le registrazioni: frasi mai dette ricordate con sicurezza, ma il senso generale giusto.
 
 <!-- tags: all -->
 
@@ -3676,17 +3699,17 @@ Note: Perché i modelli non dicono più spesso «non lo so»? OpenAI (2025, il p
 
 <div class="ex-corner"><span>Esempio</span></div>
 
-<p class="rm-q">New York, 2023: un avvocato deposita una memoria con sentenze scritte da ChatGPT.*</p>
-
-<div class="cols stat3">
-  <div class="st hit"><b>6</b><span>sentenze citate che non esistono, con citazioni e numeri di pagina</span></div>
-  <div class="st"><b>«sì»</b><span>alla domanda «sono vere?», ChatGPT aveva confermato</span></div>
-  <div class="st hit"><b>5.000 $</b><span>di sanzione ai due avvocati e al loro studio</span></div>
-</div>
+<div class="np-wrap"><div class="np">
+  <div class="np-bar"><span class="np-menu">☰</span><b>Giustizia</b><span>Stati Uniti</span><span>Tecnologia</span><span class="np-live">● New York, giugno 2023</span></div>
+  <div class="np-grid">
+    <div class="np-lead"><span class="np-kick">Mata contro Avianca · tribunale federale</span><b>L'avvocato cita sei sentenze in tribunale. Le aveva scritte ChatGPT, e non esistono.</b><span class="np-orig">Il chatbot aveva confermato che erano vere. Il giudice sanziona gli avvocati e lo studio.</span></div>
+    <div class="np-list"><div class="np-it"><div class="np-th">6</div><div><b>sentenze inventate, con citazioni e numeri di pagina</b></div></div><div class="np-it"><div class="np-th">«sì»</div><div><b>la risposta di ChatGPT alla domanda «sono vere?»</b></div></div><div class="np-it"><div class="np-th">5.000 $</div><div><b>di sanzione ai due avvocati e al loro studio</b></div></div></div>
+  </div>
+</div></div>
 
 <p class="var-foot">Il testo era perfetto nella forma: proprio per questo nessuno l'ha controllato.</p>
 
-<p class="fn">* Mata contro Avianca, tribunale federale di New York, giugno 2023.</p>
+<p class="fn">Mata contro Avianca, tribunale federale di New York, giugno 2023.</p>
 
 Note: Il caso più citato: Mata contro Avianca. Un passeggero fa causa alla compagnia aerea; il suo avvocato prepara una memoria con ChatGPT, che cita sei sentenze inesistenti (per esempio «Varghese contro China Southern Airlines»), complete di citazioni interne. L'avvocato chiede a ChatGPT se sono vere, e la risposta è sì. Sono gli avvocati della compagnia a non trovarle nelle banche dati. Il giudice Castel sanziona i due avvocati e lo studio con 5.000 dollari e impone di scrivere ai giudici indicati come autori delle sentenze inventate. Il punto per i consulenti: la forma perfetta (stile giuridico, numeri, nomi) è proprio quello che il modello sa fare meglio, e non dice niente sulla verità.
 
@@ -3702,31 +3725,45 @@ Note: Il caso più citato: Mata contro Avianca. Un passeggero fa causa alla comp
 <p class="answer">Genera il testo più plausibile, non quello vero.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>Non ha un controllo dei fatti: chiedere «non inventare» cambia lo stile, non la verità.</span></div>
-  <div class="tk"><b>2</b><span>Un fatto raro non si distingue da uno inventato; un nome noto toglie il freno.</span></div>
-  <div class="tk"><b>3</b><span>I test premiano chi indovina: si verifica con le fonti, o con uno strumento.</span></div>
+  <div class="tk"><b>1</b><span>Non controlla i fatti: chiedere «non inventare» non basta, serve uno strumento come la ricerca sul web.</span></div>
+  <div class="tk"><b>2</b><span>Quando mancano le informazioni sceglie lo stesso: il pre-addestramento spinge a inventare.</span></div>
+  <div class="tk"><b>3</b><span>Più che allucinazione è confabulazione: riempie il vuoto con il plausibile, sicuro e in buona fede.</span></div>
+  <div class="tk"><b>4</b><span>La forma perfetta non garantisce niente: in tribunale sei sentenze inventate.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Approfondisci</span>
   <ul>
-    <li><a href="https://arxiv.org/abs/2509.04664" target="_blank">Kalai et al. · «Why Language Models Hallucinate» (OpenAI, 2025)</a></li>
     <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank">Anthropic · «Tracing the thoughts of a large language model» (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/2509.04664" target="_blank">Kalai et al. · «Why Language Models Hallucinate» (OpenAI, 2025)</a></li>
+    <li><a href="https://www.technologyreview.com/2023/05/02/1072528/geoffrey-hinton-google-why-scared-ai/" target="_blank">Geoffrey Hinton · intervista a MIT Technology Review (2023)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Confabulation" target="_blank">Confabulazione · la voce di Wikipedia</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc." target="_blank">Mata contro Avianca (2023)</a></li>
   </ul>
 </div>
 
-Note: La risposta da portare a casa: il modello non mente e non sa di sbagliare; genera il testo più probabile, e per i fatti rari il più probabile non è il vero. Per i clienti: i dati che contano si verificano con fonti esterne, o si danno al modello come contesto (documenti, ricerca, strumenti), come nella domanda 3.
+Note: La risposta da portare a casa: il modello non mente e non sa di sbagliare; genera il testo più plausibile, e quando le informazioni mancano il più plausibile non è il vero. Il pre-addestramento lo spinge a rispondere sempre; Hinton lo chiama confabulazione, come la memoria umana che ricostruisce. Per i clienti: i dati che contano si verificano con fonti esterne, o si danno al modello come contesto (documenti, ricerca sul web, strumenti); la forma perfetta, come le sentenze del caso Avianca, non dice niente sulla verità.
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
-
+<!-- .slide: class="example" -->
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="memo">
+<div class="memo-pic"><img src="img/test-memoria.jpg" alt="Un medico con la cartellina davanti a tre uomini anziani seduti: il primo assente, il secondo si gratta la testa, il terzo alza il dito compiaciuto">
+<svg class="memo-sv" viewBox="0 -230 1152 1094" aria-hidden="true">
+  <path d="M265,-110 L265,205" class="mm-l"/><text x="265" y="-140" class="mm-t doc">Quanto fa 3 × 3?</text>
+  <path d="M450,20 L488,340" class="mm-l"/><text x="450" y="0" class="mm-t a1">274</text>
+  <path d="M660,-60 L656,335" class="mm-l"/><text x="660" y="-80" class="mm-t a2">Martedì</text>
+  <path d="M900,40 L845,340" class="mm-l"/><text x="900" y="20" class="mm-t a3">Nove!</text>
+</svg>
+</div>
+<p class="memo-dl"><i>Medico:</i> Bravo! Come ci è arrivato?<br><span class="pl"><i>Il vecchietto:</i> <b>Facile: martedì meno 274.</b></span></p>
+</div>
+
+Note: Pagina «Q&A» dopo la risposta 8: domande del pubblico. Il terzo uomo dà la risposta giusta, ma la spiegazione è inventata, sicura e plausibile solo per lui: una confabulazione perfetta. Anche un modello può arrivare alla risposta giusta per una strada che non esiste.
 
 <!-- tags: all -->
 
@@ -3778,10 +3815,10 @@ Note: Il mito: ogni conversazione aggiornerebbe il modello, come un collega che 
 
 <p class="rm-q">A ogni richiesta l'app rimanda tutta la conversazione.*</p>
 
-<div class="mem3">
-  <div class="mr"><span class="mr-n">1ª richiesta</span><div class="mr-c"><span class="new">domanda 1</span></div></div>
-  <div class="mr"><span class="mr-n">2ª richiesta</span><div class="mr-c"><span>domanda 1</span><span class="ans">risposta 1</span><span class="new">domanda 2</span></div></div>
-  <div class="mr"><span class="mr-n">3ª richiesta</span><div class="mr-c"><span>domanda 1</span><span class="ans">risposta 1</span><span>domanda 2</span><span class="ans">risposta 2</span><span class="new">domanda 3</span></div></div>
+<div class="trains">
+  <div class="tr"><span class="tr-n">1ª richiesta</span><div class="tr-t"><span class="wg q1 new">domanda 1</span><span class="loco">al modello</span></div></div>
+  <div class="tr"><span class="tr-n">2ª richiesta</span><div class="tr-t"><span class="wg q1">domanda 1</span><span class="wg a1">risposta 1</span><span class="wg q2 new">domanda 2</span><span class="loco">al modello</span></div></div>
+  <div class="tr"><span class="tr-n">3ª richiesta</span><div class="tr-t"><span class="wg q1">domanda 1</span><span class="wg a1">risposta 1</span><span class="wg q2">domanda 2</span><span class="wg a2">risposta 2</span><span class="wg q3 new">domanda 3</span><span class="loco">al modello</span></div></div>
 </div>
 
 <p class="var-foot">Il modello non ricorda niente: rilegge tutto, ogni volta.</p>
@@ -3799,14 +3836,12 @@ Note: Il modello è stateless: ogni chiamata parte da zero. Quello che sembra me
 
 <p class="rm-q">Le app salvano delle note fuori dal modello e gliele rimettono nel contesto.*</p>
 
-<div class="pipe wide">
-  <div class="pipe-step">Chat<br><span class="key">di ieri</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step mech">Nota salvata<br>fuori dal modello</div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Chat nuova:<br><span class="key">nota nel contesto</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Risposta<br><span class="key">«personale»</span></div>
+<div class="mn3">
+  <div class="wa"><div class="wa-top"><i class="wa-av"></i><b>Assistente</b><span>Ieri</span></div><div class="wa-body"><p class="wa-me">Sono vegetariano.<small>21:04 ✓✓</small></p></div></div>
+  <div class="mn-ar">→</div>
+  <div class="mn note"><span class="mn-h">L'app salva una nota<br>in un suo archivio, non nel modello</span><p class="mn-n">L'utente è vegetariano.</p></div>
+  <div class="mn-ar">→</div>
+  <div class="wa"><div class="wa-top"><i class="wa-av"></i><b>Assistente</b><span>Oggi · chat nuova</span></div><div class="wa-body"><p class="wa-sys">📌 L'utente è vegetariano.<small>nota aggiunta dall'app</small></p><p class="wa-me">Cosa cucino stasera?<small>19:30 ✓✓</small></p><p class="wa-it">Una pasta con le verdure.<small>19:30</small></p></div></div>
 </div>
 
 <p class="var-foot">Si può leggere, correggere e cancellare: è testo, non pesi.</p>
@@ -3824,18 +3859,37 @@ Note: Le app con la memoria (ChatGPT da febbraio 2024, Claude da settembre 2025 
 
 <div class="ex-corner cc"><span>Esempio</span></div>
 
-<p class="rm-q">Claude Code: un file per ogni cosa da ricordare, più un indice.*</p>
+<p class="rm-q">Claude Code: un ramo vero della cartella della memoria e un suo file.*</p>
 
-<div class="cc-win">
-  <div class="live-head"><span class="live-dots">● ● ●</span><code class="live-cmd">memory/MEMORY.md · l'indice</code></div>
-  <div class="cc-row"><span class="cc-who">regola</span><span>Sempre in italiano: anche i messaggi intermedi tra i comandi</span></div>
-  <div class="cc-row"><span class="cc-who">regola</span><span>Spiega prima di cambiare: screenshot e spiegazione, non modifiche</span></div>
-  <div class="cc-row"><span class="cc-who">progetto</span><span>Deck ai-afraid-to-ask: domande 1-7 fatte, cosa resta aperto</span></div>
+<div class="mem2">
+<div class="ft memft">
+  <code><i class="l0">~/.claude/projects/…/memory/</i></code><span></span>
+  <code>├─ MEMORY.md</code><span>l'indice, una riga per voce</span>
+  <code>├─ always-italian.md</code><span>regola</span>
+  <code>├─ explain-before-changing.md</code><span>regola</span>
+  <code>├─ push-means-review-then-push.md</code><span>regola</span>
+  <code>├─ afraid-to-ask-progress.md</code><span>progetto</span>
+  <code>└─ … altri 16 file</code><span></span>
+</div>
+<div class="cc-win memfile">
+  <div class="live-head"><span class="live-dots">● ● ●</span><code class="live-cmd">always-italian.md</code></div>
+<div class="mf-body"><span class="mf-y">---</span>
+<span class="mf-k">name:</span> always-italian
+<span class="mf-k">description:</span> Con l'autore parlare sempre
+  in italiano, anche nei messaggi brevi
+<span class="mf-k">metadata:</span>
+  <span class="mf-k">type:</span> feedback
+<span class="mf-y">---</span>
+Tutti i messaggi all'autore sono in italiano.
+
+<b>&#42;&#42;Why:&#42;&#42;</b> il 17/12/2026 i messaggi intermedi
+erano in inglese; l'autore ha chiesto perché.</div>
+</div>
 </div>
 
 <p class="var-foot">A ogni sessione l'indice entra nel contesto: il modello è lo stesso, il testo no.</p>
 
-<p class="fn">* Memoria automatica di Claude Code, usata per preparare queste slide: voci vere, accorciate.</p>
+<p class="fn">* Memoria automatica di Claude Code usata per preparare queste slide: nomi dei file e contenuto veri, il file accorciato.</p>
 
 Note: Un esempio dal vivo: la memoria di Claude Code usata per preparare questo deck. È una cartella di file Markdown, uno per ogni cosa da ricordare (una regola dell'autore, lo stato di un lavoro), più un indice, MEMORY.md, che a ogni sessione entra nel contesto. La prima voce è nata il 17/12/2026: Claude scriveva i messaggi intermedi in inglese e l'autore l'ha fatto notare (la pagina «E Claude, in che lingua ragiona?» della domanda 4). Il modello non ha imparato niente: la prossima sessione legge la nota.
 
@@ -3852,16 +3906,19 @@ Note: Un esempio dal vivo: la memoria di Claude Code usata per preparare questo 
 
 <div class="takeaways">
   <div class="tk"><b>1</b><span>Mentre lo usi i pesi sono fermi: impara solo in un nuovo addestramento.</span></div>
-  <div class="tk"><b>2</b><span>Nella stessa chat rilegge tutto: è la context window, e costa.</span></div>
-  <div class="tk"><b>3</b><span>La memoria delle app è una nota nel contesto: si legge e si cancella.</span></div>
+  <div class="tk"><b>2</b><span>Nella stessa chat rilegge tutto a ogni messaggio: è la finestra di contesto.</span></div>
+  <div class="tk"><b>3</b><span>La memoria delle app è una nota nel contesto: si legge, si corregge, si cancella.</span></div>
+  <div class="tk"><b>4</b><span>Claude Code la scrive in file: un indice e un file per ogni cosa da ricordare.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Approfondisci</span>
   <ul>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank">Anthropic · «Context windows»: la finestra di contesto</a></li>
+    <li><a href="https://platform.claude.com/docs/en/api/messages" target="_blank">Anthropic · Messages API: la cronologia la manda chi chiama</a></li>
     <li><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/" target="_blank">OpenAI · «Memory and new controls for ChatGPT» (2024)</a></li>
-    <li><a href="https://www.anthropic.com/news/memory" target="_blank">Anthropic · «Bringing memory to Claude» (2025)</a></li>
-    <li><a href="https://code.claude.com/docs/en/memory" target="_blank">Claude Code · memoria e CLAUDE.md</a></li>
+    <li><a href="https://claude.com/blog/memory" target="_blank">Anthropic · «Bringing memory to Claude» (2025)</a></li>
+    <li><a href="https://code.claude.com/docs/en/memory" target="_blank">Claude Code · «How Claude remembers your project»</a></li>
   </ul>
 </div>
 
@@ -4238,11 +4295,17 @@ Note: La risposta da portare a casa: la cortesia non è un trucco, e nemmeno uno
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## <span class="pf">Per favore</span><span class="lt">, domande!</span>
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="qa-joke nerd">
+<img src="img/nerd-palco.jpg" alt="Uno sviluppatore visto da dietro, seduto con il portatile sul bordo del palco, si ripara gli occhi dai fari; si intravedono le prime file del pubblico">
+<svg class="qj-tail" viewBox="0 0 360 90" aria-hidden="true"><path d="M360 14 L4 30 L360 62"/></svg><div class="qj-said"><p>Se ci sono domande, questo è tutto.<br>Se non ci sono domande, questo è tutto.<br><br><span class="pf"><b>Grazie</b> a voi!!</span></p></div>
+</div>
+
+Note: Pagina «Q&A» dopo la risposta 11: domande del pubblico. La battuta chiude il discorso sulla cortesia: un «grazie» costa poco, e qui ci sta tutto.
 
 <!-- tags: all -->
 

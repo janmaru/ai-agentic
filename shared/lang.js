@@ -32,12 +32,12 @@ window.Lang = {
     const box = document.createElement('div');
     box.className = 'langsel';
     ['it', 'en'].forEach((code, i) => {
-      if (i) box.append(document.createTextNode(' | '));
       const a = document.createElement('a');
       a.textContent = code.toUpperCase();
       a.lang = code;
+      a.classList.add(`ls-${code}`);
       if (code === lang) {
-        a.className = 'cur';
+        a.classList.add('cur');
         a.setAttribute('aria-current', 'true');
       } else {
         a.href = urlOf(code);
