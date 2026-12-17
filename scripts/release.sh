@@ -16,7 +16,7 @@ fi
 if tag=$(git describe --exact-match --tags --match "$deck-v*" HEAD 2>/dev/null); then
   echo "Il commit ha già la versione $tag."
 else
-  n=$(git tag -l "$deck-v*" | sed "s/^$deck-v//" | grep -E '^[0-9]+$' | sort -n | tail -1)
+  n=$(git tag -l "$deck-v*" | sed "s/^$deck-v//" | grep -E '^[0-9]+$' | sort -n | tail -1 || true)
   tag="$deck-v$(( ${n:-0} + 1 ))"
   git tag -a "$tag" -m "$deck $tag" HEAD
   git push -q origin "$tag"
