@@ -1510,5 +1510,26 @@
 .reveal .cc-row { display: flex; gap: 1em; align-items: baseline; padding: 0.45em 0.9em; border-top: 1px solid var(--surface); }
 .reveal .cc-who { flex: 0 0 10em; white-space: nowrap; color: var(--muted); font-size: 0.85em; font-family: var(--r-main-font); font-weight: 500; }
 .reveal .cc-row.en { background: var(--accent-2-soft); font-family: ui-monospace, monospace; color: var(--accent-2); font-weight: 700; }
-.reveal .ex-corner.cc span { background: var(--accent); }  /* «E Claude, in che lingua ragiona?»: la pagina è ottanio, la fascia prende il viola dei pallini della finestra (regola sulle fasce) */
+.reveal .ex-corner.cc span { background: var(--accent); }  /* «E Claude, in che lingua ragiona?» e «La memoria di questo deck»: la pagina è ottanio, la fascia prende il viola dei pallini della finestra (regola sulle fasce) */
 .reveal .cols.stat3.duo .st b { font-size: 1.5em; white-space: nowrap; }  /* «Indovinare conviene»: due numeri per riquadro, su una riga */
+.reveal .cols.stat3 .st.on { border-color: var(--accent-2); }  /* il riquadro del meccanismo, a fianco del dato di contesto («Più dati, meno pesi», «Tre strade») */
+
+/* «Ogni messaggio, da capo»: le richieste una sotto l'altra, la cronologia che cresce; la domanda nuova ottanio piena, le risposte ottanio tenue */
+.reveal .mem3 { display: flex; flex-direction: column; gap: 0.55em; width: fit-content; margin: 0.7em auto 0.4em; font-size: 0.6em; }
+.reveal .mem3 .mr { display: flex; align-items: center; gap: 0.8em; }
+.reveal .mem3 .mr-n { flex: 0 0 7em; text-align: right; color: var(--muted); font-size: 0.85em; }
+.reveal .mem3 .mr-c { display: flex; gap: 0.35em; }
+.reveal .mem3 .mr-c span { padding: 0.25em 0.7em; border-radius: 8px; border: 2px solid var(--muted); background: var(--bg); white-space: nowrap; }
+.reveal .mem3 .mr-c span.ans { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.reveal .mem3 .mr-c span.new { border-color: var(--accent-2); background: var(--accent-2); color: var(--bg); font-weight: 700; }
+
+/* «Salti improvvisi?»: due riquadri con una curva indicativa, a gradino (tutto o niente) e regolare (a punti) */
+.reveal .cols.ways2 { max-width: 1000px; margin: 0.5em auto 0.3em; gap: 1.2em; }
+.reveal .ways2 .emw { display: flex; flex-direction: column; align-items: center; gap: 0.25em; padding: 0.7em 1em 0.8em; border-radius: 14px; background: var(--node); border: 3px solid var(--muted); font-size: 0.7em; }
+.reveal .ways2 .emw b { color: var(--text); }
+.reveal .ways2 .emw span { color: var(--muted); font-size: 0.85em; }
+.reveal .ways2 .emw em { color: var(--accent-2); font-weight: 700; font-style: normal; }
+.reveal svg.emg { width: 100%; max-width: 320px; height: auto; }
+.reveal svg.emg .emg-l { fill: none; stroke: var(--accent-2); stroke-width: 6; stroke-linecap: round; }
+.reveal svg.emg .emg-l.step { stroke: var(--accent); }
+.reveal svg.emg .emg-ax { stroke: var(--muted); stroke-width: 2; }

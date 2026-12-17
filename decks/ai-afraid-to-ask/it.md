@@ -18,10 +18,10 @@
   <div><b>06</b><a href="#/d6">Una domanda, risposte diverse?</a></div>
   <div><b>07</b><a href="#/d7">Quando un LLM «pensa», pensa davvero?</a></div>
   <div><b>08</b><a href="#/d8">Perché un LLM inventa?</a></div>
-  <div class="todo"><b>09</b><span>Un LLM si ricorda di me?</span></div>
-  <div class="todo"><b>10</b><span>Più parametri, più intelligenza?</span></div>
-  <div class="todo"><b>11</b><span>«Per favore» serve?</span></div>
-  <div class="todo"><b>12</b><span>Dove finiscono i miei dati?</span></div>
+  <div><b>09</b><a href="#/d9">Un LLM si ricorda di me?</a></div>
+  <div><b>10</b><a href="#/d10">Più parametri, più intelligenza?</a></div>
+  <div><b>11</b><a href="#/d11">«Per favore» serve?</a></div>
+  <div><b>12</b><a href="#/d12">Dove finiscono i miei dati?</a></div>
   <div class="ap"><b>13</b><a href="#/stack"><span>Appendice:</span> lo stack della presentazione</a></div>
 </div>
 
@@ -3717,6 +3717,581 @@ Note: Il caso più citato: Mata contro Avianca. Un passeggero fa causa alla comp
 </div>
 
 Note: La risposta da portare a casa: il modello non mente e non sa di sbagliare; genera il testo più probabile, e per i fatti rari il più probabile non è il vero. Per i clienti: i dati che contano si verificano con fonti esterne, o si danno al modello come contesto (documenti, ricerca, strumenti), come nella domanda 3.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: id="d9" class="example q-open" data-section="9 · Un LLM si ricorda di me?" -->
+## Un LLM si ricorda di me?
+
+<div class="ex-corner q"><span>Domanda 9</span></div>
+
+<p class="rm-q">Le reazioni più comuni:</p>
+
+<div class="quotes">
+  <div class="qt c0">«Si ricorda tutto di me.»</div>
+  <div class="qt c1">«Impara da quello che gli scrivo.»</div>
+  <div class="qt c3">«Più ci parlo, più diventa bravo.»</div>
+</div>
+
+Note: Tre reazioni che si sentono, tutte con la stessa idea: il modello cambia mentre lo usiamo. La prima è in parte vera nelle app con la memoria, ma non per il motivo che si pensa; la seconda e la terza confondono l'uso con l'addestramento (domanda 1).
+
+<!-- tags: all -->
+
+---
+
+## Impara parlando con te
+
+<p class="rm-q">Come lo immaginano in molti:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Tu scrivi<br><span class="key">un messaggio</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Il modello<br>impara</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Aggiorna<br>i pesi</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">La prossima volta<br><span class="key">lo sa</span></div>
+</div>
+
+<p class="var-foot">Mentre lo usi, i pesi sono fermi.</p>
+
+Note: Il mito: ogni conversazione aggiornerebbe il modello, come un collega che impara da noi. Nella domanda 1 abbiamo visto dove cambiano i pesi: nell'addestramento, con l'errore che torna indietro. In uso c'è solo il calcolo in avanti, con i pesi fermi. Le conversazioni possono servire ad addestrare un modello futuro (se l'utente lo consente), ma non cambiano quello con cui stiamo parlando.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Ogni messaggio, da capo
+
+<p class="rm-q">A ogni richiesta l'app rimanda tutta la conversazione.*</p>
+
+<div class="mem3">
+  <div class="mr"><span class="mr-n">1ª richiesta</span><div class="mr-c"><span class="new">domanda 1</span></div></div>
+  <div class="mr"><span class="mr-n">2ª richiesta</span><div class="mr-c"><span>domanda 1</span><span class="ans">risposta 1</span><span class="new">domanda 2</span></div></div>
+  <div class="mr"><span class="mr-n">3ª richiesta</span><div class="mr-c"><span>domanda 1</span><span class="ans">risposta 1</span><span>domanda 2</span><span class="ans">risposta 2</span><span class="new">domanda 3</span></div></div>
+</div>
+
+<p class="var-foot">Il modello non ricorda niente: rilegge tutto, ogni volta.</p>
+
+<p class="fn">* Nell'API di Claude la cronologia la manda chi chiama; nelle app lo fa l'app per te.</p>
+
+Note: Il modello è stateless: ogni chiamata parte da zero. Quello che sembra memoria nella stessa chat è il contesto (la context window della domanda 1): a ogni messaggio l'app rimanda domande e risposte precedenti, e il modello le rilegge tutte. Per questo una chat lunga costa di più (ogni token costa, domanda 1) e, alla soglia, va compattata. Nell'API di Claude la cronologia la gestisce chi scrive il programma: se non la manda, il modello non sa niente del messaggio di prima. Alcune API, come la Responses di OpenAI, possono tenerla sul server, ma a ogni chiamata il modello la rilegge comunque tutta.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## La memoria è un testo
+
+<p class="rm-q">Le app salvano delle note fuori dal modello e gliele rimettono nel contesto.*</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Chat<br><span class="key">di ieri</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">Nota salvata<br>fuori dal modello</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Chat nuova:<br><span class="key">nota nel contesto</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Risposta<br><span class="key">«personale»</span></div>
+</div>
+
+<p class="var-foot">Si può leggere, correggere e cancellare: è testo, non pesi.</p>
+
+<p class="fn">* ChatGPT dal 2024, Claude dal 2025 (team e aziende a settembre, Pro e Max a ottobre): si attiva e si modifica dalle impostazioni.</p>
+
+Note: Le app con la memoria (ChatGPT da febbraio 2024, Claude da settembre 2025 per team e aziende e da ottobre 2025 per Pro e Max) non cambiano il modello: salvano delle note, o riassunti delle chat passate, e le aggiungono al contesto delle chat nuove. Il modello le legge come qualsiasi altro testo. Per questo le note si possono vedere, correggere e cancellare, e in Claude ogni progetto ha una memoria sua. È lo stesso meccanismo del CLAUDE.md di Claude Code, che abbiamo visto nella compattazione: un file riletto da disco e messo nel contesto.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## La memoria di questo deck
+
+<div class="ex-corner cc"><span>Esempio</span></div>
+
+<p class="rm-q">Claude Code: un file per ogni cosa da ricordare, più un indice.*</p>
+
+<div class="cc-win">
+  <div class="live-head"><span class="live-dots">● ● ●</span><code class="live-cmd">memory/MEMORY.md · l'indice</code></div>
+  <div class="cc-row"><span class="cc-who">regola</span><span>Sempre in italiano: anche i messaggi intermedi tra i comandi</span></div>
+  <div class="cc-row"><span class="cc-who">regola</span><span>Spiega prima di cambiare: screenshot e spiegazione, non modifiche</span></div>
+  <div class="cc-row"><span class="cc-who">progetto</span><span>Deck ai-afraid-to-ask: domande 1-7 fatte, cosa resta aperto</span></div>
+</div>
+
+<p class="var-foot">A ogni sessione l'indice entra nel contesto: il modello è lo stesso, il testo no.</p>
+
+<p class="fn">* Memoria automatica di Claude Code, usata per preparare queste slide: voci vere, accorciate.</p>
+
+Note: Un esempio dal vivo: la memoria di Claude Code usata per preparare questo deck. È una cartella di file Markdown, uno per ogni cosa da ricordare (una regola dell'autore, lo stato di un lavoro), più un indice, MEMORY.md, che a ogni sessione entra nel contesto. La prima voce è nata il 17/12/2026: Claude scriveva i messaggi intermedi in inglese e l'autore l'ha fatto notare (la pagina «E Claude, in che lingua ragiona?» della domanda 4). Il modello non ha imparato niente: la prossima sessione legge la nota.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="9" -->
+## Un LLM si ricorda di me?
+
+<div class="ex-corner q"><span>Risposta 9</span></div>
+
+<p class="answer">No: riparte da zero. La memoria è testo che l'app gli rimanda.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>Mentre lo usi i pesi sono fermi: impara solo in un nuovo addestramento.</span></div>
+  <div class="tk"><b>2</b><span>Nella stessa chat rilegge tutto: è la context window, e costa.</span></div>
+  <div class="tk"><b>3</b><span>La memoria delle app è una nota nel contesto: si legge e si cancella.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Approfondisci</span>
+  <ul>
+    <li><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/" target="_blank">OpenAI · «Memory and new controls for ChatGPT» (2024)</a></li>
+    <li><a href="https://www.anthropic.com/news/memory" target="_blank">Anthropic · «Bringing memory to Claude» (2025)</a></li>
+    <li><a href="https://code.claude.com/docs/en/memory" target="_blank">Claude Code · memoria e CLAUDE.md</a></li>
+  </ul>
+</div>
+
+Note: La risposta da portare a casa: il modello non si ricorda di nessuno; si ricorda il software intorno, che salva del testo e lo rimette nel contesto. Per i clienti: quello che deve restare (regole, preferenze, contesto del progetto) va scritto in un posto che si rilegge, e si controlla come qualsiasi altro dato. Dove finiscono i dati delle chat è la domanda 12.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: id="d10" class="example q-open" data-section="10 · Più parametri, più intelligenza?" -->
+## Più parametri, più intelligenza?
+
+<div class="ex-corner q"><span>Domanda 10</span></div>
+
+<p class="rm-q">Le reazioni più comuni:</p>
+
+<div class="quotes">
+  <div class="qt c0">«Più è grande, più è intelligente.»</div>
+  <div class="qt c1">«Vince sempre il modello più grande.»</div>
+  <div class="qt c3">«Oltre una certa taglia, all'improvviso capisce.»</div>
+</div>
+
+Note: Tre reazioni che si sentono quando si parla di miliardi di parametri. La prima e la seconda fanno del numero dei pesi l'unica misura; la terza è l'idea delle «capacità emergenti», che compaiono di colpo oltre una certa grandezza. Le pagine dopo mostrano che cosa conta oltre ai parametri.
+
+<!-- tags: all -->
+
+---
+
+## Basta crescere
+
+<p class="rm-q">Come lo immaginano in molti:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Più<br><span class="key">parametri</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Più<br>intelligenza</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Capacità nuove,<br>di colpo</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Risposte<br><span class="key">migliori</span></div>
+</div>
+
+<p class="var-foot">I parametri sono i pesi: quanto il modello può contenere, non quanto ha imparato.</p>
+
+Note: Il mito: il numero dei parametri, i pesi della domanda 1, sarebbe la misura dell'intelligenza. È una misura della capacità: quanto il modello può contenere. Quanto impara dipende anche da quanti dati vede, da come è addestrato (fine tuning, preferenze, domanda 2) e da quanto calcolo si spende quando risponde (l'effort, domanda 7).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Più dati, meno pesi
+
+<p class="rm-q">Stesso calcolo per l'addestramento: vince il modello più piccolo.*</p>
+
+<div class="cols stat3">
+  <div class="st"><b>280 mld</b><span>Gopher: pesi, addestrato su 300 miliardi di token</span></div>
+  <div class="st on"><b>70 mld</b><span>Chinchilla: 4 volte più piccolo, su 1.400 miliardi di token</span></div>
+  <div class="st on"><b>67,5%</b><span>Chinchilla sul test MMLU, contro il 60% di Gopher</span></div>
+</div>
+
+<p class="var-foot">Gopher era troppo grande per i dati che aveva visto.</p>
+
+<p class="fn">* Hoffmann et al. (DeepMind, 2022): i due modelli hanno lo stesso costo di addestramento.</p>
+
+Note: Lo studio di DeepMind del 2022, noto come «Chinchilla». Con lo stesso calcolo per l'addestramento, un modello di 70 miliardi di pesi addestrato su 1.400 miliardi di token batte uno di 280 miliardi addestrato su 300 miliardi di token, quasi su tutti i test: su MMLU, domande di cultura generale e tecnica, 67,5% contro 60%. La regola che ne è uscita: pesi e dati vanno fatti crescere insieme, circa 20 token per peso. Da allora i modelli sono addestrati su molti più dati (Llama 3: oltre 15.000 miliardi di token per 70 miliardi di pesi, domanda 1).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Non tutti i pesi lavorano
+
+<p class="rm-q">Nei modelli «a esperti» per ogni token si accende solo una parte dei pesi.*</p>
+
+<div class="cols stat3">
+  <div class="st"><b>671 mld</b><span>DeepSeek-V3: i pesi in tutto</span></div>
+  <div class="st on"><b>37 mld</b><span>quelli che lavorano per ogni token</span></div>
+  <div class="st on"><b>5,5%</b><span>del modello acceso a ogni passo</span></div>
+</div>
+
+<p class="var-foot">«Quanti parametri?» ha due risposte: quanti ne ha, e quanti ne usa.</p>
+
+<p class="fn">* Mixture of Experts (MoE): DeepSeek-AI, «DeepSeek-V3 Technical Report» (2024).</p>
+
+Note: Molti modelli recenti sono «a esperti» (Mixture of Experts): nei layer, invece di una sola rete feed-forward, ce ne sono molte, gli esperti, e per ogni token un piccolo selettore ne sceglie poche. DeepSeek-V3 ha 671 miliardi di pesi, ma per ogni token ne usa 37 miliardi, circa il 5,5%. Il numero totale dice quanta memoria serve per tenerlo sulle GPU; quello attivo dice quanto calcolo costa ogni token. Confrontare due modelli per «parametri» senza dire quali è confrontare cose diverse.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Salti improvvisi?
+
+<p class="rm-q">Le «capacità emergenti» dipendono anche da come si misura.*</p>
+
+<div class="cols ways2">
+  <div class="emw"><b>Tutto o niente</b><span>conta solo la risposta esatta</span><svg viewBox="0 0 300 140" class="emg" aria-label="Curva a gradino: zero, poi un salto"><path d="M10 125 H180 C200 125 205 20 230 20 H290" class="emg-l step"/><path d="M10 130 H290" class="emg-ax"/></svg><em>sembra un salto</em></div>
+  <div class="emw"><b>A punti</b><span>conta quanto ci va vicino</span><svg viewBox="0 0 300 140" class="emg" aria-label="Curva che sale in modo regolare"><path d="M10 120 C90 105 180 70 290 22" class="emg-l"/><path d="M10 130 H290" class="emg-ax"/></svg><em>sale in modo regolare</em></div>
+</div>
+
+<p class="var-foot">Stessi modelli, stesse risposte: cambia la misura.</p>
+
+<p class="fn">* Schaeffer, Miranda, Koyejo, «Are Emergent Abilities of Large Language Models a Mirage?» (NeurIPS 2023). Curve indicative.</p>
+
+Note: Si dice che oltre una certa grandezza i modelli acquistino capacità di colpo, come fare somme di più cifre. Schaeffer e colleghi (premiati a NeurIPS 2023) hanno mostrato che molti di questi salti dipendono dalla misura: se conta solo la risposta esatta, tutto o niente, un modello che migliora piano piano resta a zero finché non indovina tutte le cifre, e poi sembra saltare; misurando quanto la risposta ci va vicino, gli stessi modelli migliorano in modo regolare. Non vuol dire che la grandezza non conti: vuol dire che il salto non è magia, e che un test va letto sapendo come conta. Le curve sulla slide sono indicative.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="10" -->
+## Più parametri, più intelligenza?
+
+<div class="ex-corner q"><span>Risposta 10</span></div>
+
+<p class="answer">Non da soli: contano anche dati, addestramento e calcolo.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>I parametri sono capacità: con più dati, un modello più piccolo vince.</span></div>
+  <div class="tk"><b>2</b><span>Nei modelli a esperti lavora solo una parte dei pesi.</span></div>
+  <div class="tk"><b>3</b><span>Molti salti «improvvisi» dipendono da come si misura.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Approfondisci</span>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2001.08361" target="_blank">Kaplan et al. · «Scaling Laws for Neural Language Models» (OpenAI, 2020)</a></li>
+    <li><a href="https://arxiv.org/abs/2203.15556" target="_blank">Hoffmann et al. · «Training Compute-Optimal Large Language Models» (DeepMind, 2022)</a></li>
+    <li><a href="https://arxiv.org/abs/2412.19437" target="_blank">DeepSeek-AI · «DeepSeek-V3 Technical Report» (2024)</a></li>
+    <li><a href="https://arxiv.org/abs/2304.15004" target="_blank">Schaeffer et al. · «Are Emergent Abilities of Large Language Models a Mirage?» (NeurIPS 2023)</a></li>
+  </ul>
+</div>
+
+Note: La risposta da portare a casa: il numero dei parametri da solo non dice quanto è bravo un modello. Per i clienti: si sceglie il modello sul compito, misurando, non sulla taglia; spesso un modello più piccolo costa meno e basta.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: id="d11" class="example q-open" data-section="11 · «Per favore» serve?" -->
+## «Per favore» serve?
+
+<div class="ex-corner q"><span>Domanda 11</span></div>
+
+<p class="rm-q">Le reazioni più comuni:</p>
+
+<div class="quotes">
+  <div class="qt c0">«Se sei gentile, si impegna di più.»</div>
+  <div class="qt c1">«Se lo tratti male, si offende.»</div>
+  <div class="qt c3">«In inglese risponde sempre meglio.»</div>
+</div>
+
+Note: Tre reazioni che si sentono. Le prime due danno al modello sentimenti: impegno, offesa. La terza è un consiglio che circola spesso: scrivere i prompt in inglese. Le pagine dopo guardano che cosa cambia davvero, e quanto.
+
+<!-- tags: all -->
+
+---
+
+## Gentile con chi è gentile
+
+<p class="rm-q">Come lo immaginano in molti:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Prompt<br><span class="key">«per favore»</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Si sente<br>rispettato</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Si impegna<br>di più</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Risposta<br><span class="key">migliore</span></div>
+</div>
+
+<p class="var-foot">Il modello non si sente in nessun modo: legge token.</p>
+
+Note: Il mito: la cortesia funzionerebbe come con una persona, che si impegna di più se è trattata bene. Il modello non ha umore né impegno da dosare: a ogni passo calcola il token successivo con lo stesso calcolo (domanda 1). La cortesia però non è inutile per forza: sono token in più nel contesto, e cambiano il testo che il modello continua (domanda 2).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Altri token, altro contesto
+
+<p class="rm-q">«Per favore» e «grazie» sono token: cambiano il testo da continuare.*</p>
+
+<div class="card solo tok-cmp big c9">
+  <div class="card-title">La stessa richiesta</div>
+  <div class="tok-pair"><span class="tok-who">Diretta</span><div class="tok-chips mech"><span>Cor</span><span>reg</span><span>gi</span><span>␣il</span><span>␣bug</span><span>␣nella</span><span>␣funzione</span><span>␣login</span><span>.</span></div><b>9</b></div>
+  <div class="tok-pair"><span class="tok-who">Gentile</span><div class="tok-chips mech"><span>Per</span><span>␣favore</span><span>,</span><span>␣correg</span><span>gi</span><span>␣il</span><span>␣bug</span><span>␣nella</span><span>␣funzione</span><span>␣login</span><span>.</span><span>␣Gra</span><span>zie</span><span>!</span></div><b>14</b></div>
+</div>
+
+<p class="var-foot">Un testo cortese chiama risposte cortesi: cambia lo stile, non il calcolo.</p>
+
+<p class="fn">* Token di o200k_base (OpenAI), misurati con tiktoken. E costano: per Sam Altman (OpenAI, 2025) «decine di milioni di dollari, ben spesi».</p>
+
+Note: Che cosa fa davvero «per favore»: entra nel contesto come altri token, qui 5 in più su 9. Il modello continua il testo (domanda 2): un testo cortese somiglia, nei dati di addestramento, a conversazioni cortesi, quindi la risposta tende allo stesso registro. Non c'è un livello di impegno che si alza. E ogni token costa (domanda 1): Sam Altman, ad aprile 2025, ha risposto su X che «per favore» e «grazie» costano a OpenAI «decine di milioni di dollari, ben spesi», mezzo per scherzo.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Cosa dicono le misure
+
+<p class="rm-q">Gli studi non vanno d'accordo, e le differenze sono piccole.*</p>
+
+<div class="cols stat3 duo">
+  <div class="st"><b>peggio</b><span>i prompt maleducati, spesso; troppa gentilezza non aiuta (inglese, cinese, giapponese, 2024)</span></div>
+  <div class="st"><b>80,8% · 84,8%</b><span>GPT-4o, 50 domande: molto gentile · molto maleducato (2025)</span></div>
+  <div class="st on"><b>dipende</b><span>dalla lingua e dal modello: la gentilezza giusta cambia</span></div>
+</div>
+
+<p class="var-foot">Conta più essere chiari che essere gentili.</p>
+
+<p class="fn">* Yin et al. (SICon 2024); Dobariya e Kumar (2025, studio piccolo).</p>
+
+Note: Due studi, risultati diversi. Yin et al. (2024) hanno provato livelli di cortesia in inglese, cinese e giapponese: i prompt maleducati spesso peggiorano le risposte, ma la cortesia esagerata non le migliora, e il livello migliore cambia con la lingua. Dobariya e Kumar (2025) hanno riscritto 50 domande in cinque toni e le hanno date a GPT-4o: «molto maleducato» 84,8% di risposte giuste, «molto gentile» 80,8%. È uno studio piccolo, su un modello solo. Il messaggio comune: il tono sposta poco; contano di più una richiesta chiara, il contesto giusto e degli esempi.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## E in inglese?
+
+<p class="rm-q">Sui test la differenza c'è, ma è piccola; in token, l'italiano costa di più.*</p>
+
+<div class="cols stat3">
+  <div class="st"><b>85,5%</b><span>GPT-4 sul test MMLU in inglese</span></div>
+  <div class="st"><b>84,1%</b><span>lo stesso test tradotto in italiano</span></div>
+  <div class="st on"><b>+15%</b><span>i token di una frase italiana, in media (domanda 4)</span></div>
+</div>
+
+<p class="var-foot">Si può scrivere in italiano: la differenza è nel costo più che nella qualità.</p>
+
+<p class="fn">* OpenAI, «GPT-4 Technical Report» (2023): MMLU tradotto con Azure Translate.</p>
+
+Note: Il consiglio «scrivi in inglese» ha una base: i modelli hanno visto soprattutto testo inglese (domanda 4). Ma sui modelli grandi la differenza è piccola: nel rapporto tecnico di GPT-4, sul test MMLU, 85,5% in inglese e 84,1% in italiano (domande tradotte). Il conto più visibile è il costo: una frase italiana usa in media circa il 15% di token in più (domanda 4). Per un compito importante in una lingua meno diffusa, o con un modello piccolo, la differenza cresce: si misura sul proprio caso.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="11" -->
+## «Per favore» serve?
+
+<div class="ex-corner q"><span>Risposta 11</span></div>
+
+<p class="answer">Poco: conta essere chiari, non gentili.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>«Per favore» sono token: cambiano il contesto, non l'umore del modello.</span></div>
+  <div class="tk"><b>2</b><span>Le misure non concordano: il tono sposta poco, e in modo diverso.</span></div>
+  <div class="tk"><b>3</b><span>In inglese rende poco di più, e costa meno token.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Approfondisci</span>
+  <ul>
+    <li><a href="https://aclanthology.org/2024.sicon-1.2" target="_blank">Yin et al. · «Should We Respect LLMs?» (SICon 2024)</a></li>
+    <li><a href="https://arxiv.org/abs/2510.04950" target="_blank">Dobariya e Kumar · «Mind Your Tone» (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/2303.08774" target="_blank">OpenAI · «GPT-4 Technical Report» (2023)</a></li>
+  </ul>
+</div>
+
+Note: La risposta da portare a casa: la cortesia non è un trucco, e nemmeno un danno. Per i clienti: un prompt chiaro, con il contesto e un esempio della risposta voluta, vale più di qualsiasi formula di cortesia; la lingua si sceglie misurando sul proprio compito.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: id="d12" class="example q-open" data-section="12 · Dove finiscono i miei dati?" -->
+## Dove finiscono i miei dati?
+
+<div class="ex-corner q"><span>Domanda 12</span></div>
+
+<p class="rm-q">Le reazioni più comuni:</p>
+
+<div class="quotes">
+  <div class="qt c0">«Tutto quello che scrivo finisce nel modello.»</div>
+  <div class="qt c1">«Se cancello la chat, sparisce.»</div>
+  <div class="qt c3">«App o API, è lo stesso.»</div>
+</div>
+
+Note: Tre reazioni che si sentono, spesso dalla stessa persona. La prima immagina che il modello assorba ogni messaggio; la seconda che cancellare basti sempre; la terza confonde il servizio per i consumatori con quello per le aziende e gli sviluppatori. Le pagine dopo separano le strade.
+
+<!-- tags: all -->
+
+---
+
+## Dritto nel modello
+
+<p class="rm-q">Come lo immaginano in molti:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Scrivi<br><span class="key">un dato riservato</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Entra subito<br>nei pesi</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Lo racconta<br>ad altri</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Dato<br><span class="key">pubblico</span></div>
+</div>
+
+<p class="var-foot">I pesi non cambiano mentre lo usi: il rischio è dove viene conservato il testo.</p>
+
+Note: Il mito: ogni messaggio entrerebbe subito nel modello, che lo potrebbe ripetere a chiunque. Nella domanda 9 abbiamo visto che in uso i pesi sono fermi. Il rischio vero è un altro: il testo viene salvato sui server del servizio, per un certo tempo, e può essere usato per addestrare un modello futuro, se le condizioni lo prevedono. Un modello addestrato può memorizzare testi molto ripetuti, ma il punto da controllare è prima: dove va il testo e chi lo può usare.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Tre strade
+
+<p class="rm-q">Dipende da dove scrivi, non dal modello.*</p>
+
+<div class="cols stat3 duo">
+  <div class="st"><b>App</b><span>Claude Free, Pro, Max: scegli tu se usarle per addestrare; se no 30 giorni, se sì fino a 5 anni</span></div>
+  <div class="st on"><b>API e aziende</b><span>di norma non usate per addestrare; conservazione e regole da contratto</span></div>
+  <div class="st on"><b>In locale</b><span>il modello gira sul tuo computer, come le demo nel browser: il testo non esce</span></div>
+</div>
+
+<p class="var-foot">Per dati riservati: un contratto aziendale o un modello in locale.</p>
+
+<p class="fn">* Condizioni di Anthropic per i consumatori, aggiornate ad agosto 2025; OpenAI non usa i dati dell'API per addestrare, di norma, dal 2023.</p>
+
+Note: Tre strade diverse. Le app per i consumatori: da agosto 2025 Anthropic chiede agli utenti di Claude Free, Pro e Max se le chat possono servire ad addestrare i modelli; chi dice sì le vede conservate fino a 5 anni, chi dice no resta a 30 giorni. L'API e i piani per le aziende hanno regole diverse: di norma i dati non servono ad addestrare, e conservazione e uso si fissano nel contratto (anche OpenAI, dal 2023, non addestra sui dati dell'API salvo consenso). La terza strada è il modello in locale: gira sul proprio computer o server, come le demo nel browser della domanda 1, e il testo non esce. Le condizioni cambiano: si rileggono, non si ricordano.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Cancellato non vuol dire sparito
+
+<p class="rm-q">Tre fatti del 2024 e del 2025.*</p>
+
+<div class="cols stat3 duo">
+  <div class="st hit"><b>15 mln €</b><span>il Garante privacy multa OpenAI: dati degli utenti usati per addestrare senza una base giuridica adeguata</span></div>
+  <div class="st hit"><b>5 mesi</b><span>OpenAI obbligata da un tribunale a conservare anche le chat cancellate (causa del New York Times)</span></div>
+  <div class="st"><b>5 anni</b><span>la conservazione delle chat di Claude per chi accetta l'uso per l'addestramento</span></div>
+</div>
+
+<p class="var-foot">Le regole le decidono contratti, autorità e tribunali, non il pulsante «elimina».</p>
+
+<p class="fn">* Garante per la protezione dei dati personali, dicembre 2024; tribunale federale di New York, da maggio a settembre 2025; Anthropic, agosto 2025.</p>
+
+Note: Tre fatti. A dicembre 2024 il Garante italiano ha multato OpenAI per 15 milioni di euro: aveva usato i dati degli utenti per addestrare ChatGPT senza una base giuridica adeguata e senza informarli abbastanza; in più, sei mesi di campagna informativa. Da maggio 2025 un giudice di New York, nella causa del New York Times sul copyright, ha obbligato OpenAI a conservare anche le chat che gli utenti avevano cancellato; l'obbligo è finito a fine settembre 2025, tranne per alcuni account. E da agosto 2025 Anthropic conserva fino a 5 anni le chat di chi accetta che servano ad addestrare. Il pulsante «elimina» toglie la chat dalla vista: per quanto resta, decidono contratti, autorità e tribunali.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## E i dati degli altri?
+
+<p class="rm-q">I testi con cui si addestrano i modelli: due sentenze del 2025.*</p>
+
+<div class="cols stat3 duo">
+  <div class="st hit"><b>1,5 mld $</b><span>Anthropic: accordo per i libri scaricati da biblioteche pirata</span></div>
+  <div class="st on"><b>fair use</b><span>per il giudice, addestrare su libri comprati (stessa causa)</span></div>
+  <div class="st on"><b>fair use</b><span>Meta vince contro gli autori: non hanno provato il danno al mercato</span></div>
+</div>
+
+<p class="var-foot">Conta come i dati sono stati presi, non solo che cosa ci si fa.</p>
+
+<p class="fn">* Bartz contro Anthropic (accordo approvato nel 2026) e Kadrey contro Meta (giugno 2025), tribunali federali della California.</p>
+
+Note: L'altra metà della domanda: i dati di addestramento. Nel 2025 due giudici californiani. Nella causa Bartz contro Anthropic il giudice ha detto che addestrare su libri comprati e digitalizzati è fair use, ma scaricare copie da biblioteche pirata no: ne è nato un accordo da 1,5 miliardi di dollari, approvato nel 2026. Nella causa Kadrey contro Meta il giudice ha dato ragione a Meta, perché gli autori non avevano provato un danno al mercato dei loro libri, ma ha detto chiaramente che non vale come regola generale. In Europa il quadro è un altro (diritto d'autore e AI Act). Ne abbiamo parlato all'inizio, con «È un ladro di parole».
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="12" -->
+## Dove finiscono i miei dati?
+
+<div class="ex-corner q"><span>Risposta 12</span></div>
+
+<p class="answer">Dipende da dove scrivi: il resto lo decidono le condizioni.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>Non entrano nei pesi: si salvano, e possono addestrare modelli futuri.</span></div>
+  <div class="tk"><b>2</b><span>App, API e locale hanno regole diverse: si sceglie in base ai dati.</span></div>
+  <div class="tk"><b>3</b><span>Cancellare non sempre basta: decidono contratti, autorità e tribunali.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Approfondisci</span>
+  <ul>
+    <li><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank">Anthropic · «Updates to our consumer terms» (2025)</a></li>
+    <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432" target="_blank">Garante privacy · provvedimento su OpenAI (2024)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Bartz_v._Anthropic" target="_blank">Bartz contro Anthropic (2025)</a></li>
+  </ul>
+</div>
+
+Note: La risposta da portare a casa: i dati non finiscono «nel modello» mentre lo usiamo; con un servizio online finiscono sui server di chi lo offre, e le condizioni dicono per quanto e se servono ad addestrare; con un modello in locale restano sul proprio computer. Per i clienti: prima di incollare dati riservati, si guarda quale strada si sta usando (app, API con contratto, modello in locale) e si legge cosa prevede.
 
 <!-- tags: all -->
 

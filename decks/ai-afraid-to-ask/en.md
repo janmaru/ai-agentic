@@ -20,10 +20,10 @@
   <div><b>06</b><a href="#/d6">One question, different answers?</a></div>
   <div><b>07</b><a href="#/d7">When an LLM “thinks”, does it really think?</a></div>
   <div><b>08</b><a href="#/d8">Why does an LLM make things up?</a></div>
-  <div class="todo"><b>09</b><span>Does an LLM remember me?</span></div>
-  <div class="todo"><b>10</b><span>More parameters, more intelligence?</span></div>
-  <div class="todo"><b>11</b><span>Does “please” help?</span></div>
-  <div class="todo"><b>12</b><span>Where does my data go?</span></div>
+  <div><b>09</b><a href="#/d9">Does an LLM remember me?</a></div>
+  <div><b>10</b><a href="#/d10">More parameters, more intelligence?</a></div>
+  <div><b>11</b><a href="#/d11">Does “please” help?</a></div>
+  <div><b>12</b><a href="#/d12">Where does my data go?</a></div>
   <div class="ap"><b>13</b><a href="#/stack"><span>Appendix:</span> the presentation stack</a></div>
 </div>
 
@@ -3594,7 +3594,7 @@ Note: Three reactions you hear. The first gives the model an intention: lying wo
   <div class="pipe-arrow">→</div>
   <div class="pipe-step belief">Discards<br>the false ones</div>
   <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Answer<br><span class="key">true</span></div>
+  <div class="pipe-step">True<br><span class="key">answer</span></div>
 </div>
 
 <p class="var-foot">There is no step in the model that checks the facts.</p>
@@ -3719,6 +3719,581 @@ Note: The most cited case: Mata v. Avianca. A passenger sues the airline; his la
 </div>
 
 Note: The answer to take home: the model does not lie and does not know it is wrong; it generates the most probable text, and for rare facts the most probable is not the true one. For clients: the data that matter are checked against external sources, or given to the model as context (documents, search, tools), as in question 3.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: "Q&A" page after the answer: questions from the audience. Title and image to be completed.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: id="d9" class="example q-open" data-section="9 · Does an LLM remember me?" -->
+## Does an LLM remember me?
+
+<div class="ex-corner q"><span>Question 9</span></div>
+
+<p class="rm-q">The most common reactions:</p>
+
+<div class="quotes">
+  <div class="qt c0">“It remembers everything about me.”</div>
+  <div class="qt c1">“It learns from what I write.”</div>
+  <div class="qt c3">“The more I talk to it, the better it gets.”</div>
+</div>
+
+Note: Three reactions you hear, all with the same idea: the model changes while we use it. The first is partly true in apps with memory, but not for the reason people think; the second and the third confuse use with training (question 1).
+
+<!-- tags: all -->
+
+---
+
+## It learns by talking to you
+
+<p class="rm-q">The way many people picture it:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">You write<br><span class="key">a message</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">The model<br>learns</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Updates<br>the weights</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Next time<br><span class="key">it knows</span></div>
+</div>
+
+<p class="var-foot">While you use it, the weights are frozen.</p>
+
+Note: The myth: every conversation would update the model, like a colleague who learns from us. In question 1 we saw where the weights change: in training, with the error flowing back. In use there is only the forward computation, with frozen weights. Conversations can be used to train a future model (if the user allows it), but they do not change the one we are talking to.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Every message, from scratch
+
+<p class="rm-q">At every request the app sends the whole conversation again.*</p>
+
+<div class="mem3">
+  <div class="mr"><span class="mr-n">1st request</span><div class="mr-c"><span class="new">question 1</span></div></div>
+  <div class="mr"><span class="mr-n">2nd request</span><div class="mr-c"><span>question 1</span><span class="ans">answer 1</span><span class="new">question 2</span></div></div>
+  <div class="mr"><span class="mr-n">3rd request</span><div class="mr-c"><span>question 1</span><span class="ans">answer 1</span><span>question 2</span><span class="ans">answer 2</span><span class="new">question 3</span></div></div>
+</div>
+
+<p class="var-foot">The model remembers nothing: it rereads everything, every time.</p>
+
+<p class="fn">* In the Claude API the caller sends the history; in the apps, the app does it for you.</p>
+
+Note: The model is stateless: every call starts from zero. What looks like memory within the same chat is the context (the context window of question 1): at every message the app sends the previous questions and answers again, and the model rereads them all. That is why a long chat costs more (every token has a cost, question 1) and, at the threshold, has to be compacted. In the Claude API the history is managed by whoever writes the program: if it is not sent, the model knows nothing about the previous message. Some APIs, like OpenAI's Responses, can keep it on the server, but at every call the model rereads it all anyway.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Memory is text
+
+<p class="rm-q">Apps save notes outside the model and put them back into its context.*</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Chat<br><span class="key">from yesterday</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step mech">Note saved<br>outside the model</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">New chat:<br><span class="key">note in the context</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Answer<br><span class="key">“personal”</span></div>
+</div>
+
+<p class="var-foot">It can be read, corrected and deleted: it is text, not weights.</p>
+
+<p class="fn">* ChatGPT since 2024, Claude since 2025 (teams and companies in September, Pro and Max in October): switched on and edited from the settings.</p>
+
+Note: Apps with memory (ChatGPT since February 2024, Claude since September 2025 for teams and companies and since October 2025 for Pro and Max) do not change the model: they save notes, or summaries of past chats, and add them to the context of new chats. The model reads them like any other text. That is why the notes can be viewed, corrected and deleted, and in Claude each project has its own memory. It is the same mechanism as Claude Code's CLAUDE.md, which we saw in compaction: a file reread from disk and put into the context.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## The memory of this deck
+
+<div class="ex-corner cc"><span>Example</span></div>
+
+<p class="rm-q">Claude Code: one file for each thing to remember, plus an index.*</p>
+
+<div class="cc-win">
+  <div class="live-head"><span class="live-dots">● ● ●</span><code class="live-cmd">memory/MEMORY.md · the index</code></div>
+  <div class="cc-row"><span class="cc-who">rule</span><span>Sempre in italiano: anche i messaggi intermedi tra i comandi</span></div>
+  <div class="cc-row"><span class="cc-who">rule</span><span>Spiega prima di cambiare: screenshot e spiegazione, non modifiche</span></div>
+  <div class="cc-row"><span class="cc-who">project</span><span>Deck ai-afraid-to-ask: domande 1-7 fatte, cosa resta aperto</span></div>
+</div>
+
+<p class="var-foot">At every session the index enters the context: same model, different text.</p>
+
+<p class="fn">* Claude Code's automatic memory, used to prepare these slides: real entries, shortened.</p>
+
+Note: A live example: the Claude Code memory used to prepare this deck. It is a folder of Markdown files, one for each thing to remember (a rule from the author, the state of a piece of work), plus an index, MEMORY.md, which enters the context at every session. The first entry was born on 17/12/2026: Claude was writing its intermediate messages in English and the author pointed it out (the page "And Claude, in what language?" in question 4). The model has learned nothing: the next session reads the note.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="9" -->
+## Does an LLM remember me?
+
+<div class="ex-corner q"><span>Answer 9</span></div>
+
+<p class="answer">No: it starts from zero. Memory is text the app sends back.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>While you use it the weights are frozen: it learns only in a new training.</span></div>
+  <div class="tk"><b>2</b><span>In the same chat it rereads everything: it is the context window, and it costs.</span></div>
+  <div class="tk"><b>3</b><span>App memory is a note in the context: it can be read and deleted.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Go deeper</span>
+  <ul>
+    <li><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/" target="_blank">OpenAI · “Memory and new controls for ChatGPT” (2024)</a></li>
+    <li><a href="https://www.anthropic.com/news/memory" target="_blank">Anthropic · “Bringing memory to Claude” (2025)</a></li>
+    <li><a href="https://code.claude.com/docs/en/memory" target="_blank">Claude Code · memory and CLAUDE.md</a></li>
+  </ul>
+</div>
+
+Note: The answer to take home: the model remembers nobody; the software around it does, saving text and putting it back into the context. For clients: what must stay (rules, preferences, project context) is written in a place that gets reread, and checked like any other data. Where chat data ends up is question 12.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: "Q&A" page after the answer: questions from the audience. Title and image to be completed.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: id="d10" class="example q-open" data-section="10 · More parameters, more intelligence?" -->
+## More parameters, more intelligence?
+
+<div class="ex-corner q"><span>Question 10</span></div>
+
+<p class="rm-q">The most common reactions:</p>
+
+<div class="quotes">
+  <div class="qt c0">“The bigger it is, the smarter it is.”</div>
+  <div class="qt c1">“The biggest model always wins.”</div>
+  <div class="qt c3">“Past a certain size, it suddenly understands.”</div>
+</div>
+
+Note: Three reactions you hear when people talk about billions of parameters. The first and the second make the number of weights the only measure; the third is the idea of "emergent abilities", which appear all at once beyond a certain size. The next pages show what counts besides parameters.
+
+<!-- tags: all -->
+
+---
+
+## Just grow
+
+<p class="rm-q">The way many people picture it:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">More<br><span class="key">parameters</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">More<br>intelligence</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">New abilities,<br>all at once</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Better<br><span class="key">answers</span></div>
+</div>
+
+<p class="var-foot">Parameters are the weights: how much the model can hold, not how much it has learned.</p>
+
+Note: The myth: the number of parameters, the weights of question 1, would be the measure of intelligence. It is a measure of capacity: how much the model can hold. How much it learns also depends on how much data it sees, on how it is trained (fine tuning, preferences, question 2) and on how much computation is spent when it answers (effort, question 7).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## More data, fewer weights
+
+<p class="rm-q">Same training compute: the smaller model wins.*</p>
+
+<div class="cols stat3">
+  <div class="st"><b>280 bn</b><span>Gopher: weights, trained on 300 billion tokens</span></div>
+  <div class="st on"><b>70 bn</b><span>Chinchilla: 4 times smaller, on 1,400 billion tokens</span></div>
+  <div class="st on"><b>67.5%</b><span>Chinchilla on the MMLU test, against Gopher's 60%</span></div>
+</div>
+
+<p class="var-foot">Gopher was too big for the data it had seen.</p>
+
+<p class="fn">* Hoffmann et al. (DeepMind, 2022): the two models have the same training cost.</p>
+
+Note: The 2022 DeepMind study known as "Chinchilla". With the same training compute, a 70-billion-weight model trained on 1,400 billion tokens beats a 280-billion one trained on 300 billion tokens on almost every test: on MMLU, general and technical knowledge questions, 67.5% against 60%. The rule that came out of it: weights and data should grow together, about 20 tokens per weight. Since then models have been trained on far more data (Llama 3: over 15,000 billion tokens for 70 billion weights, question 1).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Not all weights work
+
+<p class="rm-q">In mixture-of-experts models each token uses only part of the weights.*</p>
+
+<div class="cols stat3">
+  <div class="st"><b>671 bn</b><span>DeepSeek-V3: all its weights</span></div>
+  <div class="st on"><b>37 bn</b><span>the ones that work for each token</span></div>
+  <div class="st on"><b>5.5%</b><span>of the model switched on at each step</span></div>
+</div>
+
+<p class="var-foot">“How many parameters?” has two answers: how many it has, and how many it uses.</p>
+
+<p class="fn">* Mixture of Experts (MoE): DeepSeek-AI, “DeepSeek-V3 Technical Report” (2024).</p>
+
+Note: Many recent models are "mixture of experts": in the layers, instead of a single feed-forward network, there are many, the experts, and for each token a small router picks a few. DeepSeek-V3 has 671 billion weights, but uses 37 billion for each token, about 5.5%. The total says how much memory is needed to hold it on GPUs; the active number says how much computation each token costs. Comparing two models by "parameters" without saying which is comparing different things.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Sudden jumps?
+
+<p class="rm-q">“Emergent abilities” also depend on how you measure.*</p>
+
+<div class="cols ways2">
+  <div class="emw"><b>All or nothing</b><span>only the exact answer counts</span><svg viewBox="0 0 300 140" class="emg" aria-label="Step curve: zero, then a jump"><path d="M10 125 H180 C200 125 205 20 230 20 H290" class="emg-l step"/><path d="M10 130 H290" class="emg-ax"/></svg><em>looks like a jump</em></div>
+  <div class="emw"><b>Partial credit</b><span>how close it gets counts</span><svg viewBox="0 0 300 140" class="emg" aria-label="Curve rising smoothly"><path d="M10 120 C90 105 180 70 290 22" class="emg-l"/><path d="M10 130 H290" class="emg-ax"/></svg><em>rises smoothly</em></div>
+</div>
+
+<p class="var-foot">Same models, same answers: the measure changes.</p>
+
+<p class="fn">* Schaeffer, Miranda, Koyejo, “Are Emergent Abilities of Large Language Models a Mirage?” (NeurIPS 2023). Indicative curves.</p>
+
+Note: People say that beyond a certain size models acquire abilities all at once, such as multi-digit addition. Schaeffer and colleagues (awarded at NeurIPS 2023) showed that many of these jumps depend on the measure: if only the exact answer counts, all or nothing, a model that improves slowly stays at zero until it gets every digit right, and then seems to jump; measuring how close the answer gets, the same models improve smoothly. It does not mean size does not matter: it means the jump is not magic, and a test must be read knowing how it scores. The curves on the slide are indicative.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="10" -->
+## More parameters, more intelligence?
+
+<div class="ex-corner q"><span>Answer 10</span></div>
+
+<p class="answer">Not on their own: data, training and compute count too.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>Parameters are capacity: with more data, a smaller model wins.</span></div>
+  <div class="tk"><b>2</b><span>In mixture-of-experts models only part of the weights works.</span></div>
+  <div class="tk"><b>3</b><span>Many “sudden” jumps depend on how you measure.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Go deeper</span>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2001.08361" target="_blank">Kaplan et al. · “Scaling Laws for Neural Language Models” (OpenAI, 2020)</a></li>
+    <li><a href="https://arxiv.org/abs/2203.15556" target="_blank">Hoffmann et al. · “Training Compute-Optimal Large Language Models” (DeepMind, 2022)</a></li>
+    <li><a href="https://arxiv.org/abs/2412.19437" target="_blank">DeepSeek-AI · “DeepSeek-V3 Technical Report” (2024)</a></li>
+    <li><a href="https://arxiv.org/abs/2304.15004" target="_blank">Schaeffer et al. · “Are Emergent Abilities of Large Language Models a Mirage?” (NeurIPS 2023)</a></li>
+  </ul>
+</div>
+
+Note: The answer to take home: the number of parameters alone does not say how good a model is. For clients: choose the model on the task, by measuring, not on size; often a smaller model costs less and is enough.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: "Q&A" page after the answer: questions from the audience. Title and image to be completed.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: id="d11" class="example q-open" data-section="11 · Does “please” help?" -->
+## Does “please” help?
+
+<div class="ex-corner q"><span>Question 11</span></div>
+
+<p class="rm-q">The most common reactions:</p>
+
+<div class="quotes">
+  <div class="qt c0">“If you're nice, it tries harder.”</div>
+  <div class="qt c1">“If you treat it badly, it gets offended.”</div>
+  <div class="qt c3">“It always answers better in English.”</div>
+</div>
+
+Note: Three reactions you hear. The first two give the model feelings: effort, offence. The third is a tip that circulates a lot: write your prompts in English. The next pages look at what really changes, and by how much.
+
+<!-- tags: all -->
+
+---
+
+## Nice to those who are nice
+
+<p class="rm-q">The way many people picture it:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Prompt<br><span class="key">“please”</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Feels<br>respected</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Tries<br>harder</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Better<br><span class="key">answer</span></div>
+</div>
+
+<p class="var-foot">The model doesn't feel anything: it reads tokens.</p>
+
+Note: The myth: politeness would work as with a person, who tries harder when treated well. The model has no mood or effort to dose: at each step it computes the next token with the same computation (question 1). Politeness is not necessarily useless, though: it is extra tokens in the context, and they change the text the model continues (question 2).
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Other tokens, other context
+
+<p class="rm-q">“Please” and “thanks” are tokens: they change the text to continue.*</p>
+
+<div class="card solo tok-cmp big c9">
+  <div class="card-title">The same request</div>
+  <div class="tok-pair"><span class="tok-who">Direct</span><div class="tok-chips mech"><span>Fix</span><span>␣the</span><span>␣bug</span><span>␣in</span><span>␣the</span><span>␣login</span><span>␣function</span><span>.</span></div><b>8</b></div>
+  <div class="tok-pair"><span class="tok-who">Polite</span><div class="tok-chips mech"><span>Please</span><span>␣fix</span><span>␣the</span><span>␣bug</span><span>␣in</span><span>␣the</span><span>␣login</span><span>␣function</span><span>.</span><span>␣Thanks</span><span>!</span></div><b>11</b></div>
+</div>
+
+<p class="var-foot">A courteous text calls for courteous answers: the style changes, not the computation.</p>
+
+<p class="fn">* o200k_base tokens (OpenAI), measured with tiktoken. And they cost: according to Sam Altman (OpenAI, 2025) “tens of millions of dollars well spent”.</p>
+
+Note: What "please" really does: it enters the context like other tokens, here 3 more on top of 8. The model continues the text (question 2): a courteous text resembles, in the training data, courteous conversations, so the answer tends towards the same register. There is no effort level going up. And every token has a cost (question 1): Sam Altman, in April 2025, replied on X that "please" and "thank you" cost OpenAI "tens of millions of dollars well spent", half joking.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## What the measurements say
+
+<p class="rm-q">The studies disagree, and the differences are small.*</p>
+
+<div class="cols stat3 duo">
+  <div class="st"><b>worse</b><span>rude prompts, often; too much politeness doesn't help (English, Chinese, Japanese, 2024)</span></div>
+  <div class="st"><b>80.8% · 84.8%</b><span>GPT-4o, 50 questions: very polite · very rude (2025)</span></div>
+  <div class="st on"><b>it depends</b><span>on the language and the model: the right politeness changes</span></div>
+</div>
+
+<p class="var-foot">Being clear matters more than being polite.</p>
+
+<p class="fn">* Yin et al. (SICon 2024); Dobariya and Kumar (2025, small study).</p>
+
+Note: Two studies, different results. Yin et al. (2024) tried politeness levels in English, Chinese and Japanese: rude prompts often worsen the answers, but exaggerated politeness doesn't improve them, and the best level changes with the language. Dobariya and Kumar (2025) rewrote 50 questions in five tones and gave them to GPT-4o: "very rude" 84.8% right answers, "very polite" 80.8%. It is a small study, on a single model. The common message: tone moves things little; a clear request, the right context and examples matter more.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## And in English?
+
+<p class="rm-q">On tests the difference exists, but it is small; in tokens, Italian costs more.*</p>
+
+<div class="cols stat3">
+  <div class="st"><b>85.5%</b><span>GPT-4 on the MMLU test in English</span></div>
+  <div class="st"><b>84.1%</b><span>the same test translated into Italian</span></div>
+  <div class="st on"><b>+15%</b><span>the tokens of an Italian sentence, on average (question 4)</span></div>
+</div>
+
+<p class="var-foot">You can write in Italian: the difference is in cost more than in quality.</p>
+
+<p class="fn">* OpenAI, “GPT-4 Technical Report” (2023): MMLU translated with Azure Translate.</p>
+
+Note: The advice "write in English" has a basis: the models have seen mostly English text (question 4). But on large models the difference is small: in the GPT-4 technical report, on the MMLU test, 85.5% in English and 84.1% in Italian (translated questions). The more visible bill is the cost: an Italian sentence uses on average about 15% more tokens (question 4). For an important task in a less widespread language, or with a small model, the difference grows: measure it on your own case.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="11" -->
+## Does “please” help?
+
+<div class="ex-corner q"><span>Answer 11</span></div>
+
+<p class="answer">Little: being clear counts, not being polite.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>“Please” is tokens: it changes the context, not the model's mood.</span></div>
+  <div class="tk"><b>2</b><span>The measurements disagree: tone moves things little, and in different ways.</span></div>
+  <div class="tk"><b>3</b><span>In English it does slightly better, and costs fewer tokens.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Go deeper</span>
+  <ul>
+    <li><a href="https://aclanthology.org/2024.sicon-1.2" target="_blank">Yin et al. · “Should We Respect LLMs?” (SICon 2024)</a></li>
+    <li><a href="https://arxiv.org/abs/2510.04950" target="_blank">Dobariya and Kumar · “Mind Your Tone” (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/2303.08774" target="_blank">OpenAI · “GPT-4 Technical Report” (2023)</a></li>
+  </ul>
+</div>
+
+Note: The answer to take home: politeness is not a trick, and not harmful either. For clients: a clear prompt, with the context and an example of the wanted answer, is worth more than any polite formula; the language is chosen by measuring on your own task.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: "Q&A" page after the answer: questions from the audience. Title and image to be completed.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: id="d12" class="example q-open" data-section="12 · Where does my data go?" -->
+## Where does my data go?
+
+<div class="ex-corner q"><span>Question 12</span></div>
+
+<p class="rm-q">The most common reactions:</p>
+
+<div class="quotes">
+  <div class="qt c0">“Everything I write ends up in the model.”</div>
+  <div class="qt c1">“If I delete the chat, it's gone.”</div>
+  <div class="qt c3">“App or API, it's the same.”</div>
+</div>
+
+Note: Three reactions you hear, often from the same person. The first imagines that the model absorbs every message; the second that deleting is always enough; the third confuses the consumer service with the one for companies and developers. The next pages separate the roads.
+
+<!-- tags: all -->
+
+---
+
+## Straight into the model
+
+<p class="rm-q">The way many people picture it:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">You write<br><span class="key">confidential data</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">It goes straight<br>into the weights</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">It tells<br>others</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Data<br><span class="key">made public</span></div>
+</div>
+
+<p class="var-foot">The weights don't change while you use it: the risk is where the text is kept.</p>
+
+Note: The myth: every message would go straight into the model, which could repeat it to anyone. In question 9 we saw that in use the weights are frozen. The real risk is another: the text is saved on the service's servers, for some time, and can be used to train a future model, if the terms allow it. A trained model can memorise very repeated texts, but the point to check comes first: where the text goes and who can use it.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Three roads
+
+<p class="rm-q">It depends on where you write, not on the model.*</p>
+
+<div class="cols stat3 duo">
+  <div class="st"><b>App</b><span>Claude Free, Pro, Max: you choose whether they are used for training; if not 30 days, if so up to 5 years</span></div>
+  <div class="st on"><b>API, business</b><span>normally not used for training; retention and rules set by contract</span></div>
+  <div class="st on"><b>Local</b><span>the model runs on your computer, like the demos in the browser: the text doesn't leave</span></div>
+</div>
+
+<p class="var-foot">For confidential data: a business contract or a local model.</p>
+
+<p class="fn">* Anthropic consumer terms, updated in August 2025; OpenAI does not use API data for training, by default, since 2023.</p>
+
+Note: Three different roads. Consumer apps: since August 2025 Anthropic asks Claude Free, Pro and Max users whether their chats can be used to train the models; those who say yes have them kept up to 5 years, those who say no stay at 30 days. The API and the business plans have different rules: normally the data are not used for training, and retention and use are set in the contract (OpenAI too, since 2023, does not train on API data without consent). The third road is the local model: it runs on your own computer or server, like the browser demos of question 1, and the text doesn't leave. Terms change: reread them, don't remember them.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Deleted doesn't mean gone
+
+<p class="rm-q">Three facts from 2024 and 2025.*</p>
+
+<div class="cols stat3 duo">
+  <div class="st hit"><b>€15 m</b><span>the Italian privacy authority fines OpenAI: users' data used for training without an adequate legal basis</span></div>
+  <div class="st hit"><b>5 months</b><span>OpenAI ordered by a court to keep even deleted chats (New York Times lawsuit)</span></div>
+  <div class="st"><b>5 years</b><span>retention of Claude chats for those who accept their use for training</span></div>
+</div>
+
+<p class="var-foot">The rules are set by contracts, authorities and courts, not by the “delete” button.</p>
+
+<p class="fn">* Italian Data Protection Authority, December 2024; federal court in New York, May to September 2025; Anthropic, August 2025.</p>
+
+Note: Three facts. In December 2024 the Italian Data Protection Authority fined OpenAI 15 million euros: it had used users' data to train ChatGPT without an adequate legal basis and without informing them enough; plus six months of information campaign. From May 2025 a New York judge, in the New York Times copyright lawsuit, ordered OpenAI to keep even the chats users had deleted; the obligation ended at the end of September 2025, except for some accounts. And since August 2025 Anthropic keeps for up to 5 years the chats of those who accept that they are used for training. The "delete" button removes the chat from view: how long it stays is decided by contracts, authorities and courts.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## And other people's data?
+
+<p class="rm-q">The texts models are trained on: two 2025 rulings.*</p>
+
+<div class="cols stat3 duo">
+  <div class="st hit"><b>$1.5 bn</b><span>Anthropic: settlement for books downloaded from pirate libraries</span></div>
+  <div class="st on"><b>fair use</b><span>for the judge, training on purchased books (same case)</span></div>
+  <div class="st on"><b>fair use</b><span>Meta wins against the authors: they did not prove market harm</span></div>
+</div>
+
+<p class="var-foot">How the data was obtained counts, not just what is done with it.</p>
+
+<p class="fn">* Bartz v. Anthropic (settlement approved in 2026) and Kadrey v. Meta (June 2025), federal courts in California.</p>
+
+Note: The other half of the question: training data. In 2025 two Californian judges. In Bartz v. Anthropic the judge said that training on books bought and digitised is fair use, but downloading copies from pirate libraries is not: it led to a 1.5-billion-dollar settlement, approved in 2026. In Kadrey v. Meta the judge sided with Meta, because the authors had not proved harm to the market for their books, but said clearly that it is not a general rule. In Europe the framework is different (copyright and the AI Act). We talked about it at the start, with "It's a word thief".
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="12" -->
+## Where does my data go?
+
+<div class="ex-corner q"><span>Answer 12</span></div>
+
+<p class="answer">It depends on where you write: the terms decide the rest.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>It doesn't enter the weights: it is saved, and may train future models.</span></div>
+  <div class="tk"><b>2</b><span>App, API and local have different rules: choose according to the data.</span></div>
+  <div class="tk"><b>3</b><span>Deleting isn't always enough: contracts, authorities and courts decide.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Go deeper</span>
+  <ul>
+    <li><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank">Anthropic · “Updates to our consumer terms” (2025)</a></li>
+    <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432" target="_blank">Italian Data Protection Authority · decision on OpenAI (2024)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Bartz_v._Anthropic" target="_blank">Bartz v. Anthropic (2025)</a></li>
+  </ul>
+</div>
+
+Note: The answer to take home: the data do not end up "in the model" while we use it; with an online service they end up on the servers of whoever offers it, and the terms say for how long and whether they are used for training; with a local model they stay on your own computer. For clients: before pasting confidential data, check which road you are using (app, API with a contract, local model) and read what it provides.
 
 <!-- tags: all -->
 

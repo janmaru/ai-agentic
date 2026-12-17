@@ -16,7 +16,7 @@ Cosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `
 
 ## Scaletta
 
-Tutte le domande della scaletta sono elencate nella pag. 2 delle slide («Di che cosa parleremo»), in due colonne: quelle fatte con il link, quelle da fare in grigio; si aggiorna quando cambia la scaletta o una domanda è fatta. In fondo alla seconda colonna, sotto la 12, la voce «13 Appendice: lo stack della presentazione» («Appendice:» in grigio), con il link alle pagine finali (pag. 107-111, etichetta «Appendice» in alto a sinistra): l'harness degli agenti (la cartella .claude, come passa una modifica) e il motore delle slide (scrivi, genera, mostra; dal testo alla pagina); con gli agenti, anche l'harness fa parte dello stack. Chiude la slide «Fine» (pag. 112).
+Tutte le domande della scaletta sono elencate nella pag. 2 delle slide («Di che cosa parleremo»), in due colonne: quelle fatte con il link, quelle da fare in grigio; si aggiorna quando cambia la scaletta o una domanda è fatta. In fondo alla seconda colonna, sotto la 12, la voce «13 Appendice: lo stack della presentazione» («Appendice:» in grigio), con il link alle pagine finali (pag. 135-139, etichetta «Appendice» in alto a sinistra): l'harness degli agenti (la cartella .claude, come passa una modifica) e il motore delle slide (scrivi, genera, mostra; dal testo alla pagina); con gli agenti, anche l'harness fa parte dello stack. Chiude la slide «Fine» (pag. 140).
 
 Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrare.
 
@@ -52,11 +52,15 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
 9. **Un LLM si ricorda di me?**
    Impara da quello che gli scrivo? No: ogni chiamata parte da zero e la «memoria» è il contesto che il software gli rimanda a ogni messaggio; mentre lo usi i pesi sono fissi, impara solo in un nuovo addestramento.
    Spunto: «Impara parlando con te» fa credere che aggiorni il proprio cervello in chat; in realtà è stateless: la memoria è contesto rimandato a ogni messaggio o uno storage esterno.
+   Slide fatte (bozza, 17/12): pag. 106-111 (apertura; il mito «Impara parlando con te»; «Ogni messaggio, da capo», la cronologia rimandata a ogni richiesta; «La memoria è un testo», le note delle app nel contesto; «La memoria di questo deck», la memoria di Claude Code usata per prepararlo; chiusura), poi «Q&A» (pag. 112).
 10. **Più parametri, più intelligenza?**
+    Slide fatte (bozza, 17/12): pag. 113-118 (apertura; il mito «Basta crescere»; «Più dati, meno pesi», Chinchilla contro Gopher; «Non tutti i pesi lavorano», DeepSeek-V3 e i modelli a esperti; «Salti improvvisi?», le capacità emergenti e la misura; chiusura), poi «Q&A» (pag. 119).
 11. **«Per favore» serve?**
     E il prompt è meglio in inglese?
+    Slide fatte (bozza, 17/12): pag. 120-125 (apertura; il mito «Gentile con chi è gentile»; «Altri token, altro contesto»; «Cosa dicono le misure», Yin et al. 2024 e Dobariya e Kumar 2025; «E in inglese?», GPT-4 su MMLU; chiusura), poi «Q&A» (pag. 126).
 12. **Dove finiscono i miei dati?**
     Addestramento, conservazione, modelli in locale. Anche il copyright dei dati di addestramento: Bartz contro Anthropic (2025, fair use sui libri comprati, non su quelli scaricati da biblioteche pirata; accordo da 1,5 miliardi, approvato nel 2026) e Kadrey contro Meta (2025).
+    Slide fatte (bozza, 17/12): pag. 127-132 (apertura; il mito «Dritto nel modello»; «Tre strade», app, API e aziende, locale; «Cancellato non vuol dire sparito», Garante, causa del New York Times, 5 anni di Claude; «E i dati degli altri?», Bartz contro Anthropic e Kadrey contro Meta; chiusura), poi «Q&A» (pag. 133).
 
 Riordinata il 12/12 con l'autore: prima che cos'è un LLM (assorbe «Il modello sa le cose?»), poi lingua e token, poi le domande che ne dipendono. «Cos'è un token, e perché si paga a token?» non è più una domanda a sé: il token è nella domanda 4, il costo nella 9. Il 12/12 aggiunte la domanda 2, «Un LLM risponde alle domande?», e la 3, «Un LLM sa fare una moltiplicazione?», che assorbe «LLM e agente sono la stessa cosa?» e «L'agente esegue il codice?». Gli «Spunti» vengono da una tabella «luogo comune / cosa fa credere / cosa succede davvero» data dall'autore: tracce per la scaletta, non slide.
 
