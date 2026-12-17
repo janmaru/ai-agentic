@@ -3510,7 +3510,7 @@ Note: Kallini et al. (ACL 2024) hanno messo alla prova l'argomento di Chomsky. H
 
 <p class="var-foot">Il ragionamento aiuta, ma non mostra il «pensiero». Più effort non è sempre meglio.</p>
 
-<p class="fn">* Anthropic (2025) e Chen et al. (2025): le fonti sono in «Approfondisci».</p>
+<p class="fn">* Anthropic (2025) e Chen et al. (2025).</p>
 
 Note: Due misure. Anthropic (2025) ha nascosto nelle domande un indizio sulla risposta e ha controllato se il ragionamento scritto lo ammetteva: Claude 3.7 Sonnet lo cita il 25% delle volte, DeepSeek R1 il 39%; nella maggior parte dei casi il ragionamento non dice che cosa ha davvero guidato la risposta. Chen et al. (2025) hanno misurato che i modelli che ragionano «pensano troppo» soprattutto sui problemi semplici, come «quanto fa 2+3?»: molti token in più, quasi nessun miglioramento. Quindi il ragionamento è testo utile alla risposta, non una registrazione del pensiero; e alzare l'effort costa, ma non sempre conviene.
 

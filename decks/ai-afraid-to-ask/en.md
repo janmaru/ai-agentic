@@ -3512,7 +3512,7 @@ Note: Kallini et al. (ACL 2024) put Chomsky's argument to the test. They built 1
 
 <p class="var-foot">Reasoning helps, but it does not show “thought”. More effort is not always better.</p>
 
-<p class="fn">* Anthropic (2025) and Chen et al. (2025): sources in “Go deeper”.</p>
+<p class="fn">* Anthropic (2025) and Chen et al. (2025).</p>
 
 Note: Two measurements. Anthropic (2025) hid a hint about the answer in the questions and checked whether the written reasoning admitted it: Claude 3.7 Sonnet mentions it 25% of the time, DeepSeek R1 39%; in most cases the reasoning does not say what really guided the answer. Chen et al. (2025) measured that reasoning models “overthink” above all on simple problems, like “what is 2+3?”: many more tokens, almost no improvement. So reasoning is text useful to the answer, not a recording of thought; and raising effort costs, but does not always pay off.
 
