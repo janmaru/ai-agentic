@@ -60,6 +60,8 @@ Prima c'era un solo deck (`slides/slides.md`, `slides-en/slides.md`, `mkslides.y
 
 **Export a passi (16/12):** `scripts/export.py` fotografa una slide con la classe `steps` una volta per passaggio (`pag-006-00.png`, `pag-006-01.png`, …; nel PDF una pagina per passaggio); le altre come prima, nello stato finale. `make export … PASSI=tutti` lo fa per ogni slide. Ogni stato si raggiunge con `Reveal.slide(pagina, 0, indice)` (gli indici veri dei fragment, non sempre da 0) e senza animazione dei fragment: con più schede in parallelo quelle in secondo piano non facevano avanzare le transizioni CSS e la foto usciva senza fragment (es. il cono di «Magic Black Box»). Regola in `.claude/rules/slides.md`.
 
+**Loader al caricamento (17/12):** al refresh si vedevano per un attimo tutte le slide impilate (l'HTML le contiene tutte e reveal.js le impagina solo in `Reveal.initialize`, dopo aver caricato gli script, Mermaid compreso). In `shared/theme.css`, finché `.reveal` non ha la classe `ready` le slide e gli sfondi sono nascosti e al centro della finestra gira un cerchio nel colore `--accent` del deck (`position: fixed`: durante il caricamento `.reveal` è alto quanto tutte le slide). Provato con Playwright rallentando Mermaid: prima il loader, poi la slide dell'URL.
+
 ## Aperti
 
 - Un deck nuovo usa tutti i plugin di `shared/mkslides.yml`, anche `LiveDemo` (innocuo senza finestre live): per spegnerne uno, `deck.yml` deve riscrivere tutta la lista `plugins`.

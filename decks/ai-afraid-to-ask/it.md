@@ -2774,6 +2774,31 @@ Note: Stessa frase, stesso tokenizer del 2024 (o200k_base): 14 token in italiano
 
 ---
 
+<!-- .slide: class="example real" -->
+## E Claude, in che lingua ragiona?
+
+<div class="ex-corner cc"><span>Esempio</span></div>
+
+<div class="cc-win">
+  <div class="live-head"><span class="live-dots">● ● ●</span><code class="live-cmd">Claude Code · una sessione su questo deck*</code></div>
+  <div class="cc-row"><span class="cc-who">autore</span><span>Non si potrebbe mettere una sorta di loader?</span></div>
+  <div class="cc-row en"><span class="cc-who">tra i comandi</span><span>I'll check with Playwright: I slow down the Mermaid download…</span></div>
+  <div class="cc-row"><span class="cc-who">risposta</span><span>Fatto: al refresh ora compare un loader…</span></div>
+</div>
+
+<div class="cmp">
+  <div><span class="tag det">il testo che scrive</span></div><div></div><div><span class="tag det">il calcolo</span></div>
+  <div>token,<br>nella lingua del contesto</div><div class="cmp-eq">·</div><div>vettori,<br>non legati a una lingua</div>
+</div>
+
+<p class="fn">* Claude Code, 17/12/2026, mentre si preparava questo deck: istruzioni di sistema e strumenti in inglese, quelle del progetto in italiano.</p>
+
+Note: Bozza, da discutere. Un caso vero: durante una sessione di Claude Code sul deck, l'autore scriveva in italiano e le risposte erano in italiano, ma i messaggi brevi tra un comando e l'altro uscivano in inglese. Alla domanda «perché?» Claude ha dato una sua spiegazione: il ragionamento scritto, prima di agire, era in inglese, e i messaggi intermedi ne prendevano la lingua. È il resoconto del modello su sé stesso, non una misura: plausibile, ma da prendere come tale. Due livelli: il testo che il modello scrive (ragionamento visibile, messaggi, risposta) è fatto di token, ed esce nella lingua che domina il contesto: il contesto era misto (le istruzioni del progetto in italiano, le istruzioni di sistema di Claude Code, gli strumenti e i messaggi di errore in inglese), e l'addestramento è soprattutto in inglese. Il calcolo sotto è fatto di vettori, con concetti in parte comuni a tutte le lingue, come in «Dentro il modello»: non sono legati a una lingua, anche se in alcuni modelli gli strati intermedi sono vicini all'inglese. «Ragionare in inglese» vuol dire che gli appunti scritti escono in inglese, non che dentro ci sia una voce che parla inglese.
+
+<!-- tags: all -->
+
+---
+
 <!-- .slide: class="example closing" data-section-end="4" -->
 ## In che lingua pensa un LLM?
 
@@ -3145,7 +3170,7 @@ Note: La temperatura divide i punteggi prima di trasformarli in probabilità. So
   </div>
 </div>
 
-<p class="var-foot">Si regola invece quanto ragiona: l'effort, nella domanda 7.</p>
+<p class="var-foot">Si regola invece quanto ragiona: l'effort.</p>
 
 <p class="fn">* Per guidare lo stile delle risposte, Anthropic consiglia il prompt.</p>
 

@@ -270,14 +270,21 @@ Da aggiornare a fine di ogni sessione di lavoro. Cosa contiene: `README.md`; nar
 
 **«Come vi sentite?» dopo la risposta 1 (16/12, richiesta dell'autore):** la pausa sul pubblico stanco non sta più prima della chiusura ma subito dopo (pag. 29 la chiusura «Che cos'è un LLM?», pag. 30 «Come vi sentite?», pag. 31 l'apertura della domanda 2), con la fascia a 45° «Q&A» (`ex-corner qa`, magenta: la pagina è viola e ottanio) e la classe `example`; fuori dalla sezione della domanda 1, l'etichetta in alto mostra solo la pagina. Nelle note: chiedere come si sentono e aprire alle domande. Regola nuova (autore): dopo ogni risposta una pagina «Q&A», con titolo e immagine diversi e sempre la stessa fascia; per le domande 2-7 inserite pagine «Q&A» vuote (solo la fascia, classe `example qa-blank`, note «da completare»), in attesa di titolo e immagine: pag. 42, 49, 65, 73, 83, 96. Tutte le pagine dalla 42 in poi scalano (fino a 6); il README è aggiornato, i numeri nelle voci precedenti di questo file valgono per la numerazione di allora.
 
+**17/12 (sessione in modalità auto, richiesta dell'autore: completare tutti i punti aperti, poi rivederli uno a uno):**
+- Pag. 64 «E Claude, in che lingua ragiona?» / «And Claude, in what language?» (nuova, bozza da discutere, richiesta dell'autore): prima della chiusura della domanda 4, titolo ottanio, fascia «Esempio» viola (`ex-corner cc`: la pagina è ottanio, il viola è quello dei pallini della finestra). Lo scambio vero di una sessione di Claude Code su questo deck (autore in italiano, risposta in italiano, messaggi tra i comandi in inglese) in una finestra statica con la barra delle finestre live (`cc-win`, `cc-row`, `cc-who` in `deck.css`; non `live`, che `shared/live.js` trasforma); sotto due colonne `cmp`, una riga: «il testo che scrive» (token, nella lingua del contesto) e «il calcolo» (vettori, non legati a una lingua: non «nessuna lingua», che contraddiceva la risposta sfumata della domanda); nota con l'asterisco sulla sessione (istruzioni di sistema e strumenti in inglese, quelle del progetto in italiano); nelle note la spiegazione di Claude è presentata come il suo resoconto, non come una misura. Lo scambio resta in italiano anche in inglese (estratto reale). Da qui in poi tutte le pagine scalano di una: il deck ha 104 pagine; `README.md` aggiornato.
+- Pag. 80 «E in Claude?»: tolto il rimando in avanti «nella domanda 7» (regola «solo rimandi all'indietro»); resta nelle note.
+
 ## Aperti
 
-- **Rimando in avanti da togliere alla prossima revisione** (regola «solo rimandi all'indietro», 14/12): pag. 79 «E in Claude?», «Si regola invece quanto ragiona: l'effort, nella domanda 7.».
+Numeri di pagina al 17/12 (104 pagine).
 
-- **Da decidere con l'autore (revisione del 14/12 notte):** la pag. 13 dice 128.000 token (vocabolario di Llama 3), la nota della pag. 21 accoppia Llama 3 70B a circa 200.000 punteggi (o200k_base); la mappa «sei qui» della pag. 9 «Programmazione classica» accende ML, ma la pagina non è machine learning (forse AI).
-- **Addestramento:** dove richiamare W_Q, W_K, W_V quando si introduce l'attenzione (rimando all'indietro alla pag. 14); se tenere «64 head» nella pag. 13 prima di «Layer e head».
-
+- **Da decidere con l'autore (revisione del 14/12 notte):** la pag. 15 dice 128.000 token (vocabolario di Llama 3), la nota della pag. 23 accoppia Llama 3 70B a circa 200.000 punteggi (o200k_base); la mappa «sei qui» della pag. 11 «Programmazione classica» accende ML, ma la pagina non è machine learning (forse AI).
+- **Addestramento:** dove richiamare W_Q, W_K, W_V quando si introduce l'attenzione (rimando all'indietro alla pag. 16); se tenere «64 head» nella pag. 15 prima di «Layer e head»; il dubbio di fondo dell'autore sull'addestramento (12/12).
+- **Pag. 20 «Cercare per significato»:** titolo da decidere («Database semantico» proposto).
+- **Domanda 7:** manca una pagina del mito con il titolo viola («Il pappagallo stocastico», pag. 86, è ottanio): il pappagallo fa da mito, o eccezione nelle regole.
+- **Domanda 4, i traduttori (pag. 53-58, note BOZZA):** le pag. 57-58; l'etichetta `mt-lab` della pag. 53 diversa dalle `xp-tag` delle pag. 54-55; traduttori nella chiusura o in «Approfondisci». Pag. 64, bozza.
+- **Pagine «Q&A» vuote:** pag. 42, 49, 66, 74, 84, 97, in attesa di titolo e immagine.
+- **Revisione pagina per pagina:** riprende dalla pag. 10.
 - Ritmo delle 2 ore, rimandato dall'autore: (1) timer di anticipo/ritardo nella vista del relatore (`totalTime: 7200` nel `deck.yml`; si vede solo se su Teams si condivide la finestra delle slide, non lo schermo intero); (2) «Domanda N di M» nell'etichetta in alto a sinistra, al posto o accanto all'incipit. La barra di avanzamento più evidente è già fatta.
-- Prossima: completare la domanda 7 (piano sopra, 14/12), poi la domanda 8 «Perché inventa?»; box «Approfondisci» delle domande 1 e 2 da rivedere con le fonti.
-
-- Raffinare la scaletta con l'autore, poi scrivere le slide una domanda alla volta.
+- Box «Approfondisci» delle domande 1 e 2 da rivedere con le fonti.
+- Domande da scrivere: 8 «Perché un LLM inventa?», 9 «Un LLM si ricorda di me?», 10 «Più parametri, più intelligenza?», 11 «"Per favore" serve?», 12 «Dove finiscono i miei dati?».

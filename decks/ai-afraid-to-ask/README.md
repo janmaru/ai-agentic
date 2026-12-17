@@ -16,7 +16,7 @@ Cosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `
 
 ## Scaletta
 
-Tutte le domande della scaletta sono elencate nella pag. 2 delle slide («Di che cosa parleremo»), in due colonne: quelle fatte con il link, quelle da fare in grigio; si aggiorna quando cambia la scaletta o una domanda è fatta. In fondo alla seconda colonna, sotto la 12, la voce «13 Appendice: lo stack della presentazione» («Appendice:» in grigio), con il link alle pagine finali (pag. 98-102, etichetta «Appendice» in alto a sinistra): l'harness degli agenti (la cartella .claude, come passa una modifica) e il motore delle slide (scrivi, genera, mostra; dal testo alla pagina); con gli agenti, anche l'harness fa parte dello stack. Chiude la slide «Fine» (pag. 103).
+Tutte le domande della scaletta sono elencate nella pag. 2 delle slide («Di che cosa parleremo»), in due colonne: quelle fatte con il link, quelle da fare in grigio; si aggiorna quando cambia la scaletta o una domanda è fatta. In fondo alla seconda colonna, sotto la 12, la voce «13 Appendice: lo stack della presentazione» («Appendice:» in grigio), con il link alle pagine finali (pag. 99-103, etichetta «Appendice» in alto a sinistra): l'harness degli agenti (la cartella .claude, come passa una modifica) e il motore delle slide (scrivi, genera, mostra; dal testo alla pagina); con gli agenti, anche l'harness fa parte dello stack. Chiude la slide «Fine» (pag. 104).
 
 Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrare.
 
@@ -35,16 +35,17 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
 4. **In che lingua pensa un LLM?**
    Non traduce un output inglese: genera direttamente token italiani. L'addestramento però è fatto per lo più su testo inglese, e l'italiano costa più token per frase. Le ricerche di interpretabilità trovano concetti in parte comuni a tutte le lingue, e in alcuni modelli gli strati intermedi sono «vicini all'inglese»: la risposta giusta è sfumata. Dà per scontato cos'è un token (domanda 1) e spiega come si costruisce il vocabolario (byte, UTF-8).
    Mostrare: la stessa frase in italiano e in inglese tokenizzata, con il numero di token. E i traduttori (bozza, pag. 53, 55 e 57-58; tra la 53 e gli altri, a pag. 56, «Dentro il modello»: lo stesso nucleo comune dentro un LLM): il ponte inglese dei vecchi traduttori, la rete neurale dal 2016 (coppie mai viste, un nucleo indipendente dalla lingua), encoder e decoder, gli agenti che traducono.
+   Prima della chiusura, pag. 64 «E Claude, in che lingua ragiona?» (bozza, 17/12): lo scambio vero di una sessione di Claude Code (domande e risposte in italiano, messaggi tra i comandi in inglese); il testo che il modello scrive esce nella lingua del contesto, il calcolo è fatto di vettori e concetti in comune.
 5. **Quante «r» in strawberry?**
    Non vede le lettere, vede i token (subito dopo la domanda 4, che li ha spiegati).
-   Mostrare: il mito (legge le lettere e conta male); la prova dal vivo con un modello piccolo nel browser (Qwen2.5-0.5B risponde 2) (dove resta il modello è nella domanda 1); cosa vede il modello (domanda in token di Qwen2.5: « strawberry» = 72600; tabella di tre tokenizer); lettera per lettera (ogni «r» è il token 435); come lo fa oggi Gemini (scrive un programma). Slide fatte: pag. 66-72.
+   Mostrare: il mito (legge le lettere e conta male); la prova dal vivo con un modello piccolo nel browser (Qwen2.5-0.5B risponde 2) (dove resta il modello è nella domanda 1); cosa vede il modello (domanda in token di Qwen2.5: « strawberry» = 72600; tabella di tre tokenizer); lettera per lettera (ogni «r» è il token 435); come lo fa oggi Gemini (scrive un programma). Slide fatte: pag. 67-73.
 6. **Una domanda, risposte diverse?**
    Sceglie ogni token a sorte tra i più probabili: campionamento e temperatura.
-   Slide fatte: pag. 74-82, con «E in Claude?» (pag. 79, la temperatura tolta dall'API) e la demo della temperatura nel browser (pag. 80); l'effort è passato alla domanda 7.
+   Slide fatte: pag. 75-83, con «E in Claude?» (pag. 80, la temperatura tolta dall'API) e la demo della temperatura nel browser (pag. 81); l'effort è passato alla domanda 7.
 7. **Quando un LLM «pensa», pensa davvero?**
    Reasoning e thinking: altri token generati prima della risposta. Qui anche il mito del «pappagallo stocastico» (Bender et al., 2021, spesso attribuito a Chomsky), tolto dalla domanda 1: è legato a «questi sistemi sono intelligenti?».
    Spunti: «È solo autocomplete» fa credere che non possa astrarre o pianificare, ma per predire bene costruisce rappresentazioni interne complesse; «Pensa e capisce» fa credere che abbia intenzioni e coscienza, ma simula coerenza linguistica senza esperienza né comprensione umana.
-   Slide fatte: pag. 84-95 (apertura, «Il pappagallo stocastico», chain of thought, effort, «Cosa cambia con l'effort», demo dell'effort con Qwen3, «Regole o esempi», «Hinton: capisce», «Chomsky: non capisce», «Le lingue impossibili, alla prova», «Pensa davvero?», chiusura). Il pappagallo stocastico è tra le reazioni dell'apertura (pag. 84).
+   Slide fatte: pag. 85-96 (apertura, «Il pappagallo stocastico», chain of thought, effort, «Cosa cambia con l'effort», demo dell'effort con Qwen3, «Regole o esempi», «Hinton: capisce», «Chomsky: non capisce», «Le lingue impossibili, alla prova», «Pensa davvero?», chiusura). Il pappagallo stocastico è tra le reazioni dell'apertura (pag. 85).
 8. **Perché un LLM inventa?**
    E con tanta sicurezza? Le allucinazioni: genera il testo più plausibile, non quello vero. Mito d'apertura: i prompt che chiedono al modello di «non sbagliare» (cambiano lo stile, non la verità).
 9. **Un LLM si ricorda di me?**
@@ -58,6 +59,6 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
 
 Riordinata il 12/12 con l'autore: prima che cos'è un LLM (assorbe «Il modello sa le cose?»), poi lingua e token, poi le domande che ne dipendono. «Cos'è un token, e perché si paga a token?» non è più una domanda a sé: il token è nella domanda 4, il costo nella 9. Il 12/12 aggiunte la domanda 2, «Un LLM risponde alle domande?», e la 3, «Un LLM sa fare una moltiplicazione?», che assorbe «LLM e agente sono la stessa cosa?» e «L'agente esegue il codice?». Gli «Spunti» vengono da una tabella «luogo comune / cosa fa credere / cosa succede davvero» data dall'autore: tracce per la scaletta, non slide.
 
-Il 14/12 tolta la domanda 10, «Più contesto è sempre meglio?» (scelta dell'autore): è già nelle pag. 26 «Context window» e 25 «Compattazione» (più contesto, più calcolo e attenzione più diluita); le domande 11-13 diventano 10-12.
+Il 14/12 tolta la domanda 10, «Più contesto è sempre meglio?» (scelta dell'autore): è già nelle pag. 26 «Context window» e 27 «Compattazione» (più contesto, più calcolo e attenzione più diluita); le domande 11-13 diventano 10-12.
 
 I punti 1-8 toccano argomenti anche del deck «Agentic AI» (token, temperatura, allucinazioni): cosa riprendere e cosa raccontare in modo diverso si decide slide per slide, mentre si scrivono. Le soluzioni grafiche si riusano (regola sulla coerenza grafica).

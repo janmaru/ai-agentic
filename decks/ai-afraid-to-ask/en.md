@@ -2776,6 +2776,31 @@ Note: Same sentence, same 2024 tokenizer (o200k_base): 14 tokens in Italian, 6 i
 
 ---
 
+<!-- .slide: class="example real" -->
+## And Claude, in what language?
+
+<div class="ex-corner cc"><span>Example</span></div>
+
+<div class="cc-win">
+  <div class="live-head"><span class="live-dots">● ● ●</span><code class="live-cmd">Claude Code · a session on this deck*</code></div>
+  <div class="cc-row"><span class="cc-who">author</span><span>Non si potrebbe mettere una sorta di loader?</span></div>
+  <div class="cc-row en"><span class="cc-who">between commands</span><span>I'll check with Playwright: I slow down the Mermaid download…</span></div>
+  <div class="cc-row"><span class="cc-who">answer</span><span>Fatto: al refresh ora compare un loader…</span></div>
+</div>
+
+<div class="cmp">
+  <div><span class="tag det">the text it writes</span></div><div></div><div><span class="tag det">the computation</span></div>
+  <div>tokens,<br>in the language of the context</div><div class="cmp-eq">·</div><div>vectors,<br>not tied to a language</div>
+</div>
+
+<p class="fn">* Claude Code, 17/12/2026, while this deck was being prepared: system instructions and tools in English, the project's in Italian.</p>
+
+Note: Draft, to be discussed. A real case: during a Claude Code session on the deck, the author wrote in Italian and the answers were in Italian, but the short messages between one command and the next came out in English. Asked "why?", Claude gave its own explanation: its written reasoning, before acting, was in English, and the intermediate messages took its language. It is the model's account of itself, not a measurement: plausible, but to be taken as such. Two levels: the text the model writes (visible reasoning, messages, answer) is made of tokens, and comes out in the language that dominates the context: the context was mixed (the project instructions in Italian, Claude Code's system instructions, the tools and the error messages in English), and training is mostly in English. The computation underneath is made of vectors, with concepts partly shared across all languages, as in "Inside the model": they are not tied to a language, even if in some models the middle layers are close to English. "Reasoning in English" means the written notes come out in English, not that there is a voice inside speaking English.
+
+<!-- tags: all -->
+
+---
+
 <!-- .slide: class="example closing" data-section-end="4" -->
 ## What language does an LLM think in?
 
@@ -3147,7 +3172,7 @@ Note: Temperature divides the scores before they become probabilities. Below 1 t
   </div>
 </div>
 
-<p class="var-foot">What you set instead is how much it reasons: effort, in question 7.</p>
+<p class="var-foot">What you set instead is how much it reasons: effort.</p>
 
 <p class="fn">* To steer the style of the answers, Anthropic recommends the prompt.</p>
 

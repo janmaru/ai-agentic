@@ -1504,3 +1504,10 @@
 .reveal .nest-nlpt.nlp-in { font-size: 15px; stroke: none; }
 .reveal .ex-corner.qa span { background: var(--magenta); }  /* «Q&A» dopo ogni risposta: magenta, non i colori della pagina (viola e ottanio; regola sulle fasce) */
 .reveal section.example .mood-scene { margin-top: 70px; }  /* «Come vi sentite?» con la fascia «Q&A» (classe example, contenuto centrato in verticale): riquadro staccato dal titolo */
+
+/* «E Claude, in che lingua ragiona?»: lo scambio vero, finestra statica con la barra delle finestre live; la riga in inglese in ottanio */
+.reveal .cc-win { max-width: 1040px; margin: 0.2em auto 0.4em; text-align: left; border: 2px solid var(--muted); border-radius: 12px; overflow: hidden; background: var(--bg); font-size: 0.55em; }
+.reveal .cc-row { display: flex; gap: 1em; align-items: baseline; padding: 0.45em 0.9em; border-top: 1px solid var(--surface); }
+.reveal .cc-who { flex: 0 0 10em; white-space: nowrap; color: var(--muted); font-size: 0.85em; font-family: var(--r-main-font); font-weight: 500; }
+.reveal .cc-row.en { background: var(--accent-2-soft); font-family: ui-monospace, monospace; color: var(--accent-2); font-weight: 700; }
+.reveal .ex-corner.cc span { background: var(--accent); }  /* «E Claude, in che lingua ragiona?»: la pagina è ottanio, la fascia prende il viola dei pallini della finestra (regola sulle fasce) */
