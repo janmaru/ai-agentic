@@ -25,19 +25,18 @@ fi
 .venv/bin/python scripts/deck.py build "$deck" >/dev/null
 # la versione nel titolo della pagina (diventa il titolo dell'artefatto) e in un meta, in tutte e due le lingue:
 # il titolo è la prima riga «# …» del deck (senza l'asterisco), nell'<head>
-short=$(git rev-parse --short HEAD)
 for lang in it en; do
   f="site/$deck/index.html"; [ "$lang" = en ] && f="site/$deck/en/index.html"
-  [ -f "$f" ] && TAG="$tag" SHORT="$short" python3 - "$f" "decks/$deck/$lang.md" <<'PY'
+  [ -f "$f" ] && TAG="$tag" python3 - "$f" "decks/$deck/$lang.md" <<'PY'
 import html, os, re, sys
 p, md = sys.argv[1], sys.argv[2]
 s = open(p, encoding="utf-8").read()
 name = next(l[2:].strip().rstrip("*") for l in open(md, encoding="utf-8") if l.startswith("# "))
-t = f"<title>{html.escape(name)} · {os.environ['TAG']} ({os.environ['SHORT']})</title>"
+t = f"<title>{html.escape(name)} · {os.environ['TAG']}</title>"
 head, rest = s.split("</head>", 1)
 head = re.sub(r"<title>.*?</title>", "", head, flags=re.S)
-v = f"{os.environ['TAG']} ({os.environ['SHORT']})"
+v = os.environ["TAG"]
 open(p, "w", encoding="utf-8").write(f'{head}<meta name="version" content="{v}">\n{t}\n</head>{rest}')
 PY
 done
-echo "Commit $(git rev-parse --short HEAD), build in site/$deck: pubblicare site/$deck/index.html come artefatto nuovo, con $tag nella descrizione."
+echo "Build in site/$deck: pubblicare site/$deck/index.html come artefatto nuovo, con $tag nella descrizione."
