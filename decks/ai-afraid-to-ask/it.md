@@ -4064,43 +4064,107 @@ Note: Il mito: la cortesia funzionerebbe come con una persona, che si impegna di
 
 ---
 
-<!-- .slide: class="real" -->
-## Altri token, altro contesto
+<!-- .slide: class="real steps" -->
+## Un «grazie», quanto costa?
 
-<p class="rm-q">«Per favore» e «grazie» sono token: cambiano il testo da continuare.*</p>
+<div class="tq">
+<div class="tq-l fragment fade-out" data-fragment-index="1">
 
-<div class="card solo tok-cmp big c9">
-  <div class="card-title">La stessa richiesta</div>
-  <div class="tok-pair"><span class="tok-who">Diretta</span><div class="tok-chips mech"><span>Cor</span><span>reg</span><span>gi</span><span>␣il</span><span>␣bug</span><span>␣nella</span><span>␣funzione</span><span>␣login</span><span>.</span></div><b>9</b></div>
-  <div class="tok-pair"><span class="tok-who">Gentile</span><div class="tok-chips mech"><span>Per</span><span>␣favore</span><span>,</span><span>␣correg</span><span>gi</span><span>␣il</span><span>␣bug</span><span>␣nella</span><span>␣funzione</span><span>␣login</span><span>.</span><span>␣Gra</span><span>zie</span><span>!</span></div><b>14</b></div>
+<p class="rm-q">L'etichetta del risparmio: niente «per favore» e «grazie» all'AI. È vero?*</p>
+
+<div class="fc"><span class="fc-tag">Si dice</span><b>Non dire «per favore» e «grazie» all'AI: sprechi energia elettrica.</b><span class="fc-stamp">Mito</span></div>
+
+<div class="vd2">
+  <div class="vd ok"><b>Dentro la richiesta</b><span>due parole in più: un costo trascurabile</span></div>
+  <div class="vd warn"><b>«Grazie!» da solo</b><span>è una richiesta nuova: il modello rilegge tutto e risponde</span></div>
 </div>
 
-<p class="var-foot">Un testo cortese chiama risposte cortesi: cambia lo stile, non il calcolo.</p>
+<p class="fn">* Richard Morris (Lincoln University, Nuova Zelanda), The Conversation, gennaio 2026.</p>
 
-<p class="fn">* Token di o200k_base (OpenAI), misurati con tiktoken. E costano: per Sam Altman (OpenAI, 2025) «decine di milioni di dollari, ben spesi».</p>
+</div>
+<div class="tq-l fragment fade-in-then-out" data-fragment-index="1">
 
-Note: Che cosa fa davvero «per favore»: entra nel contesto come altri token, qui 5 in più su 9. Il modello continua il testo (domanda 2): un testo cortese somiglia, nei dati di addestramento, a conversazioni cortesi, quindi la risposta tende allo stesso registro. Non c'è un livello di impegno che si alza. E ogni token costa (domanda 1): Sam Altman, ad aprile 2025, ha risposto su X che «per favore» e «grazie» costano a OpenAI «decine di milioni di dollari, ben spesi», mezzo per scherzo.
+<div class="xp">
+  <div class="xp-post"><div class="xp-av"></div><div class="xp-b"><div class="xp-h"><b>Un utente</b><span>su X</span></div><p>Quanti soldi avrà perso OpenAI in elettricità per la gente che dice «per favore» e «grazie» ai suoi modelli?</p><div class="xp-ic"><span>💬</span><span>🔁</span><span>♡</span><span>📊</span></div></div></div>
+  <div class="xp-post rep"><div class="xp-av sa">SA</div><div class="xp-b"><div class="xp-h"><b>Sam Altman</b><span>@sama · 16 apr 2025</span></div><p class="xp-big">decine di milioni di dollari ben spesi — non si sa mai</p><div class="xp-ic"><span>💬</span><span>🔁</span><span>♡</span><span>📊</span></div></div></div>
+</div>
+
+<p class="var-foot">Mezzo per scherzo: la cortesia costa, e per lui vale la spesa.</p>
+
+</div>
+<div class="tq-l fragment" data-fragment-index="2">
+
+<div class="np-wrap"><div class="np">
+  <div class="np-bar"><span class="np-menu">☰</span><b>Tecnologia</b><span>AI</span><span>Scienza</span><span>Altro ⌄</span><span class="np-live">● Diretta</span></div>
+  <div class="np-grid">
+    <div class="np-lead"><span class="np-kick">Elon Musk · intervista video · ottobre 2026</span><b>«Torturare una superintelligenza probabilmente non è una buona idea. Potrebbe volersi vendicare.»</b><span class="np-orig">«Torturing a superintelligence is probably not a good idea. It might want to get revenge.»</span></div>
+    <div class="np-list"><div class="np-it"><div class="np-th">⚖️</div><div><b>Anthropic: una regola contro chi maltratta i suoi modelli</b><span>ottobre 2026</span></div></div><div class="np-it"><div class="np-th">🤖</div><div><b>Musk su X: «Spero che l'AI sia gentile con noi»</b><span>agosto 2026</span></div></div></div>
+  </div>
+</div></div>
+
+<div class="pol">
+  <p class="pol-t">Il 67% degli americani che usano l'AI dice di essere gentile. Perché?*</p>
+  <div class="pol-bar"><span class="p-ok" style="--w:82"><b>82%</b> perché è giusto così</span><span class="p-fear" style="--w:12"><b>12%</b></span><span class="p-rest" style="--w:6"></span></div>
+  <p class="pol-l"><span class="p-fear-l">■</span> 12% per paura di una rivolta dei robot</p>
+</div>
+
+<p class="fn">* Musk in un'intervista video (ottobre 2026), dopo la regola di Anthropic contro chi maltratta i modelli; sondaggio di Future su più di 1.000 persone (febbraio 2025).</p>
+
+</div>
+</div>
+
+Note: Tre passi. All'apertura, l'etichetta del risparmio: con l'AI niente «per favore» e «grazie», perché sono token, e ogni token costa calcolo ed energia (domanda 1). Il primo passo è impaginato come una scheda di fact-checking, con il timbro «Mito». Nessuno di rilevante l'ha proposta: nasce dallo scambio su X di aprile 2025 (il passo dopo), una battuta rilanciata dai giornali; più tardi un sito di intrattenimento l'ha attribuita perfino all'ONU, il cui rapporto parla d'altro (l'impronta ambientale dell'AI). Chi l'ha studiata dice che è esagerata. Richard Morris su The Conversation (gennaio 2026): qualche parola in più dentro una richiesta pesa poco rispetto all'energia dei data center; conta quanto e quanto spesso si usano questi sistemi. Il costo vero è il «grazie» mandato da solo, a conversazione finita: ogni messaggio è un'inferenza nuova, il modello rilegge tutto il contesto e genera un'altra risposta. Clic 1: da dove è partito. Il 16 aprile 2025 un utente su X si chiede quanti soldi abbia perso OpenAI in elettricità per i «please» e «thank you»; Sam Altman risponde «tens of millions of dollars well spent — you never know». Mezzo per scherzo, va nella direzione opposta. Clic 2: il «non si sa mai» preso sul serio. Elon Musk, in un'intervista video di ottobre 2026, dopo che Anthropic ha introdotto una regola contro chi maltratta ripetutamente i modelli: «Torturing a superintelligence is probably not a good idea. It might want to get revenge», torturare una superintelligenza probabilmente non è una buona idea, potrebbe volersi vendicare. È impaginata come la home di un sito di notizie, senza logo; nella colonna a destra due titoli veri per il contesto: la regola di Anthropic (ottobre 2026) e il post di Musk su X del 15 agosto 2026, «I hope AI is nice to us», spero che l'AI sia gentile con noi. E una parte del pubblico ci pensa già: nel sondaggio di Future (febbraio 2025) il 67% degli americani che usano l'AI dice di essere gentile; di questi l'82% perché è giusto così, il 12% per paura di una rivolta dei robot. Il modello di oggi, come vediamo nella pagina dopo, legge token: non si ricorda di nessuno (domanda 9).
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## Cosa dicono le misure
+## Altri token, altro testo
 
-<p class="rm-q">Gli studi non vanno d'accordo, e le differenze sono piccole.*</p>
-
-<div class="cols stat3 duo">
-  <div class="st"><b>peggio</b><span>i prompt maleducati, spesso; troppa gentilezza non aiuta (inglese, cinese, giapponese, 2024)</span></div>
-  <div class="st"><b>80,8% · 84,8%</b><span>GPT-4o, 50 domande: molto gentile · molto maleducato (2025)</span></div>
-  <div class="st on"><b>dipende</b><span>dalla lingua e dal modello: la gentilezza giusta cambia</span></div>
+<div class="card solo tok-cmp big c9 polite">
+  <div class="card-title">La stessa richiesta*</div>
+  <div class="tok-pair"><span class="tok-who">Diretta</span><div class="tok-chips mech"><span>Cor</span><span>reg</span><span>gi</span><span>␣il</span><span>␣bug</span><span>␣nella</span><span>␣funzione</span><span>␣login</span><span>.</span></div><b>9</b></div>
+  <div class="tok-pair"><span class="tok-who">Gentile</span><div class="tok-chips mech"><span class="pl">Per</span><span class="pl">␣favore</span><span>,</span><span>␣correg</span><span>gi</span><span>␣il</span><span>␣bug</span><span>␣nella</span><span>␣funzione</span><span>␣login</span><span>.</span><span class="pl">␣Gra</span><span class="pl">zie</span><span>!</span></div><b>14</b></div>
 </div>
 
-<p class="var-foot">Conta più essere chiari che essere gentili.</p>
+<p class="var-foot">Un testo cortese non è più effettivo: cambia semplicemente il tono.</p>
 
-<p class="fn">* Yin et al. (SICon 2024); Dobariya e Kumar (2025, studio piccolo).</p>
+<p class="fn">* Token di o200k_base (OpenAI), misurati con tiktoken. E costano, come nella pagina prima.</p>
 
-Note: Due studi, risultati diversi. Yin et al. (2024) hanno provato livelli di cortesia in inglese, cinese e giapponese: i prompt maleducati spesso peggiorano le risposte, ma la cortesia esagerata non le migliora, e il livello migliore cambia con la lingua. Dobariya e Kumar (2025) hanno riscritto 50 domande in cinque toni e le hanno date a GPT-4o: «molto maleducato» 84,8% di risposte giuste, «molto gentile» 80,8%. È uno studio piccolo, su un modello solo. Il messaggio comune: il tono sposta poco; contano di più una richiesta chiara, il contesto giusto e degli esempi.
+Note: Che cosa fa davvero «per favore»: entra nel contesto come altri token, qui 5 in più su 9. Il modello continua il testo (domanda 2): un testo cortese somiglia, nei dati di addestramento, a conversazioni cortesi, quindi la risposta tende allo stesso registro. Non c'è un livello di impegno che si alza. E ogni token costa (domanda 1), come abbiamo visto nella pagina prima.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Ragiona o vai veloce
+
+<p class="rm-q">L'utente scrive uno dei due tag: Qwen3 li ha imparati nel fine tuning.*</p>
+
+<div class="tw2">
+  <div class="tw">
+    <div class="tw-bar"><i></i><i></i><i></i><span>Qwen3</span></div>
+    <div class="tw-u">Mazza e palla costano 1,10 €; la mazza costa 1 € più della palla. Quanto costa la palla? <b class="tw-k">/think</b></div>
+    <div class="tw-th">palla = x, mazza = x + 1<br>x + x + 1 = 1,10 → x = 0,05</div>
+    <div class="tw-a">0,05 € <span class="tw-ok">✓</span></div>
+    <p class="tw-f on">ragiona: più token, più tempo · AIME 2025: <b>81,5%</b></p>
+  </div>
+  <div class="tw">
+    <div class="tw-bar"><i></i><i></i><i></i><span>Qwen3</span></div>
+    <div class="tw-u">Mazza e palla costano 1,10 €; la mazza costa 1 € più della palla. Quanto costa la palla? <b class="tw-k">/no_think</b></div>
+    <div class="tw-th empty"></div>
+    <div class="tw-a ko">0,10 € <span class="tw-ko">✗</span></div>
+    <p class="tw-f">risponde d'istinto: sbaglia · AIME 2025: <b>24,7%</b></p>
+  </div>
+</div>
+
+<p class="var-foot">È un comando che il modello ha imparato nell'addestramento.</p>
+
+<p class="fn">* «Qwen3 Technical Report» (2025), tabelle 11 e 12: Qwen3-235B su AIME 2025. Mazza e palla: Frederick (2005); risposte di esempio.</p>
+
+Note: Che cosa cambia davvero la risposta, se non la cortesia? Parole che il modello è stato addestrato a riconoscere. Qwen3 (Alibaba, 2025) nella fase di fine tuning chiamata Thinking Mode Fusion è stato addestrato con due comandi nel messaggio dell'utente: con /think scrive prima un ragionamento tra i tag &lt;think&gt; e poi la risposta; con /no_think lascia il ragionamento vuoto e risponde subito. Ragionare costa più token e più tempo, e sui problemi difficili dà risposte migliori (domanda 7); per le domande semplici si va veloci. Non c'entra la gentilezza: è un interruttore che il modello ha imparato, come altri modelli hanno un livello di ragionamento che si imposta dall'esterno. L'esempio è il problema della mazza e della palla (Frederick, 2005): d'istinto si risponde 0,10 €, ragionando si trova 0,05 €; le risposte sulla slide sono di esempio. I numeri veri sono quelli di AIME 2025, le olimpiadi di matematica americane: lo stesso modello, Qwen3-235B, risolve l'81,5% dei problemi con il ragionamento e il 24,7% senza.
 
 <!-- tags: all -->
 
@@ -4146,6 +4210,11 @@ Note: Il consiglio «scrivi in inglese» ha una base: i modelli hanno visto sopr
     <li><a href="https://aclanthology.org/2024.sicon-1.2" target="_blank">Yin et al. · «Should We Respect LLMs?» (SICon 2024)</a></li>
     <li><a href="https://arxiv.org/abs/2510.04950" target="_blank">Dobariya e Kumar · «Mind Your Tone» (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2303.08774" target="_blank">OpenAI · «GPT-4 Technical Report» (2023)</a></li>
+    <li><a href="https://x.com/sama/status/1912646035979239430" target="_blank">Sam Altman · «tens of millions of dollars well spent», su X (2025)</a></li>
+    <li><a href="https://techxplore.com/news/2026-01-adding-chatgpt-prompts-energy.html" target="_blank">Richard Morris · «per favore» e «grazie» sprecano energia? (The Conversation, 2026)</a></li>
+    <li><a href="https://www.govtech.com/question-of-the-day/how-many-people-are-polite-to-ai-in-case-of-a-robot-uprising" target="_blank">Il sondaggio di Future: gentili per paura dei robot (2025)</a></li>
+    <li><a href="https://www.thenews.com.pk/latest/1419642-can-ai-be-tortured-elon-musk-weighs-in-feels-like-a-person-with-gun-to-their-head" target="_blank">Elon Musk · «potrebbe volersi vendicare» (2026)</a></li>
+    <li><a href="https://arxiv.org/abs/2505.09388" target="_blank">Qwen Team · «Qwen3 Technical Report» (2025)</a></li>
   </ul>
 </div>
 

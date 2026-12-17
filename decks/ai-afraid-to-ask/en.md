@@ -4066,43 +4066,107 @@ Note: The myth: politeness would work as with a person, who tries harder when tr
 
 ---
 
-<!-- .slide: class="real" -->
-## Other tokens, other context
+<!-- .slide: class="real steps" -->
+## What does a “thanks” cost?
 
-<p class="rm-q">“Please” and “thanks” are tokens: they change the text to continue.*</p>
+<div class="tq">
+<div class="tq-l fragment fade-out" data-fragment-index="1">
 
-<div class="card solo tok-cmp big c9">
-  <div class="card-title">The same request</div>
-  <div class="tok-pair"><span class="tok-who">Direct</span><div class="tok-chips mech"><span>Fix</span><span>␣the</span><span>␣bug</span><span>␣in</span><span>␣the</span><span>␣login</span><span>␣function</span><span>.</span></div><b>8</b></div>
-  <div class="tok-pair"><span class="tok-who">Polite</span><div class="tok-chips mech"><span>Please</span><span>␣fix</span><span>␣the</span><span>␣bug</span><span>␣in</span><span>␣the</span><span>␣login</span><span>␣function</span><span>.</span><span>␣Thanks</span><span>!</span></div><b>11</b></div>
+<p class="rm-q">The energy-saving etiquette: no “please” and “thank you” to AI. Is it true?*</p>
+
+<div class="fc"><span class="fc-tag">Claim</span><b>Don't say “please” and “thank you” to AI: you waste electricity.</b><span class="fc-stamp">Myth</span></div>
+
+<div class="vd2">
+  <div class="vd ok"><b>Inside the request</b><span>two more words: a negligible cost</span></div>
+  <div class="vd warn"><b>“Thanks!” on its own</b><span>is a new request: the model rereads everything and answers</span></div>
 </div>
 
-<p class="var-foot">A courteous text calls for courteous answers: the style changes, not the computation.</p>
+<p class="fn">* Richard Morris (Lincoln University, New Zealand), The Conversation, January 2026.</p>
 
-<p class="fn">* o200k_base tokens (OpenAI), measured with tiktoken. And they cost: according to Sam Altman (OpenAI, 2025) “tens of millions of dollars well spent”.</p>
+</div>
+<div class="tq-l fragment fade-in-then-out" data-fragment-index="1">
 
-Note: What "please" really does: it enters the context like other tokens, here 3 more on top of 8. The model continues the text (question 2): a courteous text resembles, in the training data, courteous conversations, so the answer tends towards the same register. There is no effort level going up. And every token has a cost (question 1): Sam Altman, in April 2025, replied on X that "please" and "thank you" cost OpenAI "tens of millions of dollars well spent", half joking.
+<div class="xp">
+  <div class="xp-post"><div class="xp-av"></div><div class="xp-b"><div class="xp-h"><b>A user</b><span>on X</span></div><p>How much money has OpenAI lost in electricity costs from people saying “please” and “thank you” to their models?</p><div class="xp-ic"><span>💬</span><span>🔁</span><span>♡</span><span>📊</span></div></div></div>
+  <div class="xp-post rep"><div class="xp-av sa">SA</div><div class="xp-b"><div class="xp-h"><b>Sam Altman</b><span>@sama · 16 Apr 2025</span></div><p class="xp-big">tens of millions of dollars well spent — you never know</p><div class="xp-ic"><span>💬</span><span>🔁</span><span>♡</span><span>📊</span></div></div></div>
+</div>
+
+<p class="var-foot">Half joking: politeness costs, and for him it is worth it.</p>
+
+</div>
+<div class="tq-l fragment" data-fragment-index="2">
+
+<div class="np-wrap"><div class="np">
+  <div class="np-bar"><span class="np-menu">☰</span><b>Tech</b><span>AI</span><span>Science</span><span>More ⌄</span><span class="np-live">● Live</span></div>
+  <div class="np-grid">
+    <div class="np-lead"><span class="np-kick">Elon Musk · video interview · October 2026</span><b>“Torturing a superintelligence is probably not a good idea. It might want to get revenge.”</b></div>
+    <div class="np-list"><div class="np-it"><div class="np-th">⚖️</div><div><b>Anthropic: a rule against users who mistreat its models</b><span>October 2026</span></div></div><div class="np-it"><div class="np-th">🤖</div><div><b>Musk on X: “I hope AI is nice to us”</b><span>August 2026</span></div></div></div>
+  </div>
+</div></div>
+
+<div class="pol">
+  <p class="pol-t">67% of Americans who use AI say they are polite to it. Why?*</p>
+  <div class="pol-bar"><span class="p-ok" style="--w:82"><b>82%</b> because it is the right thing</span><span class="p-fear" style="--w:12"><b>12%</b></span><span class="p-rest" style="--w:6"></span></div>
+  <p class="pol-l"><span class="p-fear-l">■</span> 12% for fear of a robot uprising</p>
+</div>
+
+<p class="fn">* Musk in a video interview (October 2026), after Anthropic's rule against users who mistreat its models; Future survey of more than 1,000 people (February 2025).</p>
+
+</div>
+</div>
+
+Note: Three steps. At first, the saving etiquette: no "please" and "thank you" with AI, because they are tokens, and every token costs computation and energy (question 1). The first step is laid out like a fact-check card, stamped "Myth". Nobody relevant proposed it: it started from the exchange on X in April 2025 (next step), a joke picked up by the press; later an entertainment site even attributed it to the UN, whose report is about something else (AI's environmental footprint). Those who studied it say it is exaggerated. Richard Morris in The Conversation (January 2026): a few more words inside a request weigh little against the energy of data centres; what matters is how much and how often these systems are used. The real cost is the "thanks" sent on its own, when the conversation is over: every message is a new inference, the model rereads the whole context and generates another answer. Click 1: where it started. On 16 April 2025 a user on X wondered how much money OpenAI had lost in electricity on "please" and "thank you"; Sam Altman replied "tens of millions of dollars well spent — you never know". Half joking, it goes the other way. Click 2: "you never know" taken seriously. Elon Musk, in a video interview in October 2026, after Anthropic introduced a rule against users who repeatedly mistreat its models: "Torturing a superintelligence is probably not a good idea. It might want to get revenge." It is laid out like a news site's home page, without a logo; in the right-hand column two real headlines for context: Anthropic's rule (October 2026) and Musk's post on X of 15 August 2026, "I hope AI is nice to us". And part of the public already thinks so: in the Future survey (February 2025) 67% of Americans who use AI say they are polite to it; of these, 82% because it is the right thing, 12% for fear of a robot uprising. Today's model, as the next page shows, reads tokens: it remembers no one (question 9).
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## What the measurements say
+## Other tokens, other text
 
-<p class="rm-q">The studies disagree, and the differences are small.*</p>
-
-<div class="cols stat3 duo">
-  <div class="st"><b>worse</b><span>rude prompts, often; too much politeness doesn't help (English, Chinese, Japanese, 2024)</span></div>
-  <div class="st"><b>80.8% · 84.8%</b><span>GPT-4o, 50 questions: very polite · very rude (2025)</span></div>
-  <div class="st on"><b>it depends</b><span>on the language and the model: the right politeness changes</span></div>
+<div class="card solo tok-cmp big c9 polite">
+  <div class="card-title">The same request*</div>
+  <div class="tok-pair"><span class="tok-who">Direct</span><div class="tok-chips mech"><span>Fix</span><span>␣the</span><span>␣bug</span><span>␣in</span><span>␣the</span><span>␣login</span><span>␣function</span><span>.</span></div><b>8</b></div>
+  <div class="tok-pair"><span class="tok-who">Polite</span><div class="tok-chips mech"><span class="pl">Please</span><span>␣fix</span><span>␣the</span><span>␣bug</span><span>␣in</span><span>␣the</span><span>␣login</span><span>␣function</span><span>.</span><span class="pl">␣Thanks</span><span>!</span></div><b>11</b></div>
 </div>
 
-<p class="var-foot">Being clear matters more than being polite.</p>
+<p class="var-foot">A courteous text is no more effective: it simply changes the tone.</p>
 
-<p class="fn">* Yin et al. (SICon 2024); Dobariya and Kumar (2025, small study).</p>
+<p class="fn">* o200k_base tokens (OpenAI), measured with tiktoken. And they cost, as on the previous page.</p>
 
-Note: Two studies, different results. Yin et al. (2024) tried politeness levels in English, Chinese and Japanese: rude prompts often worsen the answers, but exaggerated politeness doesn't improve them, and the best level changes with the language. Dobariya and Kumar (2025) rewrote 50 questions in five tones and gave them to GPT-4o: "very rude" 84.8% right answers, "very polite" 80.8%. It is a small study, on a single model. The common message: tone moves things little; a clear request, the right context and examples matter more.
+Note: What "please" really does: it enters the context like other tokens, here 3 more on top of 8. The model continues the text (question 2): a courteous text resembles, in the training data, courteous conversations, so the answer tends towards the same register. There is no effort level going up. And every token has a cost (question 1), as we saw on the previous page.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Reason or go fast
+
+<p class="rm-q">The user writes one of the two tags: Qwen3 learned them in fine tuning.*</p>
+
+<div class="tw2">
+  <div class="tw">
+    <div class="tw-bar"><i></i><i></i><i></i><span>Qwen3</span></div>
+    <div class="tw-u">A bat and a ball cost €1.10; the bat costs €1 more than the ball. How much is the ball? <b class="tw-k">/think</b></div>
+    <div class="tw-th">ball = x, bat = x + 1<br>x + x + 1 = 1.10 → x = 0.05</div>
+    <div class="tw-a">€0.05 <span class="tw-ok">✓</span></div>
+    <p class="tw-f on">reasons: more tokens, more time · AIME 2025: <b>81.5%</b></p>
+  </div>
+  <div class="tw">
+    <div class="tw-bar"><i></i><i></i><i></i><span>Qwen3</span></div>
+    <div class="tw-u">A bat and a ball cost €1.10; the bat costs €1 more than the ball. How much is the ball? <b class="tw-k">/no_think</b></div>
+    <div class="tw-th empty"></div>
+    <div class="tw-a ko">€0.10 <span class="tw-ko">✗</span></div>
+    <p class="tw-f">on instinct: wrong · AIME 2025: <b>24.7%</b></p>
+  </div>
+</div>
+
+<p class="var-foot">It is a command the model learned in training.</p>
+
+<p class="fn">* “Qwen3 Technical Report” (2025), tables 11 and 12: Qwen3-235B on AIME 2025. Bat and ball: Frederick (2005); example answers.</p>
+
+Note: What really changes the answer, if not politeness? Words the model was trained to recognise. Qwen3 (Alibaba, 2025), in the fine-tuning stage called Thinking Mode Fusion, was trained with two commands in the user's message: with /think it first writes its reasoning between &lt;think&gt; tags and then the answer; with /no_think it leaves the reasoning empty and answers at once. Reasoning costs more tokens and more time, and on hard problems gives better answers (question 7); for simple questions you go fast. Kindness has nothing to do with it: it is a switch the model learned, just as other models have a reasoning level set from outside. The example is the bat-and-ball problem (Frederick, 2005): on instinct you answer €0.10, by reasoning you find €0.05; the answers on the slide are examples. The real numbers are AIME 2025, the American maths olympiad: the same model, Qwen3-235B, solves 81.5% of the problems with reasoning and 24.7% without.
 
 <!-- tags: all -->
 
@@ -4148,6 +4212,11 @@ Note: The advice "write in English" has a basis: the models have seen mostly Eng
     <li><a href="https://aclanthology.org/2024.sicon-1.2" target="_blank">Yin et al. · “Should We Respect LLMs?” (SICon 2024)</a></li>
     <li><a href="https://arxiv.org/abs/2510.04950" target="_blank">Dobariya and Kumar · “Mind Your Tone” (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2303.08774" target="_blank">OpenAI · “GPT-4 Technical Report” (2023)</a></li>
+    <li><a href="https://x.com/sama/status/1912646035979239430" target="_blank">Sam Altman · “tens of millions of dollars well spent”, on X (2025)</a></li>
+    <li><a href="https://techxplore.com/news/2026-01-adding-chatgpt-prompts-energy.html" target="_blank">Richard Morris · do “please” and “thank you” waste energy? (The Conversation, 2026)</a></li>
+    <li><a href="https://www.govtech.com/question-of-the-day/how-many-people-are-polite-to-ai-in-case-of-a-robot-uprising" target="_blank">The Future survey: polite for fear of robots (2025)</a></li>
+    <li><a href="https://www.thenews.com.pk/latest/1419642-can-ai-be-tortured-elon-musk-weighs-in-feels-like-a-person-with-gun-to-their-head" target="_blank">Elon Musk · “it might want to get revenge” (2026)</a></li>
+    <li><a href="https://arxiv.org/abs/2505.09388" target="_blank">Qwen Team · “Qwen3 Technical Report” (2025)</a></li>
   </ul>
 </div>
 

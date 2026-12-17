@@ -1637,3 +1637,80 @@
 .reveal .qj-tail path { fill: var(--bg); stroke: var(--magenta); stroke-width: 3; stroke-linejoin: round; }
 .reveal .qj-said p { margin: 0; font-size: 1em; line-height: 1.25; }
 .reveal .qj-said p b { color: var(--accent); }
+
+/* «Un «grazie», quanto costa?» (domanda 11): una pagina a passi, tre livelli sovrapposti (`tq`, `tq-l`) che si alternano ai clic.
+   Passo 1: una scheda di fact-checking (`fc`: «Si dice», l'affermazione, la fonte, la fascia a 45° viola «Mito» sull'angolo, come le fasce del deck) e il verdetto in due riquadri (`vd2`: verde trascurabile, ambra il «grazie» da solo).
+   Passo 2: lo scambio su X disegnato a grandi linee (`xp`: avatar tondo, nome, handle, testo, icone), senza logo.
+   Passo 3: la frase di Musk impaginata come la home di un sito di notizie (`np`: barra di navigazione senza logo, articolo principale, colonna con altri titoli veri per il contesto) e il sondaggio come barra (`pol`). */
+.reveal .tq { display: grid; }
+.reveal .tq > .tq-l { grid-area: 1 / 1; align-self: center; }
+.reveal .fc { position: relative; max-width: 960px; margin: 1em auto 0.5em; padding: 0.55em 0.9em 0.5em; border: 2px solid color-mix(in srgb, var(--muted) 45%, var(--bg)); border-left: 10px solid var(--muted); border-radius: 8px; background: var(--tint-neutral); text-align: left; }
+.reveal .fc-tag { display: block; font-size: 0.55em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.reveal .fc b { display: block; font-size: 1em; line-height: 1.2; margin: 0.15em 0; padding-right: 4.5em; }
+.reveal .fc { overflow: hidden; }
+.reveal .fc-stamp { position: absolute; top: 22px; right: -52px; width: 190px; padding: 5px 0; transform: rotate(45deg); background: var(--accent); color: var(--bg); font-size: 0.55em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; }
+.reveal .vd2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; max-width: 960px; margin: 0.3em auto; }
+.reveal .vd { padding: 0.45em 0.7em; border-radius: 14px; border: 3px solid; text-align: left; }
+.reveal .vd b { display: block; font-size: 0.85em; }
+.reveal .vd span { font-size: 0.65em; }
+.reveal .vd.ok { border-color: var(--ok); background: var(--ok-soft); } .reveal .vd.ok b { color: var(--ok); }
+.reveal .vd.warn { border-color: var(--meta); background: color-mix(in srgb, var(--meta) 14%, var(--bg)); } .reveal .vd.warn b { color: var(--meta); }
+.reveal .xp { max-width: 880px; margin: 0.2em auto 0.4em; border: 2px solid color-mix(in srgb, var(--muted) 40%, var(--bg)); border-radius: 16px; background: var(--bg); text-align: left; box-shadow: 0 6px 18px color-mix(in srgb, var(--text) 14%, transparent); }
+.reveal .xp-post { display: grid; grid-template-columns: 56px 1fr; gap: 0.5em; padding: 0.55em 0.8em; position: relative; }
+.reveal .xp-post + .xp-post { border-top: 1px solid color-mix(in srgb, var(--muted) 30%, var(--bg)); }
+.reveal .xp-av { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: var(--bg); font-weight: 700; font-size: 0.7em; }
+.reveal .xp-av.sa { background: var(--text); }
+.reveal .xp-h { font-size: 0.6em; } .reveal .xp-h span { color: var(--muted); margin-left: 0.4em; }
+.reveal .xp-b p { margin: 0.1em 0 0.2em; font-size: 0.7em; line-height: 1.3; }
+.reveal .xp-b p.xp-big { font-size: 1.05em; font-weight: 700; color: var(--accent-2); }
+.reveal .xp-ic { display: flex; gap: 2.2em; font-size: 0.5em; color: var(--muted); filter: grayscale(1); opacity: 0.7; }
+.reveal .pol { max-width: 960px; margin: 0.2em auto; text-align: left; }
+.reveal .pol-t { margin: 0 0 0.25em; font-size: 0.65em; font-weight: 700; }
+.reveal .pol-bar { display: flex; height: 2.1em; border-radius: 10px; overflow: hidden; font-size: 0.62em; }
+.reveal .pol-bar > span { flex: var(--w) 0 0; display: flex; align-items: center; padding: 0 0.6em; color: var(--bg); white-space: nowrap; }
+.reveal .pol-bar .p-ok { background: var(--accent-2); } .reveal .pol-bar .p-fear { background: var(--mark); justify-content: center; padding: 0; } .reveal .pol-bar .p-rest { background: color-mix(in srgb, var(--muted) 35%, var(--bg)); }
+.reveal .pol-l { margin: 0.25em 0 0; font-size: 0.62em; font-weight: 700; color: var(--mark); }
+.reveal .pol-bar b { margin-right: 0.35em; }
+.reveal .vd span { display: block; line-height: 1.3; }
+.reveal .np { max-width: 1100px; margin: 0 auto 0.4em; text-align: left; background: var(--bg); }
+.reveal .np-bar { display: flex; align-items: center; gap: 1.4em; padding: 0 0.2em 0.15em; border-bottom: 3px solid var(--text); font-size: 0.6em; }
+.reveal .np-bar b { font-size: 1.25em; }
+.reveal .np-menu { font-size: 1.3em; }
+.reveal .np-live { margin-left: auto; } .reveal .np-live::first-letter { color: var(--mark); }
+.reveal .np-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1em; padding-top: 0.4em; }
+.reveal .np-lead { padding-right: 1em; border-right: 1px solid color-mix(in srgb, var(--muted) 30%, var(--bg)); }
+.reveal .np-kick { display: block; font-size: 0.5em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mark); }
+.reveal .np-lead b { display: block; font-size: 0.8em; line-height: 1.2; margin: 0.1em 0; }
+.reveal .np-orig { display: block; font-size: 0.5em; font-style: italic; color: var(--muted); }
+.reveal .np-list { display: grid; gap: 0.35em; align-content: start; }
+.reveal .np-it { display: grid; grid-template-columns: 74px 1fr; gap: 0.5em; align-items: center; padding-bottom: 0.3em; border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, var(--bg)); }
+.reveal .np-it:last-child { border-bottom: 0; }
+.reveal .np-th { height: 50px; border-radius: 8px; display: grid; place-items: center; font-size: 0.8em; background: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
+.reveal .np-it b { display: block; font-size: 0.55em; line-height: 1.25; font-weight: 500; margin-bottom: 0.15em; }
+.reveal .np-it span { display: block; font-size: 0.42em; line-height: 1.2; color: var(--muted); }
+/* il giornale come un foglio di carta strappato in basso: ombra sul contenitore (`np-wrap`), il foglio ritagliato con un bordo frastagliato */
+.reveal .np-wrap { max-width: 1140px; margin: 0 auto 0.4em; filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--text) 45%, transparent)) drop-shadow(5px 7px 6px color-mix(in srgb, var(--text) 22%, transparent)); transform: rotate(-0.6deg); }
+.reveal .np-wrap .np { max-width: none; margin: 0; padding: 0.45em 0.8em 1.1em; background: color-mix(in srgb, var(--meta) 4%, var(--bg)); clip-path: polygon(0 0, 100% 0, 100.00% calc(100% - 4.5px), 97.22% calc(100% - 2.1px), 94.44% calc(100% - 9.1px), 91.67% calc(100% - 1.0px), 88.89% calc(100% - 7.5px), 86.11% calc(100% - 5.1px), 83.33% calc(100% - 0.8px), 80.56% calc(100% - 7.1px), 77.78% calc(100% - 0.5px), 75.00% calc(100% - 6.1px), 72.22% calc(100% - 1.0px), 69.44% calc(100% - 1.3px), 66.67% calc(100% - 5.9px), 63.89% calc(100% - 11.6px), 61.11% calc(100% - 1.7px), 58.33% calc(100% - 3.1px), 55.56% calc(100% - 8.8px), 52.78% calc(100% - 13.3px), 50.00% calc(100% - 8.1px), 47.22% calc(100% - 5.6px), 44.44% calc(100% - 13.7px), 41.67% calc(100% - 0.7px), 38.89% calc(100% - 12.0px), 36.11% calc(100% - 4.1px), 33.33% calc(100% - 2.0px), 30.56% calc(100% - 1.6px), 27.78% calc(100% - 4.3px), 25.00% calc(100% - 11.4px), 22.22% calc(100% - 2.5px), 19.44% calc(100% - 8.1px), 16.67% calc(100% - 8.9px), 13.89% calc(100% - 5.2px), 11.11% calc(100% - 7.7px), 8.33% calc(100% - 0.9px), 5.56% calc(100% - 0.8px), 2.78% calc(100% - 2.9px), 0.00% calc(100% - 9.5px)); }
+/* «Altri token, altro testo» (domanda 11, `polite`): «per favore» e «grazie» in magenta, per vederli tra gli altri token; le due frasi più alte */
+.reveal .card.solo.tok-cmp.big.c9.polite .tok-chips span.pl { background: color-mix(in srgb, var(--magenta) 16%, var(--bg)); border-color: var(--magenta); color: var(--magenta); font-weight: 700; }
+.reveal .card.solo.tok-cmp.big.c9.polite .tok-pair .tok-chips span { padding-top: 0.75em; padding-bottom: 0.75em; }
+/* «Ragiona o vai veloce» (domanda 11): due finestre di chat affiancate con Qwen3; la parola chiave in magenta (come «per favore» e «grazie» nella pagina prima), il ragionamento in ambra tra i tag <think>, la risposta in ottanio */
+.reveal .tw2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; max-width: 1140px; margin: 0.3em auto 0.4em; }
+.reveal .tw { border: 2px solid color-mix(in srgb, var(--muted) 40%, var(--bg)); border-radius: 14px; overflow: hidden; background: var(--bg); text-align: left; box-shadow: 0 6px 18px color-mix(in srgb, var(--text) 14%, transparent); display: flex; flex-direction: column; }
+.reveal .tw-bar { display: flex; align-items: center; gap: 0.35em; padding: 0.3em 0.6em; background: var(--surface); font-size: 0.5em; font-weight: 700; color: var(--muted); }
+.reveal .tw-bar i { width: 0.8em; height: 0.8em; border-radius: 50%; background: color-mix(in srgb, var(--muted) 35%, var(--bg)); }
+.reveal .tw-bar span { margin-left: 0.6em; }
+.reveal .tw-u { align-self: flex-end; margin: 0.5em 0.6em 0.3em; padding: 0.3em 0.6em; border-radius: 14px 14px 4px 14px; background: var(--tint-neutral); border: 2px solid color-mix(in srgb, var(--muted) 40%, var(--bg)); font-size: 0.65em; }
+.reveal .tw-k { padding: 0.05em 0.35em; border-radius: 6px; border: 2px solid var(--magenta); background: color-mix(in srgb, var(--magenta) 14%, var(--bg)); color: var(--magenta); font-family: ui-monospace, monospace; }
+.reveal .tw-th { margin: 0.2em 0.6em; padding: 0.35em 0.6em; border-left: 6px solid var(--meta); background: color-mix(in srgb, var(--meta) 10%, var(--bg)); color: var(--meta); font-size: 0.55em; font-style: italic; min-height: 2.6em; }
+.reveal .tw-th.empty { color: var(--muted); border-left-color: color-mix(in srgb, var(--muted) 40%, var(--bg)); background: var(--tint-neutral); }
+.reveal .tw-th::before, .reveal .tw-th::after { display: block; font-family: ui-monospace, monospace; font-style: normal; font-size: 0.85em; opacity: 0.8; }
+.reveal .tw-th::before { content: "<think>"; } .reveal .tw-th::after { content: "</think>"; }
+.reveal .tw-th.empty::before { content: "<think></think>"; } .reveal .tw-th.empty::after { content: none; }
+.reveal .tw-a { margin: 0.2em 0.6em; font-size: 1.3em; font-weight: 800; color: var(--accent-2); }
+.reveal .tw-f { margin: auto 0 0; padding: 0.35em 0.6em; font-size: 0.55em; font-weight: 700; color: var(--muted); border-top: 1px solid color-mix(in srgb, var(--muted) 25%, var(--bg)); }
+.reveal .tw-f.on { color: var(--meta); }
+.reveal .tw-a.ko { color: var(--mark); }
+.reveal .tw-ok { color: var(--ok); } .reveal .tw-ko { color: var(--mark); }
+.reveal .tw-u { max-width: 85%; }
+.reveal .tw-f b { color: inherit; }
