@@ -25,6 +25,10 @@ live:             ## only the live demo server (for slides already served elsewh
 build:            ## HTML statico in site/NOME (italiano) e site/NOME/en (inglese): tutti i deck, o solo DECK=nome
 	@for d in $(if $(filter command line environment,$(origin DECK)),$(DECK),$(DECKS)); do $(PY) scripts/deck.py build $$d || exit 1; done
 
+release:          ## versione da pubblicare come artefatto: make release DECK=nome (tag NOME-vN sul commit pushato, push del tag, build)
+	@test -n "$(DECK)" || { echo "Manca DECK: il deck da rilasciare (es. make release DECK=ai-afraid-to-ask)" >&2; exit 1; }
+	scripts/release.sh $(DECK)
+
 new-deck:         ## crea un deck vuoto e bilingue: make new-deck NAME=nome
 	@test -n "$(NAME)" || { echo "Manca NAME: il nome del deck (es. make new-deck NAME=claude-code-101)" >&2; exit 1; }
 	$(PY) scripts/deck.py new $(NAME)
