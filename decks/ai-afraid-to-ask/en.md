@@ -19,7 +19,7 @@
   <div><b>05</b><a href="#/d5">How many r's in strawberry?</a></div>
   <div><b>06</b><a href="#/d6">One question, different answers?</a></div>
   <div><b>07</b><a href="#/d7">When an LLM “thinks”, does it really think?</a></div>
-  <div class="todo"><b>08</b><span>Why does an LLM make things up?</span></div>
+  <div><b>08</b><a href="#/d8">Why does an LLM make things up?</a></div>
   <div class="todo"><b>09</b><span>Does an LLM remember me?</span></div>
   <div class="todo"><b>10</b><span>More parameters, more intelligence?</span></div>
   <div class="todo"><b>11</b><span>Does “please” help?</span></div>
@@ -213,14 +213,14 @@ Note: Words matter (Nanni Moretti, “Palombella rossa”, 1989): they are not s
 <!-- .slide: class="real" -->
 ## Classic programming
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: machine learning, in the ellipses of “Words matter!”">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Where we are: outside the ellipses of “Words matter!”, before machine learning">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
-<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e on"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
 <ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
 <ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
 <text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
-<text x="200" y="82" text-anchor="middle" class="where-t on">ML</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
 <text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
 <text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
 <text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
@@ -1179,7 +1179,7 @@ Note: Open the developer tools with F12 (not F11: that is full screen), Applicat
 </g>
 <path d="M920 492 V576 H-34 V38 H-4" class="ch6-ar" marker-end="url(#lc2-a)"/><text x="610" y="572" text-anchor="middle" class="ch6-loop">↺ choice: “tired” is appended to the text, and it starts again</text></svg>
 
-<p class="fn">* Llama 3 70B: 80 layers; one score for each token in the vocabulary (o200k_base: about 200,000). Example percentages.</p>
+<p class="fn">* Llama 3 70B: 80 layers; one score for each token in the vocabulary (Llama 3: about 128,000). Example percentages.</p>
 
 Note: The whole path of an LLM, with the transformer still closed. The text becomes tokens (the token pages); each token becomes a vector, its embedding; the vectors go through the central block, which in today's models is a transformer (in Mamba or RWKV it is another architecture, but vectors go in and vectors come out); the vector of the last token is compared with every token in the vocabulary and gives a score for each; softmax turns the scores into probabilities; the program around the model picks a token, appends it to the text and starts again. The model is steps two to five: the weights from training. A 500-token answer is 500 rounds. Saying “it predicts the next word” doesn't mean “it's trivial”: to predict it well the model had to learn grammar, facts, styles, reasoning. In neural-network terms, as in “Deep learning”: the vectors are the input layer (from tokens to vectors), the transformer is the hidden layers, the scores are the output layer (from vectors to scores). If someone thinks of the autoencoder or the VAE: there the encoder compresses the input into a narrow neck and the decoder generates from a point drawn in that neck (a new 3); here there is no funnel, the vector stays 8,192 numbers in all 80 layers, and GPT, Llama and Claude use only the decoder part of the transformer: generation comes from repeating the next token, drawn at random.
 
@@ -2822,6 +2822,7 @@ Note: Draft, to be discussed. A real case: during a Claude Code session on the d
     <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank">Anthropic · “Tracing the thoughts of a large language model” (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2402.10588" target="_blank">Wendler et al. · “Do Llamas Work in English?” (ACL 2024)</a></li>
     <li><a href="https://aclanthology.org/2025.findings-acl.1350" target="_blank">Zhong et al. · the inner language of non-English models (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/1611.04558" target="_blank">Johnson et al. · Google's multilingual neural translation (2016)</a></li>
     <li><a href="https://doi.org/10.1006/jmla.1994.1008" target="_blank">Kroll and Stewart · revised hierarchical model (1994)</a></li>
   </ul>
 </div>
@@ -3292,7 +3293,6 @@ Note: Three reactions that deny any understanding. “It's a stochastic parrot�
 ---
 
 
-<!-- .slide: class="real" -->
 ## The stochastic parrot
 
 <div class="parrot-row">
@@ -3561,6 +3561,176 @@ Note: “Q&A” page after the answer: questions from the audience. Title and im
 
 <!-- tags: all -->
 
+
+---
+
+<!-- .slide: id="d8" class="example q-open" data-section="8 · Why does an LLM make things up?" -->
+## Why does an LLM make things up?
+
+<div class="ex-corner q"><span>Question 8</span></div>
+
+<p class="rm-q">The most common reactions:</p>
+
+<div class="quotes">
+  <div class="qt c0">“It lies, and it knows it.”</div>
+  <div class="qt c1">“Just tell it: don't make things up.”</div>
+  <div class="qt c3">“New models don't get things wrong any more.”</div>
+</div>
+
+Note: Three reactions you hear. The first gives the model an intention: lying would mean knowing the truth and saying something else. The second is the opening myth: an instruction in the prompt would be enough. The third confuses "gets things wrong less often" with "doesn't get things wrong". The next pages take them apart one at a time.
+
+<!-- tags: all -->
+
+---
+
+## Just ask
+
+<p class="rm-q">The way many people picture it:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Prompt<br><span class="key">“don't make things up”</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Checks<br>the facts</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Discards<br>the false ones</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Answer<br><span class="key">true</span></div>
+</div>
+
+<p class="var-foot">There is no step in the model that checks the facts.</p>
+
+Note: The myth: an instruction such as "don't make things up" or "answer only if you are sure" would switch on a fact check. But the model always does the same thing, it predicts the next token (question 1): the instruction enters the context and changes the probabilities, so it can make an "I don't know" more frequent, but it does not add an archive of true facts to compare the answer with. It changes the style, not the truth.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## The most plausible, not the true one
+
+<p class="rm-q">For a rare fact no token stands out: it picks one and carries on, confident.*</p>
+
+<div class="nwp one">
+  <div class="nw">
+    <div class="nw-in">Adam Kalai's PhD thesis is titled “<span class="nw-gap"></span></div>
+    <div class="nw-row top"><code>Learning</code><span class="nw-bar" style="--p:100"></span><b>9%</b></div>
+    <div class="nw-row"><code>Efficient</code><span class="nw-bar" style="--p:89"></span><b>8%</b></div>
+    <div class="nw-row"><code>Boosting</code><span class="nw-bar" style="--p:78"></span><b>7%</b></div>
+    <div class="nw-row"><code>On</code><span class="nw-bar" style="--p:67"></span><b>6%</b></div>
+  </div>
+</div>
+
+<p class="var-foot">A fact seen only once in the data cannot be told apart from an invented one.</p>
+
+<p class="fn">* Example percentages. Kalai et al. (OpenAI, 2025): asked for the title of one author's thesis, a chatbot gave three different titles, all wrong.</p>
+
+Note: The example comes from OpenAI's 2025 paper "Why Language Models Hallucinate": asked for the title of the PhD thesis of Adam Kalai, one of the authors, a widely used chatbot gave three different answers, all confident and all wrong. The percentages on the slide are an example: for a rare fact the distribution is flat, no candidate stands out. The mechanism is the one of question 6: the model chooses among the most probable tokens, and once the first token is chosen it continues the title with the same confidence. For a common fact (the capital of France) the most probable is also true; for a rare fact, seen only once in training like the birthday or the thesis of a little-known person, the model has not learned the data but the shape: a plausible thesis title. The paper puts a number on it: if 20% of these facts appear only once in the data, the model will be wrong on at least about 20% of those facts.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## A brake that comes off
+
+<p class="rm-q">Inside Claude: by default “I don't know”; a known name takes the brake off.*</p>
+
+<div class="cmp">
+  <div><span class="tag det">name</span></div><div></div><div><span class="tag det">answer</span></div>
+  <div>Jordan: <span class="key">known</span>, brake off</div><div class="cmp-eq">→</div><div>“Basketball.” ✓</div>
+  <div>Batkin: <span class="key">unknown</span>, brake on</div><div class="cmp-eq">→</div><div>“I don't know.” ✓</div>
+  <div>Batkin, “known” <span class="key">switched on by hand</span></div><div class="cmp-eq">→</div><div>“Chess.” ✗</div>
+</div>
+
+<p class="var-foot">When it fires on its own by mistake, a hallucination is born.</p>
+
+<p class="fn">* Anthropic, “Tracing the thoughts of a large language model” (2025): circuits observed in Claude 3.5 Haiku.</p>
+
+Note: Anthropic observed inside Claude (2025) a pathway that by default leads to "I can't answer". When the name is known, like Michael Jordan, a "known entity" feature switches that brake off and the answer comes out: basketball. With an invented name, Michael Batkin, the brake stays on and the model says it doesn't know. But if the researchers switch on the "known" feature by hand, the model answers confidently and makes things up: Batkin plays chess. It also happens on its own, when a name is familiar but the model really knows nothing: the brake comes off and the prediction of the most plausible token does the rest.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Guessing pays
+
+<p class="rm-q">Leaderboards count right answers: guessing pays off.*</p>
+
+<div class="cols stat3 duo">
+  <div class="st"><b>24% · 22%</b><span>right: o4‑mini · gpt‑5‑thinking‑mini, almost the same</span></div>
+  <div class="st"><b>1% · 52%</b><span>“I don't know”: the first almost never abstains</span></div>
+  <div class="st hit"><b>75% · 26%</b><span>wrong: the one that guesses is wrong three times out of four</span></div>
+</div>
+
+<p class="var-foot">With a score on right answers only, the one that guesses wins: being wrong costs nothing.</p>
+
+<p class="fn">* OpenAI, “Why language models hallucinate” (September 2025): SimpleQA test, short fact questions.</p>
+
+Note: Why don't models say "I don't know" more often? OpenAI (2025, the post accompanying the paper by Kalai et al.) gives an answer about tests. On SimpleQA, short fact questions, o4-mini is right 24% of the time and gpt-5-thinking-mini 22%: almost the same. But o4-mini abstains 1% of the time and is wrong 75%; gpt-5-thinking-mini abstains 52% and is wrong 26%. A leaderboard that counts only right answers puts o4-mini ahead. Like a student in a multiple-choice test with no penalty: leaving it blank is worth zero, guessing is sometimes worth a point. The paper's proposal: penalise a confident error more than an "I don't know".
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## In court
+
+<div class="ex-corner"><span>Example</span></div>
+
+<p class="rm-q">New York, 2023: a lawyer files a brief with rulings written by ChatGPT.*</p>
+
+<div class="cols stat3">
+  <div class="st hit"><b>6</b><span>cited rulings that do not exist, with quotations and page numbers</span></div>
+  <div class="st"><b>“yes”</b><span>to the question “are they real?”, ChatGPT had confirmed</span></div>
+  <div class="st hit"><b>$5,000</b><span>sanction on the two lawyers and their firm</span></div>
+</div>
+
+<p class="var-foot">The text was perfect in form: that is exactly why nobody checked it.</p>
+
+<p class="fn">* Mata v. Avianca, federal court in New York, June 2023.</p>
+
+Note: The most cited case: Mata v. Avianca. A passenger sues the airline; his lawyer prepares a brief with ChatGPT, which cites six non-existent rulings (for example "Varghese v. China Southern Airlines"), complete with internal citations. The lawyer asks ChatGPT whether they are real, and the answer is yes. It is the airline's lawyers who cannot find them in the databases. Judge Castel sanctions the two lawyers and the firm with 5,000 dollars and orders them to write to the judges named as authors of the invented rulings. The point for consultants: perfect form (legal style, numbers, names) is exactly what the model does best, and it says nothing about truth.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="8" -->
+## Why does an LLM make things up?
+
+<div class="ex-corner q"><span>Answer 8</span></div>
+
+<p class="answer">It generates the most plausible text, not the true one.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>It has no fact check: asking “don't make things up” changes the style, not the truth.</span></div>
+  <div class="tk"><b>2</b><span>A rare fact can't be told from an invented one; a known name lifts the brake.</span></div>
+  <div class="tk"><b>3</b><span>Tests reward guessing: check with sources, or with a tool.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Go deeper</span>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2509.04664" target="_blank">Kalai et al. · “Why Language Models Hallucinate” (OpenAI, 2025)</a></li>
+    <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank">Anthropic · “Tracing the thoughts of a large language model” (2025)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc." target="_blank">Mata v. Avianca (2023)</a></li>
+  </ul>
+</div>
+
+Note: The answer to take home: the model does not lie and does not know it is wrong; it generates the most probable text, and for rare facts the most probable is not the true one. For clients: the data that matter are checked against external sources, or given to the model as context (documents, search, tools), as in question 3.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: "Q&A" page after the answer: questions from the audience. Title and image to be completed.
+
+<!-- tags: all -->
 
 ---
 

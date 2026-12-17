@@ -16,7 +16,7 @@ Cosa contiene il deck: è anche la bozza da cui si scrivono le slide (`it.md`, `
 
 ## Scaletta
 
-Tutte le domande della scaletta sono elencate nella pag. 2 delle slide («Di che cosa parleremo»), in due colonne: quelle fatte con il link, quelle da fare in grigio; si aggiorna quando cambia la scaletta o una domanda è fatta. In fondo alla seconda colonna, sotto la 12, la voce «13 Appendice: lo stack della presentazione» («Appendice:» in grigio), con il link alle pagine finali (pag. 99-103, etichetta «Appendice» in alto a sinistra): l'harness degli agenti (la cartella .claude, come passa una modifica) e il motore delle slide (scrivi, genera, mostra; dal testo alla pagina); con gli agenti, anche l'harness fa parte dello stack. Chiude la slide «Fine» (pag. 104).
+Tutte le domande della scaletta sono elencate nella pag. 2 delle slide («Di che cosa parleremo»), in due colonne: quelle fatte con il link, quelle da fare in grigio; si aggiorna quando cambia la scaletta o una domanda è fatta. In fondo alla seconda colonna, sotto la 12, la voce «13 Appendice: lo stack della presentazione» («Appendice:» in grigio), con il link alle pagine finali (pag. 107-111, etichetta «Appendice» in alto a sinistra): l'harness degli agenti (la cartella .claude, come passa una modifica) e il motore delle slide (scrivi, genera, mostra; dal testo alla pagina); con gli agenti, anche l'harness fa parte dello stack. Chiude la slide «Fine» (pag. 112).
 
 Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrare.
 
@@ -48,6 +48,7 @@ Da raffinare con l'autore. Per ogni domanda: la risposta in breve e cosa mostrar
    Slide fatte: pag. 85-96 (apertura, «Il pappagallo stocastico», chain of thought, effort, «Cosa cambia con l'effort», demo dell'effort con Qwen3, «Regole o esempi», «Hinton: capisce», «Chomsky: non capisce», «Le lingue impossibili, alla prova», «Pensa davvero?», chiusura). Il pappagallo stocastico è tra le reazioni dell'apertura (pag. 85).
 8. **Perché un LLM inventa?**
    E con tanta sicurezza? Le allucinazioni: genera il testo più plausibile, non quello vero. Mito d'apertura: i prompt che chiedono al modello di «non sbagliare» (cambiano lo stile, non la verità).
+   Slide fatte (bozza, 17/12): pag. 98-104 (apertura «Mente, e lo sa.», «Basta scrivergli: non inventare.», «I modelli nuovi non sbagliano più.»; il mito «Basta chiederlo»; «Il più plausibile, non il vero», la tesi di Adam Kalai; «Un freno che si sblocca», Michael Jordan e Michael Batkin dentro Claude; «Indovinare conviene», SimpleQA; «In tribunale», Mata contro Avianca; chiusura), poi la pagina «Q&A» (pag. 105).
 9. **Un LLM si ricorda di me?**
    Impara da quello che gli scrivo? No: ogni chiamata parte da zero e la «memoria» è il contesto che il software gli rimanda a ogni messaggio; mentre lo usi i pesi sono fissi, impara solo in un nuovo addestramento.
    Spunto: «Impara parlando con te» fa credere che aggiorni il proprio cervello in chat; in realtà è stateless: la memoria è contesto rimandato a ogni messaggio o uno storage esterno.

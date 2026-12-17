@@ -17,7 +17,7 @@
   <div><b>05</b><a href="#/d5">Quante «r» in strawberry?</a></div>
   <div><b>06</b><a href="#/d6">Una domanda, risposte diverse?</a></div>
   <div><b>07</b><a href="#/d7">Quando un LLM «pensa», pensa davvero?</a></div>
-  <div class="todo"><b>08</b><span>Perché un LLM inventa?</span></div>
+  <div><b>08</b><a href="#/d8">Perché un LLM inventa?</a></div>
   <div class="todo"><b>09</b><span>Un LLM si ricorda di me?</span></div>
   <div class="todo"><b>10</b><span>Più parametri, più intelligenza?</span></div>
   <div class="todo"><b>11</b><span>«Per favore» serve?</span></div>
@@ -211,14 +211,14 @@ Note: Le parole sono importanti (Nanni Moretti, «Palombella rossa», 1989): non
 <!-- .slide: class="real" -->
 ## Programmazione classica
 
-<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: machine learning, nelle ellissi di «Le parole sono importanti!»">
+<svg class="where pin-bg" viewBox="0 0 400 256" role="img" aria-label="Dove siamo: fuori dalle ellissi di «Le parole sono importanti!», prima del machine learning">
 <ellipse cx="200" cy="130" rx="198" ry="120" class="where-e"/>
-<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e on"/>
+<ellipse cx="200" cy="154" rx="165" ry="96" class="where-e"/>
 <ellipse cx="200" cy="178" rx="132" ry="72" class="where-e"/>
 <ellipse cx="200" cy="202" rx="99" ry="48" class="where-e"/>
 <ellipse cx="200" cy="224" rx="64" ry="26" class="where-e"/>
 <text x="200" y="34" text-anchor="middle" class="where-t">AI</text>
-<text x="200" y="82" text-anchor="middle" class="where-t on">ML</text>
+<text x="200" y="82" text-anchor="middle" class="where-t">ML</text>
 <text x="200" y="130" text-anchor="middle" class="where-t">DL</text>
 <text x="200" y="178" text-anchor="middle" class="where-t">TR</text>
 <text x="200" y="231" text-anchor="middle" class="where-t">LLM</text>
@@ -1177,7 +1177,7 @@ Note: Aprire gli strumenti per sviluppatori con F12 (non F11: è lo schermo inte
 </g>
 <path d="M920 492 V576 H-34 V38 H-4" class="ch6-ar" marker-end="url(#lc2-a)"/><text x="610" y="572" text-anchor="middle" class="ch6-loop">↺ scelta: «stanco» si aggiunge al testo, e si ricomincia</text></svg>
 
-<p class="fn">* Llama 3 70B: 80 layer; un punteggio per ogni token del vocabolario (o200k_base: circa 200.000). Percentuali di esempio.</p>
+<p class="fn">* Llama 3 70B: 80 layer; un punteggio per ogni token del vocabolario (Llama 3: circa 128.000). Percentuali di esempio.</p>
 
 Note: Tutto il percorso di un LLM, con il transformer ancora chiuso. Il testo diventa token (le pagine dei token); ogni token diventa un vettore, il suo embedding; i vettori attraversano il blocco centrale, che nei modelli di oggi è un transformer (in Mamba o RWKV è un'altra architettura, ma entra un vettore ed escono vettori); il vettore dell'ultimo token si confronta con tutti i token del vocabolario e dà un punteggio per ognuno; il softmax trasforma i punteggi in probabilità; il programma intorno al modello sceglie un token, lo aggiunge al testo e ricomincia. Il modello sono i passi dal secondo al quinto: i pesi dell'addestramento. Una risposta di 500 token sono 500 giri. Dire «prevede la parola successiva» non vuol dire «è banale»: per prevederla bene il modello ha dovuto imparare grammatica, fatti, stili, ragionamenti. In termini di rete neurale, come in «Deep learning»: i vettori sono il layer di ingresso (da token a vettori), il transformer sono i layer nascosti, i punteggi il layer di uscita (da vettori a punteggi). Se qualcuno pensa all'autoencoder o al VAE: lì l'encoder comprime l'ingresso in un collo stretto e il decoder genera partendo da un punto estratto in quel collo (un 3 nuovo); qui non c'è imbuto, il vettore resta di 8.192 numeri in tutti gli 80 layer, e GPT, Llama e Claude usano solo la parte decoder del transformer: la generazione viene dal ripetere il token successivo, estratto a sorte.
 
@@ -2820,6 +2820,7 @@ Note: Bozza, da discutere. Un caso vero: durante una sessione di Claude Code sul
     <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank">Anthropic · «Tracing the thoughts of a large language model» (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2402.10588" target="_blank">Wendler et al. · «Do Llamas Work in English?» (ACL 2024)</a></li>
     <li><a href="https://aclanthology.org/2025.findings-acl.1350" target="_blank">Zhong et al. · la lingua interna dei modelli non inglesi (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/1611.04558" target="_blank">Johnson et al. · i traduttori neurali multilingue di Google (2016)</a></li>
     <li><a href="https://doi.org/10.1006/jmla.1994.1008" target="_blank">Kroll e Stewart · modello gerarchico rivisto (1994)</a></li>
   </ul>
 </div>
@@ -3290,7 +3291,6 @@ Note: Tre reazioni che negano che ci sia comprensione. «È un pappagallo stocas
 ---
 
 
-<!-- .slide: class="real" -->
 ## Il pappagallo stocastico
 
 <div class="parrot-row">
@@ -3559,6 +3559,176 @@ Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine d
 
 <!-- tags: all -->
 
+
+---
+
+<!-- .slide: id="d8" class="example q-open" data-section="8 · Perché un LLM inventa?" -->
+## Perché un LLM inventa?
+
+<div class="ex-corner q"><span>Domanda 8</span></div>
+
+<p class="rm-q">Le reazioni più comuni:</p>
+
+<div class="quotes">
+  <div class="qt c0">«Mente, e lo sa.»</div>
+  <div class="qt c1">«Basta scrivergli: non inventare.»</div>
+  <div class="qt c3">«I modelli nuovi non sbagliano più.»</div>
+</div>
+
+Note: Tre reazioni che si sentono. La prima dà al modello un'intenzione: mentire vorrebbe dire conoscere la verità e dire altro. La seconda è il mito d'apertura: basterebbe un'istruzione nel prompt. La terza confonde «sbaglia meno» con «non sbaglia». Le pagine dopo le smontano una alla volta.
+
+<!-- tags: all -->
+
+---
+
+## Basta chiederlo
+
+<p class="rm-q">Come lo immaginano in molti:</p>
+
+<div class="pipe wide">
+  <div class="pipe-step">Prompt<br><span class="key">«non inventare»</span></div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Controlla<br>i fatti</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step belief">Scarta<br>quelli falsi</div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-step">Risposta<br><span class="key">vera</span></div>
+</div>
+
+<p class="var-foot">Nel modello non c'è un passo che controlla i fatti.</p>
+
+Note: Il mito: un'istruzione come «non inventare» o «rispondi solo se sei sicuro» accenderebbe un controllo dei fatti. Il modello però fa sempre la stessa cosa, prevede il token successivo (domanda 1): l'istruzione entra nel contesto e cambia le probabilità, quindi può rendere più frequente un «non lo so», ma non aggiunge un archivio di fatti veri con cui confrontare la risposta. Cambia lo stile, non la verità.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Il più plausibile, non il vero
+
+<p class="rm-q">Per un fatto raro nessun token spicca: ne sceglie uno e prosegue, sicuro.*</p>
+
+<div class="nwp one">
+  <div class="nw">
+    <div class="nw-in">La tesi di dottorato di Adam Kalai si intitola «<span class="nw-gap"></span></div>
+    <div class="nw-row top"><code>Learning</code><span class="nw-bar" style="--p:100"></span><b>9%</b></div>
+    <div class="nw-row"><code>Efficient</code><span class="nw-bar" style="--p:89"></span><b>8%</b></div>
+    <div class="nw-row"><code>Boosting</code><span class="nw-bar" style="--p:78"></span><b>7%</b></div>
+    <div class="nw-row"><code>On</code><span class="nw-bar" style="--p:67"></span><b>6%</b></div>
+  </div>
+</div>
+
+<p class="var-foot">Un fatto visto una volta sola nei dati non si distingue da uno inventato.</p>
+
+<p class="fn">* Percentuali di esempio. Kalai et al. (OpenAI, 2025): chiesto il titolo della tesi di uno degli autori, un chatbot ha dato tre titoli diversi, tutti sbagliati.</p>
+
+Note: L'esempio viene dall'articolo di OpenAI del 2025 «Why Language Models Hallucinate»: chiesto il titolo della tesi di dottorato di Adam Kalai, uno degli autori, un chatbot molto usato ha dato tre risposte diverse, tutte sicure e tutte sbagliate. Le percentuali sulla slide sono di esempio: per un fatto raro la distribuzione è piatta, nessun candidato spicca. Il meccanismo è quello della domanda 6: il modello sceglie fra i token più probabili, e una volta scelto il primo token continua il titolo con la stessa sicurezza. Per un fatto comune (la capitale della Francia) il più probabile è anche vero; per un fatto raro, visto una volta sola nell'addestramento come il compleanno o la tesi di una persona poco nota, il modello non ha imparato il dato ma la forma: un titolo di tesi plausibile. L'articolo lo dice con un numero: se il 20% di questi fatti compare una volta sola nei dati, il modello sbaglierà almeno su circa il 20% di quei fatti.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Un freno che si sblocca
+
+<p class="rm-q">Dentro Claude: di base «non lo so»; un nome noto toglie il freno.*</p>
+
+<div class="cmp">
+  <div><span class="tag det">nome</span></div><div></div><div><span class="tag det">risposta</span></div>
+  <div>Jordan: <span class="key">noto</span>, freno tolto</div><div class="cmp-eq">→</div><div>«Basket.» ✓</div>
+  <div>Batkin: <span class="key">sconosciuto</span>, freno acceso</div><div class="cmp-eq">→</div><div>«Non lo so.» ✓</div>
+  <div>Batkin, «noto» <span class="key">acceso a mano</span></div><div class="cmp-eq">→</div><div>«Scacchi.» ✗</div>
+</div>
+
+<p class="var-foot">Quando scatta da solo per sbaglio, nasce un'allucinazione.</p>
+
+<p class="fn">* Anthropic, «Tracing the thoughts of a large language model» (2025): circuiti osservati in Claude 3.5 Haiku.</p>
+
+Note: Anthropic ha osservato dentro Claude (2025) un percorso che di base porta a «non posso rispondere». Quando il nome è noto, come Michael Jordan, una caratteristica «entità conosciuta» spegne quel freno e la risposta esce: basket. Con un nome inventato, Michael Batkin, il freno resta acceso e il modello dice che non lo sa. Se però i ricercatori accendono a mano la caratteristica «conosciuto», il modello risponde con sicurezza e inventa: Batkin gioca a scacchi. Succede anche da solo, quando un nome è familiare ma il modello non sa davvero nulla: il freno si toglie e il resto lo completa la previsione del token più plausibile.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Indovinare conviene
+
+<p class="rm-q">Le classifiche contano le risposte giuste: tirare a indovinare paga.*</p>
+
+<div class="cols stat3 duo">
+  <div class="st"><b>24% · 22%</b><span>giuste: o4‑mini · gpt‑5‑thinking‑mini, quasi uguali</span></div>
+  <div class="st"><b>1% · 52%</b><span>«non lo so»: il primo non si astiene quasi mai</span></div>
+  <div class="st hit"><b>75% · 26%</b><span>sbagliate: chi indovina sbaglia tre volte su quattro</span></div>
+</div>
+
+<p class="var-foot">Con un voto solo sulle giuste vince chi indovina: l'errore non costa nulla.</p>
+
+<p class="fn">* OpenAI, «Why language models hallucinate» (settembre 2025): test SimpleQA, domande di fatti brevi.</p>
+
+Note: Perché i modelli non dicono più spesso «non lo so»? OpenAI (2025, il post che accompagna l'articolo di Kalai et al.) dà una risposta sui test. Su SimpleQA, domande di fatti brevi, o4-mini risponde giusto il 24% delle volte e gpt-5-thinking-mini il 22%: quasi uguali. Ma o4-mini si astiene l'1% delle volte e sbaglia il 75%; gpt-5-thinking-mini si astiene il 52% e sbaglia il 26%. Una classifica che conta solo le risposte giuste mette o4-mini davanti. Come uno studente a un test a crocette senza penalità: lasciare in bianco vale zero, tirare a indovinare a volte vale un punto. La proposta dell'articolo: penalizzare l'errore sicuro più del «non lo so».
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## In tribunale
+
+<div class="ex-corner"><span>Esempio</span></div>
+
+<p class="rm-q">New York, 2023: un avvocato deposita una memoria con sentenze scritte da ChatGPT.*</p>
+
+<div class="cols stat3">
+  <div class="st hit"><b>6</b><span>sentenze citate che non esistono, con citazioni e numeri di pagina</span></div>
+  <div class="st"><b>«sì»</b><span>alla domanda «sono vere?», ChatGPT aveva confermato</span></div>
+  <div class="st hit"><b>5.000 $</b><span>di sanzione ai due avvocati e al loro studio</span></div>
+</div>
+
+<p class="var-foot">Il testo era perfetto nella forma: proprio per questo nessuno l'ha controllato.</p>
+
+<p class="fn">* Mata contro Avianca, tribunale federale di New York, giugno 2023.</p>
+
+Note: Il caso più citato: Mata contro Avianca. Un passeggero fa causa alla compagnia aerea; il suo avvocato prepara una memoria con ChatGPT, che cita sei sentenze inesistenti (per esempio «Varghese contro China Southern Airlines»), complete di citazioni interne. L'avvocato chiede a ChatGPT se sono vere, e la risposta è sì. Sono gli avvocati della compagnia a non trovarle nelle banche dati. Il giudice Castel sanziona i due avvocati e lo studio con 5.000 dollari e impone di scrivere ai giudici indicati come autori delle sentenze inventate. Il punto per i consulenti: la forma perfetta (stile giuridico, numeri, nomi) è proprio quello che il modello sa fare meglio, e non dice niente sulla verità.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example closing" data-section-end="8" -->
+## Perché un LLM inventa?
+
+<div class="ex-corner q"><span>Risposta 8</span></div>
+
+<p class="answer">Genera il testo più plausibile, non quello vero.</p>
+
+<div class="takeaways">
+  <div class="tk"><b>1</b><span>Non ha un controllo dei fatti: chiedere «non inventare» cambia lo stile, non la verità.</span></div>
+  <div class="tk"><b>2</b><span>Un fatto raro non si distingue da uno inventato; un nome noto toglie il freno.</span></div>
+  <div class="tk"><b>3</b><span>I test premiano chi indovina: si verifica con le fonti, o con uno strumento.</span></div>
+</div>
+
+<div class="deep">
+  <span class="deep-tab">Approfondisci</span>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2509.04664" target="_blank">Kalai et al. · «Why Language Models Hallucinate» (OpenAI, 2025)</a></li>
+    <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank">Anthropic · «Tracing the thoughts of a large language model» (2025)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc." target="_blank">Mata contro Avianca (2023)</a></li>
+  </ul>
+</div>
+
+Note: La risposta da portare a casa: il modello non mente e non sa di sbagliare; genera il testo più probabile, e per i fatti rari il più probabile non è il vero. Per i clienti: i dati che contano si verificano con fonti esterne, o si danno al modello come contesto (documenti, ricerca, strumenti), come nella domanda 3.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example qa-blank" -->
+
+<div class="ex-corner qa"><span>Q&amp;A</span></div>
+
+Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+
+<!-- tags: all -->
 
 ---
 
