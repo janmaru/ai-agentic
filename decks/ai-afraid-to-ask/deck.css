@@ -147,7 +147,7 @@
 .reveal .fn { margin: 0.7em 4% 0; font-size: 0.48em; color: var(--muted); text-align: left; }
 /* Inizio e fine di una domanda: la fascia a 45° comune («Esempio», «Metafora») con «Domanda N» / «Risposta N».
    È un segnale di struttura, non di significato: colore del testo, né viola (mito) né ottanio (realtà) */
-.reveal .ex-corner.q span { background: var(--text); }
+.reveal .ex-corner.q span { background: var(--text); font-size: 18px; letter-spacing: 0.05em; }  /* «Domanda 12», «Risposta 12»: con due cifre il testo deve stare tutto nella fascia */
 /* Barra di avanzamento più evidente (presentazione di 2 ore: serve sapere quanto manca). Colore del testo, come
    le fasce di struttura (non viola: è il mito); il binario chiaro mostra anche la parte che resta */
 .reveal .progress { height: 10px; background: var(--surface); color: var(--text); }
@@ -1714,3 +1714,31 @@
 .reveal .tw-ok { color: var(--ok); } .reveal .tw-ko { color: var(--mark); }
 .reveal .tw-u { max-width: 85%; }
 .reveal .tw-f b { color: inherit; }
+/* «Il pensiero magico» (domanda 11): a sinistra la promessa dei video (miniatura con ▶ e barra rossa, le frasi magiche in viola: ciò che si crede), a destra ciò che fa la differenza (ottanio) */
+.reveal .pm2 { display: grid; grid-template-columns: 1.1fr auto 1fr; gap: 0.6em; align-items: center; max-width: 1180px; margin: 0.3em auto 0.4em; text-align: left; }
+.reveal .pm-vid { display: flex; flex-direction: column; gap: 0.4em; }
+.reveal .pm-th { position: relative; display: flex; align-items: center; gap: 0.5em; padding: 0.6em 0.7em 0.8em; border-radius: 12px; background: var(--text); color: var(--bg); overflow: hidden; }
+.reveal .pm-play { display: grid; place-items: center; flex: 0 0 auto; width: 1.6em; height: 1.1em; border-radius: 8px; background: var(--mark); color: var(--bg); font-size: 0.8em; }
+.reveal .pm-th b { font-size: 0.75em; line-height: 1.1; color: var(--meta); color: color-mix(in srgb, var(--meta) 40%, var(--bg)); }
+.reveal .pm-bar { position: absolute; left: 0; bottom: 0; height: 6px; width: 62%; background: var(--mark); }
+.reveal .pm-ch { display: flex; flex-wrap: wrap; gap: 0.3em; }
+.reveal .pm-ch code { padding: 0.2em 0.5em; border-radius: 8px; border: 2px solid var(--accent); background: var(--tint-myth); color: var(--accent); font-size: 0.5em; }
+.reveal .pm-ev { margin: 0; padding: 0.35em 0.6em; border-left: 6px solid var(--mark); background: color-mix(in srgb, var(--mark) 8%, var(--bg)); font-size: 0.52em; }
+.reveal .pm-ev b { color: var(--mark); }
+.reveal .pm-ar { font-size: 1.6em; color: var(--muted); }
+.reveal .pm-ok { padding: 0.45em 0.6em; border: 3px solid var(--accent-2); border-radius: 14px; background: var(--tint-mech); display: grid; grid-template-columns: 1fr 1fr; gap: 0.35em; }
+.reveal .pm-ok .pm-h { grid-column: 1 / -1; }
+.reveal .pm-h { margin: 0; font-size: 0.6em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-2); }
+.reveal .pm-it { padding: 0.3em 0.55em; border-radius: 10px; background: var(--bg); border: 2px solid color-mix(in srgb, var(--accent-2) 40%, var(--bg)); }
+.reveal .pm-it b { display: block; font-size: 0.66em; line-height: 1.2; color: var(--accent-2); }
+.reveal .pm-it span { display: block; font-size: 0.52em; line-height: 1.25; }
+.reveal .ex-corner.bias span { background: var(--mark); }  /* «Bias» (pag. 121, il mito della cortesia: un antropomorfismo): rosso, l'errore di giudizio; non i colori della pagina */
+/* «Allungare il brodo» (pag. 123): il riquadro dei token a sinistra, la vignetta del brodo allungato (img/brodo.jpg) a destra; frasi corte, i token vanno a capo nel riquadro */
+.reveal .brodo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0.8em; align-items: center; max-width: 1180px; margin: 0 auto; }
+.reveal .brodo .card.solo.tok-cmp.big.c9.polite { max-width: none; margin: 0; }
+.reveal .brodo .card.solo.tok-cmp.big.c9.polite .tok-chips { flex-wrap: wrap; }
+.reveal .brodo-img { width: 100%; max-height: 420px; object-fit: contain; margin: 0; mix-blend-mode: multiply; }
+.reveal .brodo .card.solo.tok-cmp.big.c9.polite .tok-who { width: 4.6em; }
+.reveal .brodo .card.solo.tok-cmp.big.c9.polite { padding-left: 1em; padding-right: 1em; }
+.reveal .brodo .card.solo.tok-cmp.big.c9.polite .tok-who { width: 4.1em; }
+.reveal .brodo .card.solo.tok-cmp.big.c9.polite .tok-pair .tok-chips span { padding-left: 0.2em; padding-right: 0.2em; }

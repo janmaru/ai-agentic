@@ -4042,7 +4042,10 @@ Note: Tre reazioni che si sentono. Le prime due danno al modello sentimenti: imp
 
 ---
 
+<!-- .slide: class="example" -->
 ## Gentile con chi è gentile
+
+<div class="ex-corner bias"><span>Bias</span></div>
 
 <p class="rm-q">Come lo immaginano in molti:</p>
 
@@ -4058,7 +4061,7 @@ Note: Tre reazioni che si sentono. Le prime due danno al modello sentimenti: imp
 
 <p class="var-foot">Il modello non si sente in nessun modo: legge token.</p>
 
-Note: Il mito: la cortesia funzionerebbe come con una persona, che si impegna di più se è trattata bene. Il modello non ha umore né impegno da dosare: a ogni passo calcola il token successivo con lo stesso calcolo (domanda 1). La cortesia però non è inutile per forza: sono token in più nel contesto, e cambiano il testo che il modello continua (domanda 2).
+Note: La fascia «Bias»: è un antropomorfismo, attribuire al modello sentimenti e intenzioni umane. Il mito: la cortesia funzionerebbe come con una persona, che si impegna di più se è trattata bene. Il modello non ha umore né impegno da dosare: a ogni passo calcola il token successivo con lo stesso calcolo (domanda 1). La cortesia però non è inutile per forza: sono token in più nel contesto, e cambiano il testo che il modello continua (domanda 2).
 
 <!-- tags: all -->
 
@@ -4120,19 +4123,21 @@ Note: Tre passi. All'apertura, l'etichetta del risparmio: con l'AI niente «per 
 ---
 
 <!-- .slide: class="real" -->
-## Altri token, altro testo
+## Allungare il brodo
 
+<div class="brodo">
 <div class="card solo tok-cmp big c9 polite">
-  <div class="card-title">La stessa richiesta*</div>
-  <div class="tok-pair"><span class="tok-who">Diretta</span><div class="tok-chips mech"><span>Cor</span><span>reg</span><span>gi</span><span>␣il</span><span>␣bug</span><span>␣nella</span><span>␣funzione</span><span>␣login</span><span>.</span></div><b>9</b></div>
-  <div class="tok-pair"><span class="tok-who">Gentile</span><div class="tok-chips mech"><span class="pl">Per</span><span class="pl">␣favore</span><span>,</span><span>␣correg</span><span>gi</span><span>␣il</span><span>␣bug</span><span>␣nella</span><span>␣funzione</span><span>␣login</span><span>.</span><span class="pl">␣Gra</span><span class="pl">zie</span><span>!</span></div><b>14</b></div>
+  <div class="card-title">La stessa richiesta</div>
+  <div class="tok-pair"><span class="tok-who">Diretta</span><div class="tok-chips mech"><span>Correggi</span><span>␣il</span><span>␣bug</span><span>.</span></div><b>4</b></div>
+  <div class="tok-pair"><span class="tok-who">Gentile</span><div class="tok-chips mech"><span>Correggi</span><span>␣il</span><span>␣bug</span><span>.</span><span class="pl">␣Grazie</span><span>!</span></div><b>6</b></div>
+</div>
+<img src="img/brodo.jpg" alt="Una mano versa acqua da una brocca in una pentola già piena; sul tavolo carote, un porro e un dado da brodo scartato" class="brodo-img">
 </div>
 
 <p class="var-foot">Un testo cortese non è più effettivo: cambia semplicemente il tono.</p>
 
-<p class="fn">* Token di o200k_base (OpenAI), misurati con tiktoken. E costano, come nella pagina prima.</p>
 
-Note: Che cosa fa davvero «per favore»: entra nel contesto come altri token, qui 5 in più su 9. Il modello continua il testo (domanda 2): un testo cortese somiglia, nei dati di addestramento, a conversazioni cortesi, quindi la risposta tende allo stesso registro. Non c'è un livello di impegno che si alza. E ogni token costa (domanda 1), come abbiamo visto nella pagina prima.
+Note: Che cosa fa davvero «grazie»: entra nel contesto come altri token, qui 2 in più su 4, contando una parola per token. Il modello continua il testo (domanda 2): un testo cortese somiglia, nei dati di addestramento, a conversazioni cortesi, quindi la risposta tende allo stesso registro. Non c'è un livello di impegno che si alza. E ogni token costa (domanda 1), come abbiamo visto nella pagina prima.
 
 <!-- tags: all -->
 
@@ -4171,21 +4176,31 @@ Note: Che cosa cambia davvero la risposta, se non la cortesia? Parole che il mod
 ---
 
 <!-- .slide: class="real" -->
-## E in inglese?
+## Il pensiero magico
 
-<p class="rm-q">Sui test la differenza c'è, ma è piccola; in token, l'italiano costa di più.*</p>
+<p class="rm-q">La fiducia nella frase giusta invece che nella specifica.*</p>
 
-<div class="cols stat3">
-  <div class="st"><b>85,5%</b><span>GPT-4 sul test MMLU in inglese</span></div>
-  <div class="st"><b>84,1%</b><span>lo stesso test tradotto in italiano</span></div>
-  <div class="st on"><b>+15%</b><span>i token di una frase italiana, in media (domanda 4)</span></div>
+<div class="pm2">
+  <div class="pm-vid">
+    <div class="pm-th"><span class="pm-play">▶</span><b>QUESTA FRASE CAMBIA TUTTO!</b><i class="pm-bar"></i></div>
+    <div class="pm-ch"><code>Non commettere errori</code><code>Sei un esperto con 20 anni di esperienza</code><code>Ti do 200 $ di mancia</code><code>È molto importante per la mia carriera</code></div>
+    <p class="pm-ev"><b>162 ruoli</b> provati, «sei un esperto di…» compreso: nessun miglioramento sulle domande di fatto</p>
+  </div>
+  <div class="pm-ar">→</div>
+  <div class="pm-ok">
+    <p class="pm-h">Quello che fa la differenza</p>
+    <div class="pm-it"><b>Specifica</b><span>obiettivo, vincoli, esempi della risposta voluta</span></div>
+    <div class="pm-it"><b>Contesto</b><span>i documenti e i dati giusti</span></div>
+    <div class="pm-it"><b>Struttura del task</b><span>passi, logica, verifiche intermedie</span></div>
+    <div class="pm-it"><b>Governance</b><span>revisione, test, strumenti di controllo</span></div>
+  </div>
 </div>
 
-<p class="var-foot">Si può scrivere in italiano: la differenza è nel costo più che nella qualità.</p>
+<p class="var-foot">Non è la frase giusta: è la gestione del task.</p>
 
-<p class="fn">* OpenAI, «GPT-4 Technical Report» (2023): MMLU tradotto con Azure Translate.</p>
+<p class="fn">* Zheng et al., «When ‘A Helpful Assistant’ Is Not Really Helpful» (EMNLP 2024): 162 ruoli, 4 famiglie di modelli, 2.410 domande.</p>
 
-Note: Il consiglio «scrivi in inglese» ha una base: i modelli hanno visto soprattutto testo inglese (domanda 4). Ma sui modelli grandi la differenza è piccola: nel rapporto tecnico di GPT-4, sul test MMLU, 85,5% in inglese e 84,1% in italiano (domande tradotte). Il conto più visibile è il costo: una frase italiana usa in media circa il 15% di token in più (domanda 4). Per un compito importante in una lingua meno diffusa, o con un modello piccolo, la differenza cresce: si misura sul proprio caso.
+Note: Il pensiero magico dei prompt: nei video su YouTube e sui social circolano frasi da aggiungere al prompt per ottenere «risultati strabilianti»: «non commettere errori», «sei un esperto con vent'anni di esperienza», «ti do 200 dollari di mancia», «è molto importante per la mia carriera». È la fiducia in una formula invece che nella struttura. Le ricerche le ridimensionano: Zheng et al. (EMNLP 2024) hanno provato 162 ruoli nel prompt di sistema, su 4 famiglie di modelli e 2.410 domande di fatto: in generale il ruolo non migliora le risposte, a volte le peggiora un po'. Le frasi che funzionano davvero sono quelle su cui il modello è stato addestrato, come /think nella pagina prima. Quello che fa la differenza è altro: una specifica chiara (obiettivo, vincoli, esempi), il contesto giusto (documenti e dati), la struttura del task (passi, logica, verifiche) e la governance (revisione, test, strumenti di controllo). È il lavoro di chi progetta, non una frase da copiare.
 
 <!-- tags: all -->
 
@@ -4199,26 +4214,25 @@ Note: Il consiglio «scrivi in inglese» ha una base: i modelli hanno visto sopr
 <p class="answer">Poco: conta essere chiari, non gentili.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>«Per favore» sono token: cambiano il contesto, non l'umore del modello.</span></div>
-  <div class="tk"><b>2</b><span>Le misure non concordano: il tono sposta poco, e in modo diverso.</span></div>
-  <div class="tk"><b>3</b><span>In inglese rende poco di più, e costa meno token.</span></div>
+  <div class="tk"><b>1</b><span>«Per favore» e «grazie» cambiano il tono, non il risultato: il modello legge token.</span></div>
+  <div class="tk"><b>2</b><span>Un «grazie» costa poco: pesa solo se lo mandi da solo, come messaggio nuovo.</span></div>
+  <div class="tk"><b>3</b><span>Funzionano le parole su cui il modello è addestrato, come /think e /no_think.</span></div>
+  <div class="tk"><b>4</b><span>Non c'è una frase magica: contano specifica, contesto e struttura del task.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Approfondisci</span>
   <ul>
-    <li><a href="https://aclanthology.org/2024.sicon-1.2" target="_blank">Yin et al. · «Should We Respect LLMs?» (SICon 2024)</a></li>
-    <li><a href="https://arxiv.org/abs/2510.04950" target="_blank">Dobariya e Kumar · «Mind Your Tone» (2025)</a></li>
-    <li><a href="https://arxiv.org/abs/2303.08774" target="_blank">OpenAI · «GPT-4 Technical Report» (2023)</a></li>
     <li><a href="https://x.com/sama/status/1912646035979239430" target="_blank">Sam Altman · «tens of millions of dollars well spent», su X (2025)</a></li>
     <li><a href="https://techxplore.com/news/2026-01-adding-chatgpt-prompts-energy.html" target="_blank">Richard Morris · «per favore» e «grazie» sprecano energia? (The Conversation, 2026)</a></li>
     <li><a href="https://www.govtech.com/question-of-the-day/how-many-people-are-polite-to-ai-in-case-of-a-robot-uprising" target="_blank">Il sondaggio di Future: gentili per paura dei robot (2025)</a></li>
     <li><a href="https://www.thenews.com.pk/latest/1419642-can-ai-be-tortured-elon-musk-weighs-in-feels-like-a-person-with-gun-to-their-head" target="_blank">Elon Musk · «potrebbe volersi vendicare» (2026)</a></li>
     <li><a href="https://arxiv.org/abs/2505.09388" target="_blank">Qwen Team · «Qwen3 Technical Report» (2025)</a></li>
+    <li><a href="https://aclanthology.org/2024.findings-emnlp.888/" target="_blank">Zheng et al. · i ruoli nel prompt non migliorano le risposte (EMNLP 2024)</a></li>
   </ul>
 </div>
 
-Note: La risposta da portare a casa: la cortesia non è un trucco, e nemmeno un danno. Per i clienti: un prompt chiaro, con il contesto e un esempio della risposta voluta, vale più di qualsiasi formula di cortesia; la lingua si sceglie misurando sul proprio compito.
+Note: La risposta da portare a casa: la cortesia non è un trucco, e nemmeno uno spreco. Cambia il tono, non la qualità; costa poco, se non è un messaggio a parte. Funziona solo ciò su cui il modello è stato addestrato, come /think e /no_think di Qwen3. Per i clienti: nessuna frase magica, nemmeno quelle dei video; contano una specifica chiara, il contesto giusto, la struttura del task e la governance.
 
 <!-- tags: all -->
 

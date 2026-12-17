@@ -4044,7 +4044,10 @@ Note: Three reactions you hear. The first two give the model feelings: effort, o
 
 ---
 
+<!-- .slide: class="example" -->
 ## Nice to those who are nice
+
+<div class="ex-corner bias"><span>Bias</span></div>
 
 <p class="rm-q">The way many people picture it:</p>
 
@@ -4060,7 +4063,7 @@ Note: Three reactions you hear. The first two give the model feelings: effort, o
 
 <p class="var-foot">The model doesn't feel anything: it reads tokens.</p>
 
-Note: The myth: politeness would work as with a person, who tries harder when treated well. The model has no mood or effort to dose: at each step it computes the next token with the same computation (question 1). Politeness is not necessarily useless, though: it is extra tokens in the context, and they change the text the model continues (question 2).
+Note: The "Bias" band: it is anthropomorphism, attributing human feelings and intentions to the model. The myth: politeness would work as with a person, who tries harder when treated well. The model has no mood or effort to dose: at each step it computes the next token with the same computation (question 1). Politeness is not necessarily useless, though: it is extra tokens in the context, and they change the text the model continues (question 2).
 
 <!-- tags: all -->
 
@@ -4122,19 +4125,21 @@ Note: Three steps. At first, the saving etiquette: no "please" and "thank you" w
 ---
 
 <!-- .slide: class="real" -->
-## Other tokens, other text
+## Padding it out
 
+<div class="brodo">
 <div class="card solo tok-cmp big c9 polite">
-  <div class="card-title">The same request*</div>
-  <div class="tok-pair"><span class="tok-who">Direct</span><div class="tok-chips mech"><span>Fix</span><span>␣the</span><span>␣bug</span><span>␣in</span><span>␣the</span><span>␣login</span><span>␣function</span><span>.</span></div><b>8</b></div>
-  <div class="tok-pair"><span class="tok-who">Polite</span><div class="tok-chips mech"><span class="pl">Please</span><span>␣fix</span><span>␣the</span><span>␣bug</span><span>␣in</span><span>␣the</span><span>␣login</span><span>␣function</span><span>.</span><span class="pl">␣Thanks</span><span>!</span></div><b>11</b></div>
+  <div class="card-title">The same request</div>
+  <div class="tok-pair"><span class="tok-who">Direct</span><div class="tok-chips mech"><span>Fix</span><span>␣the</span><span>␣bug</span><span>.</span></div><b>4</b></div>
+  <div class="tok-pair"><span class="tok-who">Polite</span><div class="tok-chips mech"><span>Fix</span><span>␣the</span><span>␣bug</span><span>.</span><span class="pl">␣Thanks</span><span>!</span></div><b>6</b></div>
+</div>
+<img src="img/brodo.jpg" alt="A hand pours water from a jug into an already full pot; on the table carrots, a leek and an unwrapped stock cube" class="brodo-img">
 </div>
 
 <p class="var-foot">A courteous text is no more effective: it simply changes the tone.</p>
 
-<p class="fn">* o200k_base tokens (OpenAI), measured with tiktoken. And they cost, as on the previous page.</p>
 
-Note: What "please" really does: it enters the context like other tokens, here 3 more on top of 8. The model continues the text (question 2): a courteous text resembles, in the training data, courteous conversations, so the answer tends towards the same register. There is no effort level going up. And every token has a cost (question 1), as we saw on the previous page.
+Note: What "thanks" really does: it enters the context like other tokens, here 2 more on top of 4, counting one word per token. The model continues the text (question 2): a courteous text resembles, in the training data, courteous conversations, so the answer tends towards the same register. There is no effort level going up. And every token has a cost (question 1), as we saw on the previous page.
 
 <!-- tags: all -->
 
@@ -4173,21 +4178,31 @@ Note: What really changes the answer, if not politeness? Words the model was tra
 ---
 
 <!-- .slide: class="real" -->
-## And in English?
+## Magical thinking
 
-<p class="rm-q">On tests the difference exists, but it is small; in tokens, Italian costs more.*</p>
+<p class="rm-q">Trusting the right sentence instead of the specification.*</p>
 
-<div class="cols stat3">
-  <div class="st"><b>85.5%</b><span>GPT-4 on the MMLU test in English</span></div>
-  <div class="st"><b>84.1%</b><span>the same test translated into Italian</span></div>
-  <div class="st on"><b>+15%</b><span>the tokens of an Italian sentence, on average (question 4)</span></div>
+<div class="pm2">
+  <div class="pm-vid">
+    <div class="pm-th"><span class="pm-play">▶</span><b>THIS ONE SENTENCE CHANGES EVERYTHING!</b><i class="pm-bar"></i></div>
+    <div class="pm-ch"><code>Don't make mistakes</code><code>You are an expert with 20 years of experience</code><code>I'll tip you $200</code><code>This is very important to my career</code></div>
+    <p class="pm-ev"><b>162 roles</b> tested, “you are an expert in…” included: no improvement on factual questions</p>
+  </div>
+  <div class="pm-ar">→</div>
+  <div class="pm-ok">
+    <p class="pm-h">What makes the difference</p>
+    <div class="pm-it"><b>Specification</b><span>goal, constraints, examples of the desired answer</span></div>
+    <div class="pm-it"><b>Context</b><span>the right documents and data</span></div>
+    <div class="pm-it"><b>Task structure</b><span>steps, logic, intermediate checks</span></div>
+    <div class="pm-it"><b>Governance</b><span>review, tests, control tools</span></div>
+  </div>
 </div>
 
-<p class="var-foot">You can write in Italian: the difference is in cost more than in quality.</p>
+<p class="var-foot">It is not the right sentence: it is how the task is managed.</p>
 
-<p class="fn">* OpenAI, “GPT-4 Technical Report” (2023): MMLU translated with Azure Translate.</p>
+<p class="fn">* Zheng et al., “When ‘A Helpful Assistant’ Is Not Really Helpful” (EMNLP 2024): 162 roles, 4 model families, 2,410 questions.</p>
 
-Note: The advice "write in English" has a basis: the models have seen mostly English text (question 4). But on large models the difference is small: in the GPT-4 technical report, on the MMLU test, 85.5% in English and 84.1% in Italian (translated questions). The more visible bill is the cost: an Italian sentence uses on average about 15% more tokens (question 4). For an important task in a less widespread language, or with a small model, the difference grows: measure it on your own case.
+Note: The magical thinking of prompts: YouTube videos and social media are full of sentences to add to the prompt for "amazing results": "don't make mistakes", "you are an expert with twenty years of experience", "I'll tip you $200", "this is very important to my career". It is trust in a formula instead of in structure. Research scales them down: Zheng et al. (EMNLP 2024) tested 162 roles in the system prompt, on 4 model families and 2,410 factual questions: in general the role does not improve the answers, sometimes it makes them slightly worse. The sentences that really work are those the model was trained on, like /think on the previous page. What makes the difference is something else: a clear specification (goal, constraints, examples), the right context (documents and data), the structure of the task (steps, logic, checks) and governance (review, tests, control tools). It is the work of whoever designs the system, not a sentence to copy.
 
 <!-- tags: all -->
 
@@ -4201,26 +4216,25 @@ Note: The advice "write in English" has a basis: the models have seen mostly Eng
 <p class="answer">Little: being clear counts, not being polite.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>“Please” is tokens: it changes the context, not the model's mood.</span></div>
-  <div class="tk"><b>2</b><span>The measurements disagree: tone moves things little, and in different ways.</span></div>
-  <div class="tk"><b>3</b><span>In English it does slightly better, and costs fewer tokens.</span></div>
+  <div class="tk"><b>1</b><span>“Please” and “thank you” change the tone, not the result: the model reads tokens.</span></div>
+  <div class="tk"><b>2</b><span>A “thanks” costs little: it only weighs if you send it on its own, as a new message.</span></div>
+  <div class="tk"><b>3</b><span>The words that work are those the model was trained on, like /think and /no_think.</span></div>
+  <div class="tk"><b>4</b><span>There is no magic sentence: specification, context and task structure count.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Go deeper</span>
   <ul>
-    <li><a href="https://aclanthology.org/2024.sicon-1.2" target="_blank">Yin et al. · “Should We Respect LLMs?” (SICon 2024)</a></li>
-    <li><a href="https://arxiv.org/abs/2510.04950" target="_blank">Dobariya and Kumar · “Mind Your Tone” (2025)</a></li>
-    <li><a href="https://arxiv.org/abs/2303.08774" target="_blank">OpenAI · “GPT-4 Technical Report” (2023)</a></li>
     <li><a href="https://x.com/sama/status/1912646035979239430" target="_blank">Sam Altman · “tens of millions of dollars well spent”, on X (2025)</a></li>
     <li><a href="https://techxplore.com/news/2026-01-adding-chatgpt-prompts-energy.html" target="_blank">Richard Morris · do “please” and “thank you” waste energy? (The Conversation, 2026)</a></li>
     <li><a href="https://www.govtech.com/question-of-the-day/how-many-people-are-polite-to-ai-in-case-of-a-robot-uprising" target="_blank">The Future survey: polite for fear of robots (2025)</a></li>
     <li><a href="https://www.thenews.com.pk/latest/1419642-can-ai-be-tortured-elon-musk-weighs-in-feels-like-a-person-with-gun-to-their-head" target="_blank">Elon Musk · “it might want to get revenge” (2026)</a></li>
     <li><a href="https://arxiv.org/abs/2505.09388" target="_blank">Qwen Team · “Qwen3 Technical Report” (2025)</a></li>
+    <li><a href="https://aclanthology.org/2024.findings-emnlp.888/" target="_blank">Zheng et al. · roles in the prompt do not improve answers (EMNLP 2024)</a></li>
   </ul>
 </div>
 
-Note: The answer to take home: politeness is not a trick, and not harmful either. For clients: a clear prompt, with the context and an example of the wanted answer, is worth more than any polite formula; the language is chosen by measuring on your own task.
+Note: The answer to take home: politeness is not a trick, and not a waste either. It changes the tone, not the quality; it costs little, unless it is a separate message. Only what the model was trained on works, like Qwen3's /think and /no_think. For clients: no magic sentence, not even the ones in the videos; what counts is a clear specification, the right context, the structure of the task and governance.
 
 <!-- tags: all -->
 
