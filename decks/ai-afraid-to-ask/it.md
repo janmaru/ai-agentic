@@ -19,7 +19,7 @@
   <div><b>07</b><a href="#/d7">Quando un LLM «pensa», pensa davvero?</a></div>
   <div><b>08</b><a href="#/d8">Perché un LLM inventa?</a></div>
   <div><b>09</b><a href="#/d9">Un LLM si ricorda di me?</a></div>
-  <div><b>10</b><a href="#/d10">Più parametri, più intelligenza?</a></div>
+  <div><b>10</b><a href="#/d10">Più parametri, più superintelligenza?</a></div>
   <div><b>11</b><a href="#/d11">«Per favore» serve?</a></div>
   <div><b>12</b><a href="#/d12">Dove finiscono i miei dati?</a></div>
   <div class="ap"><b>13</b><a href="#/stack"><span>Appendice:</span> lo stack della presentazione</a></div>
@@ -44,7 +44,7 @@
 
 <p class="fn tip">💡 E l'output? È protetto dal diritto d'autore solo se è frutto del tuo lavoro intellettuale (legge italiana 132/2025).</p>
 
-Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pagine seguenti smontano. «È un ladro di parole»: le cause sul copyright (Bartz contro Anthropic, accordo da 1,5 miliardi per i libri scaricati da biblioteche pirata; Kadrey contro Meta, fair use) riguardano da dove vengono i dati; il testo dell'addestramento corregge i pesi, e di norma non ne resta una copia (pagina «Addestramento»), ma i testi molto ripetuti si possono memorizzare (GEMA contro OpenAI, Monaco 2025: testi di canzoni). «È l'Algoritmo che decide tutto»: come se qualcuno avesse scritto le regole; le trova la macchina negli esempi (pagina «Machine learning»). «È un motore di ricerca»: diversi utenti si aspettano accesso al web e memoria (WildChat, 11.429 conversazioni); un LLM fa una cosa sola, prevede il token successivo (pagina «LLM (in azione)»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
+Note: Tre frasi che circolano su LinkedIn e nei commenti, tre equivoci che le pagine seguenti smontano. «È un ladro di parole»: le cause sul copyright (Bartz contro Anthropic, accordo da 1,5 miliardi per i libri scaricati da biblioteche pirata; Kadrey contro Meta, fair use) riguardano da dove vengono i dati; il testo dell'addestramento corregge i pesi, e di norma non ne resta una copia (domanda 1), ma i testi molto ripetuti si possono memorizzare (GEMA contro OpenAI, Monaco 2025: testi di canzoni). «È l'Algoritmo che decide tutto»: come se qualcuno avesse scritto le regole; le trova la macchina negli esempi (pagina «Machine learning»). «È un motore di ricerca»: diversi utenti si aspettano accesso al web e memoria (WildChat, 11.429 conversazioni); un LLM fa una cosa sola, prevede il token successivo (pagina «LLM (in azione)»). Chiedere al pubblico: quale delle tre avete sentito, o detto, a un cliente?
 
 <!-- tags: all -->
 
@@ -1694,7 +1694,7 @@ Note: La context window è tutto il testo che il modello rilegge a ogni token: i
 
 <p class="fn">* Google (agosto 2025, dati di maggio, solo testo); OpenAI, Sam Altman (giugno 2025); IEA (aprile 2026): circa 3% dell'elettricità mondiale nel 2030.</p>
 
-Note: La conseguenza di quello che abbiamo visto con la matrice e i layer: a ogni token aggiunto il modello rifà tutto il calcolo, tutti i layer e le loro matrici di attenzione (80 in Llama 3 70B; per Gemini e ChatGPT non è pubblico), su GPU (la KV cache evita di ricalcolare le righe vecchie, ma ogni token nuovo passa comunque per tutto il modello). Il modello addestrato non basta: per usarlo servono GPU accese, quindi elettricità, e acqua per raffreddare i data center. Una risposta costa poco: Google dichiara 0,24 Wh e 0,26 ml d'acqua per la richiesta di testo mediana a Gemini (circa nove secondi di televisione, cinque gocce); OpenAI 0,34 Wh per una richiesta media a ChatGPT. Ma moltiplicato per miliardi di richieste al giorno fa i 485 TWh dei data center nel 2025 secondo l'IEA (+17% in un anno; quelli per l'AI +50%), verso circa 950 TWh nel 2030, circa il 3% dell'elettricità mondiale. Rimando alla pagina 4: i token misurano anche questo. Più contesto vuol dire più calcolo (Context window). Sono dati dichiarati dalle aziende, con metodi loro.
+Note: La conseguenza di quello che abbiamo visto con la matrice e i layer: a ogni token aggiunto il modello rifà tutto il calcolo, tutti i layer e le loro matrici di attenzione (80 in Llama 3 70B; per Gemini e ChatGPT non è pubblico), su GPU (la KV cache evita di ricalcolare le righe vecchie, ma ogni token nuovo passa comunque per tutto il modello). Il modello addestrato non basta: per usarlo servono GPU accese, quindi elettricità, e acqua per raffreddare i data center. Una risposta costa poco: Google dichiara 0,24 Wh e 0,26 ml d'acqua per la richiesta di testo mediana a Gemini (circa nove secondi di televisione, cinque gocce); OpenAI 0,34 Wh per una richiesta media a ChatGPT. Ma moltiplicato per miliardi di richieste al giorno fa i 485 TWh dei data center nel 2025 secondo l'IEA (+17% in un anno; quelli per l'AI +50%), verso circa 950 TWh nel 2030, circa il 3% dell'elettricità mondiale. I token misurano anche questo. Più contesto vuol dire più calcolo (Context window). Sono dati dichiarati dalle aziende, con metodi loro.
 
 <!-- tags: all -->
 
@@ -3093,7 +3093,7 @@ Note: Il mito: il modello ricorda cosa ha risposto, ci ripensa e decide di cambi
   </div>
 </div>
 
-<p class="fn">* Percentuali di esempio, le stesse della domanda 2.</p>
+<p class="fn">* Percentuali di esempio, le stesse della domanda 1.</p>
 
 Note: A ogni passo il modello dà le stesse probabilità, ma la parola non è sempre la prima: viene estratta a sorte, come con un dado truccato dove «stanco» esce 42 volte su 100 e «pigro» 21. Rigenerando, a un certo punto esce un'altra parola, e da lì in poi tutta la frase prende un'altra strada. Il modello non ricorda la risposta di prima e non cambia idea: ripete lo stesso calcolo, con un'estrazione diversa.
 
@@ -3125,7 +3125,7 @@ Note: A ogni passo il modello dà le stesse probabilità, ma la parola non è se
 
 <p class="var-foot">Le app di chat scelgono la 2: il caso sta nella scelta del token (decoding), non nel modello.</p>
 
-<p class="fn">* Nomi veri: li ha dati il modello piccolo della demo che vediamo tra poco.</p>
+<p class="fn">* Nomi veri: li ha dati un modello piccolo, Qwen2.5-0.5B, in una prova a temperatura 1.</p>
 
 Note: Il modello, con i suoi embedding e l'attenzione, è sempre lo stesso: dato lo stesso testo calcola le stesse probabilità. La scelta del token viene dopo, in un pezzo di codice fuori dal modello, e ci sono due strade. La prima prende sempre il token più probabile: risposte sempre uguali, ma testi piatti che tendono a ripetersi (Holtzman et al. lo hanno misurato nel 2020). La seconda estrae a sorte con quelle probabilità: più varietà e testi più naturali, al prezzo di risposte diverse e a volte sbagliate. Le app di chat usano la seconda. E quando a un passo esce un token diverso, da lì in poi cambia il testo su cui lavora l'attenzione, e cambia tutta la risposta.
 
@@ -3375,7 +3375,7 @@ Note: L'espressione «pappagallo stocastico» viene da Bender, Gebru, McMillan-M
 
 <p class="var-foot">Lo stesso ciclo di sempre: i passaggi sono token, e la risposta li tiene in conto.</p>
 
-Note: Chain of thought, catena di pensiero: il modello scrive i passaggi intermedi prima della risposta, invece di dare subito il risultato. Non è un meccanismo nuovo: sono token generati nello stesso ciclo, che restano nel testo; quando arriva alla risposta, il meccanismo dell'attenzione guarda anche quelli. Due forme. Chiesta nel prompt: basta scrivere «ragiona passo per passo», funziona con qualunque modello e migliora soprattutto i problemi a più passaggi sui modelli grandi (Wei et al., 2022). Addestrata nel modello: con il fine tuning per rinforzo il modello impara a ragionare da solo, in un blocco separato tra <think> e </think> (o1, DeepSeek-R1, Qwen3, Claude con il ragionamento esteso). È quello che compare come «sto pensando…». In Claude Code corrisponde anche alla modalità piano (plan mode): prima di toccare i file il modello scrive un piano, e solo dopo lo esegue.
+Note: Chain of thought, catena di pensiero: il modello scrive i passaggi intermedi prima della risposta, invece di dare subito il risultato. Non è un meccanismo nuovo: sono token generati nello stesso ciclo, che restano nel testo; quando arriva alla risposta, il meccanismo dell'attenzione guarda anche quelli. Due forme. Chiesta nel prompt: basta scrivere «ragiona passo per passo», funziona con qualunque modello e migliora soprattutto i problemi a più passaggi sui modelli grandi (Wei et al., 2022). Addestrata nel modello: con il fine tuning per rinforzo il modello impara a ragionare da solo, in un blocco separato tra &lt;think&gt; e &lt;/think&gt; (o1, DeepSeek-R1, Qwen3, Claude con il ragionamento esteso). È quello che compare come «sto pensando…». In Claude Code corrisponde anche alla modalità piano (plan mode): prima di toccare i file il modello scrive un piano, e solo dopo lo esegue.
 
 <!-- tags: all -->
 
@@ -3427,6 +3427,7 @@ Note: L'effort regola quanto il modello ragiona: secondo la documentazione di An
 </div>
 
 <div class="ev-bot">
+<div class="ev-side">
 <div class="ev-cli">
   <div class="ev-cp"><b>&gt;</b> /effort</div>
   <div class="ev-cg">
@@ -3435,12 +3436,14 @@ Note: L'effort regola quanto il modello ragiona: secondo la documentazione di An
     <span></span><span></span><span></span><span class="ev-cl on">▲</span><span></span><span></span><span></span>
   </div>
 </div>
+<div class="ev-warn">Più effort non è sempre meglio: su «2+3» tanti token in più, quasi nessun guadagno (Chen et al., 2025).</div>
+</div>
 <div class="ef-ex"><b>Esempio con Qwen3:</b> per spegnere il ragionamento si aggiunge un <code>&amp;lt;think&amp;gt;&amp;lt;/think&amp;gt;</code> vuoto.</div>
 </div>
 
 <p class="fn">* Pesi, embedding e matrici dell'attenzione restano gli stessi. Anthropic non ha reso pubblico come funziona l'effort: questo è il meccanismo dei modelli aperti (Qwen3 ha solo acceso e spento).</p>
 
-Note: Pesi, embedding e matrici dell'attenzione restano quelli dell'addestramento: l'effort non li tocca. Il livello scelto entra nell'input, insieme alla domanda. Nel fine tuning, come quello della domanda 3, il modello ha imparato a reagire a quel segnale: con high il token che chiude il ragionamento resta improbabile a lungo e il modello continua a scrivere passaggi intermedi; con low lo chiude presto. Quei token restano nel testo, e quando arriva alla risposta l'attenzione, con le stesse matrici, lavora su un contesto più lungo. Esempio verificabile: in Qwen3, uno dei modelli della demo, il ragionamento spento è solo un blocco <think></think> vuoto che il programma aggiunge al testo prima della risposta. Come lo faccia Claude non è documentato.
+Note: Pesi, embedding e matrici dell'attenzione restano quelli dell'addestramento: l'effort non li tocca. Il livello scelto entra nell'input, insieme alla domanda. Nel fine tuning, come quello della domanda 3, il modello ha imparato a reagire a quel segnale: con high il token che chiude il ragionamento resta improbabile a lungo e il modello continua a scrivere passaggi intermedi; con low lo chiude presto. Quei token restano nel testo, e quando arriva alla risposta l'attenzione, con le stesse matrici, lavora su un contesto più lungo. Esempio verificabile: in Qwen3, uno dei modelli della demo, il ragionamento spento è solo un blocco &lt;think&gt;&lt;/think&gt; vuoto che il programma aggiunge al testo prima della risposta. Come lo faccia Claude non è documentato.
 
 <!-- tags: all -->
 
@@ -3458,7 +3461,7 @@ Note: Pesi, embedding e matrici dell'attenzione restano quelli dell'addestrament
 
 <p class="fn">* Dei nostri modelli solo Qwen3 è addestrato a ragionare, in un blocco a parte. Il budget è in token: raggiunto il limite, la finestra chiude il ragionamento e il modello risponde. I token del ragionamento sono tratteggiati.</p>
 
-Note: Qwen3-0.6B, uno dei modelli della domanda 5, è l'unico dei nostri addestrato a ragionare. Con il ragionamento spento risponde subito; con 50 o 150 token scrive prima il suo ragionamento (i chip tratteggiati), poi la finestra lo chiude e arriva la risposta. È lo stesso principio di thinking_budget di Gemini: un tetto ai token di ragionamento. La domanda è quella di strawberry. Risultato provato: spento risponde «two r's»; con 50 token comincia a ragionare e nella risposta scrive le lettere separate; con 150 token scrive S-T-R-A-W-B-E-R-R-Y più volte, conta male e conclude «2». Ragiona di più, impiega circa quattro volte il tempo, ma un modello così piccolo sbaglia lo stesso: più effort non basta, come vediamo nella pagina dopo. La domanda si può cambiare. Il modello sceglie sempre il token più probabile, così la differenza dipende solo dal ragionamento.
+Note: Qwen3-0.6B, uno dei modelli della domanda 5, è l'unico dei nostri addestrato a ragionare. Con il ragionamento spento risponde subito; con 50 o 150 token scrive prima il suo ragionamento (i chip tratteggiati), poi la finestra lo chiude e arriva la risposta. È lo stesso principio di thinking_budget di Gemini: un tetto ai token di ragionamento. La domanda è quella di strawberry. Risultato provato: spento risponde «two r's»; con 50 token comincia a ragionare e nella risposta scrive le lettere separate; con 150 token scrive S-T-R-A-W-B-E-R-R-Y più volte, conta male e conclude «2». Ragiona di più, impiega circa quattro volte il tempo, ma un modello così piccolo sbaglia lo stesso: più effort non basta. La domanda si può cambiare. Il modello sceglie sempre il token più probabile, così la differenza dipende solo dal ragionamento.
 
 <!-- tags: all -->
 
@@ -3646,39 +3649,19 @@ Note: Noam Chomsky, con Ian Roberts e Jeffrey Watumull sul New York Times del 20
 
 <p class="rm-q">Modelli GPT-2 addestrati su lingue possibili e impossibili.*</p>
 
-<div class="kal">
-  <div class="kl-r"><span class="kl-l">Inglese vero</span><span class="kl-b" style="--w:20%"></span><span class="kl-v ok">impara presto</span></div>
-  <div class="kl-r"><span class="kl-l">Frasi al contrario</span><span class="kl-b" style="--w:38%"></span><span class="kl-v">quasi come l'inglese</span></div>
-  <div class="kl-r"><span class="kl-l">Regole che contano le parole</span><span class="kl-b" style="--w:62%"></span><span class="kl-v">più fatica</span></div>
-  <div class="kl-r"><span class="kl-l">Parole mescolate a caso</span><span class="kl-b no" style="--w:100%"></span><span class="kl-v no">la fatica più grande</span></div>
+<div class="kal kv">
+  <div class="kl-hd"><span></span><span>fatica nell'imparare →</span><span></span></div>
+  <div class="kl-r k1"><div class="kl-l">Lingua vera<code>il gatto non mangia il pesce</code></div><span class="kl-t"><span class="kl-b" style="--w:20%"></span></span><span class="kl-v">impara presto</span></div>
+  <div class="kl-r k2"><div class="kl-l">Frasi al contrario<code>pesce il mangia non gatto il</code></div><span class="kl-t"><span class="kl-b" style="--w:38%"></span></span><span class="kl-v">quasi come la vera</span></div>
+  <div class="kl-r k3"><div class="kl-l">Regole posizionali<code>il<sup>1</sup> gatto<sup>2</sup> mangia<sup>3</sup> il<sup>4</sup> <b>non</b> pesce</code></div><span class="kl-t"><span class="kl-b" style="--w:62%"></span></span><span class="kl-v">più fatica</span></div>
+  <div class="kl-r k4"><div class="kl-l">Parole mescolate a caso<code>mangia il pesce gatto non il</code></div><span class="kl-t"><span class="kl-b" style="--w:100%"></span></span><span class="kl-v">la fatica più grande</span></div>
 </div>
 
-<p class="var-foot">Non le imparano allo stesso modo: preferiscono le lingue umane. Su questo punto, la prova non dà ragione a Chomsky.</p>
+<p class="var-foot">Le lingue umane vengono apprese meglio: su questo punto, la prova dà ragione a Hinton.</p>
 
-<p class="fn">* Kallini et al., «Mission: Impossible Language Models» (ACL 2024): 15 lingue impossibili. Barre indicative: mostrano la fatica nell'imparare, non sono valori del lavoro.</p>
+<p class="fn">* Kallini et al., «Mission: Impossible Language Models» (ACL 2024): 15 lingue impossibili. Lingue costruite a partire dall'inglese; esempi in italiano e barre indicative nostri, non valori del lavoro.</p>
 
 Note: Kallini et al. (ACL 2024) hanno messo alla prova l'argomento di Chomsky. Hanno costruito 15 lingue impossibili a partire dall'inglese: parole mescolate a caso, frasi al contrario, regole che contano le parole (un segno messo sempre a quattro parole dal verbo), e hanno addestrato modelli GPT-2 su ciascuna. Risultato: le lingue impossibili le imparano peggio dell'inglese; le più difficili sono quelle mescolate a caso, mentre le frasi al contrario sono quasi facili come l'inglese. Quindi i modelli non sono indifferenti alla struttura delle lingue umane. Il dibattito però resta aperto: altri lavori successivi discutono questi risultati. Che il modello preferisca le lingue umane non vuol dire, di per sé, che capisca.
-
-<!-- tags: all -->
-
----
-
-<!-- .slide: class="real" -->
-## Pensa davvero?
-
-<p class="rm-q">Due misure sul ragionamento scritto.*</p>
-
-<div class="cols stat3">
-  <div class="st hit"><b>25%</b><span>Claude 3.7 Sonnet: quante volte dice di aver usato un indizio nascosto che ha usato</span></div>
-  <div class="st hit"><b>39%</b><span>DeepSeek R1, stessa prova</span></div>
-  <div class="st"><b>2+3</b><span>Sui problemi semplici ragiona troppo: tanti token in più, quasi nessun guadagno</span></div>
-</div>
-
-<p class="var-foot">Il ragionamento aiuta, ma non mostra il «pensiero». Più effort non è sempre meglio.</p>
-
-<p class="fn">* Anthropic (2025) e Chen et al. (2025).</p>
-
-Note: Due misure. Anthropic (2025) ha nascosto nelle domande un indizio sulla risposta e ha controllato se il ragionamento scritto lo ammetteva: Claude 3.7 Sonnet lo cita il 25% delle volte, DeepSeek R1 il 39%; nella maggior parte dei casi il ragionamento non dice che cosa ha davvero guidato la risposta. Chen et al. (2025) hanno misurato che i modelli che ragionano «pensano troppo» soprattutto sui problemi semplici, come «quanto fa 2+3?»: molti token in più, quasi nessun miglioramento. Quindi il ragionamento è testo utile alla risposta, non una registrazione del pensiero; e alzare l'effort costa, ma non sempre conviene.
 
 <!-- tags: all -->
 
@@ -3693,35 +3676,42 @@ Note: Due misure. Anthropic (2025) ha nascosto nelle domande un indizio sulla ri
 <p class="answer">Scrive prima di rispondere. Se capisca, è aperto.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>Il ragionamento sono token scritti prima della risposta: la chain of thought.</span></div>
-  <div class="tk"><b>2</b><span>L'effort decide quanti: costa di più, ma non sempre risponde meglio.</span></div>
-  <div class="tk"><b>3</b><span>Ha imparato il linguaggio dagli esempi: per Hinton capisce, per Chomsky no.</span></div>
+  <div class="tk"><b>1</b><span>«Pensare» è scrivere token prima della risposta: la chain of thought.</span></div>
+  <div class="tk"><b>2</b><span>L'effort decide quanti: costa di più e non sempre aiuta.</span></div>
+  <div class="tk"><b>3</b><span>Le regole non le scrive nessuno: emergono dagli esempi.</span></div>
+  <div class="tk"><b>4</b><span>Hinton contro Chomsky: sulle lingue impossibili, la prova dà ragione a Hinton.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Approfondisci</span>
   <ul>
+    <li><a href="https://doi.org/10.1145/3442188.3445922" target="_blank">Bender et al. · «On the Dangers of Stochastic Parrots» (FAccT 2021)</a></li>
     <li><a href="https://arxiv.org/abs/2201.11903" target="_blank">Wei et al. · «Chain-of-Thought Prompting Elicits Reasoning in Large Language Models» (NeurIPS 2022)</a></li>
     <li><a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank">Anthropic · «Effort», documentazione dell'API di Claude</a></li>
-    <li><a href="https://www.anthropic.com/research/reasoning-models-dont-say-think" target="_blank">Anthropic · «Reasoning Models Don't Always Say What They Think» (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2412.21187" target="_blank">Chen et al. · «Do NOT Think That Much for 2+3=?» (ICML 2025)</a></li>
-    <li><a href="https://doi.org/10.1145/3442188.3445922" target="_blank">Bender et al. · «On the Dangers of Stochastic Parrots» (FAccT 2021)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mycin" target="_blank">MYCIN · il sistema esperto di Stanford, circa 600 regole (dal 1972)</a></li>
     <li><a href="https://www.nobelprize.org/prizes/physics/2024/hinton/interview/" target="_blank">Hinton · intervista per il Nobel per la fisica (2024)</a></li>
+    <li><a href="https://www.nytimes.com/2023/03/08/opinion/noam-chomsky-chatgpt-ai.html" target="_blank">Chomsky, Roberts, Watumull · «The False Promise of ChatGPT», New York Times (2023)</a></li>
     <li><a href="https://aclanthology.org/2024.acl-long.787" target="_blank">Kallini et al. · «Mission: Impossible Language Models» (ACL 2024)</a></li>
   </ul>
 </div>
 
-Note: La risposta da portare a casa: quando un modello «pensa», scrive. Sono token come gli altri, scritti prima della risposta, che la aiutano soprattutto nei problemi a più passaggi. L'effort decide quanti scriverne: più effort costa di più e non sempre migliora, soprattutto sulle domande semplici. E quello che il modello scrive nel ragionamento non è per forza ciò che ha guidato la risposta: va letto con prudenza.
+Note: La risposta da portare a casa: quando un modello «pensa», scrive. Sono token come gli altri, scritti prima della risposta, che la aiutano soprattutto nei problemi a più passaggi. L'effort decide quanti scriverne: più effort costa di più e non sempre migliora, soprattutto sulle domande semplici. E le regole del linguaggio il modello non le riceve: le ricava dagli esempi; Hinton e Chomsky leggono in modo opposto se questo voglia dire capire, e sulle lingue impossibili la prova di Kallini non dà ragione a Chomsky.
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
-
+<!-- .slide: class="example" -->
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="qa-top up wide"><svg class="qa-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="hum" d="M11 40 L11 9"/><path class="bot" d="M46 44.5 L46 18"/></svg><p class="qs hum">Hai finito?*</p><p class="qs bot">Sì, al prossimo token.</p><img src="img/scimmie.jpg" alt="Un ufficio degli anni Cinquanta pieno di scimpanzé che battono a caso su vecchie macchine da scrivere, tra fogli accartocciati; in prima fila un robot scrive con calma accanto a una pila ordinata di pagine finite, e uno scimpanzé lo guarda stupito"></div>
+
+## La creazione della Divina Commedia
+
+<p class="fn">* Il teorema delle scimmie instancabili: battendo a caso sulla tastiera per un tempo infinito, prima o poi esce qualunque testo (Émile Borel, 1913).</p>
+
+Note: Pagina «Q&A» dopo la risposta 7: domande del pubblico. Le scimmie battono a caso: per scrivere la Divina Commedia servirebbe un tempo inimmaginabile. Il modello invece non va a caso: ha imparato dai testi la struttura della lingua, cos'è un articolo, cos'è un verbo, quale parola segue quale, e la sua rappresentazione vettoriale ne porta il significato. È la differenza fra il caso e l'apprendimento.
 
 <!-- tags: all -->
 
@@ -3763,7 +3753,7 @@ Note: Tre reazioni che si sentono. La prima dà al modello un'intenzione: mentir
 
 <p class="var-foot">Nel modello non c'è un passo che controlla i fatti.<br>Serve uno strumento, come la ricerca sul web.</p>
 
-Note: Il mito: un'istruzione come «non inventare» o «rispondi solo se sei sicuro» accenderebbe un controllo dei fatti. Il modello però fa sempre la stessa cosa, prevede il token successivo (domanda 1): l'istruzione entra nel contesto e cambia le probabilità, quindi può rendere più frequente un «non lo so», ma non aggiunge un archivio di fatti veri con cui confrontare la risposta. Cambia lo stile, non la verità. Il controllo si può però aggiungere da fuori: con strumenti come la ricerca sul web (agency, domanda 1) si può chiedere al modello di verificare quello che sa dall'addestramento contro fonti aggiornate, e di citarle.
+Note: Il mito: un'istruzione come «non inventare» o «rispondi solo se sei sicuro» accenderebbe un controllo dei fatti. Il modello però fa sempre la stessa cosa, prevede il token successivo (domanda 1): l'istruzione entra nel contesto e cambia le probabilità, quindi può rendere più frequente un «non lo so», ma non aggiunge un archivio di fatti veri con cui confrontare la risposta. Cambia lo stile, non la verità. Il controllo si può però aggiungere da fuori: con strumenti come la ricerca sul web (agency, domanda 3) si può chiedere al modello di verificare quello che sa dall'addestramento contro fonti aggiornate, e di citarle.
 
 <!-- tags: all -->
 
@@ -4096,18 +4086,21 @@ Note: La risposta da portare a casa: il modello non si ricorda di nessuno; si ri
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Tanti auguri!
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="qa-top wide"><img src="img/compleanno.jpg" alt="Una festa di compleanno intorno a una lunga tavola: a capotavola un robot spegne con un soffio d'aria l'unica candelina della torta, a forma di zero, con la fiamma rossa; intorno adulti e bambini con i cappellini applaudono"><p class="qs-zero">Zero di questi anni!</p></div>
+
+Note: Pagina «Q&A» dopo la risposta 9: domande del pubblico. Ogni conversazione riparte da zero: il modello non si ricorda delle chat precedenti, a meno che qualcuno non gli rimetta davanti il testo. Per questo sulla torta c'è sempre lo zero.
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: id="d10" class="example q-open" data-section="10 · Più parametri, più intelligenza?" -->
-## Più parametri, più intelligenza?
+<!-- .slide: id="d10" class="example q-open" data-section="10 · Più parametri, più superintelligenza?" -->
+## Più parametri, più superintelligenza?
 
 <div class="ex-corner q"><span>Domanda 10</span></div>
 
@@ -4148,21 +4141,32 @@ Note: Il mito: il numero dei parametri, i pesi della domanda 1, sarebbe la misur
 ---
 
 <!-- .slide: class="real" -->
-## Più dati, meno pesi
+## Più grande non basta
 
-<p class="rm-q">Stesso calcolo per l'addestramento: vince il modello più piccolo.*</p>
+<p class="rm-q">L'idea: l'intelligenza emerge dalla massa, da più pesi.</p>
 
-<div class="cols stat3">
-  <div class="st"><b>280 mld</b><span>Gopher: pesi, addestrato su 300 miliardi di token</span></div>
-  <div class="st on"><b>70 mld</b><span>Chinchilla: 4 volte più piccolo, su 1.400 miliardi di token</span></div>
-  <div class="st on"><b>67,5%</b><span>Chinchilla sul test MMLU, contro il 60% di Gopher</span></div>
+<div class="cols gd2">
+  <div class="gd big">
+    <div class="gd-h">GPT-4.5<span>OpenAI · febbraio 2025</span></div>
+    <div class="gd-r top"><span>Gara di matematica AIME 2024*<small>risposte corrette</small></span><b class="gd-n">36,7%</b></div>
+    <div class="gd-r"><span>Prezzo: 1 milione di token scritti</span><b>150 $</b></div>
+    <div class="gd-r"><span>Prezzo: 1 milione di token letti</span><b>75 $</b></div>
+    <div class="gd-r"><span>Pesi</span><b>chiusi</b></div>
+  </div>
+  <div class="gd small">
+    <div class="gd-h">DeepSeek-R1<span>DeepSeek · gennaio 2025</span></div>
+    <div class="gd-r top"><span>Gara di matematica AIME 2024*<small>risposte corrette</small></span><b class="gd-n">79,8%</b></div>
+    <div class="gd-r"><span>Prezzo: 1 milione di token scritti</span><b>2,19 $</b></div>
+    <div class="gd-r"><span>Prezzo: 1 milione di token letti</span><b>0,55 $</b></div>
+    <div class="gd-r"><span>Pesi</span><b>aperti</b></div>
+  </div>
 </div>
 
-<p class="var-foot">Gopher era troppo grande per i dati che aveva visto.</p>
+<p class="var-foot">Contano i dati, l'addestramento e quanto ragiona, non solo la taglia.</p>
 
-<p class="fn">* Hoffmann et al. (DeepMind, 2022): i due modelli hanno lo stesso costo di addestramento.</p>
+<p class="fn">* AIME, American Invitational Mathematics Examination: gara di matematica per studenti delle superiori negli Stati Uniti, 30 problemi. GPT&#8209;4.5 risponde subito, senza ragionamento (chain of thought); DeepSeek-R1 ragiona prima. Prezzi delle API al lancio. Fonti: OpenAI, DeepSeek (2025).</p>
 
-Note: Lo studio di DeepMind del 2022, noto come «Chinchilla». Con lo stesso calcolo per l'addestramento, un modello di 70 miliardi di pesi addestrato su 1.400 miliardi di token batte uno di 280 miliardi addestrato su 300 miliardi di token, quasi su tutti i test: su MMLU, domande di cultura generale e tecnica, 67,5% contro 60%. La regola che ne è uscita: pesi e dati vanno fatti crescere insieme, circa 20 token per peso. Da allora i modelli sono addestrati su molti più dati (Llama 3: oltre 15.000 miliardi di token per 70 miliardi di pesi, domanda 1).
+Note: Per anni la strada verso l'AGI, l'intelligenza generale, è sembrata una sola: modelli sempre più grandi, come se l'intelligenza dovesse emergere da una massa critica di pesi e di collegamenti. Il 2025 ha mostrato i limiti di questa idea. Stesse misure per i due modelli. GPT-4.5, febbraio 2025, è il modello più grande addestrato da OpenAI fino ad allora: sui problemi di matematica di AIME 2024 fa 36,7%; costa 75 dollari per un milione di token letti e 150 per un milione scritti; pesi chiusi; dopo cinque mesi OpenAI l'ha tolto dall'API (14 luglio 2025). DeepSeek-R1, gennaio 2025, è un modello a esperti che usa solo una parte dei suoi pesi per ogni token (la pagina dopo): fa 79,8%, quanto o1 (79,2%), costa 0,55 e 2,19 dollari, e i pesi li può scaricare chiunque. La differenza: R1 ragiona prima di rispondere, GPT-4.5 no. OpenAI e Microsoft hanno indagato su un possibile uso dei loro modelli per addestrare DeepSeek, la distillazione; non è mai stato provato. Già nel 2022 DeepMind (Chinchilla) aveva mostrato che, a parità di calcolo, un modello più piccolo addestrato su più dati batte uno più grande. Le dimensioni contano, ma non bastano: contano i dati, l'addestramento e quanto il modello ragiona.
 
 <!-- tags: all -->
 
@@ -4171,55 +4175,71 @@ Note: Lo studio di DeepMind del 2022, noto come «Chinchilla». Con lo stesso ca
 <!-- .slide: class="real" -->
 ## Non tutti i pesi lavorano
 
-<p class="rm-q">Nei modelli «a esperti» per ogni token si accende solo una parte dei pesi.*</p>
+<p class="rm-q">Per ogni token lavora solo una parte dei pesi: per questo R1 costa poco.*</p>
 
-<div class="cols stat3">
-  <div class="st"><b>671 mld</b><span>DeepSeek-V3: i pesi in tutto</span></div>
-  <div class="st on"><b>37 mld</b><span>quelli che lavorano per ogni token</span></div>
-  <div class="st on"><b>5,5%</b><span>del modello acceso a ogni passo</span></div>
+<div class="cols gd2 ex">
+  <div class="gd bad">
+    <div class="gd-h">Llama 3.1 405B<span>Meta · 2024</span></div>
+    <div class="gd-k">Denso: ogni token, <b>tutti</b> i pesi</div>
+    <div class="gd-lane"><span class="gd-tok">il</span><span class="gd-ar">→</span><div class="gd-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="gd-lane"><span class="gd-tok">gatto</span><span class="gd-ar">→</span><div class="gd-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="gd-lane"><span class="gd-tok">dorme</span><span class="gd-ar">→</span><div class="gd-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="gd-r"><span>Pesi in tutto</span><b>405 mld</b></div>
+    <div class="gd-r"><span>Pesi calcolati per ogni token</span><b>405 mld</b></div>
+  </div>
+  <div class="gd good">
+    <div class="gd-h">DeepSeek-V3 e R1<span>DeepSeek · 2024-25</span></div>
+    <div class="gd-k">A esperti: ogni token, <b>un</b> gruppo diverso</div>
+    <div class="gd-lane"><span class="gd-tok">il</span><span class="gd-ar">→</span><div class="gd-dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="gd-lane"><span class="gd-tok">gatto</span><span class="gd-ar">→</span><div class="gd-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="gd-lane"><span class="gd-tok">dorme</span><span class="gd-ar">→</span><div class="gd-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="gd-r"><span>Pesi in tutto</span><b>671 mld</b></div>
+    <div class="gd-r"><span>Pesi calcolati per ogni token</span><b>37 mld</b></div>
+  </div>
 </div>
 
-<p class="var-foot">«Quanti parametri?» ha due risposte: quanti ne ha, e quanti ne usa.</p>
+<p class="var-foot">Ogni token fa i conti con 37 miliardi di pesi, non 671: costa meno.<br>Ma il token dopo può usare altri esperti: tutti devono restare caricati sulle GPU.</p>
 
-<p class="fn">* Mixture of Experts (MoE): DeepSeek-AI, «DeepSeek-V3 Technical Report» (2024).</p>
+<p class="fn">* Mixture of Experts (MoE): molte piccole reti, gli «esperti», e un selettore che per ogni token ne accende poche. Ogni quadratino: il 5,5% dei pesi; acceso, il gruppo scelto per quel token. Claude e GPT non dicono come sono fatti; Gemini, dalla 1.5, è a esperti (Google).</p>
 
-Note: Molti modelli recenti sono «a esperti» (Mixture of Experts): nei layer, invece di una sola rete feed-forward, ce ne sono molte, gli esperti, e per ogni token un piccolo selettore ne sceglie poche. DeepSeek-V3 ha 671 miliardi di pesi, ma per ogni token ne usa 37 miliardi, circa il 5,5%. Il numero totale dice quanta memoria serve per tenerlo sulle GPU; quello attivo dice quanto calcolo costa ogni token. Confrontare due modelli per «parametri» senza dire quali è confrontare cose diverse.
+Note: Due modi di costruire un modello. Denso, come Llama 3.1 405B di Meta: per ogni token il calcolo passa per tutti i 405 miliardi di pesi. A esperti (Mixture of Experts), come DeepSeek-V3 e R1, che ne è la versione che ragiona: in ogni layer, invece di una sola rete, ce ne sono molte, gli esperti, e un piccolo selettore ne sceglie poche per ogni token. DeepSeek ha 671 miliardi di pesi, ma per ogni token ne usa 37 miliardi, il 5,5%. Perché conviene: ogni token costa il calcolo di un modello da 37 miliardi, e il modello può sapere quanto uno da 671; per questo R1 costa così poco (la pagina prima). Il prezzo da pagare: tutti i 671 miliardi devono stare comunque nella memoria delle GPU. Claude e GPT non pubblicano la loro architettura; Google ha detto che Gemini, dalla 1.5, è a esperti.
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## Salti improvvisi?
+## Il salto dipende dal voto
 
-<p class="rm-q">Le «capacità emergenti» dipendono anche da come si misura.*</p>
+<p class="rm-q"><b>4.821 + 3.795 = 8.616</b>*</p>
 
-<div class="cols ways2">
-  <div class="emw"><b>Tutto o niente</b><span>conta solo la risposta esatta</span><svg viewBox="0 0 300 140" class="emg" aria-label="Curva a gradino: zero, poi un salto"><path d="M10 125 H180 C200 125 205 20 230 20 H290" class="emg-l step"/><path d="M10 130 H290" class="emg-ax"/></svg><em>sembra un salto</em></div>
-  <div class="emw"><b>A punti</b><span>conta quanto ci va vicino</span><svg viewBox="0 0 300 140" class="emg" aria-label="Curva che sale in modo regolare"><path d="M10 120 C90 105 180 70 290 22" class="emg-l"/><path d="M10 130 H290" class="emg-ax"/></svg><em>sale in modo regolare</em></div>
+<div class="sj">
+  <div class="sj-h">Modello: pesi</div><div class="sj-h">Risposta</div><div class="sj-h">Voto: giusta o sbagliata</div><div class="sj-h">Voto: cifre giuste</div>
+  <div class="sj-m s1"><span class="sj-dot"></span><b>1 mld</b></div><div class="sj-a"><i class="ok">8</i><i class="sep">.</i><i class="no">3</i><i class="no">9</i><i class="no">5</i></div><div class="sj-v bad"><span class="sj-b" style="--w:0%"></span><b>0%</b></div><div class="sj-v good"><span class="sj-b" style="--w:25%"></span><b>25%</b></div>
+  <div class="sj-m s2"><span class="sj-dot"></span><b>10 mld</b></div><div class="sj-a"><i class="ok">8</i><i class="sep">.</i><i class="ok">6</i><i class="no">9</i><i class="no">5</i></div><div class="sj-v bad"><span class="sj-b" style="--w:0%"></span><b>0%</b></div><div class="sj-v good"><span class="sj-b" style="--w:50%"></span><b>50%</b></div>
+  <div class="sj-m s3"><span class="sj-dot"></span><b>100 mld</b></div><div class="sj-a"><i class="ok">8</i><i class="sep">.</i><i class="ok">6</i><i class="ok">1</i><i class="no">5</i></div><div class="sj-v bad"><span class="sj-b" style="--w:0%"></span><b>0%</b></div><div class="sj-v good"><span class="sj-b" style="--w:75%"></span><b>75%</b></div>
+  <div class="sj-m s4"><span class="sj-dot"></span><b>1.000 mld</b></div><div class="sj-a"><i class="ok">8</i><i class="sep">.</i><i class="ok">6</i><i class="ok">1</i><i class="ok">6</i></div><div class="sj-v bad"><span class="sj-b" style="--w:100%"></span><b>100%</b></div><div class="sj-v good"><span class="sj-b" style="--w:100%"></span><b>100%</b></div>
 </div>
 
-<p class="var-foot">Stessi modelli, stesse risposte: cambia la misura.</p>
+<p class="fn">* Esempio nostro. L'idea è di Schaeffer, Miranda, Koyejo, «Are Emergent Abilities of Large Language Models a Mirage?» (NeurIPS 2023).</p>
 
-<p class="fn">* Schaeffer, Miranda, Koyejo, «Are Emergent Abilities of Large Language Models a Mirage?» (NeurIPS 2023). Curve indicative.</p>
-
-Note: Si dice che oltre una certa grandezza i modelli acquistino capacità di colpo, come fare somme di più cifre. Schaeffer e colleghi (premiati a NeurIPS 2023) hanno mostrato che molti di questi salti dipendono dalla misura: se conta solo la risposta esatta, tutto o niente, un modello che migliora piano piano resta a zero finché non indovina tutte le cifre, e poi sembra saltare; misurando quanto la risposta ci va vicino, gli stessi modelli migliorano in modo regolare. Non vuol dire che la grandezza non conti: vuol dire che il salto non è magia, e che un test va letto sapendo come conta. Le curve sulla slide sono indicative.
+Note: Si dice che oltre una certa grandezza i modelli acquistino capacità di colpo. Prendiamo una somma, 4.821 + 3.795 = 8.616, e quattro modelli sempre più grandi. Il primo azzecca la prima cifra, il secondo le prime due, il terzo le prime tre, il quarto tutte e quattro: è l'unico che dà la risposta giusta. Se il voto è giusta o sbagliata, i primi tre prendono zero e il quarto cento: sembra che la capacità nasca di colpo, al quarto modello. Se contiamo le cifre giuste, 25, 50, 75, 100: il modello migliorava un passo alla volta, in modo continuo. Schaeffer e colleghi (premiati a NeurIPS 2023) hanno mostrato che molti dei salti misurati sui modelli veri dipendono proprio da questo: dal voto tutto o niente. Non vuol dire che la grandezza non conti: vuol dire che il salto non è magia.
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="example closing" data-section-end="10" -->
-## Più parametri, più intelligenza?
+## Più parametri, più superintelligenza?
 
 <div class="ex-corner q"><span>Risposta 10</span></div>
 
-<p class="answer">Non da soli: contano anche dati, addestramento e calcolo.</p>
+<p class="answer">Non da soli: contano dati, addestramento e ragionamento.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>I parametri sono capacità: con più dati, un modello più piccolo vince.</span></div>
-  <div class="tk"><b>2</b><span>Nei modelli a esperti lavora solo una parte dei pesi.</span></div>
-  <div class="tk"><b>3</b><span>Molti salti «improvvisi» dipendono da come si misura.</span></div>
+  <div class="tk"><b>1</b><span>GPT-4.5, il più grande di OpenAI, battuto da DeepSeek-R1, che ragiona e costa meno.</span></div>
+  <div class="tk"><b>2</b><span>Nei modelli a esperti ogni token usa solo una parte dei pesi: costa meno.</span></div>
+  <div class="tk"><b>3</b><span>Molti salti «improvvisi» dipendono dal voto: giusta o sbagliata.</span></div>
 </div>
 
 <div class="deep">
@@ -4227,7 +4247,10 @@ Note: Si dice che oltre una certa grandezza i modelli acquistino capacità di co
   <ul>
     <li><a href="https://arxiv.org/abs/2001.08361" target="_blank">Kaplan et al. · «Scaling Laws for Neural Language Models» (OpenAI, 2020)</a></li>
     <li><a href="https://arxiv.org/abs/2203.15556" target="_blank">Hoffmann et al. · «Training Compute-Optimal Large Language Models» (DeepMind, 2022)</a></li>
+    <li><a href="https://openai.com/index/introducing-gpt-4-5/" target="_blank">OpenAI · «Introducing GPT-4.5» (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/2501.12948" target="_blank">DeepSeek-AI · «DeepSeek-R1» (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2412.19437" target="_blank">DeepSeek-AI · «DeepSeek-V3 Technical Report» (2024)</a></li>
+    <li><a href="https://ai.meta.com/blog/meta-llama-3-1/" target="_blank">Meta · «Introducing Llama 3.1» (2024)</a></li>
     <li><a href="https://arxiv.org/abs/2304.15004" target="_blank">Schaeffer et al. · «Are Emergent Abilities of Large Language Models a Mirage?» (NeurIPS 2023)</a></li>
   </ul>
 </div>
@@ -4238,11 +4261,14 @@ Note: La risposta da portare a casa: il numero dei parametri da solo non dice qu
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Davide e Golia
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="qa-top wide"><img src="img/davide-golia.jpg" alt="Il duello tra Davide e Golia: a destra il gigante in armatura alza la lancia per colpire; a sinistra il giovane Davide, piccolo, a piedi nudi, fa roteare la fionda con la pietra pronta"><p class="qs-zero">Golia aveva più parametri.</p></div>
+
+Note: Pagina «Q&A» dopo la risposta 10: domande del pubblico. Golia era il più grande, Davide aveva la fionda e la mira: come GPT-4.5 e DeepSeek-R1, non vince la taglia.
 
 <!-- tags: all -->
 

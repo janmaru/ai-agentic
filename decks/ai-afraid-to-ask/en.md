@@ -21,7 +21,7 @@
   <div><b>07</b><a href="#/d7">When an LLM “thinks”, does it really think?</a></div>
   <div><b>08</b><a href="#/d8">Why does an LLM make things up?</a></div>
   <div><b>09</b><a href="#/d9">Does an LLM remember me?</a></div>
-  <div><b>10</b><a href="#/d10">More parameters, more intelligence?</a></div>
+  <div><b>10</b><a href="#/d10">More parameters, more superintelligence?</a></div>
   <div><b>11</b><a href="#/d11">Does “please” help?</a></div>
   <div><b>12</b><a href="#/d12">Where does my data go?</a></div>
   <div class="ap"><b>13</b><a href="#/stack"><span>Appendix:</span> the presentation stack</a></div>
@@ -46,7 +46,7 @@
 
 <p class="fn tip">💡 And the output? It's protected by copyright only if it's the result of your intellectual work (Italian law 132/2025).</p>
 
-Note: Three phrases that go around on LinkedIn and in comments, three misconceptions that the following pages take apart. “It's a word thief”: the copyright cases (Bartz v. Anthropic, a $1.5 billion settlement for books downloaded from pirate libraries; Kadrey v. Meta, fair use) are about where the data comes from; the training text corrects the weights, and as a rule no copy of it remains (page “Training”), but very repeated texts can be memorized (GEMA v. OpenAI, Munich 2025: song lyrics). “The Algorithm is the boss”: as if someone had written the rules; the machine finds them in the examples (page “Machine learning”). “It's a search engine”: several users expect web access and memory (WildChat, 11,429 conversations); an LLM does one thing only, it predicts the next token (page “LLM (in action)”). Ask the audience: which of the three have you heard, or said, to a client?
+Note: Three phrases that go around on LinkedIn and in comments, three misconceptions that the following pages take apart. “It's a word thief”: the copyright cases (Bartz v. Anthropic, a $1.5 billion settlement for books downloaded from pirate libraries; Kadrey v. Meta, fair use) are about where the data comes from; the training text corrects the weights, and as a rule no copy of it remains (question 1), but very repeated texts can be memorized (GEMA v. OpenAI, Munich 2025: song lyrics). “The Algorithm is the boss”: as if someone had written the rules; the machine finds them in the examples (page “Machine learning”). “It's a search engine”: several users expect web access and memory (WildChat, 11,429 conversations); an LLM does one thing only, it predicts the next token (page “LLM (in action)”). Ask the audience: which of the three have you heard, or said, to a client?
 
 <!-- tags: all -->
 
@@ -1696,7 +1696,7 @@ Note: The context window is all the text the model rereads at every token: instr
 
 <p class="fn">* Google (August 2025, May data, text only); OpenAI, Sam Altman (June 2025); IEA (April 2026): about 3% of world electricity in 2030.</p>
 
-Note: The consequence of what we saw with the matrix and the layers: for every added token the model redoes the whole computation, all the layers and their attention matrices (80 in Llama 3 70B; for Gemini and ChatGPT it is not public), on GPUs (the KV cache avoids recomputing the old rows, but every new token still goes through the whole model). A trained model is not enough: using it takes GPUs switched on, so electricity, and water to cool the data centres. One answer costs little: Google states 0.24 Wh and 0.26 ml of water for the median Gemini text request (about nine seconds of TV, five drops); OpenAI 0.34 Wh for an average ChatGPT request. But multiplied by billions of requests a day it makes the 485 TWh of data centres in 2025 according to the IEA (+17% in a year; those for AI +50%), towards about 950 TWh in 2030, about 3% of world electricity. Back to page 4: tokens measure this too. More context means more computation (Context window). These are figures stated by the companies, with their own methods.
+Note: The consequence of what we saw with the matrix and the layers: for every added token the model redoes the whole computation, all the layers and their attention matrices (80 in Llama 3 70B; for Gemini and ChatGPT it is not public), on GPUs (the KV cache avoids recomputing the old rows, but every new token still goes through the whole model). A trained model is not enough: using it takes GPUs switched on, so electricity, and water to cool the data centres. One answer costs little: Google states 0.24 Wh and 0.26 ml of water for the median Gemini text request (about nine seconds of TV, five drops); OpenAI 0.34 Wh for an average ChatGPT request. But multiplied by billions of requests a day it makes the 485 TWh of data centres in 2025 according to the IEA (+17% in a year; those for AI +50%), towards about 950 TWh in 2030, about 3% of world electricity. Tokens measure this too. More context means more computation (Context window). These are figures stated by the companies, with their own methods.
 
 <!-- tags: all -->
 
@@ -2850,7 +2850,7 @@ Note: The answer to take home, also for a client: the model doesn't translate, i
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-<div class="qa-top"><img src="img/lettino.jpg" alt="In an old-fashioned psychoanalyst's study a robot lies on the couch; next to it, in the armchair, an elderly psychoanalyst with a notebook looks at it; on the wall a “Certificate of Advanced AI Therapy”"><p>Since when did you realize you loved someone?</p></div>
+<div class="qa-top"><img src="img/lettino.jpg" alt="In an old-fashioned psychoanalyst's study a robot lies on the couch; next to it, in the armchair, an elderly psychoanalyst with a notebook looks at it; on the wall a “Certificate of Advanced AI Therapy”"><p>When did you first realize you loved someone?</p></div>
 
 Note: "Q&A" page after answer 4: questions from the audience. The psychoanalyst asks the robot a question that has nothing to do with language: as with every concept, the model can talk about it in every language, but it has never lived it.
 
@@ -3095,7 +3095,7 @@ Note: The myth: the model remembers what it answered, thinks again and decides t
   </div>
 </div>
 
-<p class="fn">* Example percentages, the same as in question 2.</p>
+<p class="fn">* Example percentages, the same as in question 1.</p>
 
 Note: At each step the model gives the same probabilities, but the word is not always the first: it is drawn at random, like a loaded die where “tired” comes out 42 times in 100 and “lazy” 21. When you regenerate, at some point another word comes out, and from there the whole sentence takes another path. The model does not remember the previous answer and does not change its mind: it repeats the same computation, with a different draw.
 
@@ -3127,7 +3127,7 @@ Note: At each step the model gives the same probabilities, but the word is not a
 
 <p class="var-foot">Chat apps choose 2: the randomness is in the token choice (decoding), not in the model.</p>
 
-<p class="fn">* Real names: they came from the small model in the demo we will see shortly.</p>
+<p class="fn">* Real names: they came from a small model, Qwen2.5-0.5B, in a test at temperature 1.</p>
 
 Note: The model, with its embeddings and attention, is always the same: given the same text it computes the same probabilities. The choice of the token comes afterwards, in a piece of code outside the model, and there are two paths. The first always takes the most likely token: always the same answers, but flat texts that tend to repeat (Holtzman et al. measured it in 2020). The second draws at random with those probabilities: more variety and more natural texts, at the price of different and sometimes wrong answers. Chat apps use the second. And when a different token comes out at one step, from there on the text that attention works on changes, and the whole answer changes.
 
@@ -3377,7 +3377,7 @@ Note: The expression “stochastic parrot” comes from Bender, Gebru, McMillan-
 
 <p class="var-foot">The same loop as always: the steps are tokens, and the answer takes them into account.</p>
 
-Note: Chain of thought: the model writes the intermediate steps before the answer, instead of giving the result right away. It is not a new mechanism: they are tokens generated in the same loop, which stay in the text; when it gets to the answer, the attention mechanism looks at them too. Two forms. Asked in the prompt: just write “think step by step”, it works with any model and helps above all on multi-step problems with large models (Wei et al., 2022). Trained into the model: with reinforcement fine tuning the model learns to reason on its own, in a separate block between <think> and </think> (o1, DeepSeek-R1, Qwen3, Claude with extended reasoning). It is what shows up as “thinking…”. In Claude Code it also matches plan mode: before touching the files the model writes a plan, and only then carries it out.
+Note: Chain of thought: the model writes the intermediate steps before the answer, instead of giving the result right away. It is not a new mechanism: they are tokens generated in the same loop, which stay in the text; when it gets to the answer, the attention mechanism looks at them too. Two forms. Asked in the prompt: just write “think step by step”, it works with any model and helps above all on multi-step problems with large models (Wei et al., 2022). Trained into the model: with reinforcement fine tuning the model learns to reason on its own, in a separate block between &lt;think&gt; and &lt;/think&gt; (o1, DeepSeek-R1, Qwen3, Claude with extended reasoning). It is what shows up as “thinking…”. In Claude Code it also matches plan mode: before touching the files the model writes a plan, and only then carries it out.
 
 <!-- tags: all -->
 
@@ -3429,6 +3429,7 @@ Note: Effort sets how much the model reasons: according to Anthropic's documenta
 </div>
 
 <div class="ev-bot">
+<div class="ev-side">
 <div class="ev-cli">
   <div class="ev-cp"><b>&gt;</b> /effort</div>
   <div class="ev-cg">
@@ -3437,12 +3438,14 @@ Note: Effort sets how much the model reasons: according to Anthropic's documenta
     <span></span><span></span><span></span><span class="ev-cl on">▲</span><span></span><span></span><span></span>
   </div>
 </div>
+<div class="ev-warn">More effort is not always better: on “2+3”, many more tokens, almost no gain (Chen et al., 2025).</div>
+</div>
 <div class="ef-ex"><b>Example with Qwen3:</b> to turn reasoning off, an empty <code>&amp;lt;think&amp;gt;&amp;lt;/think&amp;gt;</code> is added.</div>
 </div>
 
 <p class="fn">* Weights, embeddings and attention matrices stay the same. Anthropic has not made public how effort works: this is the mechanism of open models (Qwen3 only has on and off).</p>
 
-Note: Weights, embeddings and attention matrices stay those of training: effort does not touch them. The chosen level enters the input, together with the question. In fine tuning, like the one in question 3, the model learned to react to that signal: at high the token that closes the reasoning stays unlikely for a long time and the model keeps writing intermediate steps; at low it closes it early. Those tokens stay in the text, and when it gets to the answer attention, with the same matrices, works on a longer context. A verifiable example: in Qwen3, one of the demo models, reasoning off is just an empty <think></think> block the program adds to the text before the answer. How Claude does it is not documented.
+Note: Weights, embeddings and attention matrices stay those of training: effort does not touch them. The chosen level enters the input, together with the question. In fine tuning, like the one in question 3, the model learned to react to that signal: at high the token that closes the reasoning stays unlikely for a long time and the model keeps writing intermediate steps; at low it closes it early. Those tokens stay in the text, and when it gets to the answer attention, with the same matrices, works on a longer context. A verifiable example: in Qwen3, one of the demo models, reasoning off is just an empty &lt;think&gt;&lt;/think&gt; block the program adds to the text before the answer. How Claude does it is not documented.
 
 <!-- tags: all -->
 
@@ -3460,7 +3463,7 @@ Note: Weights, embeddings and attention matrices stay those of training: effort 
 
 <p class="fn">* Of our models only Qwen3 is trained to reason, in a separate block. The budget is in tokens: when the limit is reached, the window closes the reasoning and the model answers. Reasoning tokens are dashed.</p>
 
-Note: Qwen3-0.6B, one of the models of question 5, is the only one of ours trained to reason. With reasoning off it answers right away; with 50 or 150 tokens it first writes its reasoning (the dashed chips), then the window closes it and the answer comes. It is the same principle as Gemini's thinking_budget: a cap on reasoning tokens. The question is the strawberry one. Tested result: off, it answers “two r's”; with 50 tokens it starts reasoning and writes the letters separately in the answer; with 150 tokens it writes S-T-R-A-W-B-E-R-R-Y several times, miscounts and concludes “2”. It reasons more, takes about four times as long, but a model this small still gets it wrong: more effort is not enough, as we see on the next page. The question can be changed. The model always picks the most likely token, so the difference depends only on the reasoning.
+Note: Qwen3-0.6B, one of the models of question 5, is the only one of ours trained to reason. With reasoning off it answers right away; with 50 or 150 tokens it first writes its reasoning (the dashed chips), then the window closes it and the answer comes. It is the same principle as Gemini's thinking_budget: a cap on reasoning tokens. The question is the strawberry one. Tested result: off, it answers “two r's”; with 50 tokens it starts reasoning and writes the letters separately in the answer; with 150 tokens it writes S-T-R-A-W-B-E-R-R-Y several times, miscounts and concludes “2”. It reasons more, takes about four times as long, but a model this small still gets it wrong: more effort is not enough. The question can be changed. The model always picks the most likely token, so the difference depends only on the reasoning.
 
 <!-- tags: all -->
 
@@ -3648,39 +3651,19 @@ Note: Noam Chomsky, with Ian Roberts and Jeffrey Watumull in the New York Times 
 
 <p class="rm-q">GPT-2 models trained on possible and impossible languages.*</p>
 
-<div class="kal">
-  <div class="kl-r"><span class="kl-l">Real English</span><span class="kl-b" style="--w:20%"></span><span class="kl-v ok">learns fast</span></div>
-  <div class="kl-r"><span class="kl-l">Reversed sentences</span><span class="kl-b" style="--w:38%"></span><span class="kl-v">almost like English</span></div>
-  <div class="kl-r"><span class="kl-l">Rules that count words</span><span class="kl-b" style="--w:62%"></span><span class="kl-v">more effort</span></div>
-  <div class="kl-r"><span class="kl-l">Words shuffled at random</span><span class="kl-b no" style="--w:100%"></span><span class="kl-v no">the greatest effort</span></div>
+<div class="kal kv">
+  <div class="kl-hd"><span></span><span>learning effort →</span><span></span></div>
+  <div class="kl-r k1"><div class="kl-l">Real language<code>the cat does not eat the fish</code></div><span class="kl-t"><span class="kl-b" style="--w:20%"></span></span><span class="kl-v">learns fast</span></div>
+  <div class="kl-r k2"><div class="kl-l">Reversed sentences<code>fish the eat not does cat the</code></div><span class="kl-t"><span class="kl-b" style="--w:38%"></span></span><span class="kl-v">almost like the real one</span></div>
+  <div class="kl-r k3"><div class="kl-l">Positional rules<code>the<sup>1</sup> cat<sup>2</sup> eats<sup>3</sup> the<sup>4</sup> <b>not</b> fish</code></div><span class="kl-t"><span class="kl-b" style="--w:62%"></span></span><span class="kl-v">more effort</span></div>
+  <div class="kl-r k4"><div class="kl-l">Words shuffled at random<code>eat the fish cat not does the</code></div><span class="kl-t"><span class="kl-b" style="--w:100%"></span></span><span class="kl-v">the greatest effort</span></div>
 </div>
 
-<p class="var-foot">They do not learn them the same way: they prefer human languages. On this point, the test does not support Chomsky.</p>
+<p class="var-foot">Human languages are learned better: on this point, the test sides with Hinton.</p>
 
-<p class="fn">* Kallini et al., “Mission: Impossible Language Models” (ACL 2024): 15 impossible languages. Indicative bars: they show learning effort, not the paper's values.</p>
+<p class="fn">* Kallini et al., “Mission: Impossible Language Models” (ACL 2024): 15 impossible languages. Languages built from English; the examples and the indicative bars are ours, not the paper's values.</p>
 
 Note: Kallini et al. (ACL 2024) put Chomsky's argument to the test. They built 15 impossible languages from English: words shuffled at random, reversed sentences, rules that count words (a marker always placed four words from the verb), and trained GPT-2 models on each. Result: they learn the impossible languages worse than English; the hardest are the randomly shuffled ones, while reversed sentences are almost as easy as English. So the models are not indifferent to the structure of human languages. The debate stays open, though: later work discusses these results. That the model prefers human languages does not, by itself, mean that it understands.
-
-<!-- tags: all -->
-
----
-
-<!-- .slide: class="real" -->
-## Does it really think?
-
-<p class="rm-q">Two measurements of the written reasoning.*</p>
-
-<div class="cols stat3">
-  <div class="st hit"><b>25%</b><span>Claude 3.7 Sonnet: how often it says it used a hidden hint it did use</span></div>
-  <div class="st hit"><b>39%</b><span>DeepSeek R1, same test</span></div>
-  <div class="st"><b>2+3</b><span>On simple problems it overthinks: many more tokens, almost no gain</span></div>
-</div>
-
-<p class="var-foot">Reasoning helps, but it does not show “thought”. More effort is not always better.</p>
-
-<p class="fn">* Anthropic (2025) and Chen et al. (2025).</p>
-
-Note: Two measurements. Anthropic (2025) hid a hint about the answer in the questions and checked whether the written reasoning admitted it: Claude 3.7 Sonnet mentions it 25% of the time, DeepSeek R1 39%; in most cases the reasoning does not say what really guided the answer. Chen et al. (2025) measured that reasoning models “overthink” above all on simple problems, like “what is 2+3?”: many more tokens, almost no improvement. So reasoning is text useful to the answer, not a recording of thought; and raising effort costs, but does not always pay off.
 
 <!-- tags: all -->
 
@@ -3695,35 +3678,42 @@ Note: Two measurements. Anthropic (2025) hid a hint about the answer in the ques
 <p class="answer">It writes before answering. Whether it understands is open.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>Reasoning is tokens written before the answer: the chain of thought.</span></div>
-  <div class="tk"><b>2</b><span>Effort decides how many: it costs more, but does not always answer better.</span></div>
-  <div class="tk"><b>3</b><span>It learned language from examples: Hinton says it understands, Chomsky says it doesn't.</span></div>
+  <div class="tk"><b>1</b><span>“Thinking” is writing tokens before the answer: the chain of thought.</span></div>
+  <div class="tk"><b>2</b><span>Effort decides how many: it costs more and does not always help.</span></div>
+  <div class="tk"><b>3</b><span>Nobody writes the rules: they emerge from the examples.</span></div>
+  <div class="tk"><b>4</b><span>Hinton versus Chomsky: on impossible languages, the test sides with Hinton.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Go deeper</span>
   <ul>
+    <li><a href="https://doi.org/10.1145/3442188.3445922" target="_blank">Bender et al. · “On the Dangers of Stochastic Parrots” (FAccT 2021)</a></li>
     <li><a href="https://arxiv.org/abs/2201.11903" target="_blank">Wei et al. · “Chain-of-Thought Prompting Elicits Reasoning in Large Language Models” (NeurIPS 2022)</a></li>
     <li><a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank">Anthropic · “Effort”, Claude API documentation</a></li>
-    <li><a href="https://www.anthropic.com/research/reasoning-models-dont-say-think" target="_blank">Anthropic · “Reasoning Models Don't Always Say What They Think” (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2412.21187" target="_blank">Chen et al. · “Do NOT Think That Much for 2+3=?” (ICML 2025)</a></li>
-    <li><a href="https://doi.org/10.1145/3442188.3445922" target="_blank">Bender et al. · “On the Dangers of Stochastic Parrots” (FAccT 2021)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mycin" target="_blank">MYCIN · Stanford's expert system, about 600 rules (from 1972)</a></li>
     <li><a href="https://www.nobelprize.org/prizes/physics/2024/hinton/interview/" target="_blank">Hinton · Nobel Prize in Physics interview (2024)</a></li>
+    <li><a href="https://www.nytimes.com/2023/03/08/opinion/noam-chomsky-chatgpt-ai.html" target="_blank">Chomsky, Roberts, Watumull · “The False Promise of ChatGPT”, New York Times (2023)</a></li>
     <li><a href="https://aclanthology.org/2024.acl-long.787" target="_blank">Kallini et al. · “Mission: Impossible Language Models” (ACL 2024)</a></li>
   </ul>
 </div>
 
-Note: The takeaway: when a model “thinks”, it writes. They are tokens like the others, written before the answer, that help it above all on multi-step problems. Effort decides how many to write: more effort costs more and does not always improve things, especially on simple questions. And what the model writes in its reasoning is not necessarily what guided the answer: read it with caution.
+Note: The takeaway: when a model “thinks”, it writes. They are tokens like the others, written before the answer, that help it above all on multi-step problems. Effort decides how many to write: more effort costs more and does not always improve things, especially on simple questions. And the model is not given the rules of language: it derives them from examples; Hinton and Chomsky read in opposite ways whether this means understanding, and on impossible languages Kallini's test does not side with Chomsky.
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
-
+<!-- .slide: class="example" -->
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+<div class="qa-top up wide"><svg class="qa-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="hum" d="M11 40 L11 9"/><path class="bot" d="M46 44.5 L46 18"/></svg><p class="qs hum">Have you finished?*</p><p class="qs bot">Yes, at the next token.</p><img src="img/scimmie.jpg" alt="A 1950s office full of chimpanzees typing at random on old typewriters, among crumpled sheets; in the front row a robot types calmly next to a neat stack of finished pages, and a chimpanzee stares at it in amazement"></div>
+
+## The making of Hamlet
+
+<p class="fn">* The infinite monkey theorem: typing at random for an infinite time, sooner or later any text comes out (Émile Borel, 1913).</p>
+
+Note: "Q&A" page after answer 7: questions from the audience. The monkeys type at random: writing Hamlet would take an unimaginable time. The model does not go at random: it learned the structure of language from texts, what an article is, what a verb is, which word follows which, and its vector representation carries the meaning. It is the difference between chance and learning.
 
 <!-- tags: all -->
 
@@ -3765,7 +3755,7 @@ Note: Three reactions you hear. The first gives the model an intention: lying wo
 
 <p class="var-foot">There is no step in the model that checks the facts.<br>It takes a tool, such as web search.</p>
 
-Note: The myth: an instruction such as "don't make things up" or "answer only if you are sure" would switch on a fact check. But the model always does the same thing, it predicts the next token (question 1): the instruction enters the context and changes the probabilities, so it can make an "I don't know" more frequent, but it does not add an archive of true facts to compare the answer with. It changes the style, not the truth. The check can be added from outside, though: with tools such as web search (agency, question 1) you can ask the model to verify what it knows from training against up-to-date sources, and to cite them.
+Note: The myth: an instruction such as "don't make things up" or "answer only if you are sure" would switch on a fact check. But the model always does the same thing, it predicts the next token (question 1): the instruction enters the context and changes the probabilities, so it can make an "I don't know" more frequent, but it does not add an archive of true facts to compare the answer with. It changes the style, not the truth. The check can be added from outside, though: with tools such as web search (agency, question 3) you can ask the model to verify what it knows from training against up-to-date sources, and to cite them.
 
 <!-- tags: all -->
 
@@ -4098,18 +4088,21 @@ Note: The answer to take home: the model remembers nobody; the software around i
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Happy birthday!
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: "Q&A" page after the answer: questions from the audience. Title and image to be completed.
+<div class="qa-top wide"><img src="img/compleanno.jpg" alt="A birthday party around a long table: at the head a robot blows out, with a puff of air, the cake's only candle, shaped like a zero, with a red flame; around it adults and children in party hats applaud"><p class="qs-zero">Zero happy returns!</p></div>
+
+Note: "Q&A" page after answer 9: questions from the audience. Every conversation starts from zero: the model does not remember previous chats, unless someone puts the text back in front of it. That is why the cake always has a zero.
 
 <!-- tags: all -->
 
 ---
 
-<!-- .slide: id="d10" class="example q-open" data-section="10 · More parameters, more intelligence?" -->
-## More parameters, more intelligence?
+<!-- .slide: id="d10" class="example q-open" data-section="10 · More parameters, more superintelligence?" -->
+## More parameters, more superintelligence?
 
 <div class="ex-corner q"><span>Question 10</span></div>
 
@@ -4150,21 +4143,32 @@ Note: The myth: the number of parameters, the weights of question 1, would be th
 ---
 
 <!-- .slide: class="real" -->
-## More data, fewer weights
+## Bigger is not enough
 
-<p class="rm-q">Same training compute: the smaller model wins.*</p>
+<p class="rm-q">The idea: intelligence emerges from mass, from more weights.</p>
 
-<div class="cols stat3">
-  <div class="st"><b>280 bn</b><span>Gopher: weights, trained on 300 billion tokens</span></div>
-  <div class="st on"><b>70 bn</b><span>Chinchilla: 4 times smaller, on 1,400 billion tokens</span></div>
-  <div class="st on"><b>67.5%</b><span>Chinchilla on the MMLU test, against Gopher's 60%</span></div>
+<div class="cols gd2">
+  <div class="gd big">
+    <div class="gd-h">GPT-4.5<span>OpenAI · February 2025</span></div>
+    <div class="gd-r top"><span>AIME 2024 maths competition*<small>correct answers</small></span><b class="gd-n">36.7%</b></div>
+    <div class="gd-r"><span>Price: 1 million tokens written</span><b>$150</b></div>
+    <div class="gd-r"><span>Price: 1 million tokens read</span><b>$75</b></div>
+    <div class="gd-r"><span>Weights</span><b>closed</b></div>
+  </div>
+  <div class="gd small">
+    <div class="gd-h">DeepSeek-R1<span>DeepSeek · January 2025</span></div>
+    <div class="gd-r top"><span>AIME 2024 maths competition*<small>correct answers</small></span><b class="gd-n">79.8%</b></div>
+    <div class="gd-r"><span>Price: 1 million tokens written</span><b>$2.19</b></div>
+    <div class="gd-r"><span>Price: 1 million tokens read</span><b>$0.55</b></div>
+    <div class="gd-r"><span>Weights</span><b>open</b></div>
+  </div>
 </div>
 
-<p class="var-foot">Gopher was too big for the data it had seen.</p>
+<p class="var-foot">Data, training and how much it reasons matter, not just size.</p>
 
-<p class="fn">* Hoffmann et al. (DeepMind, 2022): the two models have the same training cost.</p>
+<p class="fn">* AIME, American Invitational Mathematics Examination: a maths competition for US high school students, 30 problems. GPT&#8209;4.5 answers straight away, without reasoning (chain of thought); DeepSeek-R1 reasons first. API prices at launch. Sources: OpenAI, DeepSeek (2025).</p>
 
-Note: The 2022 DeepMind study known as "Chinchilla". With the same training compute, a 70-billion-weight model trained on 1,400 billion tokens beats a 280-billion one trained on 300 billion tokens on almost every test: on MMLU, general and technical knowledge questions, 67.5% against 60%. The rule that came out of it: weights and data should grow together, about 20 tokens per weight. Since then models have been trained on far more data (Llama 3: over 15,000 billion tokens for 70 billion weights, question 1).
+Note: For years the road to AGI, general intelligence, seemed to be just one: ever bigger models, as if intelligence had to emerge from a critical mass of weights and connections. 2025 showed the limits of this idea. Same measures for the two models. GPT-4.5, February 2025, is the largest model OpenAI had trained up to then: on the AIME 2024 maths problems it scores 36.7%; it costs 75 dollars per million tokens read and 150 per million written; closed weights; after five months OpenAI removed it from the API (14 July 2025). DeepSeek-R1, January 2025, is a mixture-of-experts model that uses only part of its weights for each token (next page): it scores 79.8%, as much as o1 (79.2%), costs 0.55 and 2.19 dollars, and anyone can download its weights. The difference: R1 reasons before answering, GPT-4.5 does not. OpenAI and Microsoft investigated a possible use of their models to train DeepSeek, distillation; it was never proven. Already in 2022 DeepMind (Chinchilla) had shown that, with the same compute, a smaller model trained on more data beats a bigger one. Size matters, but it is not enough: data, training and how much the model reasons matter too.
 
 <!-- tags: all -->
 
@@ -4173,55 +4177,71 @@ Note: The 2022 DeepMind study known as "Chinchilla". With the same training comp
 <!-- .slide: class="real" -->
 ## Not all weights work
 
-<p class="rm-q">In mixture-of-experts models each token uses only part of the weights.*</p>
+<p class="rm-q">Only part of the weights works per token: that is why R1 is cheap.*</p>
 
-<div class="cols stat3">
-  <div class="st"><b>671 bn</b><span>DeepSeek-V3: all its weights</span></div>
-  <div class="st on"><b>37 bn</b><span>the ones that work for each token</span></div>
-  <div class="st on"><b>5.5%</b><span>of the model switched on at each step</span></div>
+<div class="cols gd2 ex">
+  <div class="gd bad">
+    <div class="gd-h">Llama 3.1 405B<span>Meta · 2024</span></div>
+    <div class="gd-k">Dense: each token, <b>all</b> the weights</div>
+    <div class="gd-lane"><span class="gd-tok">the</span><span class="gd-ar">→</span><div class="gd-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="gd-lane"><span class="gd-tok">cat</span><span class="gd-ar">→</span><div class="gd-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="gd-lane"><span class="gd-tok">sleeps</span><span class="gd-ar">→</span><div class="gd-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="gd-r"><span>Weights in total</span><b>405 bn</b></div>
+    <div class="gd-r"><span>Weights computed per token</span><b>405 bn</b></div>
+  </div>
+  <div class="gd good">
+    <div class="gd-h">DeepSeek-V3 and R1<span>DeepSeek · 2024-25</span></div>
+    <div class="gd-k">Experts: each token, <b>a different</b> group</div>
+    <div class="gd-lane"><span class="gd-tok">the</span><span class="gd-ar">→</span><div class="gd-dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="gd-lane"><span class="gd-tok">cat</span><span class="gd-ar">→</span><div class="gd-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="gd-lane"><span class="gd-tok">sleeps</span><span class="gd-ar">→</span><div class="gd-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="gd-r"><span>Weights in total</span><b>671 bn</b></div>
+    <div class="gd-r"><span>Weights computed per token</span><b>37 bn</b></div>
+  </div>
 </div>
 
-<p class="var-foot">“How many parameters?” has two answers: how many it has, and how many it uses.</p>
+<p class="var-foot">Each token computes with 37 billion weights, not 671: it costs less.<br>But the next token may use other experts: all must stay loaded on the GPUs.</p>
 
-<p class="fn">* Mixture of Experts (MoE): DeepSeek-AI, “DeepSeek-V3 Technical Report” (2024).</p>
+<p class="fn">* Mixture of Experts (MoE): many small networks, the “experts”; a selector picks a few per token. Each square: 5.5% of the weights; lit, the group chosen for that token. Claude and GPT do not say how they are built; Gemini, from 1.5, is a mixture of experts (Google).</p>
 
-Note: Many recent models are "mixture of experts": in the layers, instead of a single feed-forward network, there are many, the experts, and for each token a small router picks a few. DeepSeek-V3 has 671 billion weights, but uses 37 billion for each token, about 5.5%. The total says how much memory is needed to hold it on GPUs; the active number says how much computation each token costs. Comparing two models by "parameters" without saying which is comparing different things.
+Note: Two ways to build a model. Dense, like Meta's Llama 3.1 405B: for each token the computation goes through all 405 billion weights. Mixture of experts, like DeepSeek-V3 and R1, its reasoning version: in each layer, instead of a single network, there are many, the experts, and a small selector picks a few for each token. DeepSeek has 671 billion weights, but uses 37 billion for each token, 5.5%. Why it pays off: each token costs the compute of a 37-billion model, while the model can know as much as a 671-billion one; that is why R1 costs so little (previous page). The price: all 671 billion must still sit in GPU memory. Claude and GPT do not publish their architecture; Google has said Gemini, from 1.5, is a mixture of experts.
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="real" -->
-## Sudden jumps?
+## The jump depends on the grading
 
-<p class="rm-q">“Emergent abilities” also depend on how you measure.*</p>
+<p class="rm-q"><b>4,821 + 3,795 = 8,616</b>*</p>
 
-<div class="cols ways2">
-  <div class="emw"><b>All or nothing</b><span>only the exact answer counts</span><svg viewBox="0 0 300 140" class="emg" aria-label="Step curve: zero, then a jump"><path d="M10 125 H180 C200 125 205 20 230 20 H290" class="emg-l step"/><path d="M10 130 H290" class="emg-ax"/></svg><em>looks like a jump</em></div>
-  <div class="emw"><b>Partial credit</b><span>how close it gets counts</span><svg viewBox="0 0 300 140" class="emg" aria-label="Curve rising smoothly"><path d="M10 120 C90 105 180 70 290 22" class="emg-l"/><path d="M10 130 H290" class="emg-ax"/></svg><em>rises smoothly</em></div>
+<div class="sj">
+  <div class="sj-h">Model: weights</div><div class="sj-h">Answer</div><div class="sj-h">Grade: right or wrong</div><div class="sj-h">Grade: right digits</div>
+  <div class="sj-m s1"><span class="sj-dot"></span><b>1 bn</b></div><div class="sj-a"><i class="ok">8</i><i class="sep">,</i><i class="no">3</i><i class="no">9</i><i class="no">5</i></div><div class="sj-v bad"><span class="sj-b" style="--w:0%"></span><b>0%</b></div><div class="sj-v good"><span class="sj-b" style="--w:25%"></span><b>25%</b></div>
+  <div class="sj-m s2"><span class="sj-dot"></span><b>10 bn</b></div><div class="sj-a"><i class="ok">8</i><i class="sep">,</i><i class="ok">6</i><i class="no">9</i><i class="no">5</i></div><div class="sj-v bad"><span class="sj-b" style="--w:0%"></span><b>0%</b></div><div class="sj-v good"><span class="sj-b" style="--w:50%"></span><b>50%</b></div>
+  <div class="sj-m s3"><span class="sj-dot"></span><b>100 bn</b></div><div class="sj-a"><i class="ok">8</i><i class="sep">,</i><i class="ok">6</i><i class="ok">1</i><i class="no">5</i></div><div class="sj-v bad"><span class="sj-b" style="--w:0%"></span><b>0%</b></div><div class="sj-v good"><span class="sj-b" style="--w:75%"></span><b>75%</b></div>
+  <div class="sj-m s4"><span class="sj-dot"></span><b>1,000 bn</b></div><div class="sj-a"><i class="ok">8</i><i class="sep">,</i><i class="ok">6</i><i class="ok">1</i><i class="ok">6</i></div><div class="sj-v bad"><span class="sj-b" style="--w:100%"></span><b>100%</b></div><div class="sj-v good"><span class="sj-b" style="--w:100%"></span><b>100%</b></div>
 </div>
 
-<p class="var-foot">Same models, same answers: the measure changes.</p>
+<p class="fn">* Our example. The idea comes from Schaeffer, Miranda, Koyejo, “Are Emergent Abilities of Large Language Models a Mirage?” (NeurIPS 2023).</p>
 
-<p class="fn">* Schaeffer, Miranda, Koyejo, “Are Emergent Abilities of Large Language Models a Mirage?” (NeurIPS 2023). Indicative curves.</p>
-
-Note: People say that beyond a certain size models acquire abilities all at once, such as multi-digit addition. Schaeffer and colleagues (awarded at NeurIPS 2023) showed that many of these jumps depend on the measure: if only the exact answer counts, all or nothing, a model that improves slowly stays at zero until it gets every digit right, and then seems to jump; measuring how close the answer gets, the same models improve smoothly. It does not mean size does not matter: it means the jump is not magic, and a test must be read knowing how it scores. The curves on the slide are indicative.
+Note: People say that beyond a certain size models gain abilities all at once. Take a sum, 4,821 + 3,795 = 8,616, and four ever bigger models. The first gets the first digit right, the second the first two, the third the first three, the fourth all four: it is the only one giving the right answer. If the grade is right or wrong, the first three score zero and the fourth a hundred: the ability seems to appear all at once, at the fourth model. If we count the right digits, 25, 50, 75, 100: the model was improving one step at a time, continuously. Schaeffer and colleagues (awarded at NeurIPS 2023) showed that many of the jumps measured on real models depend on exactly this: all-or-nothing grading. It does not mean size does not matter: it means the jump is not magic.
 
 <!-- tags: all -->
 
 ---
 
 <!-- .slide: class="example closing" data-section-end="10" -->
-## More parameters, more intelligence?
+## More parameters, more superintelligence?
 
 <div class="ex-corner q"><span>Answer 10</span></div>
 
-<p class="answer">Not on their own: data, training and compute count too.</p>
+<p class="answer">Not alone: data, training and reasoning count too.</p>
 
 <div class="takeaways">
-  <div class="tk"><b>1</b><span>Parameters are capacity: with more data, a smaller model wins.</span></div>
-  <div class="tk"><b>2</b><span>In mixture-of-experts models only part of the weights works.</span></div>
-  <div class="tk"><b>3</b><span>Many “sudden” jumps depend on how you measure.</span></div>
+  <div class="tk"><b>1</b><span>GPT-4.5, OpenAI's biggest, beaten by DeepSeek-R1, which reasons and costs less.</span></div>
+  <div class="tk"><b>2</b><span>In mixture-of-experts models each token uses only part of the weights: it costs less.</span></div>
+  <div class="tk"><b>3</b><span>Many “sudden” jumps depend on the grading: right or wrong.</span></div>
 </div>
 
 <div class="deep">
@@ -4229,7 +4249,10 @@ Note: People say that beyond a certain size models acquire abilities all at once
   <ul>
     <li><a href="https://arxiv.org/abs/2001.08361" target="_blank">Kaplan et al. · “Scaling Laws for Neural Language Models” (OpenAI, 2020)</a></li>
     <li><a href="https://arxiv.org/abs/2203.15556" target="_blank">Hoffmann et al. · “Training Compute-Optimal Large Language Models” (DeepMind, 2022)</a></li>
+    <li><a href="https://openai.com/index/introducing-gpt-4-5/" target="_blank">OpenAI · “Introducing GPT-4.5” (2025)</a></li>
+    <li><a href="https://arxiv.org/abs/2501.12948" target="_blank">DeepSeek-AI · “DeepSeek-R1” (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2412.19437" target="_blank">DeepSeek-AI · “DeepSeek-V3 Technical Report” (2024)</a></li>
+    <li><a href="https://ai.meta.com/blog/meta-llama-3-1/" target="_blank">Meta · “Introducing Llama 3.1” (2024)</a></li>
     <li><a href="https://arxiv.org/abs/2304.15004" target="_blank">Schaeffer et al. · “Are Emergent Abilities of Large Language Models a Mirage?” (NeurIPS 2023)</a></li>
   </ul>
 </div>
@@ -4240,11 +4263,14 @@ Note: The answer to take home: the number of parameters alone does not say how g
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## David and Goliath
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: "Q&A" page after the answer: questions from the audience. Title and image to be completed.
+<div class="qa-top wide"><img src="img/davide-golia.jpg" alt="The duel between David and Goliath: on the right the armored giant raises his spear to strike; on the left young David, small and barefoot, whirls his sling with the stone ready"><p class="qs-zero">Goliath had more parameters.</p></div>
+
+Note: "Q&A" page after answer 10: questions from the audience. Goliath was the biggest, David had the sling and the aim: like GPT-4.5 and DeepSeek-R1, size does not win.
 
 <!-- tags: all -->
 

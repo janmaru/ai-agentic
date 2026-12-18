@@ -1509,7 +1509,7 @@
 .reveal .cc-row.en { background: var(--accent-2-soft); font-family: ui-monospace, monospace; color: var(--accent-2); font-weight: 700; }
 .reveal .ex-corner.cc span { background: var(--accent); }  /* «E Claude, in che lingua ragiona?» e «La memoria di questo deck»: la pagina è ottanio, la fascia prende il viola dei pallini della finestra (regola sulle fasce) */
 .reveal .cols.stat3.duo .st b { font-size: 1.5em; white-space: nowrap; }  /* «Indovinare conviene»: due numeri per riquadro, su una riga */
-.reveal .cols.stat3 .st.on { border-color: var(--accent-2); }  /* il riquadro del meccanismo, a fianco del dato di contesto («Più dati, meno pesi») */
+.reveal .cols.stat3 .st.on { border-color: var(--accent-2); }  /* il riquadro del meccanismo, a fianco del dato di contesto («Più grande non basta») */
 
 /* «Ogni messaggio, da capo»: le richieste una sotto l'altra, la cronologia che cresce; la domanda nuova ottanio piena, le risposte ottanio tenue */
 .reveal .mem3 { display: flex; flex-direction: column; gap: 0.55em; width: fit-content; margin: 0.7em auto 0.4em; font-size: 0.6em; }
@@ -1520,7 +1520,7 @@
 .reveal .mem3 .mr-c span.ans { border-color: var(--accent-2); background: var(--accent-2-soft); }
 .reveal .mem3 .mr-c span.new { border-color: var(--accent-2); background: var(--accent-2); color: var(--bg); font-weight: 700; }
 
-/* «Salti improvvisi?»: due riquadri con una curva indicativa, a gradino (tutto o niente) e regolare (a punti) */
+/* «Il salto dipende dal voto»: due riquadri con una curva indicativa, a gradino (tutto o niente) e regolare (a punti) */
 .reveal .cols.ways2 { max-width: 1000px; margin: 0.5em auto 0.3em; gap: 1.2em; }
 .reveal .ways2 .emw { display: flex; flex-direction: column; align-items: center; gap: 0.25em; padding: 0.7em 1em 0.8em; border-radius: 14px; background: var(--node); border: 3px solid var(--muted); font-size: 0.7em; }
 .reveal .ways2 .emw b { color: var(--text); }
@@ -2006,3 +2006,125 @@
 .reveal .imp .im.no { border-color: var(--mark); background: color-mix(in srgb, var(--mark) 8%, var(--bg)); }
 .reveal .imp .im.no .im-h { color: var(--mark); }
 .reveal .imp .im-s { padding: 0.45em 0.6em; }
+/* «Le lingue impossibili, alla prova» rifatta (richiesta dell'autore): una scheda per lingua, con l'esempio sotto il nome; la barra della fatica dal verde al rosso; più alta */
+.reveal .kal.kv { max-width: 1100px; gap: 0.4em; font-size: 0.64em; margin: 0.2em auto 0.4em; }
+.reveal .kal.kv .kl-hd { align-self: stretch; box-sizing: border-box; display: grid; grid-template-columns: 17em 1fr 12em; padding: 0 0.9em; border: 2px solid transparent; gap: 0.8em; color: var(--muted); font-weight: 700; text-align: left; }
+.reveal .kal.kv .kl-hd span { font-size: 0.9em; }
+.reveal .kal.kv .kl-r { grid-template-columns: 17em 1fr 12em; padding: 0.35em 0.9em; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--muted) 35%, var(--bg)); background: var(--bg); }
+.reveal .kal.kv .kl-l { display: flex; flex-direction: column; gap: 0.15em; font-weight: 600; }
+.reveal .kal.kv .kl-l code { font-family: ui-monospace, monospace; font-weight: 400; font-size: 0.85em; color: var(--muted); }
+.reveal .kal.kv .kl-t { height: 1em; border-radius: 6px; background: var(--surface); }
+.reveal .kal.kv .kl-b { display: block; height: 100%; }
+.reveal .kal.kv .k1 .kl-b { background: var(--ok); }
+.reveal .kal.kv .k2 .kl-b { background: var(--accent-2); }
+.reveal .kal.kv .k3 .kl-b { background: var(--meta); }
+.reveal .kal.kv .k4 .kl-b { background: var(--mark); }
+.reveal .kal.kv .kl-v { font-weight: 700; }
+.reveal .kal.kv .k1 .kl-v { color: var(--ok); }
+.reveal .kal.kv .k2 .kl-v { color: var(--accent-2); }
+.reveal .kal.kv .k3 .kl-v { color: var(--meta); }
+.reveal .kal.kv .k4 .kl-v { color: var(--mark); }
+/* …nelle regole posizionali le parole sono numerate e il «non» dopo la quarta è in rosso, come nella pagina di Chomsky (richiesta dell'autore) */
+.reveal .kal.kv .kl-l code sup { font-size: 0.65em; color: var(--meta); font-weight: 700; margin-left: 0.05em; }
+.reveal .kal.kv .kl-l code b { color: var(--mark); font-weight: 700; }
+/* …sotto il cursore di /effort, la riga «più effort non è sempre meglio» (richiesta dell'autore), nello spazio che lascia libero l'esempio di Qwen3 */
+.reveal .ev-side { display: flex; flex-direction: column; align-items: center; gap: 0.3em; flex: none; }
+.reveal .ev-warn { max-width: 600px; font-size: 0.5em; line-height: 1.3; color: var(--mark); font-weight: 600; text-align: center; }
+/* «La creazione della Divina Commedia» e «Tanti auguri!»: la battuta è corta, l'immagine ha una larghezza sua (non quella della battuta) */
+.reveal .qa-top.wide { width: 540px; }
+/* …le battute sopra l'immagine, senza i nomi, ciascuna nel colore del suo personaggio, e il titolo sotto come una didascalia (richiesta dell'autore) */
+.reveal .qa-top.up p.qs { margin: 0 0 0.1em; text-align: left; font-size: 0.85em; font-weight: 700; white-space: nowrap; }
+.reveal .qa-top.up p.qs.hum { color: var(--magenta); }  /* colori diversi dal viola del titolo (richiesta dell'autore) */
+.reveal .qa-top.up p.qs.bot { color: var(--blue); padding-left: 14%; }  /* rientrata: la linea della scimmia sale dritta accanto, senza attraversarla */
+.reveal .qa-top.up .qa-lines path.hum { stroke: var(--magenta); }
+.reveal .qa-top.up .qa-lines path.bot { stroke: var(--blue); }
+.reveal .qa-top.up img { margin-top: 0.3em; }
+.reveal .qa-top.up + h2 { margin-top: 0.25em; }
+/* «Tanti auguri!»: la battuta nel blu della candelina a forma di zero, in grassetto (richiesta dell'autore) */
+.reveal .qa-top p.qs-zero { color: var(--blue); font-weight: 700; }
+/* «Più grande non basta» (prima «Più dati, meno pesi», con Gopher e Chinchilla; rifatta con modelli noti su richiesta dell'autore): il più grande (magenta, più sotto) contro il più economico (ottanio) */
+.reveal .cols.gd2 { max-width: 1120px; margin: 0.4em auto 0.3em; gap: 1.2em; align-items: stretch; }
+.reveal .gd2 .gd { display: flex; flex-direction: column; gap: 0.3em; padding: 0 0 0.7em; border-radius: 14px; overflow: hidden; border: 3px solid var(--accent-2); background: var(--tint-mech); font-size: 0.62em; text-align: left; }
+.reveal .gd2 .gd > * { margin: 0 1em; }
+.reveal .gd2 .gd-h { margin: 0 0 0.3em; padding: 0.35em 0.8em; background: var(--accent-2); color: var(--bg); font-weight: 700; font-size: 1.3em; display: flex; justify-content: space-between; align-items: baseline; }
+.reveal .gd2 .gd-h span { font-size: 0.6em; font-weight: 600; opacity: 0.9; }
+.reveal .gd2 .gd-n { font-size: 2.2em; font-weight: 800; line-height: 1.05; color: var(--accent-2); }
+.reveal .gd2 .gd-t { color: var(--text); font-weight: 600; }
+.reveal .gd2 .gd ul { margin-top: 0.2em; padding-left: 1.2em; color: var(--text); }
+.reveal .gd2 .gd li { margin: 0.1em 0; }
+.reveal .gd2 .gd.big { border: 3px dashed var(--muted); background: var(--bg); }
+.reveal .gd2 .gd.big .gd-h { background: var(--muted); }
+.reveal .gd2 .gd.big .gd-n { color: var(--muted); }
+.reveal .gd2 .gd-n { margin-left: 0.45em; }
+/* …GPT-4.5 in magenta invece del grigio (richiesta dell'autore): due colori pieni a confronto, magenta e ottanio */
+.reveal .gd2 .gd.big { border: 3px solid var(--magenta); background: color-mix(in srgb, var(--magenta) 6%, var(--bg)); }
+.reveal .gd2 .gd.big .gd-h { background: var(--magenta); }
+.reveal .gd2 .gd.big .gd-n { color: var(--magenta); }
+/* …le due schede con le stesse righe, per confrontare gli stessi dati (richiesta dell'autore): voce a sinistra, valore a destra */
+.reveal .gd2 .gd-r { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: 0.25em 0; border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, transparent); color: var(--text); font-size: 1.1em; }
+.reveal .gd2 .gd-r:last-child { border-bottom: 0; }
+.reveal .gd2 .gd-r b { font-weight: 700; }
+.reveal .gd2 .gd-r.top { align-items: center; }
+.reveal .gd2 .gd-r .gd-n { margin: 0; font-size: 2em; }
+.reveal .gd2 .gd-r.top span small { display: block; font-size: 0.8em; color: var(--muted); font-weight: 600; }  /* «risposte corrette»: cosa misura la percentuale (richiesta dell'autore) */
+/* «Non tutti i pesi lavorano»: stesse schede di «Più grande non basta», modello denso contro modello a esperti; 18 quadratini, ognuno il 5,5% dei pesi, accesi quelli al lavoro (richiesta dell'autore: due parti a confronto, con modelli noti) */
+.reveal .gd2 .gd-k { color: var(--text); font-size: 1.05em; }
+.reveal .gd2 .gd-dots { display: grid; grid-template-columns: repeat(18, 1fr); gap: 4px; margin: 0.2em 1em 0.3em; }
+.reveal .gd2 .gd-dots i { aspect-ratio: 1; border-radius: 3px; border: 2px solid var(--muted); background: var(--bg); }
+.reveal .gd2 .gd.big .gd-dots i.on { border-color: var(--magenta); background: var(--magenta); }
+.reveal .gd2 .gd.small .gd-dots i.on { border-color: var(--accent-2); background: var(--accent-2); }
+.reveal .gd2 .gd-cap { color: var(--muted); font-size: 0.85em; margin-bottom: 0.2em; }
+/* …rifatta (richiesta dell'autore): tre token, ciascuno con i suoi pesi accesi; denso in rosso (tutti, per ogni token), a esperti in verde (un gruppo diverso per ogni token) */
+.reveal .gd2.ex .gd.bad { border-color: var(--mark); background: color-mix(in srgb, var(--mark) 5%, var(--bg)); }
+.reveal .gd2.ex .gd.bad .gd-h { background: var(--mark); }
+.reveal .gd2.ex .gd.good { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 6%, var(--bg)); }
+.reveal .gd2.ex .gd.good .gd-h { background: var(--ok); }
+.reveal .gd2.ex .gd-lane { display: grid; grid-template-columns: 5em 1.2em 1fr; align-items: center; gap: 0.3em; }
+.reveal .gd2.ex .gd-lane .gd-dots { margin: 0; }
+.reveal .gd2.ex .gd-tok { justify-self: start; padding: 0.05em 0.45em; border-radius: 6px; border: 2px solid var(--accent-2); background: var(--accent-2-soft); font-family: ui-monospace, monospace; font-size: 0.95em; color: var(--text); }
+.reveal .gd2.ex .gd-ar { color: var(--muted); font-weight: 700; text-align: center; }
+.reveal .gd2.ex .gd-dots i { border-color: color-mix(in srgb, var(--muted) 60%, var(--bg)); }
+.reveal .gd2.ex .gd.bad .gd-dots i.on { border-color: var(--mark); background: var(--mark); }
+.reveal .gd2.ex .gd.good .gd-dots i.on { border-color: var(--ok); background: var(--ok); }
+/* «Il salto dipende dal voto» (prima «Salti improvvisi?», rifatta su richiesta dell'autore: il grafico non si capiva): stessi quattro modelli, assi scritti, valori sui punti; giusto/sbagliato in rosso (inganna), cifre giuste in verde */
+.reveal .ways2.em2 { max-width: 1080px; }
+.reveal .ways2.em2 .emw.bad { border-color: var(--mark); }
+.reveal .ways2.em2 .emw.good { border-color: var(--ok); }
+.reveal .ways2.em2 .emw.bad em { color: var(--mark); }
+.reveal .ways2.em2 .emw.good em { color: var(--ok); }
+.reveal svg.emg2 { width: 100%; max-width: 400px; height: auto; overflow: visible; }
+.reveal svg.emg2 .em-ax { fill: none; stroke: var(--muted); stroke-width: 2; }
+.reveal svg.emg2 .em-l { fill: none; stroke: var(--ok); stroke-width: 4; }
+.reveal svg.emg2 .em-l.step { stroke: var(--mark); }
+.reveal svg.emg2 .em-p { fill: var(--ok); }
+.reveal svg.emg2 .em-p.step { fill: var(--mark); }
+.reveal svg.emg2 .em-v { fill: var(--text); font-size: 15px; font-weight: 700; }
+.reveal svg.emg2 .em-x { fill: var(--text); font-size: 14px; }
+.reveal svg.emg2 .em-xt, .reveal svg.emg2 .em-yl { fill: var(--muted); font-size: 13px; font-weight: 600; }
+.reveal .ways2.em2 .emw span .em-ex { color: var(--text); font-family: ui-monospace, monospace; }  /* la risposta di esempio, 8.606, nei due modi di dare il voto */
+.reveal .ways2.em2 .emw span { font-size: 0.95em; color: var(--text); }
+/* …rifatta come tabella (richiesta dell'autore: partire dalla somma, un modello per riga, ognuno azzecca una cifra in più): risposta con le cifre giuste in verde e sbagliate in rosso, poi i due voti con la barra */
+.reveal .sj { display: grid; grid-template-columns: auto auto 1fr 1fr; column-gap: 1.2em; row-gap: 0.35em; align-items: center; max-width: 1100px; margin: 0.5em auto 0.5em; font-size: 0.62em; text-align: left; }
+.reveal .sj-h { font-weight: 700; color: var(--muted); font-size: 0.9em; padding-bottom: 0.2em; border-bottom: 2px solid color-mix(in srgb, var(--muted) 40%, transparent); }
+.reveal .sj-m { font-weight: 700; color: var(--text); white-space: nowrap; }
+.reveal .sj-a { font-family: ui-monospace, monospace; font-size: 1.5em; font-weight: 700; white-space: nowrap; }
+.reveal .sj-a i { font-style: normal; }
+.reveal .sj-a i.ok { color: var(--ok); }
+.reveal .sj-a i.no { color: var(--mark); text-decoration: line-through; text-decoration-thickness: 2px; }
+.reveal .sj-a i.sep { color: var(--text); }
+.reveal .sj-v { display: grid; grid-template-columns: 1fr 3.2em; align-items: center; gap: 0.5em; }
+.reveal .sj-b { display: block; height: 1em; width: var(--w); min-width: 3px; border-radius: 5px; }
+.reveal .sj-v.bad .sj-b { background: var(--mark); }
+.reveal .sj-v.good .sj-b { background: var(--ok); }
+.reveal .sj-v b { text-align: right; color: var(--text); }
+/* …la dimensione del modello in evidenza: un pallino ottanio che cresce da una riga all'altra, accanto ai miliardi di pesi (richiesta dell'autore) */
+.reveal .sj-m { display: flex; align-items: center; gap: 0.5em; }
+.reveal .sj-m b { font-size: 1.15em; }
+.reveal .sj-dot { flex: none; display: inline-block; border-radius: 50%; background: var(--accent-2); }
+.reveal .sj-m.s1 .sj-dot { width: 0.5em; height: 0.5em; margin: 0 0.55em; }
+.reveal .sj-m.s2 .sj-dot { width: 0.85em; height: 0.85em; margin: 0 0.375em; }
+.reveal .sj-m.s3 .sj-dot { width: 1.25em; height: 1.25em; margin: 0 0.175em; }
+.reveal .sj-m.s4 .sj-dot { width: 1.6em; height: 1.6em; }
+.reveal .sj-a i.no { color: var(--muted); opacity: 0.35; text-decoration: none; }  /* cifre sbagliate chiare, quasi spente: risaltano quelle giuste (richiesta dell'autore) */
+/* Apertura e chiusura delle domande: il titolo non arriva sotto la fascia a 45° («Domanda N», «Risposta N»); se è lungo va a capo («When an LLM “thinks”, does it really think?») */
+.reveal section.closing h2, .reveal section.q-open h2 { max-width: 1000px; margin-left: auto; margin-right: auto; }

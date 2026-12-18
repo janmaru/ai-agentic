@@ -29,7 +29,7 @@ Non serve essere esperti di machine learning. L'obiettivo è uscire con risposte
 7. Quando «pensa», pensa davvero?
 8. Perché inventa?
 9. Si ricorda di me?
-10. Più parametri, più intelligenza?
+10. Più parametri, più superintelligenza?
 11. «Per favore» serve?
 12. Dove finiscono i miei dati?
 
@@ -50,6 +50,6 @@ Alla fine si mettono le mani sul meccanismo. In un notebook Python, che gira su 
 
 «È un motore di ricerca», «pensa in inglese», «ha cambiato idea»: sugli LLM circolano frasi imprecise che, ripetute a un cliente, impostano male aspettative, costi e rischi. La sessione le smonta una domanda alla volta: il mito, come funziona davvero (con demo dal vivo), cosa dicono le ricerche e dove approfondire.
 
-**Le domande:** Che cos'è un LLM? · Risponde alle domande? · Sa fare una moltiplicazione? · In che lingua pensa? · Quante «r» in strawberry? · Una domanda, risposte diverse? · Quando «pensa», pensa davvero? · Perché inventa? · Si ricorda di me? · Più parametri, più intelligenza? · «Per favore» serve? · Dove finiscono i miei dati?
+**Le domande:** Che cos'è un LLM? · Risponde alle domande? · Sa fare una moltiplicazione? · In che lingua pensa? · Quante «r» in strawberry? · Una domanda, risposte diverse? · Quando «pensa», pensa davvero? · Perché inventa? · Si ricorda di me? · Più parametri, più superintelligenza? · «Per favore» serve? · Dove finiscono i miei dati?
 
 **Il lab:** un notebook Python, su Colab o sul portatile, per costruire e addestrare da zero un piccolo GPT sulle opere di Shakespeare, dall'attenzione alla temperatura.
