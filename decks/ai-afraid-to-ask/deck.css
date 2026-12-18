@@ -556,7 +556,6 @@
 /* «Cosa cambia con l'effort»: sotto il flusso, l'esempio di Qwen3 su una riga */
 .reveal .ef-ex { max-width: 1000px; margin: 0.9em auto 0; padding: 0.5em 1em; border-radius: 10px; background: var(--node); font-size: 0.6em; color: var(--text); }
 .reveal .ef-ex code { font-family: ui-monospace, monospace; padding: 0.05em 0.4em; border-radius: 6px; background: var(--surface); color: var(--accent-2); font-weight: 700; }
-.reveal .pipe.eff-pipe { font-size: 0.82em; }
 /* «Lab: Shakespeare GPT»: cinque passi, più piccoli come in «Cosa cambia con l'effort» ma con il passo pieno in ottanio */
 .reveal .pipe.lab-pipe { font-size: 0.82em; }
 .reveal .ef-ex { font-size: 0.56em; max-width: 1100px; }
@@ -575,7 +574,6 @@
 .reveal .eff2 .ef-k { border-color: var(--ok); background: var(--bg); }
 .reveal .eff2 .ef-a { border-color: var(--ok); background: var(--ok); }
 /* «Cosa cambia con l'effort»: il passo centrale pieno in verde, il codice dell'esempio in verde */
-.reveal .pipe.eff-pipe .pipe-step.mech { border-color: var(--ok); background: var(--ok); }
 .reveal .ef-ex code { color: var(--ok); }
 
 /* Indice (pag. 2): ogni voce porta alla copertina della domanda (id="dN" sulla slide, non il numero di pagina) */
@@ -661,9 +659,8 @@
 .reveal .ways .wy2-t { color: var(--text); }
 
 
-/* Domanda 7. «Hinton: capisce»: flusso parole → caratteristiche → rappresentazione (passo pieno ottanio) */
-.reveal .pipe.hin { font-size: 0.85em; margin-top: 0.6em; }
-/* «Chomsky: non capisce»: lingua umana (ottanio) e lingua impossibile inventata (viola scuro tratteggiato) */
+/* Domanda 7. «Hinton: empirismo»: i tre passi in verticale (classi hv, più sotto) */
+/* «Chomsky: platonismo»: lingua umana e lingua impossibile inventata (colori più sotto: verde e rosso tratteggiato) */
 .reveal .cols.imp { max-width: 1120px; margin: 0.5em auto 0.4em; gap: 1em; align-items: stretch; }
 .reveal .imp .im { display: flex; flex-direction: column; gap: 0.4em; padding: 0.7em 1em 0.9em; border-radius: 14px; background: var(--node); border: 3px solid var(--accent-2); font-size: 0.66em; }
 .reveal .imp .im.no { border: 3px dashed var(--text); }
@@ -1750,6 +1747,16 @@
 .reveal h2 .lt { font-weight: 500; }  /* il peso più leggero di Outfit caricato in theme.css */
 .reveal .qa-joke.nerd .qj-said p { font-size: 1.1em; line-height: 1.3; }
 .reveal .qa-joke.nerd .qj-said p .pf, .reveal .qa-joke.nerd .qj-said p .pf b { color: var(--magenta); }
+/* «Pensieri dal divano» (Q&A dopo la risposta 2): stessa impaginazione del giudice, la punta del fumetto parte dalla testa dell'uomo sul divano; sotto la battuta, la nota con l'asterisco (Altan) */
+.reveal .qa-joke.divano .qj-tail { left: 245px; top: 85px; width: 425px; height: 80px; }
+.reveal .qa-joke.divano .qj-said { flex-direction: column; justify-content: center; align-items: flex-start; }
+.reveal .qa-joke.divano .qj-said p { font-size: 1.15em; line-height: 1.3; }
+.reveal .qa-joke.divano .qj-said p.fn { font-size: 0.5em; margin-top: 1.2em; }
+/* «Facciamo due conti?» (Q&A dopo la risposta 3): stessa impaginazione, ma senza punta: è un dialogo tra maestra e robot, non la battuta di uno solo; il dialogo una battuta per riga, chi parla in grigio; la nota con l'asterisco (Douglas Adams) sotto, in lungo, fuori dal fumetto (richiesta dell'autore) */
+.reveal .qa-joke.lavagna .qj-said { flex-direction: column; justify-content: center; align-items: flex-start; }
+.reveal .qa-joke.lavagna .qj-said p { font-size: 0.85em; line-height: 1.45; }
+.reveal .qa-joke.lavagna .qj-said .qj-who { color: var(--muted); font-weight: 600; }
+.reveal .qa-joke.lavagna + p.fn { width: 1180px; margin: 0.4em auto 0; text-align: left; }
 /* «Il più plausibile, non il vero»: la mappa della Sardegna a sinistra, le percentuali a destra (img/sardegna.jpg, generata dall'autore) con una freccia rossa e l'etichetta su Baradili */
 .reveal .sard { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1em; align-items: stretch; max-width: 1180px; margin: 0 auto; }
 .reveal .sard .nwp.one { margin: 0; max-width: none; }
@@ -1892,9 +1899,33 @@
 .reveal .cols.eff2.solo .ef { font-size: 0.95em; padding: 0.8em 1.1em 0.9em; gap: 0.45em; }
 .reveal .cols.eff2.solo .ef .ef-loop { margin: 0.15em 0; }
 .reveal .ef-also { margin-top: 0.6em; }
-/* «Cosa cambia con l'effort»: più alta, c'è spazio (richiesta dell'autore) */
-.reveal .pipe.eff-pipe { margin: 0.6em auto 0.7em; }
-.reveal .pipe.eff-pipe .pipe-step { padding: 1.1em 0.7em; }
+/* «Cosa cambia con l'effort»: i tre passi in verticale, uno sotto l'altro, e accanto a ciascuno i token (richiesta dell'autore: meno orizzontale, più alta); in blu, per staccarla da «Effort» in verde (richiesta dell'autore: l'ottanio era troppo simile) */
+.reveal .ev { display: grid; grid-template-columns: 470px auto; column-gap: 1.4em; row-gap: 0; justify-content: center; align-items: center; margin: 0.2em auto 0.3em; }
+.reveal .ev .pipe-step { font-size: 0.66em; padding: 0.32em 0.9em; text-align: center; background: var(--bg); }
+.reveal .ev .pipe-step.mech { border-color: var(--blue); background: var(--blue); }
+.reveal .ev-arr { text-align: center; color: var(--muted); font-size: 0.6em; line-height: 1.2; }
+.reveal .ev-vis { display: flex; flex-direction: column; gap: 0.3em; font-size: 0.56em; }
+.reveal .ev .ef-loop { display: flex; align-items: center; gap: 0.25em; }
+.reveal .ev .ef-lab { width: 3em; margin-right: 0.3em; font-family: ui-monospace, monospace; font-weight: 700; color: var(--blue); text-align: right; }
+.reveal .ev .ef-d, .reveal .ev .ef-a { padding: 0.05em 0.5em; border-radius: 8px; border: 2px solid var(--muted); background: var(--bg); }
+.reveal .ev .ef-a { border-color: var(--blue); background: var(--blue); color: var(--bg); font-weight: 700; }
+.reveal .ev .ef-k { width: 0.9em; height: 1.2em; border-radius: 4px; border: 2px solid var(--blue); background: var(--bg); }
+.reveal .ev-tag { padding: 0.05em 0.5em; border-radius: 8px; border: 2px solid var(--blue); background: color-mix(in srgb, var(--blue) 15%, var(--bg)); color: var(--blue); font-family: ui-monospace, monospace; font-weight: 700; }
+.reveal .ev-end { margin-left: 0.2em; font-family: ui-monospace, monospace; font-weight: 700; color: var(--blue); }
+/* …e sotto il cursore dell'effort di Claude Code (/effort): «Faster … Smarter», i livelli, il ▲ sul livello scelto, senza la riga dei tasti; testi della CLI in inglese, come sono */
+.reveal .ev-cli { flex: none; width: max-content; margin: 0; text-align: left; padding: 0.25em 1em 0.2em; border: 2px solid var(--muted); border-radius: 10px; background: var(--surface); font-family: ui-monospace, monospace; font-size: 0.46em; color: var(--text); }
+.reveal .ev-cp { margin-bottom: 0.1em; color: var(--muted); }
+.reveal .ev-cp b { color: var(--blue); }
+.reveal .ev-cg { display: grid; grid-template-columns: auto repeat(5, 5.5em) auto; align-items: center; justify-items: center; column-gap: 0; }
+.reveal .ev-ce { padding: 0 0.6em; font-weight: 700; }
+.reveal .ev-ct { width: 100%; height: 0.9em; background: linear-gradient(var(--muted), var(--muted)) center / 100% 2px no-repeat; position: relative; }
+.reveal .ev-ct::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.6em; height: 0.6em; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--muted); background: var(--surface); }
+.reveal .ev-ct.on::after { border-color: var(--blue); background: var(--blue); }
+.reveal .ev-cl { color: var(--muted); }
+.reveal .ev-cl.on { color: var(--blue); font-weight: 700; }
+.reveal .ev-bot { display: flex; align-items: center; justify-content: center; gap: 1.2em; max-width: 1180px; margin: 0.2em auto 0.3em; }
+.reveal .ev-bot .ef-ex code { color: var(--blue); }
+.reveal .ev-bot .ef-ex { margin: 0; max-width: 470px; line-height: 1.35; padding: 0.5em 0.9em; }
 .reveal .ef-ex { padding: 0.6em 1em; font-size: 0.64em; margin-bottom: 0.6em; }
 .reveal .ef-ex code { white-space: nowrap; }
 /* «Regole o esempi»: due riquadri più grandi, con «AI simbolica» e «Reti neurali» come intestazioni piene in alto; colori ben distinti: AI simbolica ambra, reti neurali ottanio, con fondi e bordi diversi */
@@ -1907,3 +1938,71 @@
 .reveal .ways.big .wy2.sym code { background: color-mix(in srgb, var(--meta) 14%, var(--bg)); color: var(--text); }
 .reveal .ways.big .wy2.con { border-color: var(--accent-2); background: var(--tint-mech); }
 .reveal .ways.big .wy2.con > .wy2-h { background: var(--accent-2); color: var(--bg); }
+/* «In che lingua sogna un LLM?» (Q&A dopo la risposta 4): la battuta dello psicanalista sotto l'immagine, come una didascalia di vignetta, senza fumetto (richiesta dell'autore); img/lettino.jpg a colori pieni, eccezione alla regola delle immagini come le giraffe */
+.reveal .qa-top { width: min-content; margin: 0 auto; }  /* larga quanto la battuta: l'immagine la riempie */
+.reveal .qa-top img { display: block; width: 100%; max-width: none; height: auto; margin: 0; }
+.reveal .qa-top p { margin: 0.2em 0 0; font-size: 0.85em; white-space: nowrap; text-align: center; }
+/* «Strawberry Jam» (Q&A dopo la risposta 5): come «In che lingua sogna un LLM?», ma sotto l'immagine un dialogo, una battuta per riga, allineate a sinistra, chi parla in grigio */
+.reveal .qa-top.dlg p { text-align: left; }
+.reveal .qa-top.dlg p + p { margin-top: 0; }
+.reveal .qa-top .qj-who { color: var(--muted); font-weight: 600; }
+/* «Strawberry Jam»: da ognuno dei due personaggi una linea magenta (il colore della fascia Q&A) arriva alla sua battuta: il robot a sinistra, fuori dal testo, fino alla seconda riga; il conduttore a destra fino alla prima; coordinate in percentuale del blocco immagine + dialogo, diverse in italiano e in inglese perché la frase più lunga cambia la larghezza */
+.reveal .qa-top { position: relative; }
+.reveal .qa-lines { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.reveal .qa-lines path { fill: none; stroke: var(--magenta); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+/* «Strawberry Jam»: linea e nome di chi parla nel colore del personaggio nell'immagine, viola il conduttore, ottanio il robot */
+.reveal .qa-lines path.hum { stroke: var(--accent); }
+.reveal .qa-lines path.bot { stroke: var(--accent-2); }
+.reveal .qa-top .qj-who.hum { color: var(--accent); }
+.reveal .qa-top .qj-who.bot { color: var(--accent-2); }
+/* «Più caldo, più disordine» (senza fascia, dopo «La temperatura»): a sinistra l'ampolla in SVG, vetro e treppiede ottanio, molecole viola (ordinate in basso, agitate in mezzo, in fuga dal collo), fiamma ambra; a destra l'entropia delle quattro temperature come barre, la più calda piena */
+.reveal .gs { display: grid; grid-template-columns: 360px 1fr; gap: 1.2em; align-items: center; max-width: 1100px; margin: 0.2em auto 0; }
+.reveal .gs-svg { width: 360px; height: auto; overflow: visible; }
+.reveal .gs-glass { fill: none; stroke: var(--accent-2); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.reveal .gs-stand { fill: none; stroke: var(--accent-2); stroke-width: 5; stroke-linecap: round; }
+.reveal .gs-flame { fill: var(--meta); }
+.reveal .gs-m { fill: var(--accent); }
+.reveal .gs-m.m { fill: color-mix(in srgb, var(--accent) 75%, var(--bg)); }
+.reveal .gs-m.g { fill: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
+.reveal .gs-col { text-align: left; }
+.reveal .gs-lab { font-size: 0.6em; font-weight: 700; color: var(--muted); margin-bottom: 0.3em; }
+.reveal .gs-row { display: grid; grid-template-columns: 4em 1fr 4.2em; align-items: center; gap: 0.5em; margin: 0.35em 0; font-size: 0.7em; }
+.reveal .gs-row .gs-t { font-weight: 700; color: var(--muted); }
+.reveal .gs-row b { text-align: right; font-weight: 600; color: var(--muted); }
+.reveal .gs-row i { grid-column: 2 / 4; font-style: normal; font-size: 0.75em; color: var(--muted); margin-top: -0.3em; }
+.reveal .gs-row .nw-bar { height: 0.8em; }
+.reveal .gs-row.hot .nw-bar { background: var(--accent-2); }
+.reveal .gs-row.hot .gs-t, .reveal .gs-row.hot b { color: var(--text); }
+.reveal .gs-foot { font-size: 0.6em; margin: 0.6em 0 0; }
+/* «AI simbolica» e «Reti neurali» (prima una pagina sola, «Regole o esempi»; divisa su richiesta dell'autore): la regola scritta a mano in un riquadro ambra; la rete con gli esempi etichettati, come in «Deep learning» */
+.reveal .cols.ways.big.sy1 { max-width: 760px; }
+.reveal .ways.big.sy1 .wy2 { padding-top: 0.9em; font-size: 1.05em; }
+.reveal svg.nn-svg.dl.nr { width: 1000px; }
+.reveal .nn-svg .nr-ex { fill: var(--accent-2-soft); stroke: var(--accent-2); stroke-width: 2; }
+.reveal .sy-row { display: flex; align-items: center; justify-content: center; gap: 1.2em; max-width: 1180px; margin: 0.3em auto 0.4em; }
+.reveal .sy-row .sy-img { flex: none; width: 340px; height: auto; margin: 0; }
+.reveal .sy-row .cols.ways.big.sy1 { flex: 1; max-width: 640px; margin: 0; }
+/* «AI simbolica»: riquadro bianco con il solo bordo ambra, la regola su fondo neutro (richiesta dell'autore: ambra su ambra non si leggeva) */
+.reveal .ways.big.sy1 .wy2.sym { background: var(--bg); }
+.reveal .ways.big.sy1 .wy2.sym code { background: var(--surface); border: 2px solid var(--muted); color: var(--text); }
+/* «Hinton: empirismo»: un colore per passo, per staccarla da «Reti neurali» in ottanio (richiesta dell'autore): i vettori (embedding) in ottanio tenue, le interazioni (l'attenzione) in ambra tenue, il significato in blu pieno */
+.reveal .hv .pipe-step.h1 { border-color: var(--accent-2); background: var(--accent-2-soft); }
+.reveal .hv .pipe-step.h2 { border-color: var(--meta); background: color-mix(in srgb, var(--meta) 15%, var(--bg)); }
+.reveal .hv .pipe-step.h3 { border-color: var(--blue); background: var(--blue); color: var(--bg); }
+.reveal .hv .pipe-step.h3 .key { color: var(--bg); }
+/* …in verticale, come «Cosa cambia con l'effort»: i tre passi uno sotto l'altro, accanto a ciascuno un piccolo esempio (richiesta dell'autore: lavorare in altezza) */
+.reveal .hv { display: grid; grid-template-columns: 400px 520px; column-gap: 1.6em; row-gap: 0; justify-content: center; align-items: center; margin: 0.4em auto 0.5em; }
+.reveal .hv .pipe-step { font-size: 0.72em; padding: 0.45em 0.9em; text-align: center; }
+.reveal .hv-vis { display: flex; align-items: center; gap: 0.35em; font-size: 0.62em; }
+.reveal .hv-w { padding: 0.05em 0.5em; border-radius: 8px; border: 2px solid var(--muted); background: var(--bg); }
+.reveal .hv-ar { color: var(--muted); font-weight: 700; }
+.reveal .hv-v { font-family: ui-monospace, monospace; padding: 0.05em 0.5em; border-radius: 8px; border: 2px solid var(--accent-2); background: var(--accent-2-soft); color: var(--text); }
+.reveal .hv-l { margin-left: 0.4em; color: var(--meta); font-weight: 700; font-size: 0.9em; }
+.reveal .hv-m { padding: 0.1em 0.6em; border-radius: 8px; background: var(--blue); color: var(--bg); font-weight: 700; }
+/* «Chomsky: platonismo»: le due lingue in colori diversi e riquadri più alti (richiesta dell'autore): lingua umana in verde (possibile), lingua impossibile in rosso tratteggiato */
+.reveal .imp .im { padding: 1.1em 1.2em 1.3em; gap: 0.7em; font-size: 0.72em; }
+.reveal .imp .im.ok { border-color: var(--ok); background: var(--ok-soft); }
+.reveal .imp .im.ok .im-h, .reveal .imp .im.ok .im-s b { color: var(--ok); }
+.reveal .imp .im.no { border-color: var(--mark); background: color-mix(in srgb, var(--mark) 8%, var(--bg)); }
+.reveal .imp .im.no .im-h { color: var(--mark); }
+.reveal .imp .im-s { padding: 0.45em 0.6em; }

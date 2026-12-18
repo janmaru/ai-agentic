@@ -3,8 +3,10 @@
    data-think="0">Nome</span> (il primo è quello predefinito; data-think="0" spegne il ragionamento dei modelli
    che lo hanno) nelle slide diventa un riquadro con un menu dei modelli in alto, prompt modificabile e due
    pulsanti: «Scarica modello» e, quando il modello è pronto, «Rispondi». Un piccolo LLM gira nel browser
-   (Transformers.js, WASM), la risposta compare un token alla volta e un clic su un token mostra i cinque
-   candidati più probabili a quel passo.
+   (Transformers.js, WASM), la risposta compare un token alla volta, sia come frase in chiaro
+   (div.gen-text) sia come chip con l'id (div.gen-out, sotto), e un clic su un token (nella frase o nei chip)
+   mostra i cinque candidati più probabili a quel passo. Frase e chip hanno un'altezza massima e una barra per
+   scorrere; durante la generazione restano sull'ultimo token.
    Con data-temp="0.7" sul div compare anche la manopola della temperatura (da 0 a 1,5): a 0 sceglie sempre il
    token più probabile (stessa risposta a ogni prova), sopra 0 estrae ogni token a sorte, pesato sulle
    probabilità ricalcolate con quella temperatura; i candidati mostrano le probabilità tra cui si estrae e il
@@ -148,10 +150,13 @@ window.LocalGen = {
         budget = () => cur;
       }
       actions.append(status);
+      const said = el('div', 'gen-text');  // la risposta in chiaro, da leggere come frase
       const answer = el('div', 'tok-chips tok-ids gen-out');
+      const left = el('div', 'gen-left');
+      left.append(said, answer);
       const cands = el('div', 'gen-cands');
       const out = el('div', 'gen-body');
-      out.append(answer, cands);
+      out.append(left, cands);
       box.append(head, input, actions, out);
 
       let hi = 0;  // riga evidenziata nel menu
@@ -195,7 +200,7 @@ window.LocalGen = {
         cur = models[k];
         trigger.replaceChildren(el('span', 'gen-tname', cur.name), el('span', 'gen-caret', '▾'));
         close();
-        if (changed) { answer.textContent = ''; cands.textContent = ''; steps = []; status.textContent = ''; }
+        if (changed) { said.textContent = ''; answer.textContent = ''; cands.textContent = ''; steps = []; status.textContent = ''; }
         setReady(false);
         setReady(await cached(cur));
       };
@@ -240,6 +245,7 @@ window.LocalGen = {
       let steps = [];  // per ogni token generato: i candidati [testo, probabilità, id], il token scelto, la temperatura
       const select = (k) => {
         answer.querySelectorAll('span').forEach((c, j) => c.classList.toggle('on', j === k));
+        said.querySelectorAll('span').forEach((c, j) => c.classList.toggle('on', j === k));
         const { cands: rowsK, chosen, t } = steps[k];
         const lines = rowsK.map(([text, p, id]) => {
           const row = el('div', id === chosen ? 'gen-c top' : 'gen-c');
@@ -259,6 +265,7 @@ window.LocalGen = {
         busy = true;
         run.disabled = true;
         trigger.disabled = true;
+        said.textContent = '';
         answer.textContent = '';
         cands.textContent = '';
         steps = [];
@@ -295,6 +302,14 @@ window.LocalGen = {
               chip.append(el('b', '', show(tokenizer.decode([s.chosen]))), el('i', '', String(s.chosen)));
               chip.addEventListener('click', () => select(k));
               answer.append(chip);
+              // Nella frase in chiaro lo stesso token col testo vero (spazi e a capo, quelli doppi ridotti a uno), vuoto per il token di fine
+              let piece = cls.includes('end') ? '' : tokenizer.decode([s.chosen]).replace(/\n{2,}/g, '\n');
+              if (!said.textContent || said.textContent.endsWith('\n')) piece = piece.replace(/^\n+/, '');  // niente righe vuote, nemmeno fra due token
+              const word = el('span', cls, piece);
+              word.addEventListener('click', () => select(k));
+              said.append(word);
+              answer.scrollTop = answer.scrollHeight;  // con risposte lunghe si resta sull'ultimo token
+              said.scrollTop = said.scrollHeight;
               select(k);
               status.textContent = `${tr('token', 'token')} ${steps.length} · ${Math.round((Date.now() - started) / 1000)}s`;
               return logits;

@@ -2157,14 +2157,19 @@ Note: La risposta da portare a casa: il modello non riceve una domanda, riceve u
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Pensieri dal divano
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="qa-joke divano">
+<img src="img/divano.jpg" alt="Un uomo calvo siede sprofondato su un divano, le mani sulle ginocchia, e guarda davanti a sé assorto">
+<svg class="qj-tail" viewBox="0 0 425 80" aria-hidden="true"><path d="M425 18 L4 24 L425 58"/></svg><div class="qj-said"><p>Mi vengono in mente <b>opinioni</b><br>che non condivido.*</p><p class="fn">* Altan.</p></div>
+</div>
+
+Note: Pagina «Q&A» dopo la risposta 2: domande del pubblico. La battuta è di Altan: anche a noi vengono in mente cose che non condividiamo, e non per questo le diciamo; prima di rispondere si pensa.
 
 <!-- tags: all -->
-
 
 ---
 
@@ -2209,7 +2214,7 @@ Note: Due risposte che si sentono spesso: un LLM gira su un computer, quindi sa 
 <text x="835" y="234" class="ma-v ko">✗ sbagliato</text><text x="835" y="262" class="ma-n">mai visto: inizio e fine giusti,</text><text x="835" y="284" class="ma-n">il mezzo inventato</text>
 </svg>
 
-<p class="fn">* Risposta sbagliata di esempio. Quella giusta è 451.590.177. Con il ragionamento acceso spesso ci arriva, scrivendo i passaggi.</p>
+<p class="fn">* Risposta sbagliata di esempio. Quella giusta è <b>451.590.177</b>. Con il <b>ragionamento</b> acceso spesso ci arriva, scrivendo i passaggi. Inizio e fine giusti <b>non è una regola</b>: <b>Anthropic (2025)</b> ha visto in Claude 3.5 Haiku, <b>su un'addizione</b>, una strada che stima l'<b>ordine di grandezza</b> e una che calcola l'<b>ultima cifra</b>; <b>dipende da come il modello è stato addestrato</b>.</p>
 
 <!-- tags: all -->
 
@@ -2315,14 +2320,21 @@ Note: La risposta da portare a casa: da solo un LLM non calcola, genera il numer
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Facciamo due conti?
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="qa-joke lavagna">
+<img src="img/robot-lavagna.jpg" alt="Un robot davanti a una lavagna vuota, con il gessetto in mano, si gratta la testa; accanto una maestra con le braccia conserte lo guarda in attesa">
+<div class="qj-said"><p><span class="qj-who">Maestra:</span> Quanto fa 347 × 829?</p><p><span class="qj-who">Robot:</span> Posso usare la calcolatrice?</p><p><span class="qj-who">Maestra:</span> No.</p><p><span class="qj-who">Robot:</span> Allora è <b>42</b>.*</p></div>
+</div>
+
+<p class="fn">* Douglas Adams, «Guida galattica per gli autostoppisti» (1979).</p>
+
+Note: Pagina «Q&A» dopo la risposta 3: domande del pubblico. Il modello genera il token successivo: senza uno strumento dà la risposta che gli sembra più plausibile, e può sbagliare; per un risultato esatto serve uno strumento deterministico, come la calcolatrice. 42 è la risposta alla «domanda fondamentale sulla vita, l'universo e tutto quanto» di Douglas Adams. Il conto vero: 347 × 829 = 287.663.
 
 <!-- tags: all -->
-
 
 ---
 
@@ -2831,14 +2843,16 @@ Note: La risposta da portare a casa, anche per un cliente: il modello non traduc
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## In che lingua sogna un LLM?
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="qa-top"><img src="img/lettino.jpg" alt="In uno studio di psicanalisi d'altri tempi un robot è sdraiato sul lettino; accanto, sulla poltrona, uno psicanalista anziano con il taccuino lo guarda; sulla parete un attestato «Certificate of Advanced AI Therapy»"><p>Da quando ti sei accorto di amare qualcuno?</p></div>
+
+Note: Pagina «Q&A» dopo la risposta 4: domande del pubblico. Lo psicanalista fa al robot una domanda che non ha a che fare con la lingua: come per ogni concetto, il modello ne sa parlare in tutte le lingue, ma non l'ha vissuto.
 
 <!-- tags: all -->
-
 
 ---
 
@@ -3006,14 +3020,16 @@ Note: La risposta da portare a casa: non è un difetto di conteggio, è il modo 
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Strawberry Jam
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="qa-top dlg"><svg class="qa-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="bot" d="M5.2 81.7 L-3 81.7 L-3 96.3 L-1.1 96.3"/><path class="hum" d="M69.7 80.9 L101.9 80.9 L101.9 88.6 L100.7 88.6"/></svg><img src="img/quiz-vocale.jpg" alt="In uno studio televisivo un robot dietro il leggio da concorrente rifiuta con la mano la proposta del conduttore; sul tabellone si legge FR_SH STR_WB_RR J_M, con le vocali coperte"><p><span class="qj-who hum">Conduttore:</span> Vuole comprare una vocale?</p><p><span class="qj-who bot">Robot:</span> No, grazie. Ho l'abbonamento.</p></div>
+
+Note: Pagina «Q&A» dopo la risposta 5: domande del pubblico. Sul tabellone c'è la parola della domanda, STRAWBERRY, con le vocali coperte. Il robot non compra le lettere una alla volta: lavora a token, pezzi interi, e i token li paga già con l'abbonamento.
 
 <!-- tags: all -->
-
 
 ---
 
@@ -3148,9 +3164,34 @@ Note: Il modello, con i suoi embedding e l'attenzione, è sempre lo stesso: dato
 
 <p class="var-foot">Bassa: quasi sempre il primo. Alta: più varietà, e più errori. A 0: sempre il primo.</p>
 
-<p class="fn">* Le percentuali dell'esempio, ricalcolate con le tre temperature sui quattro candidati.</p>
+<p class="fn">* Le percentuali dell'esempio, ricalcolate con le tre temperature sui quattro candidati. La temperatura divide <b>tutti i punteggi per lo stesso numero</b>: <b>cambiano le percentuali</b>, <b>non l'ordine</b>; sotto 1 il primo si stacca, sopra 1 i candidati si avvicinano.</p>
 
 Note: La temperatura divide i punteggi prima di trasformarli in probabilità. Sotto 1 il primo candidato prende ancora di più (a 0,5 «stanco» passa al 73%); sopra 1 le probabilità si avvicinano (a 1,5 «stanco» scende al 42%). A 0 non si estrae più: esce sempre il primo, ed è quello che faceva la demo della domanda 5. Le app di chat usano di solito una temperatura intorno a 1, per questo ogni risposta è diversa.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## Più caldo, più disordine
+
+<p class="rm-q">La temperatura viene dalla fisica dei gas: la formula è la stessa.*</p>
+
+<div class="gs">
+<svg class="gs-svg" viewBox="0 0 440 480" role="img" aria-label="Un'ampolla scaldata da una fiamma: sul fondo le molecole sono ordinate in file, come un cristallo; più in alto si agitano; dal collo escono e si disperdono in disordine"><path d="M182 64 V196 A112 112 0 1 0 238 196 V64" class="gs-glass"/><circle cx="170" cy="398" r="8" class="gs-m o"/><circle cx="190" cy="398" r="8" class="gs-m o"/><circle cx="210" cy="398" r="8" class="gs-m o"/><circle cx="230" cy="398" r="8" class="gs-m o"/><circle cx="250" cy="398" r="8" class="gs-m o"/><circle cx="150" cy="380" r="8" class="gs-m o"/><circle cx="170" cy="380" r="8" class="gs-m o"/><circle cx="190" cy="380" r="8" class="gs-m o"/><circle cx="210" cy="380" r="8" class="gs-m o"/><circle cx="230" cy="380" r="8" class="gs-m o"/><circle cx="250" cy="380" r="8" class="gs-m o"/><circle cx="270" cy="380" r="8" class="gs-m o"/><circle cx="140" cy="336" r="7" class="gs-m m"/><circle cx="182" cy="322" r="7" class="gs-m m"/><circle cx="236" cy="330" r="7" class="gs-m m"/><circle cx="278" cy="318" r="7" class="gs-m m"/><circle cx="164" cy="290" r="7" class="gs-m m"/><circle cx="214" cy="280" r="7" class="gs-m m"/><circle cx="256" cy="268" r="7" class="gs-m m"/><circle cx="196" cy="246" r="7" class="gs-m m"/><circle cx="226" cy="222" r="7" class="gs-m m"/><circle cx="202" cy="180" r="7" class="gs-m g"/><circle cx="218" cy="144" r="7" class="gs-m g"/><circle cx="198" cy="108" r="7" class="gs-m g"/><circle cx="222" cy="80" r="7" class="gs-m g"/><circle cx="188" cy="50" r="7" class="gs-m g"/><circle cx="244" cy="42" r="7" class="gs-m g"/><circle cx="164" cy="26" r="7" class="gs-m g"/><circle cx="268" cy="18" r="7" class="gs-m g"/><circle cx="136" cy="40" r="7" class="gs-m g"/><circle cx="300" cy="36" r="7" class="gs-m g"/><circle cx="112" cy="14" r="7" class="gs-m g"/><circle cx="326" cy="10" r="7" class="gs-m g"/><circle cx="90" cy="44" r="7" class="gs-m g"/><circle cx="348" cy="40" r="7" class="gs-m g"/><path d="M104 428 H316 M118 428 L100 474 M302 428 L320 474" class="gs-stand"/><path d="M210 470 C184 456 190 440 200 430 C203 442 210 444 209 424 C228 438 238 456 210 470 Z" class="gs-flame"/></svg>
+<div class="gs-col">
+  <div class="gs-lab">Entropia: quanto è incerta la scelta</div>
+  <div class="gs-row cold"><span class="gs-t">T 0</span><span class="nw-bar" style="--p:0"></span><b>0 bit</b><i>sempre il primo</i></div>
+  <div class="gs-row"><span class="gs-t">T 0,5</span><span class="nw-bar" style="--p:58.5"></span><b>1,17 bit</b></div>
+  <div class="gs-row"><span class="gs-t">T 1</span><span class="nw-bar" style="--p:86"></span><b>1,72 bit</b></div>
+  <div class="gs-row hot"><span class="gs-t">T 1,5</span><span class="nw-bar" style="--p:93.5"></span><b>1,87 bit</b><i>quasi alla pari</i></div>
+  <p class="gs-foot"><b>Freddo</b>: ordine, esce sempre il primo.<br><b>Caldo</b>: disordine, escono anche i token rari.</p>
+</div>
+</div>
+
+<p class="fn">* Le probabilità (softmax) seguono la distribuzione di Boltzmann (1868), quella dei gas; l'entropia è quella di Shannon, sui quattro candidati della pagina prima (massimo 2 bit).</p>
+
+Note: La temperatura non è un nome scelto a caso: la formula che trasforma i punteggi in probabilità è la stessa che Boltzmann ricavò nel 1868 per le molecole di un gas, e la temperatura ha lo stesso ruolo. Freddo: le molecole stanno ferme e ordinate, come in un cristallo; a temperatura 0 esce sempre il primo token, entropia zero. Scaldando, le molecole si agitano e qualcuna esce dall'ampolla: la distribuzione si appiattisce, l'entropia sale (1,17 bit a 0,5, 1,72 a 1, 1,87 a 1,5, su un massimo di 2 con quattro candidati) e cominciano a uscire i token rari della coda, come nella demo con SmolLM2 a 1,5. Due precisazioni. Scaldare non cambia la classifica: il più probabile resta il più probabile, e il modello non sa niente di diverso; cambia solo quanto spesso escono gli altri. E il cambio di stato si vede nel testo, non nel singolo passo: a ogni token le probabilità cambiano in modo graduale, ma Nakaishi, Nishikawa e Hukushima (2024) hanno mostrato che il testo di GPT-2 ha una vera transizione di fase a una temperatura critica: sotto è ripetitivo, sopra incoerente, e proprio lì ha le statistiche della lingua naturale.
 
 <!-- tags: all -->
 
@@ -3240,14 +3281,18 @@ Note: Temperatura 0 dovrebbe dire sempre la stessa risposta. Thinking Machines h
 
 <div class="takeaways">
   <div class="tk"><b>1</b><span>A ogni token estrae a sorte, pesando le probabilità.</span></div>
-  <div class="tk"><b>2</b><span>La temperatura decide quanto: bassa, quasi sempre il primo; alta, più varietà.</span></div>
-  <div class="tk"><b>3</b><span>Anche a temperatura 0 un servizio online può variare: i calcoli dipendono dagli altri.</span></div>
+  <div class="tk"><b>2</b><span>La temperatura decide quanto, come nei gas: bassa, ordine; alta, disordine.</span></div>
+  <div class="tk"><b>3</b><span>Nei Claude recenti la temperatura non si regola più: si regola quanto ragiona.</span></div>
+  <div class="tk"><b>4</b><span>Anche a temperatura 0 un servizio online può variare: i calcoli dipendono dagli altri.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Approfondisci</span>
   <ul>
     <li><a href="https://arxiv.org/abs/1904.09751" target="_blank">Holtzman et al. · «The Curious Case of Neural Text Degeneration» (ICLR 2020)</a></li>
+    <li><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x" target="_blank">Shannon · «A Mathematical Theory of Communication» (1948): l'entropia</a></li>
+    <li><a href="https://arxiv.org/abs/2406.05335" target="_blank">Nakaishi, Nishikawa, Hukushima · la transizione di fase del testo di GPT-2 (2024)</a></li>
+    <li><a href="https://platform.claude.com/docs/en/about-claude/models/whats-new-claude-4-7" target="_blank">Anthropic · «What's new in Claude Opus 4.7»: niente più temperatura</a></li>
     <li><a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/" target="_blank">Thinking Machines · «Defeating Nondeterminism in LLM Inference» (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2408.04667" target="_blank">Atil et al. · «Non-Determinism of “Deterministic” LLM Settings» (2024)</a></li>
   </ul>
@@ -3259,11 +3304,14 @@ Note: La risposta da portare a casa: il modello non ricorda e non decide, estrae
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Che tempo fa?
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: Pagina «Q&A» dopo la risposta: domande del pubblico. Titolo e immagine da completare.
+<div class="qa-top"><img src="img/meteo.jpg" alt="Un robot presentatore delle previsioni del tempo indica con la bacchetta una grande cartina dell'Italia; al posto di nuvole e sole ci sono fumetti di chat con pioggia, fulmini e punti interrogativi, e a lato un termometro molto alto"><p>Domani temperatura 1,5:<br>risposte variabili, allucinazioni sparse.</p></div>
+
+Note: Pagina «Q&A» dopo la risposta 6: domande del pubblico. Il robot dà le previsioni del tempo con la temperatura del modello: a 1,5 le risposte cambiano a ogni prova e qualcuna va fuori strada.
 
 <!-- tags: all -->
 
@@ -3294,14 +3342,14 @@ Note: Tre reazioni che negano che ci sia comprensione. «È un pappagallo stocas
 ## Il pappagallo stocastico
 
 <div class="parrot-row">
-<img class="parrot-img" src="img/pappagallo.jpg" alt="Un pappagallo viola appollaiato su una grande pila di libri aperti, chino a leggere le pagine">
+<img class="parrot-img" src="img/pappagallo.jpg" alt="Un pappagallo dai colori fluorescenti appollaiato su una grande pila di libri aperti, chino a leggere le pagine, su uno sfondo psichedelico a onde di colore">
 <div class="parrot">
-  <div class="pr-q">«Un sistema che mette insieme a caso sequenze di forme linguistiche osservate nei suoi enormi dati di addestramento […] senza alcun riferimento al significato.»</div>
+  <div class="pr-q">«Un sistema che mette insieme a caso sequenze di forme linguistiche osservate nei suoi enormi dati di addestramento, secondo le <b>probabilità</b> con cui si combinano, ma senza alcun riferimento al significato.»</div>
   <div class="pr-w">Bender, Gebru, McMillan-Major, Shmitchell · 2021*</div>
 </div>
 </div>
 
-<p class="fn">* Bender et al. (2021).</p>
+<p class="fn">* «On the Dangers of Stochastic Parrots» (FAccT 2021); traduzione nostra.</p>
 
 Note: L'espressione «pappagallo stocastico» viene da Bender, Gebru, McMillan-Major e Shmitchell (2021), un articolo sui rischi dei modelli linguistici sempre più grandi: costi ambientali, dati pieni di pregiudizi, testo che sembra coerente ma non ha intenzione comunicativa. «Stocastico» vuol dire proprio quello della domanda 6: le parole escono per estrazione. Viene spesso attribuita a Chomsky, ma è di Bender e colleghe; l'idea è vicina: forma senza significato.
 
@@ -3364,15 +3412,31 @@ Note: L'effort regola quanto il modello ragiona: secondo la documentazione di An
 
 <p class="rm-q">Il modello è statico: cambia il testo scritto prima della risposta.*</p>
 
-<div class="pipe wide eff-pipe">
+<div class="ev">
   <div class="pipe-step">Il livello di effort<br><span class="key">si aggiunge alla domanda</span></div>
-  <div class="pipe-arrow">→</div>
+  <div class="ev-vis"><div class="ef-loop"><span class="ef-lab"></span><span class="ef-d">domanda</span><span class="ev-tag">effort: high</span></div></div>
+  <div class="ev-arr">↓</div><div></div>
   <div class="pipe-step mech">Con il fine tuning ha imparato<br><span class="key">quando chiudere il ragionamento</span></div>
-  <div class="pipe-arrow">→</div>
+  <div class="ev-vis">
+    <div class="ef-loop"><span class="ef-lab">low</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ev-end">&amp;lt;/think&amp;gt;</span></div>
+    <div class="ef-loop"><span class="ef-lab">high</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ev-end">&amp;lt;/think&amp;gt;</span></div>
+  </div>
+  <div class="ev-arr">↓</div><div></div>
   <div class="pipe-step">Il meccanismo dell'attenzione<br><span class="key">rilegge la risposta</span></div>
+  <div class="ev-vis"><div class="ef-loop"><span class="ef-lab"></span><span class="ef-d">domanda</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">risposta</span></div></div>
 </div>
 
+<div class="ev-bot">
+<div class="ev-cli">
+  <div class="ev-cp"><b>&gt;</b> /effort</div>
+  <div class="ev-cg">
+    <span class="ev-ce">Faster</span><span class="ev-ct"></span><span class="ev-ct"></span><span class="ev-ct on"></span><span class="ev-ct"></span><span class="ev-ct"></span><span class="ev-ce">Smarter</span>
+    <span></span><span class="ev-cl">low</span><span class="ev-cl">medium</span><span class="ev-cl on">high</span><span class="ev-cl">xhigh</span><span class="ev-cl">max</span><span></span>
+    <span></span><span></span><span></span><span class="ev-cl on">▲</span><span></span><span></span><span></span>
+  </div>
+</div>
 <div class="ef-ex"><b>Esempio con Qwen3:</b> per spegnere il ragionamento si aggiunge un <code>&amp;lt;think&amp;gt;&amp;lt;/think&amp;gt;</code> vuoto.</div>
+</div>
 
 <p class="fn">* Pesi, embedding e matrici dell'attenzione restano gli stessi. Anthropic non ha reso pubblico come funziona l'effort: questo è il meccanismo dei modelli aperti (Qwen3 ha solo acceso e spento).</p>
 
@@ -3402,26 +3466,127 @@ Note: Qwen3-0.6B, uno dei modelli della domanda 5, è l'unico dei nostri addestr
 
 
 <!-- .slide: class="real" -->
-## Regole o esempi
+## AI simbolica
 
-<div class="cols ways big">
+<p class="rm-q">Le regole sono scritte a priori.*</p>
+
+<div class="sy-row">
+<img class="sy-img" src="img/simboli.jpg" alt="Una persona seduta a un tavolino, il mento sulla mano, pensa a occhi chiusi; sopra la testa triangoli, quadrati, cerchi e rombi collegati da frecce, come le caselle di un diagramma di flusso">
+<div class="cols ways big sy1">
   <div class="wy2 sym">
-    <div class="wy2-h">AI simbolica</div>
-    <div class="wy2-s">Le regole le scrive una persona</div>
     <code>se ha i baffi e le orecchie a punta e miagola → gatto</code>
     <div class="wy2-t">Ogni eccezione chiede una regola nuova: un gatto senza coda, una foto al buio, una parola con due sensi.</div>
   </div>
-  <div class="wy2 con">
-    <div class="wy2-h">Reti neurali</div>
-    <div class="wy2-s">Le regole le ricava dagli esempi</div>
-    <div class="wy2-ex"><span>gatto</span><span>gatto</span><span>cane</span><span>gatto</span><span>…</span><b>milioni di esempi → pesi</b></div>
-    <div class="wy2-t">Nessuno scrive le regole: la rete costruisce da sola le sue rappresentazioni.</div>
-  </div>
+</div>
 </div>
 
-<p class="var-foot">Un LLM è la seconda strada: ha imparato il linguaggio dagli esempi.</p>
+<p class="fn">* Per esempio i sistemi esperti: MYCIN (Stanford, dal 1972) consigliava gli antibiotici per le infezioni del sangue con circa 600 regole scritte a mano.</p>
 
-Note: La domanda «pensa davvero?» porta a un'altra: pensare vuol dire costruirsi delle strutture mentali, e questo ha a che fare con l'intelligenza. Per decenni l'AI ha seguito due strade. L'AI simbolica scrive le regole a mano: funziona dove le regole sono poche e chiare, ma il mondo e il linguaggio sono pieni di eccezioni, e ognuna chiede una regola nuova. Le reti neurali non ricevono regole: le ricavano dagli esempi, costruendo da sole le loro rappresentazioni interne. È la strada che ha vinto ed è quella degli LLM, come abbiamo visto nella domanda 1 con il machine learning.
+Note: La domanda «pensa davvero?» porta a un'altra: pensare vuol dire costruirsi delle strutture mentali, e questo ha a che fare con l'intelligenza. Per decenni l'AI ha seguito due strade. La prima è l'AI simbolica: una persona scrive le regole a mano, con simboli e condizioni. Funziona dove le regole sono poche e chiare, come nei sistemi esperti degli anni '70 e '80 (MYCIN aveva circa 600 regole), ma il mondo e il linguaggio sono pieni di eccezioni, e ognuna chiede una regola nuova.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Reti neurali
+
+<p class="rm-q">Le regole le ricava dagli esempi.</p>
+
+<svg class="nn-svg dl nr" viewBox="0 0 1180 390" role="img" aria-label="Esempi etichettati, gatto, gatto, cane, gatto, entrano in una rete neurale: ingresso, due layer di pesi, uscita gatto 0,94 e cane 0,05; alcuni collegamenti mostrano il loro peso">
+<defs><marker id="nr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dl-ah"/></marker></defs>
+<text x="110" y="30" class="nn-h" text-anchor="middle">esempi</text><text x="110" y="58" class="nn-hs" text-anchor="middle">milioni</text>
+<rect x="40" y="83" width="140" height="44" rx="8" class="nr-ex"/><text x="110" y="113" class="nn-tok" text-anchor="middle">gatto</text>
+<rect x="40" y="143" width="140" height="44" rx="8" class="nr-ex"/><text x="110" y="173" class="nn-tok" text-anchor="middle">gatto</text>
+<rect x="40" y="203" width="140" height="44" rx="8" class="nr-ex"/><text x="110" y="233" class="nn-tok" text-anchor="middle">cane</text>
+<rect x="40" y="263" width="140" height="44" rx="8" class="nr-ex"/><text x="110" y="293" class="nn-tok" text-anchor="middle">gatto</text>
+<text x="110" y="345" class="nn-more">…</text>
+<line x1="200" y1="195" x2="290" y2="195" class="dl-in" marker-end="url(#nr-a)"/>
+<line x1="340" y1="100" x2="560" y2="70" class="nn-edge"/>
+<line x1="340" y1="100" x2="560" y2="132" class="nn-edge hot"/>
+<line x1="340" y1="100" x2="560" y2="195" class="nn-edge"/>
+<line x1="340" y1="100" x2="560" y2="258" class="nn-edge"/>
+<line x1="340" y1="100" x2="560" y2="320" class="nn-edge"/>
+<line x1="340" y1="165" x2="560" y2="70" class="nn-edge"/>
+<line x1="340" y1="165" x2="560" y2="132" class="nn-edge"/>
+<line x1="340" y1="165" x2="560" y2="195" class="nn-edge"/>
+<line x1="340" y1="165" x2="560" y2="258" class="nn-edge"/>
+<line x1="340" y1="165" x2="560" y2="320" class="nn-edge"/>
+<line x1="340" y1="230" x2="560" y2="70" class="nn-edge"/>
+<line x1="340" y1="230" x2="560" y2="132" class="nn-edge"/>
+<line x1="340" y1="230" x2="560" y2="195" class="nn-edge"/>
+<line x1="340" y1="230" x2="560" y2="258" class="nn-edge"/>
+<line x1="340" y1="230" x2="560" y2="320" class="nn-edge"/>
+<line x1="340" y1="295" x2="560" y2="70" class="nn-edge"/>
+<line x1="340" y1="295" x2="560" y2="132" class="nn-edge"/>
+<line x1="340" y1="295" x2="560" y2="195" class="nn-edge"/>
+<line x1="340" y1="295" x2="560" y2="258" class="nn-edge"/>
+<line x1="340" y1="295" x2="560" y2="320" class="nn-edge"/>
+<line x1="560" y1="70" x2="780" y2="70" class="nn-edge"/>
+<line x1="560" y1="70" x2="780" y2="132" class="nn-edge"/>
+<line x1="560" y1="70" x2="780" y2="195" class="nn-edge"/>
+<line x1="560" y1="70" x2="780" y2="258" class="nn-edge"/>
+<line x1="560" y1="70" x2="780" y2="320" class="nn-edge"/>
+<line x1="560" y1="132" x2="780" y2="70" class="nn-edge"/>
+<line x1="560" y1="132" x2="780" y2="132" class="nn-edge"/>
+<line x1="560" y1="132" x2="780" y2="195" class="nn-edge"/>
+<line x1="560" y1="132" x2="780" y2="258" class="nn-edge"/>
+<line x1="560" y1="132" x2="780" y2="320" class="nn-edge"/>
+<line x1="560" y1="195" x2="780" y2="70" class="nn-edge"/>
+<line x1="560" y1="195" x2="780" y2="132" class="nn-edge"/>
+<line x1="560" y1="195" x2="780" y2="195" class="nn-edge hot"/>
+<line x1="560" y1="195" x2="780" y2="258" class="nn-edge"/>
+<line x1="560" y1="195" x2="780" y2="320" class="nn-edge"/>
+<line x1="560" y1="258" x2="780" y2="70" class="nn-edge"/>
+<line x1="560" y1="258" x2="780" y2="132" class="nn-edge"/>
+<line x1="560" y1="258" x2="780" y2="195" class="nn-edge"/>
+<line x1="560" y1="258" x2="780" y2="258" class="nn-edge"/>
+<line x1="560" y1="258" x2="780" y2="320" class="nn-edge"/>
+<line x1="560" y1="320" x2="780" y2="70" class="nn-edge"/>
+<line x1="560" y1="320" x2="780" y2="132" class="nn-edge"/>
+<line x1="560" y1="320" x2="780" y2="195" class="nn-edge"/>
+<line x1="560" y1="320" x2="780" y2="258" class="nn-edge"/>
+<line x1="560" y1="320" x2="780" y2="320" class="nn-edge"/>
+<line x1="780" y1="70" x2="1000" y2="140" class="nn-edge"/>
+<line x1="780" y1="70" x2="1000" y2="250" class="nn-edge"/>
+<line x1="780" y1="132" x2="1000" y2="140" class="nn-edge"/>
+<line x1="780" y1="132" x2="1000" y2="250" class="nn-edge"/>
+<line x1="780" y1="195" x2="1000" y2="140" class="nn-edge"/>
+<line x1="780" y1="195" x2="1000" y2="250" class="nn-edge"/>
+<line x1="780" y1="258" x2="1000" y2="140" class="nn-edge hot"/>
+<line x1="780" y1="258" x2="1000" y2="250" class="nn-edge"/>
+<line x1="780" y1="320" x2="1000" y2="140" class="nn-edge"/>
+<line x1="780" y1="320" x2="1000" y2="250" class="nn-edge"/>
+<text x="450" y="106" class="nn-w">0,8</text>
+<text x="670" y="185" class="nn-w">−0,3</text>
+<text x="890" y="189" class="nn-w">1,2</text>
+<text x="340" y="30" class="nn-h" text-anchor="middle">ingresso</text>
+<text x="670" y="30" class="nn-h" text-anchor="middle">layer nascosti</text>
+<text x="1000" y="30" class="nn-h" text-anchor="middle">uscita</text>
+<circle cx="340" cy="100" r="18" class="nn-bg"/><circle cx="340" cy="100" r="18" class="nn-node edge"/>
+<circle cx="340" cy="165" r="18" class="nn-bg"/><circle cx="340" cy="165" r="18" class="nn-node edge"/>
+<circle cx="340" cy="230" r="18" class="nn-bg"/><circle cx="340" cy="230" r="18" class="nn-node edge"/>
+<circle cx="340" cy="295" r="18" class="nn-bg"/><circle cx="340" cy="295" r="18" class="nn-node edge"/>
+<circle cx="560" cy="70" r="18" class="nn-bg"/><circle cx="560" cy="70" r="18" class="nn-node"/>
+<circle cx="560" cy="132" r="18" class="nn-bg"/><circle cx="560" cy="132" r="18" class="nn-node"/>
+<circle cx="560" cy="195" r="18" class="nn-bg"/><circle cx="560" cy="195" r="18" class="nn-node"/>
+<circle cx="560" cy="258" r="18" class="nn-bg"/><circle cx="560" cy="258" r="18" class="nn-node"/>
+<circle cx="560" cy="320" r="18" class="nn-bg"/><circle cx="560" cy="320" r="18" class="nn-node"/>
+<circle cx="780" cy="70" r="18" class="nn-bg"/><circle cx="780" cy="70" r="18" class="nn-node"/>
+<circle cx="780" cy="132" r="18" class="nn-bg"/><circle cx="780" cy="132" r="18" class="nn-node"/>
+<circle cx="780" cy="195" r="18" class="nn-bg"/><circle cx="780" cy="195" r="18" class="nn-node"/>
+<circle cx="780" cy="258" r="18" class="nn-bg"/><circle cx="780" cy="258" r="18" class="nn-node"/>
+<circle cx="780" cy="320" r="18" class="nn-bg"/><circle cx="780" cy="320" r="18" class="nn-node"/>
+<circle cx="1000" cy="140" r="18" class="nn-bg"/><circle cx="1000" cy="140" r="18" class="nn-node out"/>
+<circle cx="1000" cy="250" r="18" class="nn-bg"/><circle cx="1000" cy="250" r="18" class="nn-node edge"/>
+<text x="1032" y="149" class="nn-tok key">gatto 0,94</text><text x="1032" y="259" class="nn-tok">cane 0,05</text>
+<path d="M540 345 V358 H820 V345" class="nn-brace"/>
+<text x="680" y="384" class="nn-hs" text-anchor="middle">i pesi: li trova l'addestramento</text>
+</svg>
+
+<p class="var-foot">Nessuno scrive le regole: la rete costruisce da sola le sue rappresentazioni.<br>Un LLM è questa strada: ha imparato il linguaggio dagli esempi.</p>
+
+Note: La seconda strada: le reti neurali non ricevono regole, le ricavano dagli esempi. Milioni di esempi con la risposta giusta («gatto», «cane») passano nella rete; l'addestramento corregge i pesi finché le risposte tornano, e la rete costruisce da sola le sue rappresentazioni interne. È la strada che ha vinto ed è quella degli LLM, come abbiamo visto nella domanda 1 con il machine learning e il deep learning.
 
 <!-- tags: all -->
 
@@ -3429,19 +3594,22 @@ Note: La domanda «pensa davvero?» porta a un'altra: pensare vuol dire costruir
 
 
 <!-- .slide: class="real" -->
-## Hinton: capisce
+## Hinton: empirismo
 
 <p class="rm-q">«Intelligenza è imparare dall'esperienza.»*</p>
 
-<div class="pipe wide hin">
-  <div class="pipe-step">Le parole<br><span class="key">diventano vettori</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">Le caratteristiche<br><span class="key">interagiscono</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step mech">Una rappresentazione<br><span class="key">del significato</span></div>
+<div class="hv">
+  <div class="pipe-step h1">Ogni parola<br><span class="key">è un vettore</span></div>
+  <div class="hv-vis"><span class="hv-w">gatto</span><span class="hv-ar">→</span><code class="hv-v">[0,21 · −1,3 · 0,8 · …]</code></div>
+  <div class="ev-arr">↓</div><div></div>
+  <div class="pipe-step h2">I vettori<br><span class="key">comprendono il contesto</span></div>
+  <div class="hv-vis"><span class="hv-w">il</span><span class="hv-ar">↔</span><span class="hv-w">gatto</span><span class="hv-ar">↔</span><span class="hv-w">dorme</span><span class="hv-l">layer dopo layer</span></div>
+  <div class="ev-arr">↓</div><div></div>
+  <div class="pipe-step h3">Emerge<br><span class="key">il significato</span></div>
+  <div class="hv-vis"><span class="hv-m">un animale che riposa</span></div>
 </div>
 
-<p class="var-foot">Per Hinton è lo stesso modo in cui capiamo noi: le regole scritte a mano non ci sono mai riuscite.</p>
+<p class="var-foot">Come impariamo noi: dall'esperienza, non da regole scritte a mano.</p>
 
 <p class="fn">* Geoffrey Hinton, Nobel per la fisica 2024 con John Hopfield, per le reti neurali. Il pensiero, nelle sue interviste dopo il Nobel.</p>
 
@@ -3453,7 +3621,7 @@ Note: Geoffrey Hinton è uno dei padri delle reti neurali: Nobel per la fisica 2
 
 
 <!-- .slide: class="real" -->
-## Chomsky: non capisce
+## Chomsky: platonismo
 
 <p class="rm-q">«Imparano lingue possibili e impossibili con la stessa facilità.»*</p>
 
@@ -3462,7 +3630,7 @@ Note: Geoffrey Hinton è uno dei padri delle reti neurali: Nobel per la fisica 2
   <div class="im no"><div class="im-h">Lingua impossibile, inventata</div><div class="im-s">Il gatto mangia il <b>non</b> pesce.</div><div class="im-t">Regola: «non» va sempre dopo la quarta parola. Nessun bambino impara una lingua così.</div></div>
 </div>
 
-<p class="var-foot">Se la impara come una vera, non ha la nostra grammatica: è statistica, non comprensione.</p>
+<p class="var-foot">Per Chomsky un LLM impara anche la lingua impossibile: è statistica, non comprensione.</p>
 
 <p class="fn">* Chomsky, Roberts e Watumull, «The False Promise of ChatGPT», New York Times (2023). L'esempio della quarta parola è nostro.</p>
 

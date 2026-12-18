@@ -2159,14 +2159,19 @@ Note: The answer to take home: the model doesn't receive a question, it receives
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Thoughts from the couch
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+<div class="qa-joke divano">
+<img src="img/divano.jpg" alt="A bald man sits sunk into a couch, hands on his knees, staring ahead lost in thought">
+<svg class="qj-tail" viewBox="0 0 425 80" aria-hidden="true"><path d="M425 18 L4 24 L425 58"/></svg><div class="qj-said"><p>I keep having <b>opinions</b><br>I don't agree with.*</p><p class="fn">* Altan.</p></div>
+</div>
+
+Note: "Q&A" page after answer 2: questions from the audience. The joke is by Altan: we too have thoughts we don't agree with, and that is no reason to say them; before answering, we think.
 
 <!-- tags: all -->
-
 
 ---
 
@@ -2211,7 +2216,7 @@ Note: Two answers you often hear: an LLM runs on a computer, so it can count; or
 <text x="835" y="234" class="ma-v ko">✗ wrong</text><text x="835" y="262" class="ma-n">never seen: start and end right,</text><text x="835" y="284" class="ma-n">the middle made up</text>
 </svg>
 
-<p class="fn">* Example wrong answer. The right one is 451,590,177. With reasoning on it often gets there, writing out the steps.</p>
+<p class="fn">* Example wrong answer. The right one is <b>451,590,177</b>. With <b>reasoning</b> on it often gets there, writing out the steps. Getting the start and end right <b>is not a rule</b>: <b>Anthropic (2025)</b> saw in Claude 3.5 Haiku, <b>on an addition</b>, one path that estimates the <b>magnitude</b> and one that computes the <b>last digit</b>; <b>it depends on how the model was trained</b>.</p>
 
 <!-- tags: all -->
 
@@ -2317,14 +2322,21 @@ Note: The answer to take home: on its own an LLM doesn't compute, it generates t
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Shall we do the maths?
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+<div class="qa-joke lavagna">
+<img src="img/robot-lavagna.jpg" alt="A robot in front of an empty blackboard, chalk in hand, scratches its head; next to it a teacher with folded arms waits">
+<div class="qj-said"><p><span class="qj-who">Teacher:</span> What's 347 × 829?</p><p><span class="qj-who">Robot:</span> Can I use the calculator?</p><p><span class="qj-who">Teacher:</span> No.</p><p><span class="qj-who">Robot:</span> Then it's <b>42</b>.*</p></div>
+</div>
+
+<p class="fn">* Douglas Adams, “The Hitchhiker's Guide to the Galaxy” (1979).</p>
+
+Note: "Q&A" page after answer 3: questions from the audience. The model generates the next token: without a tool it gives the answer that seems most plausible to it, and it can be wrong; for an exact result you need a deterministic tool, like the calculator. 42 is the answer to the "ultimate question of life, the universe and everything" by Douglas Adams. The real result: 347 × 829 = 287,663.
 
 <!-- tags: all -->
-
 
 ---
 
@@ -2833,14 +2845,16 @@ Note: The answer to take home, also for a client: the model doesn't translate, i
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## What language does an LLM dream in?
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+<div class="qa-top"><img src="img/lettino.jpg" alt="In an old-fashioned psychoanalyst's study a robot lies on the couch; next to it, in the armchair, an elderly psychoanalyst with a notebook looks at it; on the wall a “Certificate of Advanced AI Therapy”"><p>Since when did you realize you loved someone?</p></div>
+
+Note: "Q&A" page after answer 4: questions from the audience. The psychoanalyst asks the robot a question that has nothing to do with language: as with every concept, the model can talk about it in every language, but it has never lived it.
 
 <!-- tags: all -->
-
 
 ---
 
@@ -3008,14 +3022,16 @@ Note: The takeaway: it is not a counting flaw, it is the way text enters the mod
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## Strawberry Jam
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+<div class="qa-top dlg"><svg class="qa-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="bot" d="M5 82.5 L-3.3 82.5 L-3.3 96.2 L-1.3 96.2"/><path class="hum" d="M70.1 81.8 L101.9 81.8 L101.9 88.8 L90.8 88.8"/></svg><img src="img/quiz-vocale.jpg" alt="In a TV studio a robot behind the contestant's lectern turns down the host's offer with its hand; the board reads FR_SH STR_WB_RR J_M, with the vowels covered"><p><span class="qj-who hum">Host:</span> Would you like to buy a vowel?</p><p><span class="qj-who bot">Robot:</span> No, thanks. I have a subscription.</p></div>
+
+Note: "Q&A" page after answer 5: questions from the audience. The board shows the word from the question, STRAWBERRY, with the vowels covered. The robot does not buy letters one at a time: it works in tokens, whole pieces, and it already pays for tokens with its subscription.
 
 <!-- tags: all -->
-
 
 ---
 
@@ -3150,9 +3166,34 @@ Note: The model, with its embeddings and attention, is always the same: given th
 
 <p class="var-foot">Low: almost always the first. High: more variety, and more mistakes. At 0: always the first.</p>
 
-<p class="fn">* The example percentages, recomputed at the three temperatures over the four candidates.</p>
+<p class="fn">* The example percentages, recomputed at the three temperatures over the four candidates. Temperature divides <b>all the scores by the same number</b>: <b>the percentages change</b>, <b>the order does not</b>; below 1 the first pulls ahead, above 1 the candidates get closer.</p>
 
 Note: Temperature divides the scores before they become probabilities. Below 1 the first candidate takes even more (at 0.5 “tired” goes up to 73%); above 1 the probabilities get closer (at 1.5 “tired” drops to 42%). At 0 there is no draw any more: the first always comes out, which is what the demo of question 5 did. Chat apps usually use a temperature around 1, which is why every answer is different.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="example real" -->
+## Hotter, more disorder
+
+<p class="rm-q">Temperature comes from the physics of gases: the formula is the same.*</p>
+
+<div class="gs">
+<svg class="gs-svg" viewBox="0 0 440 480" role="img" aria-label="A flask heated by a flame: at the bottom the molecules are lined up in rows, like a crystal; higher up they jiggle; out of the neck they escape and scatter in disorder"><path d="M182 64 V196 A112 112 0 1 0 238 196 V64" class="gs-glass"/><circle cx="170" cy="398" r="8" class="gs-m o"/><circle cx="190" cy="398" r="8" class="gs-m o"/><circle cx="210" cy="398" r="8" class="gs-m o"/><circle cx="230" cy="398" r="8" class="gs-m o"/><circle cx="250" cy="398" r="8" class="gs-m o"/><circle cx="150" cy="380" r="8" class="gs-m o"/><circle cx="170" cy="380" r="8" class="gs-m o"/><circle cx="190" cy="380" r="8" class="gs-m o"/><circle cx="210" cy="380" r="8" class="gs-m o"/><circle cx="230" cy="380" r="8" class="gs-m o"/><circle cx="250" cy="380" r="8" class="gs-m o"/><circle cx="270" cy="380" r="8" class="gs-m o"/><circle cx="140" cy="336" r="7" class="gs-m m"/><circle cx="182" cy="322" r="7" class="gs-m m"/><circle cx="236" cy="330" r="7" class="gs-m m"/><circle cx="278" cy="318" r="7" class="gs-m m"/><circle cx="164" cy="290" r="7" class="gs-m m"/><circle cx="214" cy="280" r="7" class="gs-m m"/><circle cx="256" cy="268" r="7" class="gs-m m"/><circle cx="196" cy="246" r="7" class="gs-m m"/><circle cx="226" cy="222" r="7" class="gs-m m"/><circle cx="202" cy="180" r="7" class="gs-m g"/><circle cx="218" cy="144" r="7" class="gs-m g"/><circle cx="198" cy="108" r="7" class="gs-m g"/><circle cx="222" cy="80" r="7" class="gs-m g"/><circle cx="188" cy="50" r="7" class="gs-m g"/><circle cx="244" cy="42" r="7" class="gs-m g"/><circle cx="164" cy="26" r="7" class="gs-m g"/><circle cx="268" cy="18" r="7" class="gs-m g"/><circle cx="136" cy="40" r="7" class="gs-m g"/><circle cx="300" cy="36" r="7" class="gs-m g"/><circle cx="112" cy="14" r="7" class="gs-m g"/><circle cx="326" cy="10" r="7" class="gs-m g"/><circle cx="90" cy="44" r="7" class="gs-m g"/><circle cx="348" cy="40" r="7" class="gs-m g"/><path d="M104 428 H316 M118 428 L100 474 M302 428 L320 474" class="gs-stand"/><path d="M210 470 C184 456 190 440 200 430 C203 442 210 444 209 424 C228 438 238 456 210 470 Z" class="gs-flame"/></svg>
+<div class="gs-col">
+  <div class="gs-lab">Entropy: how uncertain the choice is</div>
+  <div class="gs-row cold"><span class="gs-t">T 0</span><span class="nw-bar" style="--p:0"></span><b>0 bits</b><i>always the first</i></div>
+  <div class="gs-row"><span class="gs-t">T 0.5</span><span class="nw-bar" style="--p:58.5"></span><b>1.17 bits</b></div>
+  <div class="gs-row"><span class="gs-t">T 1</span><span class="nw-bar" style="--p:86"></span><b>1.72 bits</b></div>
+  <div class="gs-row hot"><span class="gs-t">T 1.5</span><span class="nw-bar" style="--p:93.5"></span><b>1.87 bits</b><i>almost even</i></div>
+  <p class="gs-foot"><b>Cold</b>: order, the first always comes out.<br><b>Hot</b>: disorder, rare tokens come out too.</p>
+</div>
+</div>
+
+<p class="fn">* The probabilities (softmax) follow the Boltzmann distribution (1868), the one for gases; the entropy is Shannon's, over the four candidates on the previous page (2 bits at most).</p>
+
+Note: Temperature is not a name picked at random: the formula that turns scores into probabilities is the same one Boltzmann derived in 1868 for the molecules of a gas, and temperature plays the same role. Cold: the molecules stay still and ordered, like in a crystal; at temperature 0 the first token always comes out, zero entropy. Heating up, the molecules jiggle and some escape from the flask: the distribution flattens, entropy rises (1.17 bits at 0.5, 1.72 at 1, 1.87 at 1.5, out of a maximum of 2 with four candidates) and the rare tokens in the tail start coming out, as in the demo with SmolLM2 at 1.5. Two caveats. Heating does not change the ranking: the most probable stays the most probable, and the model knows nothing different; only how often the others come out changes. And the change of state shows in the text, not in a single step: at each token the probabilities change gradually, but Nakaishi, Nishikawa and Hukushima (2024) showed that GPT-2's text has a real phase transition at a critical temperature: below it is repetitive, above it incoherent, and right there it has the statistics of natural language.
 
 <!-- tags: all -->
 
@@ -3242,14 +3283,18 @@ Note: Temperature 0 should always mean the same answer. Thinking Machines sent t
 
 <div class="takeaways">
   <div class="tk"><b>1</b><span>At each token it draws at random, weighted by the probabilities.</span></div>
-  <div class="tk"><b>2</b><span>Temperature decides how much: low, almost always the first; high, more variety.</span></div>
-  <div class="tk"><b>3</b><span>Even at temperature 0 an online service can vary: the computations depend on others.</span></div>
+  <div class="tk"><b>2</b><span>Temperature decides how much, as in gases: low, order; high, disorder.</span></div>
+  <div class="tk"><b>3</b><span>Recent Claude models drop temperature: you set how much they reason.</span></div>
+  <div class="tk"><b>4</b><span>Even at temperature 0 online services can vary: the maths depends on others.</span></div>
 </div>
 
 <div class="deep">
   <span class="deep-tab">Go deeper</span>
   <ul>
     <li><a href="https://arxiv.org/abs/1904.09751" target="_blank">Holtzman et al. · “The Curious Case of Neural Text Degeneration” (ICLR 2020)</a></li>
+    <li><a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x" target="_blank">Shannon · “A Mathematical Theory of Communication” (1948): entropy</a></li>
+    <li><a href="https://arxiv.org/abs/2406.05335" target="_blank">Nakaishi, Nishikawa, Hukushima · the phase transition in GPT-2's text (2024)</a></li>
+    <li><a href="https://platform.claude.com/docs/en/about-claude/models/whats-new-claude-4-7" target="_blank">Anthropic · “What's new in Claude Opus 4.7”: no more temperature</a></li>
     <li><a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/" target="_blank">Thinking Machines · “Defeating Nondeterminism in LLM Inference” (2025)</a></li>
     <li><a href="https://arxiv.org/abs/2408.04667" target="_blank">Atil et al. · “Non-Determinism of ‘Deterministic’ LLM Settings” (2024)</a></li>
   </ul>
@@ -3261,11 +3306,14 @@ Note: The takeaway: the model does not remember and does not decide, it draws. F
 
 ---
 
-<!-- .slide: class="example qa-blank" -->
+<!-- .slide: class="example" -->
+## What's the weather like?
 
 <div class="ex-corner qa"><span>Q&amp;A</span></div>
 
-Note: “Q&A” page after the answer: questions from the audience. Title and image still to be added.
+<div class="qa-top"><img src="img/meteo.jpg" alt="A robot weather presenter points with a stick at a large map of Italy; instead of clouds and sun there are chat bubbles with rain, lightning and question marks, and on the side a very high thermometer"><p>Tomorrow, temperature 1.5:<br>variable answers, scattered hallucinations.</p></div>
+
+Note: "Q&A" page after answer 6: questions from the audience. The robot gives the weather forecast with the model's temperature: at 1.5 the answers change at every try and some go off track.
 
 <!-- tags: all -->
 
@@ -3296,14 +3344,14 @@ Note: Three reactions that deny any understanding. “It's a stochastic parrot�
 ## The stochastic parrot
 
 <div class="parrot-row">
-<img class="parrot-img" src="img/pappagallo.jpg" alt="A purple parrot perched on a big pile of open books, bent over reading the pages">
+<img class="parrot-img" src="img/pappagallo.jpg" alt="A fluorescent-coloured parrot perched on a big pile of open books, bent over reading the pages, on a psychedelic background of colour waves">
 <div class="parrot">
-  <div class="pr-q">“A system for haphazardly stitching together sequences of linguistic forms it has observed in its vast training data, […] without any reference to meaning.”</div>
+  <div class="pr-q">“A system for haphazardly stitching together sequences of linguistic forms it has observed in its vast training data, according to <b>probabilistic</b> information about how they combine, but without any reference to meaning.”</div>
   <div class="pr-w">Bender, Gebru, McMillan-Major, Shmitchell · 2021*</div>
 </div>
 </div>
 
-<p class="fn">* Bender et al. (2021).</p>
+<p class="fn">* “On the Dangers of Stochastic Parrots” (FAccT 2021).</p>
 
 Note: The expression “stochastic parrot” comes from Bender, Gebru, McMillan-Major and Shmitchell (2021), a paper on the risks of ever larger language models: environmental costs, data full of bias, text that seems coherent but has no communicative intent. “Stochastic” means exactly what we saw in question 6: the words come out by drawing. It is often attributed to Chomsky, but it is by Bender and colleagues; the idea is close: form without meaning.
 
@@ -3366,15 +3414,31 @@ Note: Effort sets how much the model reasons: according to Anthropic's documenta
 
 <p class="rm-q">The model is static: the text written before the answer changes.*</p>
 
-<div class="pipe wide eff-pipe">
+<div class="ev">
   <div class="pipe-step">The effort level<br><span class="key">is added to the question</span></div>
-  <div class="pipe-arrow">→</div>
+  <div class="ev-vis"><div class="ef-loop"><span class="ef-lab"></span><span class="ef-d">question</span><span class="ev-tag">effort: high</span></div></div>
+  <div class="ev-arr">↓</div><div></div>
   <div class="pipe-step mech">With fine tuning it learned<br><span class="key">when to close the reasoning</span></div>
-  <div class="pipe-arrow">→</div>
+  <div class="ev-vis">
+    <div class="ef-loop"><span class="ef-lab">low</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ev-end">&amp;lt;/think&amp;gt;</span></div>
+    <div class="ef-loop"><span class="ef-lab">high</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ev-end">&amp;lt;/think&amp;gt;</span></div>
+  </div>
+  <div class="ev-arr">↓</div><div></div>
   <div class="pipe-step">The attention mechanism<br><span class="key">rereads the answer</span></div>
+  <div class="ev-vis"><div class="ef-loop"><span class="ef-lab"></span><span class="ef-d">question</span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-k"></span><span class="ef-a">answer</span></div></div>
 </div>
 
+<div class="ev-bot">
+<div class="ev-cli">
+  <div class="ev-cp"><b>&gt;</b> /effort</div>
+  <div class="ev-cg">
+    <span class="ev-ce">Faster</span><span class="ev-ct"></span><span class="ev-ct"></span><span class="ev-ct on"></span><span class="ev-ct"></span><span class="ev-ct"></span><span class="ev-ce">Smarter</span>
+    <span></span><span class="ev-cl">low</span><span class="ev-cl">medium</span><span class="ev-cl on">high</span><span class="ev-cl">xhigh</span><span class="ev-cl">max</span><span></span>
+    <span></span><span></span><span></span><span class="ev-cl on">▲</span><span></span><span></span><span></span>
+  </div>
+</div>
 <div class="ef-ex"><b>Example with Qwen3:</b> to turn reasoning off, an empty <code>&amp;lt;think&amp;gt;&amp;lt;/think&amp;gt;</code> is added.</div>
+</div>
 
 <p class="fn">* Weights, embeddings and attention matrices stay the same. Anthropic has not made public how effort works: this is the mechanism of open models (Qwen3 only has on and off).</p>
 
@@ -3404,26 +3468,127 @@ Note: Qwen3-0.6B, one of the models of question 5, is the only one of ours train
 
 
 <!-- .slide: class="real" -->
-## Rules or examples
+## Symbolic AI
 
-<div class="cols ways big">
+<p class="rm-q">The rules are written in advance.*</p>
+
+<div class="sy-row">
+<img class="sy-img" src="img/simboli.jpg" alt="A person sitting at a small desk, chin on hand, thinking with eyes closed; above the head triangles, squares, circles and diamonds connected by arrows, like the boxes of a flowchart">
+<div class="cols ways big sy1">
   <div class="wy2 sym">
-    <div class="wy2-h">Symbolic AI</div>
-    <div class="wy2-s">A person writes the rules</div>
     <code>if it has whiskers and pointy ears and meows → cat</code>
     <div class="wy2-t">Every exception needs a new rule: a cat without a tail, a photo in the dark, a word with two meanings.</div>
   </div>
-  <div class="wy2 con">
-    <div class="wy2-h">Neural networks</div>
-    <div class="wy2-s">They derive the rules from examples</div>
-    <div class="wy2-ex"><span>cat</span><span>cat</span><span>dog</span><span>cat</span><span>…</span><b>millions of examples → weights</b></div>
-    <div class="wy2-t">Nobody writes the rules: the network builds its own representations.</div>
-  </div>
+</div>
 </div>
 
-<p class="var-foot">An LLM is the second path: it learned language from examples.</p>
+<p class="fn">* For example, expert systems: MYCIN (Stanford, from 1972) recommended antibiotics for blood infections with about 600 hand-written rules.</p>
 
-Note: The question “does it really think?” leads to another: thinking means building mental structures, and that has to do with intelligence. For decades AI followed two paths. Symbolic AI writes the rules by hand: it works where the rules are few and clear, but the world and language are full of exceptions, and each one needs a new rule. Neural networks receive no rules: they derive them from examples, building their own internal representations. It is the path that won and the one of LLMs, as we saw in question 1 with machine learning.
+Note: The question "does it really think?" leads to another: thinking means building mental structures, and that has to do with intelligence. For decades AI followed two roads. The first is symbolic AI: a person writes the rules by hand, with symbols and conditions. It works where the rules are few and clear, as in the expert systems of the 1970s and 1980s (MYCIN had about 600 rules), but the world and language are full of exceptions, and each one needs a new rule.
+
+<!-- tags: all -->
+
+---
+
+<!-- .slide: class="real" -->
+## Neural networks
+
+<p class="rm-q">They derive the rules from examples.</p>
+
+<svg class="nn-svg dl nr" viewBox="0 0 1180 390" role="img" aria-label="Labelled examples, cat, cat, dog, cat, go into a neural network: input, two layers of weights, output cat 0.94 and dog 0.05; some connections show their weight">
+<defs><marker id="nr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dl-ah"/></marker></defs>
+<text x="110" y="30" class="nn-h" text-anchor="middle">examples</text><text x="110" y="58" class="nn-hs" text-anchor="middle">millions</text>
+<rect x="40" y="83" width="140" height="44" rx="8" class="nr-ex"/><text x="110" y="113" class="nn-tok" text-anchor="middle">cat</text>
+<rect x="40" y="143" width="140" height="44" rx="8" class="nr-ex"/><text x="110" y="173" class="nn-tok" text-anchor="middle">cat</text>
+<rect x="40" y="203" width="140" height="44" rx="8" class="nr-ex"/><text x="110" y="233" class="nn-tok" text-anchor="middle">dog</text>
+<rect x="40" y="263" width="140" height="44" rx="8" class="nr-ex"/><text x="110" y="293" class="nn-tok" text-anchor="middle">cat</text>
+<text x="110" y="345" class="nn-more">…</text>
+<line x1="200" y1="195" x2="290" y2="195" class="dl-in" marker-end="url(#nr-a)"/>
+<line x1="340" y1="100" x2="560" y2="70" class="nn-edge"/>
+<line x1="340" y1="100" x2="560" y2="132" class="nn-edge hot"/>
+<line x1="340" y1="100" x2="560" y2="195" class="nn-edge"/>
+<line x1="340" y1="100" x2="560" y2="258" class="nn-edge"/>
+<line x1="340" y1="100" x2="560" y2="320" class="nn-edge"/>
+<line x1="340" y1="165" x2="560" y2="70" class="nn-edge"/>
+<line x1="340" y1="165" x2="560" y2="132" class="nn-edge"/>
+<line x1="340" y1="165" x2="560" y2="195" class="nn-edge"/>
+<line x1="340" y1="165" x2="560" y2="258" class="nn-edge"/>
+<line x1="340" y1="165" x2="560" y2="320" class="nn-edge"/>
+<line x1="340" y1="230" x2="560" y2="70" class="nn-edge"/>
+<line x1="340" y1="230" x2="560" y2="132" class="nn-edge"/>
+<line x1="340" y1="230" x2="560" y2="195" class="nn-edge"/>
+<line x1="340" y1="230" x2="560" y2="258" class="nn-edge"/>
+<line x1="340" y1="230" x2="560" y2="320" class="nn-edge"/>
+<line x1="340" y1="295" x2="560" y2="70" class="nn-edge"/>
+<line x1="340" y1="295" x2="560" y2="132" class="nn-edge"/>
+<line x1="340" y1="295" x2="560" y2="195" class="nn-edge"/>
+<line x1="340" y1="295" x2="560" y2="258" class="nn-edge"/>
+<line x1="340" y1="295" x2="560" y2="320" class="nn-edge"/>
+<line x1="560" y1="70" x2="780" y2="70" class="nn-edge"/>
+<line x1="560" y1="70" x2="780" y2="132" class="nn-edge"/>
+<line x1="560" y1="70" x2="780" y2="195" class="nn-edge"/>
+<line x1="560" y1="70" x2="780" y2="258" class="nn-edge"/>
+<line x1="560" y1="70" x2="780" y2="320" class="nn-edge"/>
+<line x1="560" y1="132" x2="780" y2="70" class="nn-edge"/>
+<line x1="560" y1="132" x2="780" y2="132" class="nn-edge"/>
+<line x1="560" y1="132" x2="780" y2="195" class="nn-edge"/>
+<line x1="560" y1="132" x2="780" y2="258" class="nn-edge"/>
+<line x1="560" y1="132" x2="780" y2="320" class="nn-edge"/>
+<line x1="560" y1="195" x2="780" y2="70" class="nn-edge"/>
+<line x1="560" y1="195" x2="780" y2="132" class="nn-edge"/>
+<line x1="560" y1="195" x2="780" y2="195" class="nn-edge hot"/>
+<line x1="560" y1="195" x2="780" y2="258" class="nn-edge"/>
+<line x1="560" y1="195" x2="780" y2="320" class="nn-edge"/>
+<line x1="560" y1="258" x2="780" y2="70" class="nn-edge"/>
+<line x1="560" y1="258" x2="780" y2="132" class="nn-edge"/>
+<line x1="560" y1="258" x2="780" y2="195" class="nn-edge"/>
+<line x1="560" y1="258" x2="780" y2="258" class="nn-edge"/>
+<line x1="560" y1="258" x2="780" y2="320" class="nn-edge"/>
+<line x1="560" y1="320" x2="780" y2="70" class="nn-edge"/>
+<line x1="560" y1="320" x2="780" y2="132" class="nn-edge"/>
+<line x1="560" y1="320" x2="780" y2="195" class="nn-edge"/>
+<line x1="560" y1="320" x2="780" y2="258" class="nn-edge"/>
+<line x1="560" y1="320" x2="780" y2="320" class="nn-edge"/>
+<line x1="780" y1="70" x2="1000" y2="140" class="nn-edge"/>
+<line x1="780" y1="70" x2="1000" y2="250" class="nn-edge"/>
+<line x1="780" y1="132" x2="1000" y2="140" class="nn-edge"/>
+<line x1="780" y1="132" x2="1000" y2="250" class="nn-edge"/>
+<line x1="780" y1="195" x2="1000" y2="140" class="nn-edge"/>
+<line x1="780" y1="195" x2="1000" y2="250" class="nn-edge"/>
+<line x1="780" y1="258" x2="1000" y2="140" class="nn-edge hot"/>
+<line x1="780" y1="258" x2="1000" y2="250" class="nn-edge"/>
+<line x1="780" y1="320" x2="1000" y2="140" class="nn-edge"/>
+<line x1="780" y1="320" x2="1000" y2="250" class="nn-edge"/>
+<text x="450" y="106" class="nn-w">0.8</text>
+<text x="670" y="185" class="nn-w">−0.3</text>
+<text x="890" y="189" class="nn-w">1.2</text>
+<text x="340" y="30" class="nn-h" text-anchor="middle">input</text>
+<text x="670" y="30" class="nn-h" text-anchor="middle">hidden layers</text>
+<text x="1000" y="30" class="nn-h" text-anchor="middle">output</text>
+<circle cx="340" cy="100" r="18" class="nn-bg"/><circle cx="340" cy="100" r="18" class="nn-node edge"/>
+<circle cx="340" cy="165" r="18" class="nn-bg"/><circle cx="340" cy="165" r="18" class="nn-node edge"/>
+<circle cx="340" cy="230" r="18" class="nn-bg"/><circle cx="340" cy="230" r="18" class="nn-node edge"/>
+<circle cx="340" cy="295" r="18" class="nn-bg"/><circle cx="340" cy="295" r="18" class="nn-node edge"/>
+<circle cx="560" cy="70" r="18" class="nn-bg"/><circle cx="560" cy="70" r="18" class="nn-node"/>
+<circle cx="560" cy="132" r="18" class="nn-bg"/><circle cx="560" cy="132" r="18" class="nn-node"/>
+<circle cx="560" cy="195" r="18" class="nn-bg"/><circle cx="560" cy="195" r="18" class="nn-node"/>
+<circle cx="560" cy="258" r="18" class="nn-bg"/><circle cx="560" cy="258" r="18" class="nn-node"/>
+<circle cx="560" cy="320" r="18" class="nn-bg"/><circle cx="560" cy="320" r="18" class="nn-node"/>
+<circle cx="780" cy="70" r="18" class="nn-bg"/><circle cx="780" cy="70" r="18" class="nn-node"/>
+<circle cx="780" cy="132" r="18" class="nn-bg"/><circle cx="780" cy="132" r="18" class="nn-node"/>
+<circle cx="780" cy="195" r="18" class="nn-bg"/><circle cx="780" cy="195" r="18" class="nn-node"/>
+<circle cx="780" cy="258" r="18" class="nn-bg"/><circle cx="780" cy="258" r="18" class="nn-node"/>
+<circle cx="780" cy="320" r="18" class="nn-bg"/><circle cx="780" cy="320" r="18" class="nn-node"/>
+<circle cx="1000" cy="140" r="18" class="nn-bg"/><circle cx="1000" cy="140" r="18" class="nn-node out"/>
+<circle cx="1000" cy="250" r="18" class="nn-bg"/><circle cx="1000" cy="250" r="18" class="nn-node edge"/>
+<text x="1032" y="149" class="nn-tok key">cat 0.94</text><text x="1032" y="259" class="nn-tok">dog 0.05</text>
+<path d="M540 345 V358 H820 V345" class="nn-brace"/>
+<text x="680" y="384" class="nn-hs" text-anchor="middle">the weights: training finds them</text>
+</svg>
+
+<p class="var-foot">Nobody writes the rules: the network builds its own representations.<br>An LLM takes this road: it learned language from examples.</p>
+
+Note: The second road: neural networks are not given rules, they derive them from examples. Millions of examples with the right answer ("cat", "dog") go through the network; training corrects the weights until the answers come out right, and the network builds its own internal representations. It is the road that won, and it is the road of LLMs, as we saw in question 1 with machine learning and deep learning.
 
 <!-- tags: all -->
 
@@ -3431,19 +3596,22 @@ Note: The question “does it really think?” leads to another: thinking means 
 
 
 <!-- .slide: class="real" -->
-## Hinton: it understands
+## Hinton: empiricism
 
 <p class="rm-q">“Intelligence is learning from experience.”*</p>
 
-<div class="pipe wide hin">
-  <div class="pipe-step">Words<br><span class="key">become vectors</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step">The features<br><span class="key">interact</span></div>
-  <div class="pipe-arrow">→</div>
-  <div class="pipe-step mech">A representation<br><span class="key">of meaning</span></div>
+<div class="hv">
+  <div class="pipe-step h1">Each word<br><span class="key">is a vector</span></div>
+  <div class="hv-vis"><span class="hv-w">cat</span><span class="hv-ar">→</span><code class="hv-v">[0.21 · −1.3 · 0.8 · …]</code></div>
+  <div class="ev-arr">↓</div><div></div>
+  <div class="pipe-step h2">The vectors<br><span class="key">capture the context</span></div>
+  <div class="hv-vis"><span class="hv-w">the</span><span class="hv-ar">↔</span><span class="hv-w">cat</span><span class="hv-ar">↔</span><span class="hv-w">sleeps</span><span class="hv-l">layer after layer</span></div>
+  <div class="ev-arr">↓</div><div></div>
+  <div class="pipe-step h3">The meaning<br><span class="key">emerges</span></div>
+  <div class="hv-vis"><span class="hv-m">an animal at rest</span></div>
 </div>
 
-<p class="var-foot">For Hinton it is the same way we understand: hand-written rules never managed it.</p>
+<p class="var-foot">The way we learn: from experience, not from hand-written rules.</p>
 
 <p class="fn">* Geoffrey Hinton, Nobel Prize in Physics 2024 with John Hopfield, for neural networks. The idea, in his interviews after the Nobel.</p>
 
@@ -3455,7 +3623,7 @@ Note: Geoffrey Hinton is one of the fathers of neural networks: Nobel Prize in P
 
 
 <!-- .slide: class="real" -->
-## Chomsky: it does not understand
+## Chomsky: Platonism
 
 <p class="rm-q">“They learn possible and impossible languages with equal facility.”*</p>
 
@@ -3464,7 +3632,7 @@ Note: Geoffrey Hinton is one of the fathers of neural networks: Nobel Prize in P
   <div class="im no"><div class="im-h">Impossible language, made up</div><div class="im-s">The cat eats the <b>not</b> fish.</div><div class="im-t">Rule: “not” always goes after the fourth word. No child learns a language like this.</div></div>
 </div>
 
-<p class="var-foot">If it learns it like a real one, it lacks our grammar: it is statistics, not understanding.</p>
+<p class="var-foot">For Chomsky an LLM learns the impossible language too: it is statistics, not understanding.</p>
 
 <p class="fn">* Chomsky, Roberts and Watumull, “The False Promise of ChatGPT”, New York Times (2023). The fourth-word example is ours.</p>
 

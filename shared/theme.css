@@ -933,8 +933,16 @@
 /* Finestra «modello locale» (shared/gen.js): stesso riquadro delle finestre live; a sinistra la risposta
    in chip, un token alla volta; a destra i candidati del token scelto, con la barra della probabilità */
 .reveal .gen { text-align: left; border: 2px solid var(--muted); border-radius: 12px; overflow: hidden; background: var(--bg); font-size: 0.55em; margin: 0.3em 0; }
-.reveal .gen-body { display: grid; grid-template-columns: 1fr 360px; gap: 1em; min-height: 230px; padding: 0.6em 0.8em; border-top: 1px solid var(--muted); }
-.reveal .gen-out { align-content: flex-start; }
+.reveal .gen-body { display: grid; grid-template-columns: 1fr 360px; gap: 1em; height: 290px; box-sizing: border-box; padding: 0.6em 0.8em; border-top: 1px solid var(--muted); }  /* altezza fissa: la finestra non cambia altezza (regola delle demo) */
+.reveal .gen-left { display: flex; flex-direction: column; gap: 0.5em; min-width: 0; min-height: 0; }
+.reveal .gen-text { max-height: 7.2em; overflow-y: auto; white-space: pre-wrap; font-size: 1.1em; line-height: 1.4; color: var(--text); }  /* la risposta in chiaro */
+.reveal .gen-text:empty { display: none; }
+.reveal .gen-text span { cursor: pointer; border-radius: 3px; }
+.reveal .gen-text span.drawn { text-decoration: underline 3px var(--meta); text-underline-offset: 0.2em; }  /* token estratto: ambra, come il bordo del chip */
+.reveal .gen-text span.think { font-style: italic; color: var(--muted); }
+.reveal .gen-text span.on { background: var(--accent-2-soft); }
+.reveal .gen-out { align-content: flex-start; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 0.3em; }  /* i chip prendono lo spazio che resta sotto la frase */
+.reveal .gen-text, .reveal .gen-out { scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
 .reveal .gen-out span { cursor: pointer; }
 .reveal .tok-chips.tok-ids.gen-out span.on { background: var(--accent-2); border-color: var(--accent-2); }
 .reveal .tok-chips.tok-ids.gen-out span.on b, .reveal .tok-chips.tok-ids.gen-out span.on i { color: var(--bg); }
